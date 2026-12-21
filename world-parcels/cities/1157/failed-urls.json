@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://urbisdownload.datastore.brussels/UrbIS/TechSpec/Buildings_TechSpec_FR20240501.pdf",
+    "reason": "HTTP 404; current Dutch specification and live WFS remained available."
+  },
+  {
+    "url": "https://geoservices-vector.irisnet.be/geoserver/urbisvector/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=urbisvector:CadastralParcels&cql_filter=INTERSECTS(geom,POINT(4.36059490398924 50.8478596081583))&srsName=EPSG:4326&resultType=hits",
+    "reason": "HTTP 200 but zero features for the exact WUP point; exact-point miss only."
+  },
+  {
+    "url": "https://geoservices-vector.irisnet.be/geoserver/urbisvector/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=urbisvector:CadastralParcels&bbox=4.255,50.775,4.265,50.785,EPSG:4326&srsName=EPSG:4326&resultType=hits",
+    "reason": "HTTP 200 but zero features in bounded southwest window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://geoservices-vector.irisnet.be/geoserver/urbisvector/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=urbisvector:CadastralParcels&cql_filter=INTERSECTS(geom,POINT(4.36059490398924%2050.8478596081583))&srsName=EPSG:4326&resultType=hits",
+    "reason": "Inherited queue evidence: HTTP 200 but zero features for the exact WUP point; exact-point miss only. Known provider, not retried."
+  },
+  {
+    "url": "https://ccff02.minfin.fgov.be/geoservices/arcgis/rest/services/INSPIRE/CP/MapServer/exts/InspireFeatureDownload/service?service=WFS&version=2.0.0&request=GetFeature&typeNames=cp%3ACadastralParcel&bbox=4.355,50.845,4.365,50.851,EPSG%3A4326&srsName=EPSG%3A4326&resultType=hits",
+    "reason": "HTTP 200 exception response: OperationNotSupported / Direct access is not enabled."
+  },
+  {
+    "url": "https://ccff02.minfin.fgov.be/geoservices/arcgis/services/INSPIRE/CP/MapServer/InspireFeatureDownload?request=GetCapabilities&service=WFS&version=2.0.0",
+    "reason": "HTTP 200 exception response when sent as GET to the POST endpoint: server could not parse an empty XML document. XML POST GetCapabilities and DescribeFeatureType succeeded."
+  },
+  {
+    "url": "https://ccff02.minfin.fgov.be/geoservices/arcgis/services/WMS/Cadastral_LayersWFS/MapServer/WFSServer?service=WFS&version=1.1.0&request=GetFeature&typeName=CL%3ACadastral_parcel&bbox=4.35,50.84,4.37,50.86,EPSG%3A4326&srsName=EPSG%3A4326&maxFeatures=3",
+    "reason": "Timed out after 30 seconds with no response body; large bounded feature request was stopped."
+  },
+  {
+    "url": "https://ccff02.minfin.fgov.be/geoservices/arcgis/services/WMS/Cadastral_LayersWFS/MapServer/WFSServer?service=WFS&version=1.1.0&request=GetFeature&typeName=CL%3ACadastral_parcel&bbox=4.3600,50.8473,4.3612,50.8485,EPSG%3A4326&srsName=EPSG%3A4326&maxFeatures=3",
+    "reason": "Timed out after 30 seconds with no response body; smaller bounded feature request was stopped. The successful official bulk route is retained instead."
+  }
+]

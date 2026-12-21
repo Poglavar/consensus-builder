@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://zrzy.dt.gov.cn/"
+  },
+  {
+    "url": "https://zrzy.dt.gov.cn/dtsghhzrzyjzz/bslc/listN.shtml",
+    "reason": "Supplied prior-research failure; not retried because the current online registration entry was found from the live homepage."
+  },
+  {
+    "url": "https://zrzy.dt.gov.cn/dtsghhzrzyjzz/yshj/202412/16b6fca540764a5faaa56265fc7256f0.shtml",
+    "reason": "404"
+  },
+  {
+    "url": "https://zrzy.dt.gov.cn/dtsghhzrzyjzz/yshj/listN.shtml",
+    "reason": "404"
+  },
+  {
+    "url": "https://bdcdj.zrzy.dt.gov.cn/online/index",
+    "reason": "HTTPS connection timed out after the bounded 20-second request; the advertised HTTP entry was reachable but login/CAPTCHA gated."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/sxjy/detail/index?id=f90fdd5c-a676-4830-8747-287659bb49b3"
+  },
+  {
+    "url": "https://zrzy.dt.gov.cn/dtsghhzrzyjzz/tzgg/202604/61b52b9d39de49cda56442b14f14f30a/files/20f5449263894861b5e2c6b865b3919f.pdf"
+  },
+  {
+    "url": "https://www.gisrs.cn/minidata?id=1e6aedb7-8b2c-4434-a75b-7a866fff932b"
+  },
+  {
+    "url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240312438108110230.pdf"
+  },
+  {
+    "url": "http://bdcdj.zrzy.dt.gov.cn/online/index"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://irbid.gov.jo/?page_id=6560"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers/MapServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required; no service metadata."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers/MapServer/0?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required; numeric layer metadata unavailable."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers/MapServer/0/query?where=1%3D1&geometry=35.8515690876832%2C32.536670425785%2C35.8715690876832%2C32.556670425785&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CParcel_ID%2CParcel_Company%2CCoding%2CVillage_Code%2CHOD_Code%2Cshape_area&returnGeometry=true&outSR=4326&f=pjson",
+    "reason": "Bounded Irbid anonymous geometry query returned ArcGIS code 499 Token Required before feature evaluation; returned feature count is therefore not an absence result."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers/FeatureServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers_JTM/MapServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers_JTM/FeatureServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/JIC/MOIN_Jordan_Map/MapServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/JIC/MOIN_Jordan_Map/FeatureServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error code 499: Token Required."
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgisdls/rest/services/dlsprintnew/GPServer?f=pjson",
+    "reason": "HTTP 404; stale/nonexistent sibling route, not a parcel polygon service."
+  },
+  {
+    "url": "https://www.mola.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85__%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA-0.pdf",
+    "reason": "Direct request timed out; indexed official search result was still readable and described only a parcel-key form/map picker, not a polygon service."
+  },
+  {
+    "url": "https://www.mola.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85__%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%Bش%D8%A2%D8%AA-0.pdf",
+    "reason": "Direct request timed out; search evidence was available"
+  },
+  {
+    "url": "https://maps.dls.gov.jo/arcgis/rest/services/DLS_Cassini/MapServer/3"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services/MOIN_Layers/MapServer"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/JIC/"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/JIC/assets/js/utils/common.js"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/JIC/assets/js/app.js"
+  },
+  {
+    "url": "https://gis.moin.gov.jo/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://irbid.gov.jo/mobile-app/?p=7582"
+  }
+]

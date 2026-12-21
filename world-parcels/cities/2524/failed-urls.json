@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://geoportal.quito.gob.ec/arcgis/rest/services?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://ide.sigtierras.gob.ec/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Bounded 8-second connection timeout; no WFS capabilities response."
+  },
+  {
+    "url": "https://sitios.quito.gob.ec/, https://ide.quito.gob.ec/, https://datosabiertos.quito.gob.ec/"
+  },
+  {
+    "url": "https://geoportal.quito.gob.ec/ , /arcgis/rest/services?f=json , /arcgis/rest/services/Catastro",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoquito.quito.gob.ec/server/rest/services/Vector_Tile/coberturas_catastrales/FeatureServer/1",
+    "reason": "blocked-before-positive-geometry"
+  },
+  {
+    "url": "https://geoquito.quito.gob.ec/server/rest/services/Hosted/Cartografia_predial/FeatureServer/0?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.quito.gob.ec/",
+    "reason": "Retained prior evidence: HTTP 403."
+  },
+  {
+    "url": "https://sitios.quito.gob.ec/",
+    "reason": "Retained prior evidence: unreachable/proxy failure."
+  },
+  {
+    "url": "https://ide.quito.gob.ec/",
+    "reason": "Retained prior evidence: unreachable/proxy failure."
+  },
+  {
+    "url": "https://datosabiertos.quito.gob.ec/",
+    "reason": "Retained prior evidence: unreachable/proxy failure."
+  },
+  {
+    "url": "https://ide.sigtierras.gob.ec/geoserver/ows",
+    "reason": "Retained prior evidence: connection reset; current capabilities URL separately timed out."
+  },
+  {
+    "url": "https://habitat.quito.gob.ec/explora-tu-ciudad"
+  },
+  {
+    "url": "https://www.quitoinforma.gob.ec/2025/11/03/mapas-datos-y-servicios-digitales-al-alcance-de-un-clic-con-el-renovado-sistema-tu-ciudad-en-linea/"
+  },
+  {
+    "url": "https://geoquito.quito.gob.ec/server/rest/services/Hosted/Cartografia_predial/FeatureServer/0"
+  }
+]

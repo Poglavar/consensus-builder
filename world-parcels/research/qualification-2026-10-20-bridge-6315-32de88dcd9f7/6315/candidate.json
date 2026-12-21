@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "6315",
+    "id": "gaziantep",
+    "name": "Gaziantep",
+    "country": "Türkiye",
+    "countryCode": "TR",
+    "point": [
+      37.3758827160868,
+      37.0505785072048
+    ],
+    "currency": {
+      "locale": "tr-TR",
+      "code": "TRY"
+    }
+  },
+  "descriptor": {
+    "id": "tr-sehitkamil-keos-imar-parcels",
+    "name": "Şehitkamil municipal e-İmar parcel polygons",
+    "adapter": "sehitkamil-keos-exact",
+    "endpoint": "https://keos.sehitkamil.bel.tr/imardurumu/service/imarsvc.aspx",
+    "viewerEntryPoint": "https://keos.sehitkamil.bel.tr/imardurumu/index.aspx",
+    "datasetId": "imarsvc.aspx type=parsel",
+    "purpose": "cadastral-parcels",
+    "idField": "OBJECTID",
+    "objectIdField": "OBJECTID",
+    "geometryField": "POLY",
+    "parcelNumberField": "OBJECTID",
+    "idPrefix": "tr-sehitkamil-keos-imar-parcels:OBJECTID=",
+    "outFields": [
+      "OBJECTID"
+    ],
+    "queryMode": "exact-id",
+    "capabilities": {
+      "point": false,
+      "exactId": true,
+      "bbox": false,
+      "areaEnumeration": false,
+      "geometry": "full-observed-lonlat"
+    },
+    "countryCode": "TR",
+    "metricSrid": 32637,
+    "maxConcurrentQueries": 1,
+    "cityIds": [
+      "gaziantep"
+    ],
+    "defaultForCity": false,
+    "scope": "Exact native-ID parcel reads from Şehitkamil only; observed eastern Gaziantep/29 Ekim and Beyreli samples. Coverage elsewhere and area completeness unverified.",
+    "operator": "T.C. Şehitkamil Belediyesi / Plan ve Proje Müdürlüğü; public Netcad e-İmar service",
+    "attribution": "T.C. Şehitkamil Belediyesi / Plan ve Proje Müdürlüğü",
+    "licenceNote": "Public anonymous parcel lookup. Source-specific reuse/redistribution licence and rate terms unverified; no activation approval implied.",
+    "nativeCrs": null,
+    "observedResponseCoordinateOrder": "longitude,latitude",
+    "projectionStatus": "undeclared-native-crs",
+    "identityProvenance": {
+      "kind": "native",
+      "field": "OBJECTID",
+      "recipe": "idPrefix + exact decimal OBJECTID",
+      "stability": "Bounded fresh independent exact reads; service-wide and long-term stability unverified."
+    },
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "sampleIds": [
+    "tr-sehitkamil-keos-imar-parcels:OBJECTID=1562445",
+    "tr-sehitkamil-keos-imar-parcels:OBJECTID=1419275",
+    "tr-sehitkamil-keos-imar-parcels:OBJECTID=1566189"
+  ],
+  "metricEpsg": 32637,
+  "areaEnumeration": false,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/first-party-workflow.json",
+      "evidence/fresh-safe-exact-reads.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/input-verification.json",
+    "evidence/discovery-safe.geojson",
+    "evidence/source-metadata.json",
+    "evidence/first-party-workflow.json",
+    "evidence/fresh-safe-exact-reads.json",
+    "evidence/metadata-request-log.json",
+    "evidence/currency-evidence.json",
+    "evidence/follow-ups.json"
+  ],
+  "qualificationScope": "Initial parcel availability only: classification and repeatable exact native-ID polygon reads. No citywide completeness or survey accuracy claim.",
+  "followUps": [
+    "Native CRS, datum, formal wire-axis metadata, coordinate operation and any required grids are undeclared; coordinates are only observed longitude/latitude-like. No offset, axis swap or transform applied.",
+    "Municipal Ada/Parsel records are parcel geometry, but direct TKGM/statutory cadastral lineage, legal effect and current versus historical semantics remain unconfirmed.",
+    "Exact native OBJECTID reads work for three bounded samples. Global uniqueness, long-term ID stability, duplicates and overlaps outside these samples remain untested.",
+    "No demonstrated coordinate, bbox or area-enumeration route. No exact queue-point result, 13-cell sampling, district completeness or citywide completeness is claimed.",
+    "Anonymous access does not establish redistribution permission. Source-specific reuse, attribution, paging and rate terms need second-pass review before activation.",
+    "Only sampled Polygon rings observed; service-wide invalid geometry rate, holes and multipolygon behavior require broader second-pass review."
+  ]
+}

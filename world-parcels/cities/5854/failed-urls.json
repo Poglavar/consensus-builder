@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://gismap.mcallen.net/",
+    "reason": "Historical failure supplied by queue; current run succeeded, so this is retained only as prior evidence."
+  },
+  {
+    "url": "https://gismap.mcallen.net/publication/rest/services/ParcelEditing/MapServer/11",
+    "reason": "Historical failure supplied by queue; not retried. Current run used distinct layer 13 after following the current viewer configuration."
+  },
+  {
+    "url": "https://gismap.mcallen.net/publication/rest/services/ParcelEditing/MapServer/info/iteminfo",
+    "reason": "Historical failure supplied by queue; current run succeeded with current iteminfo response."
+  }
+]

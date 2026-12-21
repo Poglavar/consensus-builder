@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://ags.gob.mx/"
+  },
+  {
+    "url": "https://ags.gob.mx/servicios/pisabit/loginCatastro.asp"
+  },
+  {
+    "url": "https://eservicios2.aguascalientes.gob.mx/IRC/ManifestacionEnLinea/index"
+  },
+  {
+    "url": "https://visor.aguascalientes.gob.mx/visorags/vdi"
+  },
+  {
+    "url": "https://visor.aguascalientes.gob.mx/visorags",
+    "reason": "Direct anonymous GET returned HTTP 403 administrative rules; indexed viewer/transparency content did not expose a current parcel API. No access control was bypassed."
+  },
+  {
+    "url": "https://eservicios2.aguascalientes.gob.mx/IRC/ManifestacionEnLinea/index.aspx",
+    "reason": "Direct anonymous GET returned HTTP 403; indexed official form requires a cadastral key and payment workflow and exposed no parcel geometry service."
+  },
+  {
+    "url": "https://siimp.gob.mx/portal.html",
+    "reason": "HTTP 200 planning viewer; current JavaScript/embedded GeoJSON contains municipal zoning/program layers, not an anonymous cadastral parcel layer."
+  },
+  {
+    "url": "https://services7.arcgis.com/DRM2ftezSpbrLDLB/ArcGIS/rest/services/PREDIO_WFL1/FeatureServer/0",
+    "reason": "Reachable official polygon layer with 48 AGS_PREDIOS features, but its observed extent is [-102.295607,21.675531,-102.275210,21.820142], missing the unchanged WUP point and central-city window; wrong/partial scope for this candidate."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Generic WFS capabilities request returned HTTP 500 with a GeoServer Monitor NullPointerException; layer-specific schema and GetFeature requests remained usable."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=geonode%3Aa__01_PARCELAS_RAN_2020&outputFormat=application%2Fjson",
+    "reason": "First attempt returned HTTP 502; bounded retry returned HTTP 200 with the exact schema."
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://jtu.sabah.gov.my/homepage/index.html",
+    "reason": "Supplied prior failed URL; not retried because the current homepage route was available."
+  },
+  {
+    "url": "https://jtu.sabah.gov.my/index.cfm?action=OrgAdm&id=808A0F094376BC56&section=About",
+    "reason": "Supplied prior organization-page route; no public parcel-vector endpoint established."
+  },
+  {
+    "url": "https://www.lands.sabah.gov.my/ladess/index.cfm",
+    "reason": "Supplied prior LaDESS/title-search route; no anonymous parcel geometry route established and no property lookup submitted."
+  },
+  {
+    "url": "https://eservices.dbkk.sabah.gov.my/",
+    "reason": "Supplied prior DBKK e-services route; assessment/payment services, not parcel geometry."
+  },
+  {
+    "url": "https://pro.jtuwma.net/account/login",
+    "reason": "HTTP 200 login wall; JTUWMA cadastral access requires registered authentication."
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/UkrwV6HxIa0lT11d/arcgis/rest/services/jtuwma_3dsubs_kk/SceneServer?f=pjson",
+    "reason": "ArcGIS JSON error code 499 Token Required; no anonymous layer metadata or geometry."
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/UkrwV6HxIa0lT11d/arcgis/rest/services/jtuwma_3dsubs_ph2/SceneServer?f=pjson",
+    "reason": "ArcGIS JSON error code 499 Token Required; no anonymous layer metadata or geometry."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4af643e7344549b2993f607ae6c91801?f=pjson",
+    "reason": "ArcGIS JSON error code 403 / SB_0006 Subscription is canceled."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5d19f33f543544c092f1f84751675a75?f=pjson",
+    "reason": "DBKK dashboard-referenced item returned ArcGIS JSON error code 403 / GWM_0003 permissions denied."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3ca8f5ce09104183bc173a7bf386fb18?f=pjson",
+    "reason": "DBKK dashboard-referenced item returned ArcGIS JSON error code 403 / GWM_0003 permissions denied."
+  },
+  {
+    "url": "https://services3.arcgis.com/JIcLMRci6mdcGKgX/ArcGIS/rest/services/Cadastral_Lots/FeatureServer/0?f=pjson",
+    "reason": "Wrong layer ID; service metadata exposes the actual Cadastral Lots layer as layer 1."
+  },
+  {
+    "url": "https://mygeoserve.jupem.gov.my/",
+    "reason": "Connection timed out after 12 seconds; the separate JUPEM catalogue page was available and documented Peninsular/Labuan cadastral product scope."
+  },
+  {
+    "url": "https://mygeoportal.gov.my/",
+    "reason": "HTTP 503 Service Unavailable; no public parcel service was obtained."
+  },
+  {
+    "url": "https://myliis3.mygeoportal.gov.my/upi/",
+    "reason": "DNS resolution failed; no current public UPI parcel-vector route was obtained."
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/UkrwV6HxIa0lT11d/arcgis/rest/services/jtuwma_3dsubs_ph2/SceneServer"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/58dc1a7c919044509e20fe890ab43175?f=pjson"
+  },
+  {
+    "url": "https://services3.arcgis.com/JIcLMRci6mdcGKgX/ArcGIS/rest/services/Cadastral_Lots/FeatureServer"
+  },
+  {
+    "url": "https://services3.arcgis.com/JIcLMRci6mdcGKgX/ArcGIS/rest/services/Cadastral_Lots/FeatureServer/1?f=pjson"
+  },
+  {
+    "url": "https://services3.arcgis.com/JIcLMRci6mdcGKgX/ArcGIS/rest/services/Cadastral_Lots/FeatureServer/1/query"
+  },
+  {
+    "url": "https://services3.arcgis.com/JIcLMRci6mdcGKgX/ArcGIS/rest/services/Cadastral_Lots/FeatureServer/1"
+  }
+]

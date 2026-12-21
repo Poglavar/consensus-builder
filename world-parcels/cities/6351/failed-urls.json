@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/38.3470232345555/38.3022656904749/",
+    "reason": "403"
+  },
+  {
+    "url": "https://parselsorguv2.tkgm.gov.tr/",
+    "reason": "Supplied prior unsuccessful known TKGM parcel viewer route; excluded by the new-source-only policy and not retried."
+  },
+  {
+    "url": "https://kbs.malatya.bel.tr/",
+    "reason": "Official Malatya Büyükşehir WebGIS hostname timed out during the bounded anonymous HTTPS fetch; no viewer configuration or parcel endpoint was obtained."
+  },
+  {
+    "url": "http://kbs.malatya.bel.tr/",
+    "reason": "HTTP fallback to the same official Malatya WebGIS host also timed out; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://rehber.malatya.bel.tr/KentrehberiApp/Index",
+    "reason": "Official Malatya Kent Rehberi hostname timed out during the bounded anonymous HTTPS fetch; the route was not retried repeatedly."
+  }
+]

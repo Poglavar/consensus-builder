@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://kab-tulungagung.atrbpn.go.id/"
+  },
+  {
+    "url": "https://kabar.tulungagung.go.id/kepastian-hukum-tanah-untuk-rakyat-tulungagung-bupati-serahkan-ribuan-sertifikat-ptsl/"
+  },
+  {
+    "url": "https://setunggal.tulungagung.go.id/"
+  },
+  {
+    "url": "https://epbb.tulungagung.go.id/"
+  },
+  {
+    "url": "https://geoportal.tulungagung.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "TLS certificate hostname mismatch; verification was not disabled."
+  },
+  {
+    "url": "http://geoportal.tulungagung.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "301 to nxdomain.bappeda.tulungagung.go.id, followed by a 404 placeholder."
+  },
+  {
+    "url": "https://geoportal.bappeda.tulungagung.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "301 to nxdomain.bappeda.tulungagung.go.id, followed by a 404 placeholder."
+  },
+  {
+    "url": "https://bappeda.tulungagung.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Official Bappeda host returned HTTP 404 HTML at this non-service path."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404 application HTML; configured path is not an anonymous WFS endpoint."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404 application HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "Public proxy POST for the configured BHUMI path returned HTTP 400 and no feature response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "Anonymous POST returned HTTP 401 Unauthorized; no login or token flow was used."
+  },
+  {
+    "url": "https://lokageotulungagung.com/katalog-data.html",
+    "reason": "HTTP 200 static catalog, but no cadastral parcel dataset or download endpoint was present; listed layers were administrative, hazard, roads, RTRW and facility data."
+  },
+  {
+    "url": "https://lokageotulungagung.com/webgis.html",
+    "reason": "HTTP 200 static viewer; source comments identify simulated polygon/layer loading and no parcel service URL exists."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12?f=pjson"
+  },
+  {
+    "url": "https://geoportal.tulungagung.go.id/geoserver/ows"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
+  }
+]

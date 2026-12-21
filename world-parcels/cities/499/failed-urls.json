@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4?f=pjson",
+    "reason": "Supplied prior failed route; not retried because the current IGAC WFS alternative was found."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4/query",
+    "reason": "Supplied prior failed route; not retried because the current IGAC WFS alternative was found."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_IGAC/FeatureServer?f=pjson",
+    "reason": "Direct anonymous curl failed with DNS resolution error; official indexed metadata was available, but no positive CVC geometry was directly observed."
+  },
+  {
+    "url": "https://www.geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_IGAC/FeatureServer/2?f=pjson",
+    "reason": "Direct anonymous curl failed with DNS resolution error on the www alias."
+  },
+  {
+    "url": "https://datosabiertos.valledelcauca.gov.co/dataset/126f67cd-56c0-4671-b833-c702f6999a38/resource/07f7feb4-a552-4dac-ac83-8ecc3cc197f5/download/lc_terreno_uaec_enero_2026.geojson",
+    "reason": "First 30-second anonymous transfer timed out after 42,433,802 bytes of a large GeoJSON file; a later resumed transfer was malformed/duplicated and the source yielded no observed 76109 sample. The dataset was not retained as the candidate."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CATASTRO_PUBLICO_31082026%3AR_TERRENO",
+    "reason": "HTTP 400 from the server for this parameter spelling; the corrected typeName request succeeded and is recorded above."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&CQL_FILTER=codigo_municipio%3D%2776109%27&outputFormat=geojson&count=3",
+    "reason": "HTTP 400; the server did not accept this CQL_FILTER form for U_TERRENO."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AR_TERRENO&CQL_FILTER=codigo_municipio%3D%2776109%27&outputFormat=geojson&count=3",
+    "reason": "HTTP 200, but the response contained unrelated municipality codes 13442 and 47053; CQL_FILTER was ignored or unsupported. The OGC FES filter was used instead."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&bbox=-77.04%2C3.85%2C-76.99%2C3.91%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=geojson&count=3",
+    "reason": "HTTP 200 with zero features for the first bounded bbox probe around the exact point; not treated as citywide absence."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&bbox=-8576053.57%2C428902.92%2C-8570487.60%2C435597.44%2CEPSG%3A3857&srsName=EPSG%3A4326&outputFormat=geojson&count=3",
+    "reason": "HTTP 200 with zero features for the EPSG:3857 bounded bbox probe; bbox semantics or coverage relation remains unresolved."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&bbox=-77.01%2C3.86%2C-76.99%2C3.88%2CEPSG%3A4326&outputFormat=geojson&count=3",
+    "reason": "HTTP 200 with zero features for an urban bounded window combined with the municipality filter; positive code-filter records exist, so this is recorded as a query-behavior issue."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AR_TERRENO&bbox=-76.79%2C3.79%2C-76.75%2C3.83&outputFormat=geojson&count=3",
+    "reason": "HTTP 200 with zero features for a rural bounded window combined with the municipality filter; positive code-filter records exist, so this is recorded as a query-behavior issue."
+  }
+]

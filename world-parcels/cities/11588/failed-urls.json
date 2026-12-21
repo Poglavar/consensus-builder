@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://www.huiyang.gov.cn/hzhyzrzyj/gkmlpt/content/5/5768/post_5768143.html",
+    "reason": "Inherited route is a first-party cadastral-survey procurement/measurement notice, not a public parcel-vector endpoint; no anonymous geometry or service configuration was exposed."
+  },
+  {
+    "url": "https://land.huizhou.gov.cn/zwdt/gzdt/content/post_5010824.html",
+    "reason": "First-party map-query notice describes 以图查房 but requires real-name and facial verification before map selection; no anonymous parcel geometry was accessed."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/tdcs/",
+    "reason": "The linked official viewer is an investment/land-supply map, not a cadastral registry layer. Its disclaimer and fields concern planned land blocks, use type and indicators."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/tdcsbackend/ssxd/getAllGeom",
+    "reason": "HTTP 200 returned 199 MultiPolygon land-supply records in EPSG:4490, but no cadastral parcel purpose or registry semantics; not actionable as a cadastral source."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/tdcsbackend/ssxd/list/87cf/1/10",
+    "reason": "HTTP 200 returned 29 惠阳区 land-supply records, including HY004 and other block IDs, with no cadastral layer or parcel registry identity."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/tdcsbackend/ssxd/detail/87cf/HY004",
+    "reason": "HTTP 200 returned one MultiPolygon, but the exact record is a commercial land-supply/招商 block, not a registered cadastral parcel."
+  },
+  {
+    "url": "https://gddata.gd.gov.cn/backOpen/open/data/data/openCatalog/findPageBySearch",
+    "reason": "Official catalog POST searches for 地籍、宗地、惠阳 and 惠州 produced no Huiyang parcel geometry. The only relevant Huizhou hit was an older Daya Bay attribute table."
+  },
+  {
+    "url": "https://gddata.gd.gov.cn/backOpen/open/data/data/openCatalog/selectDataCatalogByResId",
+    "reason": "Daya Bay record 21409804877951244 is outside Huiyang and its metadata describes an open table with CSV/JSON/XML/RDF/XLSX files, not a polygon dataset."
+  },
+  {
+    "url": "https://gddata.gd.gov.cn/backOpen/open/data/resFile/getFileListByResId",
+    "reason": "The Daya Bay catalog file list exposed only tabular RDF/XML/CSV/JSON/XLSX files; no GeoJSON, Shapefile, WFS, ArcGIS, or polygon download was listed."
+  },
+  {
+    "url": "https://land.huizhou.gov.cn/"
+  }
+]

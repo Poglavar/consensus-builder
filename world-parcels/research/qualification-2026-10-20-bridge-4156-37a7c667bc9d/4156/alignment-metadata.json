@@ -1,0 +1,18 @@
+{
+  "nativeCrs": "EPSG:25833",
+  "evidenceUrl": "https://g3w-suite.cittametropolitanaroma.it/api/config/8/qdjango/125",
+  "publishedLayerCrs": {
+    "epsg": 25833,
+    "proj4": "+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+    "geographic": false,
+    "axisinverted": false,
+    "extent": [
+      0,
+      0,
+      8388608,
+      8388608
+    ]
+  },
+  "projectName": "Catasto 2025",
+  "layerId": "Catasto_Totale_ef618782_d8fc_4184_a6c5_091c251d9e2b"
+}

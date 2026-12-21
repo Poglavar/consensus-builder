@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://www.lc.gov.gh/2025/05/20/land-act-2020-act-1036-notice-of-deeds-registration-special/",
+    "reason": "404"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/php/dbaction.php",
+    "reason": "500"
+  },
+  {
+    "url": "https://home.gis.gov.gh/",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://voltaregion.gov.gh/index.php/reconstituted-volta-regional-lands-commission-inaugurated/",
+    "reason": "TLS validation failure in direct curl"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/login2.php?app=dlplan"
+  },
+  {
+    "url": "https://data.gov.gh/format/arcgis",
+    "reason": "Connection failure (curl HTTP 000; could not connect)"
+  },
+  {
+    "url": "https://www.google.com/search?q=Ho+Ghana+official+cadastral+parcel+map+GIS+Lands+Commission+Volta+Region+dLRev+dLPlan"
+  },
+  {
+    "url": "https://www.google.com/search?q=Ho+Ghana+anyigba+%C6%92e+kpl%C9%94%CC%83+GIS+Lands+Commission+cadastral+parcel"
+  }
+]

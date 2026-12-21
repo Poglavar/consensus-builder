@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://petapajak.jambikota.go.id/",
+    "reason": "Prior queue failure retained as evidence; not retried because the route is already recorded as unsuccessful and no parcel-service endpoint was established."
+  },
+  {
+    "url": "https://petapajak.jambikota.go.id/peta",
+    "reason": "Prior queue failure retained as evidence; not retried because the route is already recorded as unsuccessful and no parcel-service endpoint was established."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/landing",
+    "reason": "Prior known-provider failure retained as evidence; excluded by the new-source-only policy."
+  },
+  {
+    "url": "https://peta.simtarukotajambi.com/",
+    "reason": "First anonymous attempt timed out during DNS resolution; one bounded retry succeeded and exposed only the default MapStore demo configuration, with no Jambi parcel layers."
+  },
+  {
+    "url": "https://gistaru.atrbpn.go.id/arcgis/rest/services?f=pjson",
+    "reason": "Two bounded HTTPS attempts timed out during connection establishment; no ArcGIS service catalogue or polygon response was obtained."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/petabpn/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Two bounded HTTPS attempts timed out during connection establishment; this is the promising blocked lead documented above."
+  },
+  {
+    "url": "https://www.jambikota.go.id/berita/tindak-lanjut-mengurai-benang-kusut-sengketa-lahan-masyarakat-dan-pertamina-pemkot-jambi-bentuk-tim-terpadu"
+  },
+  {
+    "url": "https://simtarukotajambi.com/"
+  },
+  {
+    "url": "https://peta.jambiprov.go.id/"
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/petabpn/ows"
+  },
+  {
+    "url": "https://geoserver.jambiprov.go.id/geoserver/wfs"
+  },
+  {
+    "url": "https://petapajak.jambikota.go.id/peta/showBidang"
+  }
+]

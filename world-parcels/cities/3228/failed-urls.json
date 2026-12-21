@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout (curl exit 28)"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout (web fetch)"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "not separately retried after same-host timeout"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "timeout (curl exit 28)"
+  },
+  {
+    "url": "https://a.dgdn.dz/",
+    "reason": "timeout (curl exit 28)"
+  },
+  {
+    "url": "https://www.apn.dz/documents/JOD/9_legislature/jod_9leg_281.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.apcmedea.dz/",
+    "reason": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://www.dairamedea.com/",
+    "reason": "<urlopen error [Errno -2] Name or service not known>"
+  }
+]

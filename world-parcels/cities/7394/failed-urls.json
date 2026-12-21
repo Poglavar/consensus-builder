@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.franciscomorato.sp.gov.br/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.legislacaodigital.com.br/FranciscoMorato-SP/LeisComplementares/390/Arquivos/2",
+    "reason": "Prior recorded unsuccessful route; not retried."
+  },
+  {
+    "url": "https://www.gov.br/pt-br/servicos/consultar-imoveis-no-sinter?id=12870&origem=servico",
+    "reason": "Prior recorded unsuccessful route; not retried."
+  },
+  {
+    "url": "https://geoftp.ibge.gov.br/cartas_e_mapas/colecao_de_mapas_municipais/2022/SP/francisco_morato/",
+    "reason": "Prior route exposed only a municipal map PDF directory, not cadastral parcel polygons; not retried as a parcel source."
+  },
+  {
+    "url": "https://franciscomorato.geopixel.com.br/geoserver_franciscomorato/francisco_morato/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "HTTP 401 Basic authentication required."
+  },
+  {
+    "url": "https://franciscomorato.geopixel.com.br/geopixelcidades3_server/themes",
+    "reason": "HTTP 401 Authorization required."
+  },
+  {
+    "url": "https://franciscomorato.geopixel.com.br/geopixelcidades3_server/public/mosaic",
+    "reason": "HTTP 500 for empty JSON body; request was malformed and returned no parcel data."
+  },
+  {
+    "url": "https://franciscomorato.geopixel.com.br/geopixelcidades3_server"
+  },
+  {
+    "url": "https://smastr16.blob.core.windows.net/municipiosresilientes/sites/257/2023/11/083-Plano-de-Adaptacao-de-Francisco-Morato.pdf"
+  },
+  {
+    "url": "https://camarafranciscomorato.sp.gov.br/uploads/proposicoes/anexo_69690c922b4f6_PLC%2001.2026%20%20ANEXO%20III%20PLC%20-%20Altera%20L.C.%20360%20-.pdf"
+  },
+  {
+    "url": "https://l1.geopx.com.br/projects/maquinas.html"
+  }
+]

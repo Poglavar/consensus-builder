@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS failure; curl exit 6"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  }
+]

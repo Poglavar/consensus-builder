@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Prior retained evidence records an initial same-path redirect loop on the generic endpoint; authority-specific session flow succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Wealden_District_Council.zip",
+    "reason": "Initial direct GET returned 302 rather than archive bytes; ordinary public redirect follow-up succeeded."
+  },
+  {
+    "url": "https://maps.wealden.gov.uk/WebMap/Default.aspx",
+    "reason": "Anonymous CLI request returned 502; no parcel layer was evidenced and no bypass was attempted."
+  },
+  {
+    "url": "https://www.wealden.gov.uk/planning-and-building-control/",
+    "reason": "Accessible municipal planning/building-control page, not cadastral polygons."
+  },
+  {
+    "url": "https://www.wealden.gov.uk/planning-and-building-control/land-charges/",
+    "reason": "Accessible land-charge procedure/register route, not a general parcel dataset."
+  },
+  {
+    "url": "https://www.eastsussexinfigures.org.uk/home/maps/",
+    "reason": "Accessible county thematic/boundary mapping route, not cadastral polygons."
+  },
+  {
+    "url": "https://www.eastsussex.gov.uk/community/local-information/towns-villages-local-land/common-land/property-searches",
+    "reason": "Accessible property/common-land search procedure, not a parcel-vector service."
+  },
+  {
+    "url": "https://polegate.parish.uk/",
+    "reason": "Accessible parish context page, not an official cadastral polygon dataset."
+  }
+]

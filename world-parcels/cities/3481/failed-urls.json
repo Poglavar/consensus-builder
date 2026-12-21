@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://www.city.kagoshima.lg.jp/soumu/zeimu/shisanzei/kurashi/zekin/kote/chisekiz.html",
+    "reason": "The retained queue failure record marks this parcel-source route as unsuccessful for obtaining public parcel geometry. The historical page GET itself returned HTTP 200, but only a paid in-person cadastral-map procedure was available; no public geometry endpoint or polygon response was obtained. Not retried in this validation-only turn."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel_prod&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=spatial_unit_oid_namespace%2Cspatial_unit_oid_local_id%2Cnup%2Ccommune_name%2Carrondissement_name%2Cquartier_name%2Cboundary&bbox=6.9565206824%2C2.6371185386%2C6.9965206824%2C2.6771185386%2CEPSG%3A4326&maxFeatures=20",
+    "reason": "HTTP 200 with zero features: the first attempt used the queue point in the wrong coordinate order for a WGS84 bbox and the production layer does not cover Pobè. This zero result is not an absence claim."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel_prod&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=spatial_unit_oid_namespace%2Cspatial_unit_oid_local_id%2Cnup%2Ccommune_name%2Carrondissement_name%2Cquartier_name%2Cboundary&bbox=938370%2C290406%2C946370%2C298406%2CEPSG%3A32631&maxFeatures=20",
+    "reason": "HTTP 200 with zero features: the production layer capability extent starts at latitude 7.2185708254, north of the unchanged WUP latitude 6.9765206824; wrong layer/extent for Pobè."
+  },
+  {
+    "url": "https://cooperation.decentralisation.gouv.bj/commune/pobe/",
+    "reason": "Official commune profile only; no queryable cadastral parcel layer or download."
+  },
+  {
+    "url": "https://ign.bj/webmap/village.php",
+    "reason": "Official IGN administrative-unit spatial map; no public cadastral parcel polygons for the bounded Pobè probe."
+  },
+  {
+    "url": "https://wetest.ign.bj/prestations",
+    "reason": "Official IGN service catalogue describes parcel plans and surveys but does not expose a public machine-readable Pobè parcel dataset."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "Saved qualifier exited 0: cadastral classification, exact native-ID reads and stable geometry passed for three usable polygons. Candidate/cache hashes verified; 83 tests passed. Coverage remains bounded, with projection, completeness, binding and reuse conditions deferred."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=spatial_unit_oid_namespace%2Cspatial_unit_oid_local_id%2Cnup%2Ccommune_name%2Carrondissement_name%2Cquartier_name%2Cboundary&bbox=6.9565206824%2C2.6371185386%2C6.9965206824%2C2.6771185386%2CEPSG%3A4326&maxFeatures=20",
+    "reason": "HTTP 200 with zero features: the saved attempt used latitude,longitude in a WGS84 bbox instead of longitude,latitude. Not an absence claim."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=boundary%2Cnup%2Ccommune_name%2Carrondissement_name%2Cquartier_name&bbox=2.6553206824%2C6.9759185386%2C2.6585206824%2C6.9783185386%2CEPSG%3A4326&maxFeatures=20&startIndex=20",
+    "reason": "HTTP 200 ServiceException: natural ordering requires a primary key; retry with explicit sortBy=nup succeeded."
+  }
+]

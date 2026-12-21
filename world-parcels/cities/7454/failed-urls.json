@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://www.cxs.gov.cn/info/11295/324238.htm",
+    "reason": "HTTP 200 procedure page, but no anonymous parcel geometry/service endpoint."
+  },
+  {
+    "url": "https://www.cxs.gov.cn/",
+    "reason": "HTTP 200 homepage, but no public parcel-vector route."
+  },
+  {
+    "url": "https://maps1.ynmap.cn/tileServer/service/maps/ynTdVecM202311/3857/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://maps1.ynmap.cn/tileServer/service/maps/ynTdVecM202311/3857/wmts/tile/default/10/431/845",
+    "reason": "Anonymous tile request timed out after 20 seconds; no response body."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/getPageTotal?delFlag=1&siteId=530000000000&keywords=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 200 but zero 地籍 catalog results."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/getPageTotal?delFlag=1&siteId=530000000000&keywords=%E5%AE%97%E5%9C%B0",
+    "reason": "HTTP 200 but zero 宗地 catalog results."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/getPageTotal?delFlag=1&siteId=530000000000&keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7",
+    "reason": "HTTP 200 but zero 不动产 catalog results."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/list"
+  },
+  {
+    "url": "https://maps1.ynmap.cn/tileServer/service/maps/ynTdVecM202311/3857/wmts"
+  },
+  {
+    "url": "https://www.cxs.gov.cn/info/11175/292818.htm"
+  },
+  {
+    "url": "https://dnr.yn.gov.cn/html/2026/zhoushidongtai_0401/4052336.html"
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/list?pageNum=1&pageSize=100&delFlag=1&siteId=530000000000"
+  }
+]

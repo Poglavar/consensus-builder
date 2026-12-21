@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1157",
+    "name": "Bruxelles (Brussels)",
+    "country": "Belgium",
+    "countryCode": "BE",
+    "point": [
+      4.36059490398924,
+      50.8478596081583
+    ],
+    "currency": {
+      "locale": "nl-BE",
+      "code": "EUR"
+    }
+  },
+  "descriptor": {
+    "id": "be-brussels-urbis-cadastral-parcels",
+    "name": "Brussels UrbIS cadastral parcels",
+    "adapter": "wfs",
+    "endpoint": "https://geoservices-vector.irisnet.be/geoserver/urbisvector/wfs",
+    "version": "2.0.0",
+    "featureType": "urbisvector:CadastralParcels",
+    "geometryField": "geom",
+    "idField": "CAPAKEY",
+    "idType": "string",
+    "idPrefix": "be-brussels-urbis-cadastral-parcels:",
+    "outFields": [
+      "CAPAKEY"
+    ],
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 250,
+    "countryCode": "BE",
+    "cityIds": [
+      "1157"
+    ],
+    "metricSrid": 32631,
+    "scope": "Brussels-Capital Region cadastral parcel layer maintained by AGDP. Initial availability checks cover three neighbouring central-Brussels parcels only; city boundary binding and completeness remain follow-ups.",
+    "attribution": "Paradigm / Brussels-Capital Region UrbIS; cadastral parcels maintained by AGDP. Service declares CC-0; federal/regional attribution reconciliation remains a follow-up.",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "catalogueUrl": "https://be.brussels/en/about-region/urbis-data",
+    "capabilities": {
+      "areaEnumeration": true
+    }
+  },
+  "metricEpsg": 32631,
+  "sampleIds": [
+    "be-brussels-urbis-cadastral-parcels:21802B0077/00A002",
+    "be-brussels-urbis-cadastral-parcels:21802B0077/00F002",
+    "be-brussels-urbis-cadastral-parcels:21802B0077/00W000"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "basis": "Cadastral parcels maintained by AGDP in the Brussels-Capital Region. Federal collaboration page establishes common cadastral geometry shared by CadGIS and UrbIS.",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/capabilities.xml",
+      "evidence/federal-cadastre.html"
+    ]
+  },
+  "receiptBindingFile": "evidence/receipt-binding.json",
+  "currencyEvidenceFile": "evidence/currency-provenance.json",
+  "sourceMetadataFile": "evidence/source-metadata.json",
+  "qualificationScope": "parcel-availability-v1 initial pass; no deep review or citywide coverage claim",
+  "followUps": [
+    "Native CRS to WGS84 operation, datum, grid and independent alignment proof.",
+    "Bounded area enumeration, paging limits, duplicate/null identity behaviour and continuity across source versions.",
+    "Invalid geometries, holes, multipolygons, overlaps and quality beyond these sample parcels.",
+    "Municipal/settlement footprint binding, currentness and completeness.",
+    "Federal/regional licence and attribution reconciliation."
+  ]
+}

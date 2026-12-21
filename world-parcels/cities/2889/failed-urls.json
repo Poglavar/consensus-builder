@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.kizopodolsk.ru/",
+    "reason": "Supplied prior unsuccessful route; not retried as a parcel-vector request."
+  },
+  {
+    "url": "https://www.kizopodolsk.ru/info/p2_start/240",
+    "reason": "Supplied prior unsuccessful route; not retried."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Supplied prior unsuccessful route; not retried."
+  },
+  {
+    "url": "https://nspd.gov.ru/map?zoom=14&coordinate_x=4177000&coordinate_y=7460000&theme_id=1",
+    "reason": "Supplied prior unsuccessful route; not retried."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/",
+    "reason": "Supplied prior unsuccessful route; not retried."
+  },
+  {
+    "url": "https://kk.reestr54.ru/moskovskaya-oblast/",
+    "reason": "North bounded point returned HTTP 200 with no object and an ambiguous not-found/upstream-unavailable message; this is not an access failure or absence claim."
+  }
+]

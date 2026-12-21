@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://zwfw.zhumadian.gov.cn/getYztb.jspx",
+    "reason": "Inherited queue failure supplied for this city; not retried because it is a failed procedure route and no current parcel API was exposed."
+  },
+  {
+    "url": "https://zwfw.zhumadian.gov.cn/lawguide/005947738GG54210001.jspx",
+    "reason": "Inherited queue failure supplied for this city; cached/search evidence establishes the procedure, but no parcel geometry endpoint is exposed and no login/bypass was attempted."
+  },
+  {
+    "url": "https://www.hnzwfw.gov.cn/portal/guide/E4AF3495248AADC5A29A90486AFCE53B?region=411700000000",
+    "reason": "Inherited queue failure supplied for this city; procedure result was used only as custodian evidence, not as a parcel source."
+  },
+  {
+    "url": "http://www.zmdgtj.gov.cn/",
+    "reason": "Retired/old bureau hostname failed DNS resolution; current official bureau hostname was checked instead."
+  },
+  {
+    "url": "https://www.zmdgtj.gov.cn/",
+    "reason": "Retired/old bureau hostname failed DNS resolution; current official bureau hostname was checked instead."
+  },
+  {
+    "url": "https://zrzyhghj.zhumadian.gov.cn/api/getArticles?cid=3608&pageSize=40&containSubCols=1",
+    "reason": "Current bureau homepage JavaScript API path returned HTTP 404; the current static site still exposed no parcel endpoint."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsMapDownloadType/anonymous/UsMapDownloadType",
+    "reason": "Initial GET returned HTTP 405; the documented POST route returned only five non-cadastral map-download categories."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike",
+    "reason": "Anonymous keyword searches for 地籍, 宗地, 不动产, 土地, and cadastre returned zero records; no parcel service endpoint or polygon was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=cataLogStore&storeID=1533&storeName=%E9%A9%BB%E9%A9%AC%E5%BA%97%E5%B8%82%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%92%8C%E8%A7%84%E5%88%92%E5%B1%80",
+    "reason": "HTTP 418 CloudWAF interception; no catalog or parcel endpoint obtained and no bypass attempted."
+  },
+  {
+    "url": "https://zrzyhghj.zhumadian.gov.cn/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcie"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=cataLogStore&storeID=1533&storeName=%E9%A9%BB%E9%A9%AC%E5%B8%82%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%92%8C%E8%A7%84%E5%88%92%E5%B1%80"
+  },
+  {
+    "url": "https://zfcg.henan.gov.cn/cmsweb81e27e/zhumadian/rootfiles/2025/10/22/62eac1a6a9e54a95ab93c6f83630791f.pdf"
+  },
+  {
+    "url": "https://zrzyhghj.zhumadian.gov.cn/zwgk/zfxxgk/fdzdgknr/qqdj/"
+  }
+]

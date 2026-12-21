@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://geoportal.dndt.gov.mz/",
+    "reason": "web-open available; local GET DNS timeout"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Projectos/Corredorzambezia_Duats/FeatureServer/0",
+    "reason": "200 transport / ArcGIS error 499"
+  },
+  {
+    "url": "https://tete.dndt.gov.mz/lims"
+  }
+]

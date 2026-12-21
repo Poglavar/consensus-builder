@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=809",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://ghhzrzyj.jcgov.gov.cn/",
+    "reason": "TLS certificate validation failed with a self-signed certificate; no source-specific TLS exception was authorized, so the request was not retried insecurely."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Direct HTTPS GET timed out after 20 seconds; indexed official pages were used for discovery, but no parcel endpoint was obtained."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/",
+    "reason": "Direct HTTPS GET timed out after 20 seconds; no retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "Official national catalogue page fetch timed out in the web reader; indexed catalogue results were used, but no parcel polygon was obtained."
+  },
+  {
+    "url": "https://bdc.jcgov.gov.cn/uploads/ueditor/20240102/1-240102150523228.mp4",
+    "reason": "The official instructional-video media URL returned HTTP 403. It is media, not a parcel source, and was not treated as cadastral evidence."
+  },
+  {
+    "url": "https://bdc.jcgov.gov.cn/index.html"
+  },
+  {
+    "url": "https://bdc.jcgov.gov.cn/html/bmfw/yitududong/4622.html"
+  },
+  {
+    "url": "https://bdc.jcgov.gov.cn/html/bmfw/xuanchuanxiaoshipin/4662.html"
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202310/12/508153/article.html"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "url": "http://dyzrzy.dongying.gov.cn/",
+    "reason": "Supplied historical failed URL; not retried without a corrected route."
+  },
+  {
+    "url": "http://dyzrzy.dongying.gov.cn/col/col254089/index.html",
+    "reason": "Supplied historical failed URL; not retried without a corrected route."
+  },
+  {
+    "url": "https://dysmap.cn/dymap/application.html",
+    "reason": "Supplied historical failed URL; not retried without a corrected route."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djq?type=wvts&tablename=DY_djq&z=13&x=6792&y=3175&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djzq?type=wvts&tablename=DY_djzq&z=13&x=6792&y=3175&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djq?type=wfs&service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djzq?type=wfs&service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "400"
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed; no national anonymous parcel response."
+  },
+  {
+    "url": "https://ywtb.dnr.shandong.gov.cn:8085/js/app.7f699c29.js",
+    "reason": "HTTPS on the HTTP-only port returned an OpenSSL wrong-version error; no TLS verification bypass."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getTbListPage",
+    "reason": "HTTP 200 status=0 empty anonymous result; no parcel layer/geometry."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList",
+    "reason": "HTTP 200 catalog and keyword checks found only zones/subzones and non-parcel layers; no 宗地 parcel record."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/style/noLogin/getList"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djq"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/dys_djzq"
+  }
+]

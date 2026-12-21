@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Initial no-cookie GET returned HTTP 302/session behavior; the current ?back=true catalogue route and ordinary cookie-backed session route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Initial no-cookie GET returned HTTP 302/session behavior; the cookie-backed ?back=true route returned HTTP 200 and supplied the EPSG:27700 guidance."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Herefordshire_Council.zip",
+    "reason": "The first official response was HTTP 302 with no archive bytes; following the ordinary signed public redirect completed with HTTP 200 and the archive."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled. The static official authority ZIP remains usable."
+  },
+  {
+    "url": "https://urbangametheory.xyz/data/hmlr/af29bc44f39eefffff610c64df4d14dfe40f64df4d14dfe40f64ef94ec9ca4e7e7b0c353af2263/manifest.json",
+    "reason": "A malformed release-manifest path tried during refresh returned HTTP 404; the corrected current manifest URL returned HTTP 200 and matched the archive."
+  },
+  {
+    "url": "https://www.herefordshire.gov.uk/propertyservices/commonland",
+    "reason": "Viewer-relative endpoint guessed on the council web host returned HTTP 404; the current first-party REST host and endpoint were then identified from the viewer/service catalogue."
+  },
+  {
+    "url": "https://livewww.herefordshire.gov.uk/propertyservices/commonland",
+    "reason": "Viewer-relative endpoint guessed on the council live web host returned HTTP 404; the current first-party REST host and endpoint were then identified from the viewer/service catalogue."
+  },
+  {
+    "url": "https://restservices.herefordshire.gov.uk/opendata/propertyservices/commonland?Version=1",
+    "reason": "The service catalogue's route is rooted at /propertyservices; this /opendata-prefixed attempt returned HTTP 404. The corrected first-party route returned HTTP 200."
+  },
+  {
+    "url": "https://restservices.herefordshire.gov.uk/opendata/propertyservices/landandbuildingsassetregister?Version=1",
+    "reason": "The service catalogue's route is rooted at /propertyservices; this /opendata-prefixed attempt returned HTTP 404. No parcel inference was made."
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "url": "https://www.munitrujillo.gob.pe/Archivosvirtual/Transparencia/Adjuntos/88867_portalDocumento.pdf",
+    "reason": "Prior queue-supplied failed route; not a parcel geometry endpoint, so not retried."
+  },
+  {
+    "url": "https://www.gob.pe/institucion/munitrujillo/noticias/611539-mpt-presenta-geovisor-cartografico-provincial",
+    "reason": "Prior queue-supplied failed route; page is now discoverable as prose but exposes no working parcel endpoint."
+  },
+  {
+    "url": "https://www.munitrujillo.gob.pe/Archivosvirtual/Transparencia/Adjuntos/14208_portalTransparencia.pdf",
+    "reason": "Prior queue-supplied failed route; not a parcel geometry endpoint, so not retried."
+  },
+  {
+    "url": "https://plandet.munitrujillo.gob.pe/visor/",
+    "reason": "HTTPS request timed out; no viewer or service configuration obtained."
+  },
+  {
+    "url": "https://munitrujillo.gob.pe/plandet/",
+    "reason": "HTTPS connection timed out."
+  },
+  {
+    "url": "https://www.munitrujillo.gob.pe/plandet/",
+    "reason": "HTTPS connection timed out."
+  },
+  {
+    "url": "http://munitrujillo.gob.pe/plandet/",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "http://visor-mpt.pe:82/visor/",
+    "reason": "DNS resolution failed; historical MPT viewer host unavailable."
+  },
+  {
+    "url": "https://visor-mpt.pe:82/visor/",
+    "reason": "DNS resolution failed; historical MPT viewer host unavailable."
+  },
+  {
+    "url": "https://visor-mpt.pe/visor/",
+    "reason": "DNS resolution failed; historical MPT viewer host unavailable."
+  },
+  {
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson",
+    "reason": "Connection timeout on HTTPS."
+  },
+  {
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/FORMALIZACION_PSAD56/MapServer?f=pjson",
+    "reason": "Connection timeout on HTTPS."
+  },
+  {
+    "url": "http://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson",
+    "reason": "Connection timeout on HTTP."
+  },
+  {
+    "url": "http://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/FORMALIZACION_PSAD56/MapServer?f=pjson",
+    "reason": "Connection timeout on HTTP."
+  },
+  {
+    "url": "https://catastro.cofopri.gob.pe/geollaqta/",
+    "reason": "Connection timeout on HTTPS."
+  },
+  {
+    "url": "http://catastro.cofopri.gob.pe/geollaqta/",
+    "reason": "Connection timeout on HTTP."
+  },
+  {
+    "url": "https://visor-bgr.sunarp.gob.pe/",
+    "reason": "Connection timeout; official access documentation also requires DNI/date-of-issuance and CAPTCHA, which were not attempted."
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PERU_1k/FeatureServer?f=pjson",
+    "reason": "HTTP response contains ArcGIS error: service MapServer not started."
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PERU_1k/FeatureServer/16/query?where=1%3D1&geometry=-79.05%2C-8.12%2C-79.00%2C-8.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 500: service MapServer not started; no geometry."
+  },
+  {
+    "url": "https://winlmprap09.midagri.gob.pe/winlmprap13/services/ogc/COPREDRUST/MapServer?f=pjson",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "https://winlmprap09.midagri.gob.pe/winlmprap13/services/ogc/COPREDRUST/FeatureServer?f=pjson",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "https://winlmprap09.midagri.gob.pe/winlmprap13/services/ogc/COPREDRUST/MapServer/0?f=pjson",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/sicar/",
+    "reason": "Connection timeout before HTML/configuration response."
+  },
+  {
+    "url": "https://visor.geoperu.gob.pe/api/pro/layer-subsistema/",
+    "reason": "HTTP 403 Cloudflare response for POST layer-catalog request."
+  },
+  {
+    "url": "https://visor.geoperu.gob.pe/api/pro/layer-nacional/",
+    "reason": "HTTP 403 Cloudflare response for POST catalog request."
+  },
+  {
+    "url": "https://visor.geoperu.gob.pe/api/pro/categoria-nacional/",
+    "reason": "HTTP 403 Cloudflare response for POST catalog request."
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 403 Cloudflare response; no layer list."
+  },
+  {
+    "url": "https://visor.geoperu.gob.pe/geoserver/geoperu/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare response."
+  },
+  {
+    "url": "https://www.geoperu.gob.pe/geoserver/geoperu/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare response."
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms?service=WMS&request=GetMap&version=1.1.1&layers=peru_info_gl_camu_&styles=&bbox=-79.05,-8.12,-79.00,-8.05&width=256&height=256&srs=EPSG:4326&format=application/json",
+    "reason": "HTTP 200 GeoServer ServiceException: application/json is unsupported for GetMap; no parcel geometry."
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=peru_manzana_&QUERY_LAYERS=peru_manzana_&INFO_FORMAT=application/json&FEATURE_COUNT=5&SRS=EPSG:4326&STYLES=&WIDTH=101&HEIGHT=101&X=50&Y=50&BBOX=-79.10,-8.15,-79.00,-8.05",
+    "reason": "HTTP 200 GeoServer ServiceException: layer not defined."
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=peru_lote_&QUERY_LAYERS=peru_lote_&INFO_FORMAT=application/json&FEATURE_COUNT=5&SRS=EPSG:4326&STYLES=&WIDTH=101&HEIGHT=101&X=50&Y=50&BBOX=-79.10,-8.15,-79.00,-8.05",
+    "reason": "HTTP 200 GeoServer ServiceException: layer not defined; layer name was not evidenced by current catalog."
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=lotes&QUERY_LAYERS=lotes&INFO_FORMAT=application/json&FEATURE_COUNT=5&SRS=EPSG:4326&STYLES=&WIDTH=101&HEIGHT=101&X=50&Y=50&BBOX=-79.10,-8.15,-79.00,-8.05",
+    "reason": "HTTP 200 GeoServer ServiceException: layer not defined; layer name was not evidenced by current catalog."
+  },
+  {
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/Catastro_PCDPI/MapServer"
+  },
+  {
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/FORMALIZACION_PSAD56/MapServer"
+  },
+  {
+    "url": "https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms"
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_ESPACIALES/PREDIOS_URBANOS/FeatureServer/1"
+  },
+  {
+    "url": "https://winlmprap09.midagri.gob.pe/winlmprap13/services/ogc/COPREDRUST/MapServer"
+  },
+  {
+    "url": "https://geoservidorperu.minam.gob.pe/arcgis/rest/services/ZEE_VISOR/05_CARTOGRAF%C3%8DA_BASE_LA_LIBERTAD/MapServer"
+  },
+  {
+    "url": "https://www.saimt.gob.pe/inmuebles/"
+  },
+  {
+    "url": "https://geoservidorperu.minam.gob.pe/arcgis/rest/services/ZEE_VISOR/05_CARTOGRAF%C3%8DA_BASE_LA_LIBERTAD/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.geoidep.gob.pe/catalogo-nacional-de-servicios-web?id_institucion=219"
+  },
+  {
+    "url": "https://www.gob.pe/63173-acceder-al-visor-de-la-base-gr-fica-registral"
+  },
+  {
+    "url": "https://visor.geoperu.gob.pe/?ubicacion=provincia-trujillo-1301"
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_ESPACIALES/PREDIOS_URBANOS/FeatureServer"
+  }
+]

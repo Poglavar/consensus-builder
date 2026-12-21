@@ -1,0 +1,96 @@
+[
+  {
+    "url": "https://rehber.kocaeli.bel.tr/portal/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.kocaeli.bel.tr/hizmet/sehir-rehberi-251.html",
+    "reason": "Prior queue evidence marked unsuccessful; current page was reachable but is descriptive and did not itself return parcel geometry."
+  },
+  {
+    "url": "https://www.kocaeli.bel.tr/haber/kocaeli-sehir-rehberi-uygulamasi-yeniden-tasarlandi-39020.html",
+    "reason": "Prior queue evidence marked unsuccessful; current article was reachable but is descriptive and did not itself return parcel geometry."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/istanbul-bm/bagli-mudurlukler/kocaeli-kadastro-mudurlugu",
+    "reason": "Prior unsuccessful route; not retried because TKGM is the excluded known provider."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgu",
+    "reason": "Prior unsuccessful route; not retried because TKGM is the excluded known provider."
+  },
+  {
+    "url": "https://webgis.kocaeli.bel.tr/",
+    "reason": "Timeout."
+  },
+  {
+    "url": "https://webgis.kocaeli.bel.tr/portal/",
+    "reason": "Timeout."
+  },
+  {
+    "url": "https://webgis.kocaeli.bel.tr/arcgis/rest/services",
+    "reason": "Timeout."
+  },
+  {
+    "url": "https://webgis.izmit.bel.tr/imardurumu/index.aspx",
+    "reason": "HTTPS timeout."
+  },
+  {
+    "url": "http://webgis.izmit.bel.tr/imardurumu/index.aspx",
+    "reason": "HTTP timeout; no TLS bypass or access-control bypass attempted."
+  },
+  {
+    "url": "https://keos.izmit.bel.tr/keos/",
+    "reason": "Timeout."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/portal/sharing/rest/portals/self?f=json",
+    "reason": "Timeout."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/server/rest/services/Database_cbs?f=pjson",
+    "reason": "HTTP 499 Token Required."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/server/rest/services/Hosted?f=pjson",
+    "reason": "HTTP 499 Token Required."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/server/rest/services/orhan_test?f=pjson",
+    "reason": "HTTP 499 Token Required."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/server/rest/services/silineck?f=pjson",
+    "reason": "HTTP 499 Token Required."
+  },
+  {
+    "url": "https://gis.kocaeli.bel.tr/server/rest/services/Utilities?f=pjson",
+    "reason": "HTTP 499 Token Required."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/geoservice/haritagoruntuleyici/42920/wfs/d2d74614-f0a4-4a69-937f-769a6251483a?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 400: Bağlantı kurulurken bir hata oluştu."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/geoservice/haritagoruntuleyici/acikveri/ILANAKONUHAZINEPARSELIIRTIFAK/wfs/d2d74614-f0a4-4a69-937f-769a6251483a",
+    "reason": "HTTP 400: Bağlantı kurulurken bir hata oluştu."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/geoservice/acikveri/createToken",
+    "reason": "HTTP 401 Bearer authentication required; no credentials used."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/metaveri/metaveriServisBilgileri/getByMetaveriId",
+    "reason": "HTTP 401 Bearer authentication required while checking service details; no credentials used."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/metaveri/metaveriSorgulama/getDetailAllKucuk",
+    "reason": "HTTP 401 Bearer authentication required while checking metadata detail; no credentials used."
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/geoservice/haritagoruntuleyici/42920/wfs/d2d74614-f0a4-4a69-937f-769a6251483a"
+  }
+]

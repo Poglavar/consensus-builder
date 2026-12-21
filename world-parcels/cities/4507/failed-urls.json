@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "TLS verification failed locally"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "Current TLS-verified curl failed with the same certificate-chain error; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?geometry=28.3891524973703%2C-26.3449086556998&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+    "reason": "HTTP 200 with objectIds=null at the exact point. This is a centre-point miss, not an access or source-availability failure and not evidence of citywide absence."
+  },
+  {
+    "url": "https://gis.ekurhuleni.gov.za/arcgis/rest/services/Ekurhuleni/Ekurhuleni_Propety_Data_Map/MapServer/1/query?geometry=28.3891524973703%2C-26.3449086556998&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+    "reason": "HTTP 200 with objectIds=null at the exact point. This is a centre-point miss only."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=27.2595405341925%2C-25.6309313148614%2C27.2795405341925%2C-25.6109313148614&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=PRCL_KEY&returnGeometry=true&outSR=4326&resultRecordCount=20&f=geojson",
+    "reason": "Prior saved request returned HTTP 200 containing ArcGIS error 400 for that parameter combination. The current retry used f=json with inSR=4326 and returned positive IDs and full polygons."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Prior integration/admission worker failure was recorded in saved evidence; current anonymous metadata and bounded queries succeeded, so this remains an integration follow-up rather than source rejection."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "Exact-point request returned zero IDs; centre-point miss only, not source failure or citywide absence."
+  },
+  {
+    "url": "https://gis.ekurhuleni.gov.za/arcgis/rest/services/Ekurhuleni/Ekurhuleni_Propety_Data_Map/MapServer/1/query",
+    "reason": "Exact-point request returned zero IDs; centre-point miss only."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?geometry=27.2595405341925%2C-25.6309313148614%2C27.2795405341925%2C-25.6109313148614&inSR=4148&f=geojson",
+    "reason": "Prior saved query shape returned an ArcGIS error 400; corrected f=json/inSR=4326 request succeeded with positive IDs and polygons."
+  }
+]

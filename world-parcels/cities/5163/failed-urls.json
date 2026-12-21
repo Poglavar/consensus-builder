@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after 8 seconds; DNS resolved to 41.111.165.232 but TLS connection did not complete."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after 5 seconds."
+  },
+  {
+    "url": "https://a.dgdn.dz/batna.html",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://www.mf.gov.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS certificate verification failed locally; certificate chain was not trusted. No TLS bypass was used."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/accueil",
+    "reason": "TLS certificate verification failed locally; certificate chain was not trusted. No TLS bypass was used."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "Indexed page exists, but live fetch/open timed out and the local HTTPS client could not validate the host certificate."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/mentions-legales",
+    "reason": "Live fetch/open timed out; only indexed legal-notice text was available."
+  },
+  {
+    "url": "http://sigfu.gouv.ci/parcelles",
+    "reason": "HTTP 301 redirect to the HTTPS route; no parcel content served over HTTP."
+  },
+  {
+    "url": "http://portail.sigfu.ci/parcelles",
+    "reason": "HTTP 404; not a working parcel route on the legacy host."
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1/districts",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.82,8.02,-2.76,8.07&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the bounded Bondoukou interior window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.95,7.90,-2.65,8.20&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the broad Bondoukou surrounding window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=8.02,-2.82,8.07,-2.76&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features when the coordinate order was reversed; this was a diagnostic, not evidence of absence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.84,8.06,-2.78,8.12&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the north bounded window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.84,7.96,-2.78,8.02&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the south bounded window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.78,8.00,-2.72,8.06&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the east bounded window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-2.90,8.00,-2.84,8.06&limit=3&detail=full",
+    "reason": "HTTP 200 but zero features in the west bounded window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?village=BONDOUKOU&limit=3&detail=full",
+    "reason": "HTTP 400 because the map endpoint requires bbox."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?q=BONDOUKOU&limit=3&detail=full",
+    "reason": "HTTP 400 because the map endpoint requires bbox."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels?bbox=-2.95,7.90,-2.65,8.20&page=1&pageSize=3",
+    "reason": "HTTP 200 returned unrelated Koun-Fao records; the list endpoint did not provide Bondoukou geometry and its bbox parameter was not treated as a city proof."
+  },
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles"
+  }
+]

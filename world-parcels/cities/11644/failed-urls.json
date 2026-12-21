@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://huzgt.huzhou.gov.cn/",
+    "reason": "Anonymous GET timed out after 20 seconds with curl exit 28 and no HTTP response; no parcel service configuration or geometry was observed."
+  },
+  {
+    "url": "http://djt.huzgt.huzhou.gov.cn:8099/",
+    "reason": "Anonymous GET returned HTTP 200 only after redirecting to /login.html; the login page disclosed no anonymous parcel geometry or safe feature schema. No credentials were attempted."
+  }
+]

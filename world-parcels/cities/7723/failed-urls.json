@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/",
+    "reason": "200 via web open; direct curl DNS failure"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ssgi-sdi-web-maps",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://ssgi.gov.et/mapping/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://fik.gov.et/; https://fiq.gov.et/; https://fikcity.gov.et/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100; https://data.moa.gov.et/api/3/action/package_search?q=cadastral&rows=100; https://data.moa.gov.et/api/3/action/package_search?q=Fik&rows=100",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 302 to HTTPS then TLS certificate verification failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities; https://ethionsdi.gov.et/api/layers/",
+    "reason": "web route inaccessible; direct host certificate failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=parcel; https://data.moa.gov.et/dataset/bishoft-town-parcel-code",
+    "reason": "web fetch inaccessible/cache miss; direct datahub host certificate failure"
+  },
+  {
+    "url": "https://ssgi.gov.et/; https://data.gov.et/am/dataset/spacescienceandgeospatial",
+    "reason": "SSGI connection failure; data.gov.et DNS failure/cache miss"
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "https://lschub.eiar.gov.et/"
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.google.com/search?q=Fik+Ethiopia+official+cadastral+parcel+map+GIS+land+registry+Fik+town"
+  },
+  {
+    "url": "https://www.google.com/search?q=%E1%8A%A0%E1%8D%8D%E1%8B%B4%E1%88%AD+%E1%8D%8A%E1%89%85+%E1%8A%AB%E1%8B%B3%E1%88%B5%E1%89%B0%E1%88%AD+%E1%8B%A8%E1%88%98%E1%88%AC%E1%89%B5+%E1%88%9D%E1%8B%9D%E1%8C%88%E1%89%A3+%E1%8A%AB%E1%88%AD%E1%89%B3+GIS+%E1%8D%93%E1%88%AD%E1%88%B4%E1%88%8D"
+  },
+  {
+    "url": "https://www.google.com/search?q=Fiiq+Itoobiya+khariidadda+cadastral+diiwaangelinta+dhulka+GIS+parcel"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastral&rows=100",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Fik&rows=100",
+    "reason": "TLS certificate verification failure"
+  }
+]

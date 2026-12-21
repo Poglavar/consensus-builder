@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://engis.enugustate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://eshdcapi.enugustate.gov.ng/api/v1/estates?page=1&limit=3",
+    "reason": "403"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/maps/",
+    "reason": "HTTP Error 503: Service Temporarily Unavailable"
+  },
+  {
+    "url": "https://surveyorgeneral.enugustate.gov.ng/about-us"
+  },
+  {
+    "url": "https://surveyorgeneral.enugustate.gov.ng/contact"
+  },
+  {
+    "url": "https://eshdc.en.gov.ng/"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/surveys/{id}/geojson/"
+  },
+  {
+    "url": "https://enugustate.gov.ng/2026/05/21/enugu-housing-corporation-launches-digital-land-transactions/"
+  },
+  {
+    "url": "https://surveyorgeneral.enugustate.gov.ng/"
+  },
+  {
+    "url": "https://engis.enugustate.gov.ng/contact"
+  }
+]

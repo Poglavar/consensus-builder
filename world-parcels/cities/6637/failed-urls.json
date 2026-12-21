@@ -1,0 +1,6 @@
+[
+  {
+    "url": "http://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "timeout_then_connection_failure"
+  }
+]

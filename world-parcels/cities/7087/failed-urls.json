@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/GPC/GPC_Parcels/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/15?f=pjson",
+    "reason": "Anonymous ArcGIS metadata request returned HTTP 200 with service error 499 Token Required before the official viewer token bootstrap was used."
+  }
+]

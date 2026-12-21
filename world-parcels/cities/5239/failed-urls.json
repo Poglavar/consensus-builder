@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://settlement.gov.bd/map/mapsearch"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/"
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Initial POST using a token from a different curl session returned HTTP 419 CSRF token mismatch; a fresh session/CSRF retry succeeded."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable from the viewer-configured official GeoServer."
+  },
+  {
+    "url": "https://sirajganj.gov.bd/pages/static-pages/697ff45e35ce18e1c06de633",
+    "reason": "Direct curl could not verify the site's certificate chain; the web search result independently returned the current official district map page."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/pages/static-pages/6922e0ef933eb65569e29395",
+    "reason": "Direct curl could not verify the site's self-signed certificate; the web search result independently returned the official DLRS project page."
+  },
+  {
+    "url": "https://sob.portal.gov.bd/pages/static-pages/6922dd32933eb65569e13e50",
+    "reason": "Direct curl could not verify the site's self-signed certificate; the web search result independently returned the official Survey of Bangladesh GIS page."
+  },
+  {
+    "url": "https://lged.sirajganj.gov.bd/bn/site/view/office_process_map",
+    "reason": "Direct curl could not verify the site's certificate chain; search results identified the local LGED GIS map service page, but no cadastral parcel API."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows",
+    "reason": "503"
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom"
+  },
+  {
+    "url": "https://map.land.gov.bd/"
+  },
+  {
+    "url": "https://map.land.gov.bd/assets/js/main.js"
+  }
+]

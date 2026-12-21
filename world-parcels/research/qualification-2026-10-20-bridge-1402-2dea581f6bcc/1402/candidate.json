@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1402",
+    "name": "Al-Quds (East Jerusalem)",
+    "country": "State of Palestine",
+    "countryCode": "PS",
+    "iso2": "PS",
+    "iso3": "PSE",
+    "point": [
+      35.2239735997278,
+      31.8144863306494
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "ar-PS",
+      "code": "ILS"
+    }
+  },
+  "descriptor": {
+    "id": "ps-molg-geomolg-parcelsregistered-11",
+    "name": "GeoMOLG registered/settled cadastral parcels",
+    "adapter": "arcgis",
+    "endpoint": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0",
+    "idPrefix": "PS-GEOMOLG-OBJECTID-",
+    "idField": "OBJECTID",
+    "objectIdField": "OBJECTID",
+    "idType": "integer",
+    "outFields": [
+      "OBJECTID"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 1,
+    "timeoutMs": 45000,
+    "maxConcurrentQueries": 2,
+    "countryCode": "PS",
+    "metricSrid": 32636,
+    "cityIds": [
+      "eastjerusalem"
+    ],
+    "defaultForCity": false,
+    "scope": "Three registered/settled parcel polygons from a bounded native-grid discovery window near the unchanged queue point. No citywide, boundary, legal-currentness or political completeness claim.",
+    "catalogueUrl": "https://geomolg.ps/Geocortex/Essentials/REST/sites/A3/map/mapservices/14",
+    "attribution": "Palestinian Ministry of Local Government / GeoMOLG",
+    "licenceNote": "Public anonymous read access observed. Publisher iteminfo licenseInfo/accessInformation are empty; reuse terms and required attribution remain unresolved.",
+    "sourceCrs": "EPSG:28191"
+  },
+  "sampleIds": [
+    "PS-GEOMOLG-OBJECTID-165386",
+    "PS-GEOMOLG-OBJECTID-165400",
+    "PS-GEOMOLG-OBJECTID-165419"
+  ],
+  "metricEpsg": 32636,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/layer-metadata.json",
+      "evidence/viewer-purpose.html"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-purpose.json",
+    "evidence/layer-metadata.json",
+    "evidence/service-metadata.json",
+    "evidence/iteminfo.json",
+    "evidence/viewer-purpose.html",
+    "evidence/discovery-safe-polygons.geojson",
+    "evidence/currency-provenance.json"
+  ],
+  "followUps": [
+    "Native EPSG:28191 is publisher-declared; exact datum transformation, operation/grid and wire-axis proof are unverified. No offsets fitted and no geometry transformed locally.",
+    "Discovery native-grid bbox versus WGS84 edge discrepancy remains unresolved; spatial lookup alignment requires second-pass review.",
+    "Registered/settled cadastral purpose established; registration-status semantics and currentness/vintage remain unverified.",
+    "Provider maximum is 2000 rows; adapter uses bounded 100-row ID-list batches. Above-limit transfer, explicit absence, area completeness, holes/MultiPolygons, overlaps and source binding remain second-pass work.",
+    "Publisher iteminfo licenseInfo/accessInformation are empty; public access does not establish reuse permission.",
+    "Existing distinct GovMap eastjerusalem binding is preserved. Candidate is an opt-in additional source only.",
+    "No initial 13-cell sampling or deep review requested; no citywide completeness claim."
+  ]
+}

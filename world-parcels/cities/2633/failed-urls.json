@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "500"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/localites",
+    "reason": "timeout after 25 seconds, then 200 on one bounded retry"
+  },
+  {
+    "url": "https://upf.go.ug/public-notice-on-counter-telephone-numbers/"
+  },
+  {
+    "url": "https://bududa.go.ug/sites/files/Bududa%20District%20State%20of%20Affairs%20Report%202022%3A23.pdf",
+    "reason": "timeout during web fetch"
+  },
+  {
+    "url": "https://bududa.go.ug/"
+  },
+  {
+    "url": "https://mlhud.go.ug/ugnlis/"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/public"
+  },
+  {
+    "url": "https://www.ugnsdigeoportal.com/district/shapefiles"
+  },
+  {
+    "url": "https://maps.nbrb.go.ug/"
+  },
+  {
+    "url": "https://mlhud.go.ug/wp-content/uploads/2025/06/UgNlis-Poster-2.pdf"
+  }
+]

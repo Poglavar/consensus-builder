@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.nakuru.go.ke/lands-physical-planning-housing-urban-development/",
+    "reason": "404"
+  },
+  {
+    "url": "https://lands.go.ke/land-registries",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.lands.go.ke/land-registries",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.nakuru.go.ke/?elementor_library=gis-laboratory-and-integration-of-gis-tools"
+  },
+  {
+    "url": "https://lands.go.ke/land-registries and https://www.lands.go.ke/land-registries",
+    "reason": "TLS verification failure on both direct curl hosts"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://jimma.gov.et/am/available-api",
+    "reason": "502"
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/all",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://jimma.gov.et/en/city/details/1"
+  },
+  {
+    "url": "https://jimma.gov.et/am/office"
+  },
+  {
+    "url": "https://jimma.gov.et/OM"
+  },
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2032%20Lakk.%2046.pdf"
+  },
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2031%20Lakk.%204.pdf"
+  },
+  {
+    "url": "https://oromia.gov.et/om/content/mootummaan-naannoo-oromiyaa-fayyadamummaa-uummataa-mirkaneessuf-rifoormii-haaraa-ijaarsa"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatia-institute-ssgi"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Jimma&rows=100"
+  },
+  {
+    "url": "https://jimma.gov.et/am/office/jimma-town-municipality--1"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/maps"
+  },
+  {
+    "url": "https://jimma.gov.et/sites/default/files/resource/proclamation-no-721-2011-urban-land-lease-proclamation%20land.pdf"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://jimma.gov.et/en/city/details/1 (local shell curl retry)"
+  }
+]

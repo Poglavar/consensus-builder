@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.fuyang.gov.cn/col1392663/index.html",
+    "reason": "420"
+  },
+  {
+    "url": "https://www.hangzhou.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://zrzyt.zj.gov.cn/art/2024/12/27/art_1229453692_272070.html",
+    "reason": "Inherited queue route with no usable parcel result; not retried in this run."
+  },
+  {
+    "url": "https://lbs.tianditu.gov.cn/server/search2.html",
+    "reason": "Inherited queue route with no usable parcel result; not retried in this run."
+  },
+  {
+    "url": "https://www.fuyang.gov.cn/",
+    "reason": "HTTP 420 custom-pages error; no local parcel route could be inspected."
+  },
+  {
+    "url": "https://hzycsl.zjzwfw.gov.cn/sqdj/hz-estate/static/js/app.3a67c01f.js",
+    "reason": "First bounded fetch had DNS resolution failure; a single retry succeeded, but the app exposed only registration/login/form code and no parcel geometry."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/Q3mm6%2F20200618120249000044",
+    "reason": "HTTP 302 for sourceCode path; the corrected catalog-record ID route was then inspected."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/Q3mm6/20200618120249000044",
+    "reason": "HTTP 302; redirected follow-up reached HTTP 405 /dopServer/404.html. No parcel data was returned."
+  },
+  {
+    "url": "https://hzycsl.zjzwfw.gov.cn/sqdj/hz-estate/estateHome"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/index.html?flag=0&areacode=330111&areaname=%E5%AF%8C%E9%98%B3%E5%8C%BA&xzjb=4"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/js/common/config.js"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/js/Apps/map2d/views/Map2DView.js"
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/search/list"
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/S_M%2BgoL__z2BW_ZsO04_1Q%3D%3D"
+  },
+  {
+    "url": "https://data.hangzhou.gov.cn/dop/tpl/dataOpen/apiDetail.html?source_id=85375&source_type=API&source_type_str=B"
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/"
+  }
+]

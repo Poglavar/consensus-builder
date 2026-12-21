@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates&ville=eq.Kirumba&limit=3",
+    "reason": "401"
+  }
+]

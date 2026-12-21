@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/listcoms?search=Nkongsamba",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geoportail-feicom-opal.vercel.app/"
+  },
+  {
+    "url": "https://archivesnationales.cm/portail/categorietview.php?IdCatT=49&export=pdf"
+  },
+  {
+    "url": "https://www.nkongsamba3.cm/"
+  },
+  {
+    "url": "https://nkongsamba3.cm/"
+  }
+]

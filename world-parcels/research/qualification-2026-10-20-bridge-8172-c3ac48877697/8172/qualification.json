@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "8172",
+  "cityName": "Baltimore",
+  "sourceId": "us-md-baltimore-city-realproperty-ob",
+  "candidateSha256": "5e87bdc9f82abfd371022b74916514cf59883d955ee6b4c4e7d142a10a131c65",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32618",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+  "featureCount": 3,
+  "sampleIds": [
+    "US-MD-BALTIMORE-REALPROPERTY-OB-3559 001",
+    "US-MD-BALTIMORE-REALPROPERTY-OB-2318 001",
+    "US-MD-BALTIMORE-REALPROPERTY-OB-6429 011"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:38.773Z",
+      "queryHash": "b47335e9d739d451a8e164729187a4570b6e54dc581102c59be2c56287b0289d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 710
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:39.489Z",
+      "queryHash": "b47335e9d739d451a8e164729187a4570b6e54dc581102c59be2c56287b0289d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 508
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:40.000Z",
+      "queryHash": "8f41b46f566810e9134dce346aafee227a43f1b7e348c553345cec986472a6e5",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 273
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:40.277Z",
+      "queryHash": "b47335e9d739d451a8e164729187a4570b6e54dc581102c59be2c56287b0289d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 483
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:40.761Z",
+      "queryHash": "b47335e9d739d451a8e164729187a4570b6e54dc581102c59be2c56287b0289d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 241
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geodata.baltimorecity.gov",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:45:41.003Z",
+      "queryHash": "b69d977e7a2750d3b94a2ba6f60521706d02666c159f193e079e25f929bc70fb",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 168
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1975",
+    "name": "Hà Nội (Hanoi)",
+    "point": [
+      105.83552531084,
+      21.0098618850427
+    ],
+    "country": "Viet Nam",
+    "countryCode": "VN",
+    "currency": {
+      "locale": "vi-VN",
+      "code": "VND"
+    }
+  },
+  "descriptor": {
+    "id": "vn-hanoi-arcgis-thua-dat-hien-trang",
+    "name": "Hà Nội Thửa Đất Hien Trang public FeatureServer",
+    "adapter": "arcgis",
+    "endpoint": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0",
+    "idField": "GlobalID",
+    "objectIdField": "OBJECTID_1",
+    "idType": "string",
+    "idPattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+    "idQueryBraces": true,
+    "idPrefix": "VN-HANOI-THUADAT-",
+    "outFields": [
+      "GlobalID",
+      "OBJECTID_1"
+    ],
+    "queryFormat": "geojson",
+    "pageSize": 2000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 1,
+    "timeoutMs": 30000,
+    "idBatchSize": 20,
+    "countryCode": "VN",
+    "metricSrid": 32648,
+    "sourceCrs": "EPSG:3405",
+    "cityIds": [
+      "hanoi"
+    ],
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "ArcGIS Online hosted service; publisher government custodianship unverified",
+    "attribution": "Thửa Đất / Thua Dat Hien Trang, ArcGIS item afef78335efb4ac9a0bc8bffd375b535",
+    "licenceNote": "No licenceInfo, accessInformation or copyright text was published. Public queries do not establish redistribution permission. Reuse must be resolved before admission.",
+    "scope": "Small inner-Hanoi residential parcel footprint only; no citywide or official-registry coverage claim. The fixed queue point lies south of the published extent.",
+    "evidenceFile": "evidence/source-purpose-review.json"
+  },
+  "sampleIds": [
+    "VN-HANOI-THUADAT-1662e915-083b-4844-b97d-0c3baaa41810",
+    "VN-HANOI-THUADAT-8050095c-7447-4cc7-bf1e-602c7e33fc2d",
+    "VN-HANOI-THUADAT-ad0f55a1-a77b-44d1-adb3-75f11c5c1b44"
+  ],
+  "absentId": "VN-HANOI-THUADAT-00000000-0000-0000-0000-000000000000",
+  "metricEpsg": 32648,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "scope": "Publisher-described existing land parcels in a small inner-Hanoi footprint; official registry provenance is unverified.",
+    "evidence": [
+      "evidence/publisher-item.response.json: title Thửa Đất (land parcels), snippet Thua Dat Hien Trang (existing/current land parcels); public item afef78335efb4ac9a0bc8bffd375b535 binds the exact FeatureServer.",
+      "evidence/service-metadata.response.json: serviceDescription Thua Dat Hien Trang; sole layer 0 is NhaDan, esriGeometryPolygon, with the same serviceItemId.",
+      "evidence/layer-metadata.response.json: table indexes PK__THỬA_ĐẤT__E458E6E716F6A2A9 and user_47215.THỬA_ĐẤT_NHADAN_Shape_sidx independently identify the underlying parcel table/residential subset; native GlobalID and polygon geometry are declared.",
+      "evidence/bounded-safe-sample.response.geojson: three complete native-GlobalID polygons within the publisher extent in Hanoi; no development-only, sale-listing or planning-overlay purpose is declared. See evidence/source-purpose-review.json for semantic limits."
+    ]
+  },
+  "identityProvenance": {
+    "kind": "native",
+    "field": "GlobalID",
+    "recipe": "Copy the full exact native string to sourceParcelId and prefix it with the fixed source namespace for canonical id. Braces are added only to SQL literals; returned IDs and geometry are unchanged. OBJECTID_1 is only a transport/paging key.",
+    "evidenceFile": "evidence/layer-metadata.response.json"
+  },
+  "followUps": [
+    "Authenticate publisher custody and cadastral/registry origin versus utility base mapping before admission.",
+    "Resolve licence, reuse and attribution before admission.",
+    "No currentness guarantee: observed last-edit timestamp is in 2019. Establish current/historic semantics and long-term GlobalID continuity.",
+    "Native EPSG:3405 is declared; independent wire-axis, datum transformation/operation/grid and survey alignment proof is deferred. No fitted offsets or geometry changes are permitted.",
+    "Paging beyond the sample, whole-service GlobalID uniqueness, overlaps, invalid geometry, holes and multipolygons, area completeness and source binding are second-pass checks.",
+    "The service extent is partial; initial-pass polygons and any future 13 bounded cells cannot establish Hanoi-wide completeness."
+  ],
+  "evidenceFiles": [
+    "evidence/source-purpose-review.json",
+    "evidence/publisher-item.response.json",
+    "evidence/service-metadata.response.json",
+    "evidence/layer-metadata.response.json",
+    "evidence/layer-purpose-metadata.response.txt",
+    "evidence/bounded-safe-sample.response.geojson",
+    "evidence/currency-evidence.json"
+  ]
+}

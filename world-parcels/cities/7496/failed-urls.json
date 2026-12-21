@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/search"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/aswan/FeatureServer"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/index.aspx"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/department.aspx"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/gis_login.aspx"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/search?q=aswan%20AND%20type:%22Feature%20Service%22&num=10&f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/content/items/db8aee6b613845928b2e01b38ce28da4?f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/content/items/db8aee6b613845928b2e01b38ce28da4/data?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/aswan/FeatureServer?f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/search?q=Kawm%20Ombo%20AND%20type:%22Feature%20Service%22&num=10&f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/search?q=%D9%83%D9%88%D9%85%20%D8%A7%D9%85%D8%A8%D9%88%20AND%20type:%22Feature%20Service%22&num=10&f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/search?q=cadastral%20AND%20type:%22Feature%20Service%22&num=10&f=pjson"
+  },
+  {
+    "url": "http://gis.aswan.gov.eg/portal/sharing/rest/search?q=%D9%83%D8%A7%D8%AF%D8%B3%D8%AA%D8%B1%20AND%20type:%22Feature%20Service%22&num=10&f=pjson"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted"
+  },
+  {
+    "url": "https://gopp.gov.eg/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A3%D8%B3%D9%88%D8%A7%D9%86-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%89/"
+  },
+  {
+    "url": "https://censusinfo.capmas.gov.eg/Metadata-en-v4.2/index.php/catalog/299/download/583"
+  },
+  {
+    "url": "https://www.agri.gov.eg/map"
+  }
+]

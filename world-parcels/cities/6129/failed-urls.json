@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET from the queue’s canonical endpoint entered a self-redirect loop (HTTP 302 location remained the same path). The current public route succeeded after using the site’s back=true session parameter."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Crawley_Borough_Council.zip",
+    "reason": "Direct anonymous archive GET without the catalogue session self-redirected to the same path (HTTP 302); the same official archive succeeded with ?back=true and returned the signed S3 object."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Coventry_City_Council.zip",
+    "reason": "An official catalogue link-follow attempt resolved to this unrelated authority URL and hit the same redirect-loop failure; it was not used as Crawley evidence."
+  }
+]

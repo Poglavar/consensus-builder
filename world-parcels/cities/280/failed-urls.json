@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Musanze_Parcels/FeatureServer/15",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Musanze_Parcels/FeatureServer/15/info/iteminfo?f=pjson",
+    "reason": "400"
+  }
+]

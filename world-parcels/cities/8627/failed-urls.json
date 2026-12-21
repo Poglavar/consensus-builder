@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://land.jg.gov.ng/"
+  },
+  {
+    "url": "https://land.jg.gov.ng/search"
+  },
+  {
+    "url": "https://land.jg.gov.ng/forms/tor-data-centric-digital-archives/download"
+  },
+  {
+    "url": "https://jdg.jigawastate.gov.ng/"
+  },
+  {
+    "url": "https://jigawastate.gov.ng/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/base/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%28Nigeria%20OR%20Jigawa%20OR%20Dutse%29%20AND%20%28parcel%20OR%20cadastral%20OR%20land%29&num=100&start=1&f=json"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/"
+  },
+  {
+    "url": "https://land.jg.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/maps",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/api/parcels",
+    "reason": "404"
+  }
+]

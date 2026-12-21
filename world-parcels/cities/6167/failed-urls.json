@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Reigate_and_Banstead_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path; the ordinary cookie-aware public flow later followed the signed redirect and returned HTTP 200."
+  },
+  {
+    "url": "https://api.hub.xmap.cloud/reigatebanstead/config/maps",
+    "reason": "The current local viewer JavaScript configured this public map-list API, but the anonymous GET returned HTTP 403 CloudFront country blocking; no parcel-layer configuration could be read from this API."
+  },
+  {
+    "url": "https://api.hub.xmap.cloud/reigatebanstead/config/od",
+    "reason": "The current local viewer JavaScript configured this public open-data API, but the anonymous GET returned HTTP 403 CloudFront country blocking; the rendered local Open Data page separately reported no datasets."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception report ServiceUnavailable: Service WFS is disabled. The static official authority ZIP remains the usable polygon route."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.lrc.gov.lb/sites/default/files/RegOrgPDF/ar/tripoli_org.pdf",
+    "reason": "Prior failed route supplied in queue; current content is an organisational PDF, not parcel geometry."
+  },
+  {
+    "url": "https://www.lrc.gov.lb/ar/content/أعمال-دوائر-المساحة",
+    "reason": "Prior failed route supplied in queue; the current LRC information page provides procedure/prose but no anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://payment.lrc.gov.lb/main.aspx?lang=en",
+    "reason": "Prior failed route supplied in queue; payment/e-service surface, not an anonymous parcel-vector service, and no login was attempted."
+  },
+  {
+    "url": "https://maps.moph.gov.lb/server/rest/services/Administrative_Zones/MapServer/4",
+    "reason": "Prior failed route supplied in queue; administrative-zone service is the wrong dataset even if reachable, not cadastral parcels."
+  },
+  {
+    "url": "https://www.lrc.gov.lb/ar/node/150",
+    "reason": "Current e-services page reachable but unsuccessful as a parcel source: no anonymous polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.dgu.gov.lb/",
+    "reason": "Current DGU site reachable but unsuccessful as a parcel source: planning authority prose/procedures only, no Tripoli parcel-vector service."
+  },
+  {
+    "url": "https://shouf.dgu.gov.lb/user/gis",
+    "reason": "Public cadastral-zone viewer is geographically limited to Shouf; wrong extent for Tripoli and not reused."
+  },
+  {
+    "url": "https://lebcad.com/ar/",
+    "reason": "Private reference app page; explicitly not an official registry and no anonymous Tripoli polygon API was exposed."
+  },
+  {
+    "url": "https://landmaplb.com/?lang=ar",
+    "reason": "Private subscription app page; explicitly not a government registry and no anonymous Tripoli polygon API was exposed."
+  },
+  {
+    "url": "https://icilgis.aub.edu.lb/server/rest/services/Hosted/tripoliFair_Layers_GDB/FeatureServer/6/query?where=1%3D1&geometry=35.839%2C34.437%2C35.844%2C34.442&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cglobalid&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 with zero features in the exact WUP window; extent miss only, not evidence of citywide absence."
+  }
+]

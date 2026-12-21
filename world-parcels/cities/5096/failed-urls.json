@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://catastroedo.queretaro.gob.mx/Qsig/?mun=14",
+    "reason": "Supplied prior failed route; not retried because the retained failure record already identifies it as unsuccessful."
+  },
+  {
+    "url": "https://catastroedo.queretaro.gob.mx/tramites.php",
+    "reason": "Supplied prior failed route; not retried."
+  },
+  {
+    "url": "https://rppc.queretaro.gob.mx/portal/index.php?v=portal-ciudadano",
+    "reason": "Supplied prior failed route; not retried; registry portal does not by itself establish public parcel polygons."
+  },
+  {
+    "url": "https://municipiodequeretaro.gob.mx/secretarias/secretaria-de-desarrollo-urbano/cartas-urbanas/",
+    "reason": "Supplied prior failed route; not retried; municipal planning/cartas route is not treated as a parcel-vector source without a current service response."
+  },
+  {
+    "url": "https://municipiodequeretaro.gob.mx/municipio/repositorios/gacetas-2024-2027/Gaceta-No.2-Tomo-III.pdf",
+    "reason": "Supplied prior failed route; not retried; document route is not a parcel-vector service."
+  },
+  {
+    "url": "https://mapageo.queretaro.gob.mx/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://mapageo.queretaro.gob.mx/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://mapas.queretaro.gob.mx/qro/"
+  },
+  {
+    "url": "https://mapas.queretaro.gob.mx/qro/funWms.js"
+  },
+  {
+    "url": "https://services9.arcgis.com/fp5f46XvVGKIUi0R/ArcGIS/rest/services/CATASTRO_MQS/FeatureServer"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d6992ee4209f4787a77551f75bfa89d8?f=pjson"
+  },
+  {
+    "url": "https://services9.arcgis.com/fp5f46XvVGKIUi0R/ArcGIS/rest/services/CATASTRO_MQS/FeatureServer/1"
+  },
+  {
+    "url": "https://mapageo.queretaro.gob.mx/geoserver/wfs"
+  }
+]

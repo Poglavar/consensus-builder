@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "2214",
+  "cityName": "Daejeon",
+  "sourceId": "kr-daejeon-city-o2map-cadastral-wfs",
+  "candidateSha256": "0a0f21ff1719b859605e784251e9616076008a428ff5edba6ff19b869db1b807",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32652",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+  "featureCount": 3,
+  "sampleIds": [
+    "KR-DAEJEON-PNU-3017010600100890005",
+    "KR-DAEJEON-PNU-3017010600100890017",
+    "KR-DAEJEON-PNU-3017010600112770000"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "gis.daejeon.go.kr",
+      "method": "GET",
+      "startedAt": "2026-10-24T09:49:11.960Z",
+      "queryHash": "d3bdbc299d41f0e1c9781149646e954c000cd5c7ae9da2b4bd50096df8bbddf5",
+      "safeParamNames": [
+        "maxFeatures"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1932
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "gis.daejeon.go.kr",
+      "method": "GET",
+      "startedAt": "2026-10-24T09:49:13.899Z",
+      "queryHash": "d3bdbc299d41f0e1c9781149646e954c000cd5c7ae9da2b4bd50096df8bbddf5",
+      "safeParamNames": [
+        "maxFeatures"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1903
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

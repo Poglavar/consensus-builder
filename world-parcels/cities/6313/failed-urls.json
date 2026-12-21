@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.cadastre.gouv.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.rdc-cadastre.cd/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://geoportail-rdc.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  }
+]

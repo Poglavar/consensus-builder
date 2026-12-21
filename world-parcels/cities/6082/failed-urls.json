@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://zso.mymensingh.gov.bd/pages/officers",
+    "reason": "Prior queue evidence marked this local route unsuccessful; not retried."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/pages/static-pages/6922e0b8933eb65569e2854b",
+    "reason": "Prior queue evidence marked this national-agency route unsuccessful; not retried."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Prior queue evidence marked this known DLRS UI route unsuccessful/login-walled; not retried and not repackaged."
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "Prior queue evidence marked this route unsuccessful; current run fixed that blocker by following the live viewer JavaScript. The page itself now loads, but Mymensingh coverage is absent from the public lookup."
+  },
+  {
+    "url": "https://mymensingh.gov.bd/pages/static-pages/69709db5a31054345f1604f5",
+    "reason": "Prior queue evidence marked this local government route unsuccessful; not retried."
+  },
+  {
+    "url": "https://mymensinghsadar.mymensingh.gov.bd/bn/site/view/office_process_map",
+    "reason": "Prior queue evidence marked this local government procedure route unsuccessful; not retried."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable; HTTPS retry of the same host/path also returned 503."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable from the endpoint named by the official viewer configuration."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Direct official-code lookup for division 45, district 4561, thana 456152 returned HTTP 200 with []; current viewer data does not expose Mymensingh coverage."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps",
+    "reason": "Guessed public route returned HTTP 404; following the current JavaScript instead used `/api/search`, which returned map-document metadata but no geometry."
+  },
+  {
+    "url": "https://mcc.gov.bd/"
+  },
+  {
+    "url": "https://mcc.gov.bd/pages/static-pages/6922df1d933eb65569e1ff13"
+  },
+  {
+    "url": "https://mymensingh.gov.bd/"
+  },
+  {
+    "url": "https://so.mymensinghdiv.gov.bd/pages/static-pages/69709db4a31054345f160480"
+  },
+  {
+    "url": "https://mymensingh.judiciary.gov.bd/bn/servicve-box-detail/mouza-rate"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/MYMENSINGH/mymensingh/"
+  },
+  {
+    "url": "https://ecds.bbs.gov.bd/"
+  },
+  {
+    "url": "https://mouza.bd/en/mouza-maps"
+  },
+  {
+    "url": "https://www.mouzamap.site/district/mymensingh?upazila_id=283"
+  },
+  {
+    "url": "https://p3udpudd.gov.bd/documents/reports/1.5_Report_on_Final_Digitized_Mouza.pdf"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  }
+]

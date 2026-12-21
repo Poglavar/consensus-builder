@@ -1,0 +1,53 @@
+[
+  {
+    "url": "http://www.ycbdc.com.cn:8888/dl",
+    "reason": "Prior queue failure for the official Yichun online registration hall; not retried because no specific cause was being fixed."
+  },
+  {
+    "url": "https://jx.ifeng.com/c/8mAFAj56XOr",
+    "reason": "Prior failed route supplied in city evidence; used as a published service-migration notice, not retried as a parcel endpoint."
+  },
+  {
+    "url": "https://www.yichun.gov.cn/",
+    "reason": "Prior queue failure for the municipal homepage; not retried because the current search already supplied local registry evidence."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/appcatalog/list",
+    "reason": "404"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/config/indexlayers/list",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "418"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/appcatalog/tree",
+    "reason": "HTTP 404 JSON; configured catalog-tree route did not return a catalog or parcel layer."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/config/base/map/list",
+    "reason": "HTTP 404 JSON; configured base-map route did not return a map list."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/adf-gis-server/appcatalog/list",
+    "reason": "HTTP 200 frontend HTML rather than JSON catalog data."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/adf-gis-server/config/indexlayers/list",
+    "reason": "HTTP 200 frontend HTML rather than an index-layer response."
+  },
+  {
+    "url": "https://zrzy.jxggzyjy.cn/",
+    "reason": "Connection timeout after bounded connect/read timeout; no portal configuration or geometry."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failed; no national registration service response."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/natural/onlineMap"
+  }
+]

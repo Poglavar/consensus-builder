@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "4244",
+  "name": "Pretoria",
+  "countryCode": "ZA",
+  "point": [
+    -25.7439959804342,
+    28.2516559266623
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-csg-national-erven",
+      "adapter": "arcgis",
+      "endpoint": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+      "idPrefix": "ZA-CSG-NATIONAL-ERVEN-",
+      "idField": "PRCL_KEY",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "outFields": [
+        "OBJECTID",
+        "PRCL_KEY"
+      ],
+      "queryFormat": "esri-json",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 2,
+      "maxConcurrentQueries": 1,
+      "name": "Chief Surveyor-General national Erven cadastral parcels",
+      "operator": "Chief Surveyor-General; DFFE service host",
+      "catalogueUrl": "https://csg.dlrrd.gov.za/data.htm",
+      "attribution": "Chief Surveyor-General; DFFE-hosted National Cadastral Layer (Erven)",
+      "countryCode": "ZA",
+      "metricSrid": 32735,
+      "sourceCrs": "EPSG:4148",
+      "cityIds": [
+        "4244"
+      ],
+      "defaultForCity": false,
+      "historicalForIds": false,
+      "scope": "National Erven cadastral polygon subset. Bounded observations across Pretoria, Mamelodi and Centurion do not establish complete Pretoria/Tshwane coverage, current title, farm or agricultural holdings coverage.",
+      "licenceNote": "Public official cadastral endpoint. Explicit redistribution/commercial reuse permission is unestablished; technical qualification does not authorize reuse.",
+      "capabilities": {
+        "areaEnumeration": true
+      }
+    }
+  ]
+}

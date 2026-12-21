@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "488",
+    "id": "tijuana",
+    "name": "Tijuana",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "point": [
+      -116.955328873562,
+      32.4947895827471
+    ],
+    "currency": {
+      "locale": "es-MX",
+      "code": "MXN"
+    }
+  },
+  "descriptor": {
+    "id": "mx-tijuana-implan-catastro-wms",
+    "name": "IMPLAN Tijuana municipal cadastral Predios WMS",
+    "adapter": "implan-wms",
+    "endpoint": "https://gemelodigital.implantijuana.gob.mx/geoserver-local-proxy/wms",
+    "featureType": "catastro_pub:predios-211126_Predios",
+    "version": "1.1.1",
+    "idPrefix": "MX-TIJUANA-",
+    "idField": "cve_cat",
+    "parcelNumberField": "cve_cat",
+    "outFields": [
+      "cve_cat"
+    ],
+    "geometryField": "geom",
+    "responseSrid": 4326,
+    "boundsSrid": 4326,
+    "lookupBbox": [
+      -116.957,
+      32.493,
+      -116.953,
+      32.497
+    ],
+    "queryMode": "point",
+    "capabilities": {
+      "point": true,
+      "exactId": true,
+      "bbox": false,
+      "areaEnumeration": false,
+      "geometry": "full-wgs84"
+    },
+    "countryCode": "MX",
+    "metricSrid": 32611,
+    "maxConcurrentQueries": 1,
+    "cityIds": [
+      "tijuana"
+    ],
+    "operator": "IMPLAN Tijuana / municipal Dirección de Catastro",
+    "attribution": "IMPLAN Tijuana / Sistema de Información Geográfica de Tijuana; municipal Catastro",
+    "licenceNote": "Explicit programmatic reuse terms were not found; publisher confirmation required.",
+    "scope": "Bounded GetFeatureInfo lookup window near the unchanged Tijuana queue point. Cadastral-key equality reads are spatially constrained. No citywide coverage, enumeration or absent-key guarantee.",
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "metricEpsg": 32611,
+  "cellSizeDegrees": 0.001,
+  "sampleIds": [
+    "MX-TIJUANA-CF127016",
+    "MX-TIJUANA-CF127047"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-layer.xml",
+      "evidence/source-viewer.json",
+      "evidence/public-purpose.json",
+      "evidence/source-metadata.json"
+    ],
+    "basis": "Municipal Catastro/Predios first-party hierarchy, cadastral namespace/title and safe native cve_cat full MultiPolygons; conflicting 2021 boundary abstract explicitly retained for confirmation."
+  },
+  "followUps": [
+    "Confirm the conflicting subdelegational-boundary abstract with the publisher; no dataset-specific publisher confirmation obtained.",
+    "Native CRS/datum, wire axes beyond tested EPSG:4326, coordinate operation and grid accuracy remain unverified.",
+    "Bounded key reads do not establish citywide exact lookup, native-key global uniqueness, absence, area enumeration or all-city completeness.",
+    "Wider extent and buffer requests returned zero known IDs; their cause and production spatial scaling need second-pass review.",
+    "Geometry validity, genuine overlap, historical duplicates, source currency, city/source binding and programmatic reuse terms require second-pass review."
+  ],
+  "localEvidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/public-purpose.json",
+    "evidence/currency-evidence.json"
+  ]
+}

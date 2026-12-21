@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://mawlr.gov.na/directorate-of-survey-and-mapping",
+    "reason": "web timeout; direct curl TLS connection timeout"
+  },
+  {
+    "url": "https://map.nsa.org.na/mapserv.ashx?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0&gui=27",
+    "reason": "405"
+  },
+  {
+    "url": "https://services9.arcgis.com/gWyguONsWr81ViQt/arcgis/rest/services/Cadastral1/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://digitalnamibia.nsa.org.na/WebServices/matrikkelWfs.ashx?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 401 from the official viewer's cadastral WFS route; no credentials used."
+  },
+  {
+    "url": "https://cowenlighten.windhoekcc.org.na/Enlighten_ext/homepage/login.aspx",
+    "reason": "HTTP 200 login wall; no anonymous parcel geometry or public API was exposed."
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://czj.baotou.gov.cn/u/cms/www/202109/09141420rsst.pdf",
+    "reason": "prior failed route supplied by queue; not retried because it is a historical performance report, not a current polygon service"
+  },
+  {
+    "url": "https://www.baotou.gov.cn/yxbt/ms/dhq/",
+    "reason": "prior failed route supplied by queue; current page was checked in discovery but exposed no parcel service"
+  },
+  {
+    "url": "https://www.baotou.gov.cn/ztzl/zsyz/jbqkjcylzsfx/jbqk_dhq/dhq_zsfx/202511/P020251120588194808238.pdf",
+    "reason": "prior failed route supplied by queue; not retried because it is a Donghe investment-profile PDF, not a parcel service"
+  },
+  {
+    "url": "https://www.btsbdc.cn/",
+    "reason": "blocked"
+  },
+  {
+    "url": "http://222.143.35.109:1504/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.nmgbdcdj.cn/iebdc/iebdc/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.nmgbdcdj.cn/",
+    "reason": "anonymous GET timed out after bounded retries; no response body"
+  },
+  {
+    "url": "http://www.btsbdc.cn/",
+    "reason": "officially linked Baotou registration platform also timed out on anonymous HTTP GET"
+  },
+  {
+    "url": "https://btsbdc.cn/",
+    "reason": "bare-host variant did not resolve; not treated as a different source"
+  },
+  {
+    "url": "http://zrzy.nmg.gov.cn/z/btszdxx/btst/",
+    "reason": "regional land-acquisition information platform redirected to HTTPS; its HTTPS route returned WAF HTTP 403"
+  },
+  {
+    "url": "https://zrzy.nmg.gov.cn/z/btszdxx/btst/",
+    "reason": "regional route returned WAF HTTP 403; access controls were not bypassed"
+  },
+  {
+    "url": "http://btszrzyj.com:8888/bsdt/"
+  }
+]

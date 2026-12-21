@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/karnataka/kgismaps/13/5845/3735.pbf",
+    "reason": "504"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/karnataka/kgismaps/{z}/{x}/{y}.pbf"
+  }
+]

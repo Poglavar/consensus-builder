@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://sematiribarren.com.ve/login",
+    "reason": "Queue-provided prior failed route; the current official Contraloría page still links this as SEMAT, but no public parcel-vector endpoint was evidenced."
+  },
+  {
+    "url": "https://sematiribarren.com.ve/register",
+    "reason": "Queue-provided prior failed route; no public parcel-vector endpoint was evidenced."
+  },
+  {
+    "url": "https://iribarren.sigat.net/documentos/volantes/como_registrar_tu_inmuebles_en_iribarren_sin_cedula_catastral_o_certificado_de_empadronamiento.pdf"
+  },
+  {
+    "url": "https://contraloriadebarquisimeto.gob.ve/index.php"
+  },
+  {
+    "url": "https://alcaldiadeiribarren.com.ve/",
+    "reason": "Current bounded HTTPS request failed DNS resolution; no retry over an unverified route."
+  },
+  {
+    "url": "http://alcaldiadeiribarren.com.ve/",
+    "reason": "Current bounded HTTP request failed DNS resolution."
+  },
+  {
+    "url": "https://www.alcaldiadeiribarren.com.ve/",
+    "reason": "Current bounded HTTPS request failed DNS resolution."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/alcaldias/130",
+    "reason": "HTTP 404; no public municipality resource at this path."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/130",
+    "reason": "HTTP 403 JSON access denial without a session; no login or bypass attempted."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/130/parametros-registro-inmueble",
+    "reason": "HTTP 403 JSON access denial without a session; no login or bypass attempted."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/130/catastro/usos",
+    "reason": "HTTP 403 JSON access denial without a session; no login or bypass attempted."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/alcaldias/130/unidades-solicitudes",
+    "reason": "HTTP 403 JSON access denial without a session; no login or bypass attempted."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/alcaldias/130/catastro/usos",
+    "reason": "HTTP 404; public path is not a parcel/vector endpoint."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/alcaldias/130/parametros-solicitud",
+    "reason": "HTTP 404; public path is not a parcel/vector endpoint."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/130/catastro?cod=130000000000000000000000000",
+    "reason": "HTTP 403 JSON access denial without a session; no login or bypass attempted."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/wms?service=WMS&request=GetCapabilities",
+    "reason": "TLS-verified request failed DNS resolution."
+  },
+  {
+    "url": "http://ide.igvsb.gob.ve/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP fallback request failed DNS resolution; TLS was not disabled for HTTPS."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS-verified request failed DNS resolution."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS-verified request failed DNS resolution."
+  },
+  {
+    "url": "https://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv",
+    "reason": "Current bounded WMS/WFS capability requests failed DNS resolution; no repeated retries or access-control bypass."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/130/catastro"
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/wms"
+  }
+]

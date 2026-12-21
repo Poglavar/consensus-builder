@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://www.gob.pe/institucion/sunarp/informes-publicaciones/5856508-convenio-de-adhesion-de-colaboracion-interinstitucional-entre-la-municipalidad-provincial-de-arequipa-y-la-sunarp-para-el-acceso-a-la-informacion-de-la-base-grafica-registral",
+    "reason": "Supplied prior failed URL; current discovery used the accessible indexed BGR procedure and the older official Arequipa regional convention instead. No anonymous polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.muniarequipa.gob.pe/direccion/",
+    "reason": "Supplied prior failed municipal directory route; no parcel service was obtained from it."
+  },
+  {
+    "url": "https://www.muniarequipa.gob.pe/tributos-municipales/",
+    "reason": "Supplied prior failed URL; current indexed page now loads, but it contains tax forms/procedures and no anonymous parcel feature service."
+  },
+  {
+    "url": "https://gis.sedapar.com.pe/gissedapar/rest/services/Mapa_Lotes_con_Numeracion/MapServer?f=pjson",
+    "reason": "HTTPS connection timed out after 10 seconds; no live service JSON."
+  },
+  {
+    "url": "https://gis.sedapar.com.pe/gissedapar/rest/services/Mapa_Lotes_con_Numeracion/MapServer/10?f=pjson",
+    "reason": "HTTPS connection timed out after 8 seconds; no live LOTES metadata or geometry."
+  },
+  {
+    "url": "http://gis.sedapar.com.pe/gissedapar/rest/services/Mapa_Lotes_con_Numeracion/MapServer/10?f=pjson",
+    "reason": "HTTP connection timed out after 8 seconds; no alternate service route."
+  },
+  {
+    "url": "https://gis.sedapar.com.pe/gissedapar/rest/services/Mapa_Lotes_con_Numeracion/MapServer/10",
+    "reason": "Public fetch timed out. Indexed first-party metadata remains a blocked lead only."
+  },
+  {
+    "url": "https://geocatminapp.ingemmet.gob.pe/arcgis/rest/services/INTRANET/SERV_Mapa_Peligros_Misti/MapServer/13?f=pjson",
+    "reason": "TLS certificate chain was not trusted by the default verifier; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "http://geocatminapp.ingemmet.gob.pe/arcgis/rest/services/INTRANET/SERV_Mapa_Peligros_Misti/MapServer/13?f=pjson",
+    "reason": "HTTP connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/WGS84_Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "HTTPS metadata request timed out, including an IPv4 retry; no live layer response."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/WGS84_Catastro_Rural/MapServer/0/query?f=geojson&where=1%3D1&outFields=objectid%2Ccod_predio&returnGeometry=true&geometry=%7B%22xmin%22%3A-71.55%2C%22ymin%22%3A-16.42%2C%22xmax%22%3A-71.53%2C%22ymax%22%3A-16.38%7D&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&resultRecordCount=3",
+    "reason": "Bounded Arequipa probe was inaccessible to the public fetch tool; no feature response or polygon."
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PERU_1k/FeatureServer/16?f=pjson",
+    "reason": "HTTP 500: service MapServer not started. Indexed LOTE metadata could not be revalidated live."
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PERU_1k/MapServer/16?f=pjson",
+    "reason": "HTTP 500: service MapServer not started."
+  },
+  {
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PERU_1K/FeatureServer?f=pjson",
+    "reason": "HTTP 500: service MapServer not started; case variation did not provide a working service."
+  },
+  {
+    "url": "https://visor-bgr.sunarp.gob.pe/",
+    "reason": "Viewer host timed out. Official procedure requires DNI, issue date and CAPTCHA; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.gob.pe/institucion/sunarp/informes-publicaciones/4309619-convenio-de-adhesion-de-colaboracion-interinstitucional-entre-el-gobierno-regional-de-arequipa-para-el-acceso-a-la-informacion-de-la-base-grafica-registral",
+    "reason": "Direct public fetch returned HTTP 418 in this environment; indexed official result was used for purpose evidence only."
+  },
+  {
+    "url": "https://www.gob.pe/es/63173-acceder-al-visor-de-la-base-grafica-registral",
+    "reason": "Direct public fetch returned HTTP 418 in this environment; indexed official result was used for login/CAPTCHA evidence only."
+  },
+  {
+    "url": "https://geocatminapp.ingemmet.gob.pe/arcgis/rest/services/INTRANET/SERV_Mapa_Peligros_Misti/MapServer/13"
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/WGS84_Catastro_Rural/MapServer/0"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://www.moj.gov.iq/contact_us.php",
+    "reason": "Carried forward from the queue-provided failed-urls.json; prior unsuccessful contact route, not retried."
+  },
+  {
+    "url": "https://amanatbaghdad.gov.iq/tree",
+    "reason": "Official municipal organizational page timed out during access; no parcel service was exposed."
+  },
+  {
+    "url": "https://baghdad.gov.iq/map.html",
+    "reason": "Current direct request returned HTTP 403. Search-indexed content identified only a Baghdad map/iframe page and no parcel API."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirected to /Default.aspx instead of exposing the linked IGP service view."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/ecd74398f65d4936945f868d76817c3f?f=json",
+    "reason": "HTTP 403: subscription is disabled and the item is not accessible."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/بيانات_محافظة_بغداد/FeatureServer?f=pjson",
+    "reason": "HTTP 403: subscription is disabled; no layer list or polygon response."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/بيانات_محافظة_بغداد/FeatureServer",
+    "reason": "blocked route, not a candidate; no anonymous polygon evidence"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26bb4f1f74906bf27e5a546445b1e/data"
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/arcgis/rest/services/Operation/FeatureServer/0"
+  }
+]

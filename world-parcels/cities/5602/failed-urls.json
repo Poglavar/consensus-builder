@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "blocked_for_qualification"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/08/ANNEXE-11-BAS-UELE.pdf"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://bas-uele.gouv.cd/"
+  },
+  {
+    "url": "https://www.google.com/search?q=Buta+Democratic+Republic+of+Congo+official+cadastral+parcel+map+cadastre+land+registry+GIS"
+  },
+  {
+    "url": "https://www.google.com/search?q=Buta+RDC+cadastre+parcelles+foncier+carte+SIG+donn%C3%A9es+g%C3%A9ographiques+Bas-U%C3%A9l%C3%A9+officiel"
+  }
+]

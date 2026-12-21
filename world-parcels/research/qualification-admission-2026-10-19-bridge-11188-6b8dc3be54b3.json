@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "11188",
+      "appCityId": "nanchang",
+      "cityName": "Nanchang",
+      "qualificationCityName": "Nanchang",
+      "cityId": "wup2025:11188",
+      "countryCode": "CN",
+      "country": "China",
+      "sourceId": "cn-nanchang-ncsbdc-dbzd",
+      "appCenterLatLon": [
+        28.6799235185289,
+        115.894478387942
+      ],
+      "wupPointLatLon": [
+        28.6799235185289,
+        115.894478387942
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "aa3438409c739778bb2bfa75efbd41702e8798e081654644ec0ad536e416c094",
+        "evidenceOriginalSha256": "aa3438409c739778bb2bfa75efbd41702e8798e081654644ec0ad536e416c094",
+        "evidenceExportSha256": "aa3438409c739778bb2bfa75efbd41702e8798e081654644ec0ad536e416c094"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "c3959aef4768819b252f5104ae8f4306d9819360ecd63105d06f135737c6b8ec",
+        "evidenceExportSha256": "492f5c70610ad805dce526bfa388b8bf101832ff9ca06b915a395a67b32a135b",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "best published coordinate operation requires an unavailable grid or has no non-ballpark transform"
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "best published coordinate operation requires an unavailable grid or has no non-ballpark transform"
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "aa3438409c739778bb2bfa75efbd41702e8798e081654644ec0ad536e416c094",
+          "cacheSha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+          "qualificationSha256": "c3959aef4768819b252f5104ae8f4306d9819360ecd63105d06f135737c6b8ec"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "CN-NANCHANG-DBZD-360102001001GB00006",
+          "CN-NANCHANG-DBZD-360102001001GB00008",
+          "CN-NANCHANG-DBZD-360102001001GB00009"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "058454ad5d130effa2810b711cd750721167ffaf4472fbb6d758cc8e1c774c75",
+        "evidenceExportSha256": "5ba633071c1284a580cec173179d76cf8422c002b02991d323a86ca776ea69e4",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32650",
+        "inputSha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+        "evidenceOriginalSha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+        "evidenceExportSha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-11188-6b8dc3be54b3/11188/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "evidenceExportSha256": "01f33080019659848a24dc239bf35ded408120d85b8fa85fdf57c99cbfa347c3",
+        "followUp": "best published coordinate operation requires an unavailable grid or has no non-ballpark transform"
+      },
+      "independentMetricAudit": {
+        "sha256": "5ba633071c1284a580cec173179d76cf8422c002b02991d323a86ca776ea69e4",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "00b04e25e421eb443dc401e9308098f3f088db99039705a851bfa856438c7cf6",
+        "metricCrs": "EPSG:32650",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "cn-nanchang-ncsbdc-dbzd",
+        "adapter": "arcgis",
+        "endpoint": "https://www.ncsbdc.com/arcgis/rest/services/GCSNCBDCKJK/GCSNCBDCKJK_DBZD/MapServer/0",
+        "idField": "ZDDM",
+        "idFields": null,
+        "idPrefix": "CN-NANCHANG-DBZD-",
+        "metricSrid": 32650,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "esri-json",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

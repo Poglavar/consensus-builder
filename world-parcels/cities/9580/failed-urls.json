@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.eco-city.gov.cn/zwgg/47441.jhtml",
+    "reason": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1082)>"
+  },
+  {
+    "url": "https://tianjin.tianditu.gov.cn/",
+    "reason": "Normal TLS verification failed because the certificate was expired; no TLS bypass."
+  },
+  {
+    "url": "http://tianjin.tianditu.gov.cn/",
+    "reason": "HTTP redirected to the same HTTPS endpoint and then failed certificate verification."
+  },
+  {
+    "url": "https://open.data.tj.gov.cn/sjj/",
+    "reason": "Bounded anonymous GET timed out after 20 seconds; no dataset response."
+  },
+  {
+    "url": "http://221.238.40.123:9090/RealEstateService/member.aspx",
+    "reason": "Connection refused; old commented local real-estate service route unavailable."
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/Gov/hall/task/page-search-task-list?pageNum=1&pageSize=20&areaCode=120116&themeCode=085&userType=0",
+    "reason": "HTTP 200 API error: required current parameter; no parcel data."
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/Gov/hall/task/page-search-task-list?current=1&size=20&areaCode=120116&themeCode=085&userType=0",
+    "reason": "HTTP 200 API error: required keyword parameter; no parcel data."
+  },
+  {
+    "url": "https://ghhzrzy.tj.gov.cn/",
+    "reason": "Official bureau homepage fetch returned HTTP 403 in the web retrieval route; search-indexed first-party content was still inspected. No parcel service was inferred from the failure."
+  },
+  {
+    "url": "https://yilao.eco-city.gov.cn/p1/jsj.html"
+  },
+  {
+    "url": "https://www.tjbh.gov.cn/"
+  },
+  {
+    "url": "https://www.tjbh.gov.cn/webmap.html"
+  },
+  {
+    "url": "https://www.tjbh.gov.cn/channels/11961.html?id=bsdt"
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/"
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/js/index.cd4f1235.js"
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/Gov/hall/task/page-search-task-list?current=1&size=20&keyword=%E4%B8%8D%E5%8A%A8%E4%BA%A7&areaCode=120116&userType=0"
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/Gov/hall/task/page-search-task-list?current=1&size=50&keyword=%E5%9C%B0%E7%B1%8D%E5%9B%BE&areaCode=120116&userType=0"
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/Gov/hall/task/page-search-task-list?current=1&size=100&keyword=%E5%AE%97%E5%9C%B0&areaCode=120116&userType=0"
+  }
+]

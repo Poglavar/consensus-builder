@@ -1,0 +1,39 @@
+[
+  {
+    "url": "http://www.suez.gov.eg/",
+    "reason": "502"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Ismalia_Suez_PortSaid/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Ismalia_Suez_PortSaid?f=html"
+  },
+  {
+    "url": "https://www.suez.gov.eg/"
+  },
+  {
+    "url": "https://suez.gov.eg/"
+  },
+  {
+    "url": "https://suez.gov.eg/portal/"
+  },
+  {
+    "url": "https://suez.gov.eg/gis"
+  },
+  {
+    "url": "https://suez.gov.eg/map"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/bitstream/handle/123456789/106063/WQ178_20250813_9321.pdf?isAllowed=y&sequence=2"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query"
+  },
+  {
+    "url": "http://qena.gov.eg/google_maps/DocLib/koos.aspx"
+  },
+  {
+    "url": "http://qena.gov.eg/final%20accounts/nashrmap.aspx"
+  },
+  {
+    "url": "https://qena.gov.eg/"
+  },
+  {
+    "url": "http://qena.gov.eg/areas/default.aspx"
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/EgyGeoInfo/default.html"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer"
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/CuanzaSul_AGT_Oficial_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://www.governo.gov.ao/provincia/cuanza-sul",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://www.igca.gov.ao/atribuicoes"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/CuanzaSul_AGT_Oficial_gdb/FeatureServer/0/query",
+    "reason": "Prior qualification attempt failed locally because the qualification workspace required at least 2 GB free disk space. This pass retried anonymous query requests and received HTTP 200 responses."
+  },
+  {
+    "url": "https://portaldocontribuinte.minfin.gov.ao/guia-rapido-imposto-predial",
+    "reason": "Saved prior evidence recorded TLS unable to get local issuer certificate; no certificate exception or TLS bypass was used. This page was not needed for polygon evidence."
+  },
+  {
+    "url": "https://cuanzasul.gov.ao/web/titulares-entidade"
+  },
+  {
+    "url": "https://cuanzasul.gov.ao/web/noticias/membros-do-cac-constatam-obras-da-nova-captacao-de-agua-da-gabela"
+  },
+  {
+    "url": "https://governo.gov.ao/provincia/cuanza-sul"
+  },
+  {
+    "url": "https://gedae.ggpen.gov.ao/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/479b8f41f794492abc0d95aa16737400?f=pjson"
+  },
+  {
+    "url": "https://igca.gov.ao/"
+  },
+  {
+    "url": "https://igca.gov.ao/contactos"
+  },
+  {
+    "url": "https://frontoffice.minfin.gov.ao/frontoffice/cadastrar-patrimonio?operation=01&patrimonyTypeV3=03"
+  },
+  {
+    "url": "https://angolahoje.ao/agt-imposto-predial"
+  },
+  {
+    "url": "https://c2a.portais.gov.ao/uploads/LEI_14_24_5_de_SETEMBRO_LEI_DA_DPA_043a0de85f.pdf"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/ar",
+    "reason": "403"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/PlanCadastral",
+    "reason": "403"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/CartographiePage",
+    "reason": "403"
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/",
+    "reason": "403"
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "network failure"
+  },
+  {
+    "url": "https://geoportail.marocurba.gov.ma/karazal/",
+    "reason": "network failure"
+  },
+  {
+    "url": "https://www.aunador.ma/index.php/fr/Pr%C3%A9sentation/carte-interactive-des-documents-durbanisme"
+  },
+  {
+    "url": "https://communenador.ma/ar/%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D8%A9"
+  },
+  {
+    "url": "https://www.cpnador.ma/content/ville-nador"
+  },
+  {
+    "url": "https://www.oriental.ma/",
+    "reason": "network failure"
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "TLS verification failure"
+  }
+]

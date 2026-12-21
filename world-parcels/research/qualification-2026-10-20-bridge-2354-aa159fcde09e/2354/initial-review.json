@@ -1,0 +1,35 @@
+{
+  "policy": "parcel-availability-v1",
+  "passed": true,
+  "requiredChecks": [
+    "classification",
+    "exactIds",
+    "stableGeometry"
+  ],
+  "status": "follow-up-required",
+  "followUp": [
+    {
+      "check": "explicitAbsence",
+      "reason": "Deferred to second-pass review."
+    },
+    {
+      "check": "sampling",
+      "reason": "Deferred to second-pass review."
+    },
+    {
+      "check": "completeness",
+      "reason": "Deferred to second-pass review."
+    },
+    {
+      "check": "binding",
+      "reason": "Deferred to second-pass review."
+    },
+    {
+      "check": "alignment",
+      "reason": "independent alignment qualification check is missing or false"
+    }
+  ],
+  "candidateSha256": "e7e7f03614fc59802d9862b733bbc4cc4c9aeacc6f88e5c589cf77ece28ab549",
+  "cacheSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+  "qualificationSha256": "b9b76d8caf752e9f7cc5e2d6fe66e585afb2c3f412e8f58acebd509cb0c9bf31"
+}

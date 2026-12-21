@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Current anonymous ArcGIS query attempts for where=1=1, objectIds=1, and Lusaka UTM/WGS84 envelope counts all returned ArcGIS 400 Failed to execute query. Layer metadata is still accessible and identifies a real Lots polygon layer from ZILMIS; this is a query-service blocker, not evidence that Zambia lacks a cadastre."
+  },
+  {
+    "url": "https://znsdi.szi.gov.zm/srv/api/records/e6a52b47-0c0a-433b-9fd4-c1222dc3eec2",
+    "reason": "The URL returned an HTML GeoNetwork metadata record rather than JSON despite the /api/ path. The HTML record was usable and its metadata/linkage were retained; no JSON API response was assumed."
+  },
+  {
+    "url": "https://landum.mlgzambia.com/publicmap",
+    "reason": "The anonymous public viewer HTML loaded and states informational/title-map restrictions, but the inspected page exposed no direct public parcel polygon endpoint or stable feature-ID response. It was not used as the source candidate."
+  }
+]

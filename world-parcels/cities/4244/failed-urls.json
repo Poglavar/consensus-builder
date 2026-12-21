@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://e-gis003.tshwane.gov.za/e_gis_LandingPage/",
+    "reason": "TLS verification failure in curl; timeout in web fetch"
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer",
+    "reason": "current metadata indexed; direct fetch TLS verification failure"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "400"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "TLS verification failure in curl"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Reused the production ArcGIS reader. Five unchanged native-key polygons passed classification, exact reads and stability checks; six regression tests passed. Coverage, binding, historic status, reuse terms and CRS alignment remain follow-ups. Existing municipal binding preserved."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?geometry=28.2516559266623%2C-25.7439959804342&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection for the exact WUP point; not interpreted as citywide absence."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Current web open timed out; search result content was available and the DFFE service metadata directly identifies the CSG custodian."
+  },
+  {
+    "url": "https://www.tshwane.gov.za/Sites/About_Tshwane/MapsAndGIS/Pages/Maps-And-GIS.aspx",
+    "reason": "Official municipal Maps and GIS page timed out in the current web fetch."
+  },
+  {
+    "url": "https://www.tshwane.gov.za/?page_id=308",
+    "reason": "Official municipal e-Services page timed out in the current web fetch."
+  },
+  {
+    "url": "https://propertyvaluations.tshwane.gov.za/NewSearch",
+    "reason": "Municipal valuation search timed out; it is a property/valuation UI and did not provide an accessible parcel-polygon endpoint."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/home/item.html?id=350a309d567444c2925bae03b0ac1ef6",
+    "reason": "Official alternate CSG GIS portal returned web 502; verified curl could not resolve the host. No parcel service metadata was obtained."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/home/",
+    "reason": "Official alternate CSG GIS portal returned web 502; verified curl could not resolve the host."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/sharing/rest/content/items/350a309d567444c2925bae03b0ac1ef6?f=pjson",
+    "reason": "Verified curl DNS failure; no item metadata response."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson",
+    "reason": "Official alternate property layer returned web 502 and verified curl DNS failure; no parcel layer metadata response."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson",
+    "reason": "Bounded envelope variants returned an ArcGIS 400 Failed to execute query body; native f=json succeeded."
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://kot-ambon.atrbpn.go.id/berita/penyerahan-sertipikat-ptsl-2025-di-negeri-nusaniwe",
+    "reason": "Supplied prior failed URL; not retried because it is news/procedure content rather than a parcel service."
+  },
+  {
+    "url": "https://ambon.ina-sdi.or.id/",
+    "reason": "502"
+  },
+  {
+    "url": "https://ambon.go.id/peta-ambon/",
+    "reason": "403"
+  },
+  {
+    "url": "https://midgs-gisprovmal.hub.arcgis.com/api/search/v1?q=parcel",
+    "reason": "401"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "400"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities",
+    "reason": "Tried through the official proxy; proxy returned HTTP 400 with an HTML-to-JSON parse error."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "Tried through the official proxy; proxy returned HTTP 400 with an HTML-to-JSON parse error."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum",
+    "reason": "The source is genuinely new for this run and is promising, but no anonymous polygon was observed. It is blocked, not a candidate and not already-supported."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter[default][_eq]=true&filter[status][_eq]=published&fields=*,fields.*"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/katalog_data"
+  }
+]

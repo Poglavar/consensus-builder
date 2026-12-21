@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "blocked"
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "Anonymous request timed out after 30 seconds; no response body or service configuration was obtained."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Anonymous HTTPS request timed out after 30 seconds; no response body or service configuration was obtained."
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/xmlui/bitstream/handle/123456789/81944/WQ268_20241202_5974.pdf?isAllowed=y&sequence=2",
+    "reason": "TLS certificate validation failed (expired/invalid chain); TLS verification was not disabled, so the official PDF was not downloaded. Search-indexed official text was used only as registry-procedure evidence, not as parcel geometry."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%20%D8%B9%D9%86%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "TLS certificate validation failed (expired/invalid chain); TLS verification was not disabled. Search result shows a land-survey statement procedure, not a polygon API."
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/projects.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/heyaza.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segelz.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Industry_Registered/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.ida.gov.eg/ar/investmap"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=1494"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query"
+  }
+]

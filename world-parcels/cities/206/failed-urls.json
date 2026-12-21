@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://molrg.gov.gm/national-land-policy-formulation-brikama-west-coast-region/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://molrg.gov.gm/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://moj.gov.gm/registrar-generals-department/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "http://gambiageoportal.gmportals.org/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://3.23.95.209/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://3.23.95.209/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gambia.gov.gm/ministry-of-lands-and-regional-government/"
+  },
+  {
+    "url": "https://gambiageoportal.gmportals.org/"
+  },
+  {
+    "url": "https://services.arcgis.com/1lplwYilIlo008hQ/arcgis/rest/services/Trials_WFL1/FeatureServer/43"
+  }
+]

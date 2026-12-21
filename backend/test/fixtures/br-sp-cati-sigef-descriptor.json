@@ -1,0 +1,53 @@
+{
+  "id": "br-sp-cati-sigef-brasil-sp3",
+  "name": "CATI / São Paulo — SIGEF rural parcels (Americana)",
+  "operator": "CATI, Governo do Estado de São Paulo; INCRA SIGEF",
+  "adapter": "arcgis",
+  "endpoint": "https://geo.cati.sp.gov.br/server/rest/services/Hosted/Sigef_Brasil_SP3/FeatureServer/0",
+  "idField": "parcela_co",
+  "idType": "string",
+  "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+  "objectIdField": "fid",
+  "idPrefix": "BR-SP-CATI-SIGEF-",
+  "outFields": [
+    "fid",
+    "parcela_co",
+    "municipio_",
+    "uf_id"
+  ],
+  "attributeFilters": {
+    "municipio_": 3501608,
+    "uf_id": 35
+  },
+  "queryFormat": "geojson",
+  "boundsQueryMode": "object-ids",
+  "idsQueryMode": "object-ids",
+  "pageSize": 3,
+  "idBatchSize": 3,
+  "maxFeatures": 1000,
+  "maxBboxKm2": 25,
+  "timeoutMs": 30000,
+  "maxResponseBytes": 16777216,
+  "countryCode": "BR",
+  "metricSrid": 32723,
+  "scope": "Partial rural SIGEF parcel coverage tagged municipio_=3501608, uf_id=35 (Americana). Positive retained samples are east/northeast of the immutable WUP locator. Not the municipal urban-lot cadastre; neither citywide completeness nor current legal status is established.",
+  "licenceNote": "Public official service; explicit extracted-polygon reuse terms not established. Preserve attribution; legal reuse/currentness are second-pass follow-ups.",
+  "catalogueUrl": "https://geo.cati.sp.gov.br/server/rest/services/Hosted/Sigef_Brasil_SP3/FeatureServer/0",
+  "attribution": "CATI / Governo do Estado de São Paulo · INCRA SIGEF · rural georeferenced parcels; indicative boundaries.",
+  "cityIds": [
+    "americana"
+  ],
+  "discovery": {
+    "jurisdiction": {
+      "countryCode": "BR",
+      "admin1": [
+        "BR-SP"
+      ],
+      "basis": "Official CATI state-hosted SIGEF parcels filtered by municipality code 3501608 and state code 35.",
+      "evidence": [
+        "https://geo.cati.sp.gov.br/server/rest/services/Hosted/Sigef_Brasil_SP3/FeatureServer/0",
+        "https://www.ibge.gov.br/cidades-e-estados/sp/americana.html"
+      ]
+    }
+  }
+}

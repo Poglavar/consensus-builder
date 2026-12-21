@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services/Ethiopia_Portal/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed: self-signed certificate; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS verification failed: self-signed certificate."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed: self-signed certificate; live WFS capabilities could not be inspected."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/api/layers/?limit=100",
+    "reason": "TLS verification failed: self-signed certificate; live GeoNode layer listing could not be inspected."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP redirected to HTTPS, which then failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification; indexed catalog pages were used instead."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastral&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastre&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Degehabur&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Dhagaxbuur&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Somali&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=landholding&rows=50",
+    "reason": "Direct catalog API request failed default TLS verification."
+  },
+  {
+    "url": "https://degahburcity.gov.et/home/wp-json/wp/v2/search?search=cadastre&per_page=100",
+    "reason": "HTTP 200 but zero public search results; no parcel source."
+  },
+  {
+    "url": "https://degahburcity.gov.et/home/wp-json/wp/v2/search?search=parcel&per_page=100",
+    "reason": "HTTP 200 but zero public search results; no parcel source."
+  },
+  {
+    "url": "https://degahburcity.gov.et/home/wp-json/wp/v2/search?search=GIS&per_page=100",
+    "reason": "HTTP 200 results were generic/template pages only; no GIS parcel service."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services/LandfolioSOEv2_0_7/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required; no access-control bypass. Also wrong purpose: mining rights rather than general cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Degehabur%20parcel&f=json&num=100",
+    "reason": "HTTP 200 with zero items; no first-party Degehabur parcel result."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Dhagaxbuur%20parcel&f=json&num=100",
+    "reason": "HTTP 200 with zero items; no first-party Dhagaxbuur parcel result."
+  },
+  {
+    "url": "https://degahburcity.gov.et/home/departments/housing-land/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample"
+  }
+]

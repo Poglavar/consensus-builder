@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://gensantos.gov.ph/departments/",
+    "reason": "Supplied failed route; no current page/parcel endpoint was established at this path. The current ?slug=departments route was checked instead."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 401 Unauthorized for anonymous WFS capabilities; stopped after the first access failure."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geoportal%3Adenr_parcel_data&query_layers=geoportal%3Adenr_parcel_data&styles=&srs=EPSG%3A4326&bbox=125.145%2C6.096%2C125.155%2C6.106&width=256&height=256&x=128&y=128&feature_count=10&info_format=application%2Fjson",
+    "reason": "HTTP 200 but empty FeatureCollection at the unchanged General Santos city window; layer extent is Metro Manila-only."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geoportal%3Adenr_parcel_data&query_layers=geoportal%3Adenr_parcel_data&styles=&srs=EPSG%3A4326&bbox=120.99%2C14.64%2C121.01%2C14.66&width=256&height=256&x=128&y=128&feature_count=10&info_format=application%2Fjson",
+    "reason": "HTTP 200 but empty FeatureCollection in a Metro Manila control window; no polygon or safe ID was returned by WMS GetFeatureInfo."
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/shapefiles-of-cadastral-map-of-general-santos-city-and-sarangani-province-with-boundaries/",
+    "reason": "Official DENR FOI request denied; central office said it did not have the requested shapefiles and directed the requester to DENR Region XII."
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/cadastral-map-of-apopong-general-santos-432-a-and-432-b-denrnamria-744648224745/",
+    "reason": "Official NAMRIA FOI request closed after referral to LMB; no public polygon file/service is linked on the record."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://gensantos.gov.ph/?slug=departments"
+  },
+  {
+    "url": "https://gensantos.gov.ph/?slug=citizen-s-charter"
+  },
+  {
+    "url": "https://hrmdo.gensantos.gov.ph/uploads/services/8cc310fdb6c9e4e2b1eb0e0dced7c9b6.pdf"
+  },
+  {
+    "url": "https://hrmdo.gensantos.gov.ph/uploads/services/c04421e53ca5c462fb74270a66b02816.pdf"
+  },
+  {
+    "url": "https://hrmdo.gensantos.gov.ph/uploads/services/ae07c59a6d8896f8e8614a7380d6a328.pdf"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/fetchlayers"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/metadata/denr_parcel_data"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetCapabilities"
+  },
+  {
+    "url": "https://pgas.ph/gis/Maps"
+  },
+  {
+    "url": "https://pgas.ph/gis/RPT/Menu"
+  },
+  {
+    "url": "https://pscis.penrosocot.com/PSC_OCM/Home/QueryArea"
+  }
+]

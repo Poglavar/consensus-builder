@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.sanpedrosula.hn/catastro/index.php",
+    "reason": "Previously recorded failed municipal route; current research used the working /catastro/ route instead."
+  },
+  {
+    "url": "https://portalunico.iaip.gob.hn/92/50/",
+    "reason": "Direct request returned HTTP 403; search-indexed page was still reviewed for municipal cadastral-report evidence."
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 403 Cloudflare; service directory could not be read anonymously."
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services/nacaome/MapServer/4?f=pjson",
+    "reason": "HTTP 403 Cloudflare; indexed metadata identifies a table, not a usable city polygon layer."
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services/nacaome/MapServer/3?f=pjson",
+    "reason": "HTTP 403 Cloudflare; indexed Nacaome polygon metadata could not be re-read directly and is outside San Pedro Sula."
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services/nacaome/MapServer/3/query?where=1%3D1%26outFields=OBJECTID%26returnGeometry=true%26resultRecordCount=1%26f=geojson",
+    "reason": "Direct web fetch reported the URL was inaccessible; no feature response."
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services/nacaome/MapServer/0?f=pjson",
+    "reason": "Direct anonymous route inaccessible through the current web request path; indexed annotation metadata is not parcel geometry evidence for this city."
+  },
+  {
+    "url": "https://geoserver.sinap.hn/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 403 Cloudflare; no live WMS/WFS capabilities or feature schema."
+  },
+  {
+    "url": "https://geoserver.sinap.hn/geoserver/wfs?service=WFS%26version=2.0.0%26request=GetCapabilities",
+    "reason": "Direct web fetch reported the URL was inaccessible; no capabilities response."
+  },
+  {
+    "url": "https://geoserver.sinap.hn/geoserver/gwc/demo",
+    "reason": "Direct web fetch returned an internal error; indexed search content was used only as discovery evidence."
+  },
+  {
+    "url": "https://geonode.sinit.hn/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Connection failure; host did not respond."
+  },
+  {
+    "url": "http://geonode.sinit.hn/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Connection failure on the documented host’s HTTP route; no service response."
+  },
+  {
+    "url": "http://magneto.sinap.hn/arcgis/rest/services?f=pjson",
+    "reason": "DNS resolution failed; no alternate ArcGIS directory response."
+  },
+  {
+    "url": "https://geoserver.sinap.hn/geoserver/wfs"
+  },
+  {
+    "url": "https://www.sanpedrosula.hn/catastro/"
+  },
+  {
+    "url": "https://www.sanpedrosula.hn/catastro/solicitud-de-planos"
+  },
+  {
+    "url": "https://geopub.sinap.hn/arcgis/rest/services"
+  },
+  {
+    "url": "https://geonode.sinit.hn/geoserver/geonode/wfs"
+  },
+  {
+    "url": "https://sinit.hn/2025/02/28/0501-san-pedro-sula/"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://map.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/xuancheng/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=19",
+    "reason": "502"
+  },
+  {
+    "url": "https://xc.ahzwfw.gov.cn/",
+    "reason": "DNS resolution timed out after 8 seconds."
+  },
+  {
+    "url": "https://xc.ahzwfw.gov.cn/bog-bsdt/static/workProcess/departmentHoem.html?deptCode=34181007000000000000&cityCode=341800000000&cityName=%E5%AE%A3%E5%9F%8E%E5%B8%82",
+    "reason": "Official service route was not accessible through the bounded web fetch; no login or retry was attempted."
+  },
+  {
+    "url": "https://sjkf.xuancheng.gov.cn/",
+    "reason": "DNS resolution failed."
+  }
+]

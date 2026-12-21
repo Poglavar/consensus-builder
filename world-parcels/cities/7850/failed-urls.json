@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx",
+    "reason": "Inherited failed route from the queue; not retried because it was already recorded and no cause-fixing current route was identified."
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.pk/FardRequestCR.aspx",
+    "reason": "Inherited failed route from the queue; no public polygon service established."
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Inherited failed route; current PLRA/PULSE alternatives were used instead. The current PLRA landing page is a land-record service portal, not an observed anonymous polygon response."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/CLR/village-level/209",
+    "reason": "Inherited route is for Shahkot in Jalandhar, Punjab, India, not Pakistan; it was not used as evidence for the queue city."
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/assets/documents/procurement/archproc/Bid_Doc_PrintingSolution.pdf",
+    "reason": "Inherited procurement PDF route; document/procurement evidence does not expose parcel polygons."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://askfortaqseem.pulse.gop.pk/api/MapData/GetAdminBoundariesGeoJson",
+    "reason": "HTTP 200 returned text/html Land Record Status shell instead of GeoJSON."
+  },
+  {
+    "url": "https://askfortaqseem.pulse.gop.pk/api/MapData/GetParcelGeoJson",
+    "reason": "HTTP 200 returned text/html Land Record Status shell instead of parcel GeoJSON; no parcelId was supplied because the current UI does not establish a Shahkot ID."
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=PMU_LGCDD%3Atbl_khasra_boundary&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=73.3544%2C31.5177%2C73.3644%2C31.5277%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 empty FeatureCollection in the unchanged Shahkot WUP point window; the layer extent is outside the city. This is a scope mismatch, not a claim of cadastre absence."
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/portal/",
+    "reason": "Planning Support System page loaded, but its primary layers are planning, land-use and boundary layers; no Shahkot parcel-vector response was exposed."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Official PBS GIS page is census/administrative/mauza mapping material, not an anonymous cadastral parcel-vector service."
+  },
+  {
+    "url": "https://patwarsahulat.com/",
+    "reason": "Third-party Urdu land-record tool; no first-party government parcel-vector source was established and no geometry was retained."
+  },
+  {
+    "url": "https://www.thepatwar.com/",
+    "reason": "Third-party land-record/KML tool; no first-party cadastral polygon dataset was established."
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/ows"
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Door_To_Door_Survey/DoorToDoor_V_25_07_2025/MapServer"
+  }
+]

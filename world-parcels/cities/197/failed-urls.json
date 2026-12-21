@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://geonode.planificacion.gob.bo/api/layers/",
+    "reason": "502"
+  },
+  {
+    "url": "https://geobolivia.planificacion.gob.bo/",
+    "reason": "502"
+  },
+  {
+    "url": "https://geo.inra.gob.bo/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/inra/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/GobMunicipal/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://geoportalbeta.mhe.gob.bo/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "TLS certificate hostname mismatch; normal certificate verification was preserved and no exception was authorized."
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/igm/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failure while checking the national GeoBolivia/IGM WFS alternative; no parcel purpose was established."
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/GobMunicipal/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=GobMunicipal%3Apredios_catastraleswgs84&outputFormat=application%2Fjson&bbox=-68.18%2C-16.54%2C-68.14%2C-16.50%2CEPSG%3A4326&maxFeatures=1",
+    "reason": "DNS resolution failure for the indexed GAMLP parcel layer; route was excluded as a known-provider repackage."
+  },
+  {
+    "url": "https://geo.gob.bo/download/?w=GobMunicipal&l=predios_catastraleswgs84",
+    "reason": "DNS/availability failure for the indexed GeoBolivia downloadable route; same known GAMLP dataset, not a new candidate."
+  },
+  {
+    "url": "https://archive.org/download/geobolivia_inra.inra2016_pg/inra%3Ainra2016_pg.geojson",
+    "reason": "HTTP 200 archive response was truncated/invalid JSON, so it could not support a retained city polygon sample."
+  },
+  {
+    "url": "https://archive.org/download/geobolivia_inra.Predios2012/inra%3APredios2012.geojson",
+    "reason": "HTTP 200 archive response was truncated/invalid JSON, so it could not support a retained city polygon sample."
+  },
+  {
+    "url": "https://sitservicios.lapaz.bo/geoserver/catastro/wfs"
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/inra/wfs"
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/GobMunicipal/wfs"
+  },
+  {
+    "url": "https://portalconsolida.ruat.gob.bo/inmuebles/consultapagofolio/InicioBusquedaInmueble.jsf"
+  }
+]

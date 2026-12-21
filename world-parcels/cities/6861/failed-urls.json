@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://geo.piracicaba.sp.gov.br/app/geoserver/glue_piracicaba/wms?service=WMS&request=GetCapabilities",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://piracicaba.sp.gov.br/servicos/informacao-cadastral-imobiliaria/"
+  },
+  {
+    "url": "https://geo.piracicaba.sp.gov.br/app/glue-piracicaba/map.html",
+    "reason": "Queue-provided prior attempt timed out; no viewer configuration or parcel geometry."
+  },
+  {
+    "url": "https://geo.piracicaba.sp.gov.br/app/terracore-piracicaba/map.html",
+    "reason": "Current first-party viewer route returned HTTP 503 Service Unavailable on two bounded ordinary HTTPS attempts; retries stopped and no access control was bypassed."
+  },
+  {
+    "url": "https://geo.piracicaba.sp.gov.br/app/geopixelcidades-piracicaba/map.html",
+    "reason": "Current first-party route cited by a municipal document returned HTTP 503 Service Unavailable; no JavaScript/configuration or parcel geometry was obtained."
+  },
+  {
+    "url": "https://git.digital-guard.org/preserv-BR/blob/main/data/SP/Piracicaba/_pk0041.01",
+    "reason": "Web fetch was denied by robots.txt; the linked public download route was separately retrieved successfully, so no bypass was attempted."
+  },
+  {
+    "url": "https://dl.digital-guard.org/out/a4a_br_sp_piracicaba_parcel_7600004101101.zip",
+    "reason": "Search fetcher click reported a cache miss; a direct ordinary HTTPS GET then succeeded with HTTP 200 and was used as the evidence source."
+  },
+  {
+    "url": "https://www.infraestruturameioambiente.sp.gov.br/datageo/",
+    "reason": "Web fetcher could not access the alternate state portal path; the current official IDEA-SP root was accessible and exposed no Piracicaba parcel download in discovery."
+  }
+]

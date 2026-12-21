@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=c_l219%3A6865be70-53b4-443c-8e09-d7af016cd527",
+    "reason": "Supplied prior failed parcel-metadata URL; not retried. Current regional catalogue/data.europa mirrors were checked instead."
+  },
+  {
+    "url": "https://geoportale.comune.torino.it/",
+    "reason": "HTTPS connection failed with OpenSSL SSL_ERROR_SYSCALL; the official HTTP download and Piemonte HTTPS WMS/catalogue routes remained usable."
+  },
+  {
+    "url": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/search?q=Catasto%20Urbano%20Torino",
+    "reason": "HTTP 200 search page but zero records because this route used q rather than the catalogue's any/search parameter; direct metadata record succeeded."
+  },
+  {
+    "url": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/c_l219%3A85cea270-4304-4ccb-922a-a20095f27f94",
+    "reason": "The web-search tool could not open this URL (internal tool access error); a direct TLS-verified GET from the workspace succeeded with the current catalogue HTML, so this is not an endpoint availability failure."
+  }
+]

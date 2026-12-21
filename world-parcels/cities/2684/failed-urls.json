@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.dgi.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch (curl status 60); no certificate exception used"
+  },
+  {
+    "url": "https://impots.gouv.ne/",
+    "reason": "TLS certificate expired/validation failure (curl status 60); no certificate exception used"
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner",
+    "reason": "403"
+  },
+  {
+    "url": "https://orastec.uemoa.int/layers/geonode_data%3Ageonode%3AR_gion_Niger0/metadata_detail",
+    "reason": "TLS certificate validation failure/expired certificate; no exception used"
+  }
+]

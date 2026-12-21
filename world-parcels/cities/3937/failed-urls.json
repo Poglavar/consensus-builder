@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/jo-francais/1992/F1992021.PDF"
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/Jo-Francais/2001/F2001076.pdf"
+  },
+  {
+    "url": "https://wilaya-djelfa.dz/"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/portals/info?f=json"
+  }
+]

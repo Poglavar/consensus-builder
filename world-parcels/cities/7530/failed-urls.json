@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://gis.katsinastate.gov.ng/api",
+    "reason": "Returned 404; no public API index or parcel route."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/api/verify",
+    "reason": "GET returned 405; the exposed route is certificate verification, not a parcel geometry endpoint. No unsafe POST verification request was made."
+  },
+  {
+    "url": "https://katgis.org.ng/map",
+    "reason": "Returned 404; guessed legacy map route unavailable."
+  },
+  {
+    "url": "https://katgis.org.ng/gis",
+    "reason": "Returned 404; guessed legacy GIS route unavailable."
+  },
+  {
+    "url": "https://katgis.org.ng/viewer",
+    "reason": "Returned 404; guessed legacy viewer route unavailable."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/",
+    "reason": "Official current portal returned 200 but exposed no anonymous parcel-vector endpoint or viewer configuration."
+  },
+  {
+    "url": "https://katgis.org.ng/services",
+    "reason": "Official services page returned 200 but exposed procedures and verification services, not parcel polygons."
+  },
+  {
+    "url": "https://katgis.org.ng/e-service",
+    "reason": "Official e-service page returned 200 but exposed certificate/application/payment workflow, not parcel polygons."
+  },
+  {
+    "url": "https://katgis.org.ng/certificate",
+    "reason": "Official certificate procedure page returned 200 but exposed no parcel-vector route."
+  },
+  {
+    "url": "https://mols.kt.gov.ng/guidelines/",
+    "reason": "Official Katsina land-registration guidelines returned 200 but exposed procedure and survey-plan requirements, not parcel geometry."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official national cadastral mandate page returned 200 but exposed no anonymous Doka Ashafa parcel geometry or download route."
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/OSGOF%20CONTROLS%20WEBMAP.html",
+    "reason": "Official public map returned survey-control points, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Prior cohort capabilities evidence exposed thematic layers and no cadastral parcel feature type."
+  },
+  {
+    "url": "https://mapcarta.com/26384666"
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/sitemap.xml"
+  }
+]

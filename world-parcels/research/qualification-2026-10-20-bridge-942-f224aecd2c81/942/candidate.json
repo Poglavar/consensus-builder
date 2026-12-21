@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "942",
+    "name": "Budapest",
+    "country": "Hungary",
+    "countryCode": "HU",
+    "iso2": "HU",
+    "iso3": "HUN",
+    "locId": 348,
+    "point": [
+      19.0835031026958,
+      47.498413385628
+    ],
+    "pointOrder": "longitude,latitude",
+    "capital": true,
+    "population2025": 1609260,
+    "population2025k": 1609.26,
+    "year": 2025,
+    "timeMid": 2025.5,
+    "queueRank": 169,
+    "currency": {
+      "locale": "hu-HU",
+      "code": "HUF"
+    }
+  },
+  "source": {
+    "sourceId": "hu-lechner-oeny-cadastral-parcels",
+    "endpoint": "https://www.oeny.hu/hk-api/parcels/at",
+    "purpose": "cadastral-parcels"
+  },
+  "descriptor": {
+    "id": "hu-lechner-oeny-cadastral-parcels",
+    "name": "Lechner OÉNY Helyrajziszám-kereső parcel outlines",
+    "adapter": "oeny-point",
+    "endpoint": "https://www.oeny.hu/hk-api/parcels/at",
+    "idField": "id",
+    "idPrefix": "HU-OENY-HRSZ-",
+    "idPattern": "^[1-9][0-9]{0,15}$",
+    "outFields": [
+      "id"
+    ],
+    "queryMode": "point",
+    "capabilities": {
+      "point": true,
+      "exactId": true,
+      "bbox": false,
+      "areaEnumeration": false,
+      "geometry": "full-wgs84"
+    },
+    "sourceCrs": "EPSG:23700",
+    "sourceAxisOrder": "east-north",
+    "projection": "+proj=somerc +lat_0=47.14439372222222 +lon_0=19.04857177777778 +k_0=0.99993 +x_0=650000 +y_0=200000 +ellps=GRS67 +towgs84=52.17,-71.82,-14.9,0,0,0,0 +units=m +no_defs",
+    "countryCode": "HU",
+    "metricSrid": 32634,
+    "cityIds": [
+      "942"
+    ],
+    "maxConcurrentQueries": 1,
+    "defaultForCity": false,
+    "historicalForIds": false,
+    "scope": "Bounded Budapest point and exact native-ID parcel reads. Three sampled cadastral outlines; no district or citywide completeness established.",
+    "operator": "Lechner Nonprofit Kft. / Lechner Tudásközpont; OÉNY",
+    "attribution": "Lechner Tudásközpont / Lechner Nonprofit Kft.; OÉNY Helyrajziszám-kereső",
+    "catalogueUrl": "https://data.lechnerkozpont.hu/szolgaltatas/helyrajziszam-kereso",
+    "viewerUrl": "https://www.oeny.hu/oeny/hrsz-kereso/",
+    "licenceNote": "Public free parcel search documented. Redistribution, sustained application reuse, request limits and currentness require second-pass review before activation.",
+    "evidenceFile": "evidence/source-metadata.json",
+    "caveats": [
+      "Point and exact-ID only; neither bounded samples nor the service territory establish area enumeration or citywide completeness.",
+      "IDs are native search integers. Exact outline replies do not echo ID, so the adapter verifies a fresh search mapping on every exact read.",
+      "Viewer-published EOV projection is applied without coordinate rounding, clipping, simplification or repair. Source precision is retained in native evidence.",
+      "Long-term ID continuity, current/historic semantics, boundary ambiguity and overlapping records require second-pass review.",
+      "Unknown/null/error replies are failures, not proven absence. Ambiguous point identity fails rather than suppressing a parcel.",
+      "No provider request-rate policy was established. The adapter uses bounded serial reads and a single configured concurrent query.",
+      "Survey accuracy, transformation epoch and alignment to independent ground control remain unverified."
+    ]
+  },
+  "sampleIds": [
+    "HU-OENY-HRSZ-2682879",
+    "HU-OENY-HRSZ-2735059",
+    "HU-OENY-HRSZ-447694"
+  ],
+  "metricEpsg": 32634,
+  "cellSizeDegrees": 0.001,
+  "areaEnumeration": false,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/search-2682879.json",
+      "evidence/exact-2682879.json"
+    ],
+    "evidenceUrls": [
+      "https://data.lechnerkozpont.hu/szolgaltatas/helyrajziszam-kereso",
+      "https://www.oeny.hu/oeny/hrsz-kereso/"
+    ],
+    "reason": "First-party Lechner land-registry service describes public search of land parcels. Viewer and live native search/exact/point reads return cadastral parcel outlines and lot numbers."
+  },
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "b4fc5a639ef37198d0684a1ce3241512ce89b19575c2c173dc9cc4c356f8d413"
+  },
+  "evidenceFiles": [
+    "evidence/input-binding.json",
+    "evidence/purpose.json",
+    "evidence/source-metadata.json",
+    "evidence/native-parcels.json",
+    "evidence/unchanged-wup-point.json",
+    "evidence/currency-locale.json"
+  ],
+  "qualificationPolicy": "parcel-availability-v1",
+  "followUps": [
+    "Point and exact-ID only; neither bounded samples nor the service territory establish area enumeration or citywide completeness.",
+    "IDs are native search integers. Exact outline replies do not echo ID, so the adapter verifies a fresh search mapping on every exact read.",
+    "Viewer-published EOV projection is applied without coordinate rounding, clipping, simplification or repair. Source precision is retained in native evidence.",
+    "Long-term ID continuity, current/historic semantics, boundary ambiguity and overlapping records require second-pass review.",
+    "Unknown/null/error replies are failures, not proven absence. Ambiguous point identity fails rather than suppressing a parcel.",
+    "No provider request-rate policy was established. The adapter uses bounded serial reads and a single configured concurrent query.",
+    "Survey accuracy, transformation epoch and alignment to independent ground control remain unverified."
+  ],
+  "privacy": {
+    "retained": "Only native IDs, cadastral lot/settlement search keys, public service metadata and full geometry.",
+    "requestScope": "Only documented public parcel point, exact-ID and native-ID search routes. No address, property-sheet, owner, tax/account or personal-data route.",
+    "incidentalFields": "Provider parcel objects have no field-selection option. Unnecessary automatic attributes are discarded at the adapter boundary and never persisted."
+  }
+}

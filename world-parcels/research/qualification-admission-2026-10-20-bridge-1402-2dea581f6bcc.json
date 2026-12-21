@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "1402",
+      "appCityId": "al_quds_east_jerusalem",
+      "cityName": "Al-Quds (East Jerusalem)",
+      "qualificationCityName": "Al-Quds (East Jerusalem)",
+      "cityId": "wup2025:1402",
+      "countryCode": "PS",
+      "country": "Palestine",
+      "sourceId": "ps-molg-geomolg-parcelsregistered-11",
+      "appCenterLatLon": [
+        31.8144863306494,
+        35.2239735997278
+      ],
+      "wupPointLatLon": [
+        31.8144863306494,
+        35.2239735997278
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "031c6caeb054f7e358ad3fec19d444f7113873da9bf08c77e93b501e07313d9d",
+        "evidenceOriginalSha256": "031c6caeb054f7e358ad3fec19d444f7113873da9bf08c77e93b501e07313d9d",
+        "evidenceExportSha256": "031c6caeb054f7e358ad3fec19d444f7113873da9bf08c77e93b501e07313d9d"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "93867fb338f387447d55c45799813c81a00e67a7ae5dae51a7abc96669c13908",
+        "evidenceExportSha256": "93867fb338f387447d55c45799813c81a00e67a7ae5dae51a7abc96669c13908",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": false,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "metric",
+            "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Detailed geometry audit has unresolved findings; retained for the second pass."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "031c6caeb054f7e358ad3fec19d444f7113873da9bf08c77e93b501e07313d9d",
+          "cacheSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+          "qualificationSha256": "93867fb338f387447d55c45799813c81a00e67a7ae5dae51a7abc96669c13908"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "PS-GEOMOLG-OBJECTID-165386",
+          "PS-GEOMOLG-OBJECTID-165400",
+          "PS-GEOMOLG-OBJECTID-165419"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "e2c353ac9952bcb3a1ed0aadb8fa71b83097077d480bba75e6a1ecd86b383484",
+        "evidenceExportSha256": "e6cdd255cafa974e160f95dd748c5dfe44ec7b1180b8d84aeff4fc82fe220008",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32636",
+        "inputSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 3,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+        "evidenceOriginalSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+        "evidenceExportSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-1402-2dea581f6bcc/1402/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "e6cdd255cafa974e160f95dd748c5dfe44ec7b1180b8d84aeff4fc82fe220008",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+        "metricCrs": "EPSG:32636",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 3,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ps-molg-geomolg-parcelsregistered-11",
+        "adapter": "arcgis",
+        "endpoint": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0",
+        "idField": "OBJECTID",
+        "idFields": null,
+        "idPrefix": "PS-GEOMOLG-OBJECTID-",
+        "metricSrid": 32636,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

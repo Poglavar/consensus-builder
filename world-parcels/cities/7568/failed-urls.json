@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Provided prior failed route; current retry succeeded with HTTP 200 and exposed the Bahawalpur sublayer configuration."
+  },
+  {
+    "url": "https://bahawalpur.punjab.gov.pk/administration_bahawalpur",
+    "reason": "Provided prior failed route; current retry succeeded with HTTP 200 but exposed no parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "timeout/DNS"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/2?f=pjson",
+    "reason": "Current anonymous ArcGIS layer metadata request returned error 499 Token Required; the official public token bootstrap was then used."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "Direct HTTPS request failed bounded DNS resolution; no access control was bypassed."
+  },
+  {
+    "url": "https://bahawalpurdivision.punjab.gov.pk/",
+    "reason": "Direct request timed out after bounded connection attempts; no parcel service was established."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/2",
+    "reason": "Fresh official anonymous reader bootstrap returned HTTP 500 with the first-party response \"Token Manager request failed.\" and no token. The receipt layer safe exact-ID request for OBJECTIDs 306357,306358,306359 returns ArcGIS error 499 \"Token Required\". The existing production adapter independently repeats the bootstrap failure on both exact-read stages. Consequently live polygon reads and real-app rendering/selection cannot be verified now. This is an observed reader-service outage, not absent"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/web/provincias-detalhes/22",
+    "reason": "Prior saved discovery attempt was unsuccessful; no parcel endpoint was established from that route."
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/web/contactos",
+    "reason": "Prior saved discovery attempt was unsuccessful; no parcel endpoint was established from that route."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0?f=pjson",
+    "reason": "Prior route was a Luanda AGT service, not a Cazombo/Moxico Leste source; it was not used as evidence."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Moxico%20Leste%20AGT&f=pjson",
+    "reason": "Prior saved catalog-search request did not produce a usable result in that attempt; the concrete public item was subsequently accessed directly by item ID."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/f9876ea431bc402eb282dcedf78a9159?f=pjson"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0/query",
+    "reason": "One exact-ID probe initially returned HTTP 400 because the manually encoded SQL IN expression was malformed. The corrected native-ID request returned three polygons; this is recorded as a request syntax failure, not source unavailability."
+  }
+]

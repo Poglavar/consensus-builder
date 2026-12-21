@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.anats.td/static/js/main.257a64ae.js.map",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atcd_admin1&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=10&bbox=14.8990016935542%2C9.35361328523169%2C14.9190016935542%2C9.37361328523169%2CEPSG%3A4326",
+    "reason": "400"
+  }
+]

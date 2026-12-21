@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows",
+    "reason": "Adapted the existing WFS descriptor for Ségou. Three usable parcels passed classification, repeatable exact-ID reads, and stable geometry checks; nine Node tests passed. CRS/alignment, completeness, lifecycle, reuse, and binding remain follow-ups."
+  }
+]

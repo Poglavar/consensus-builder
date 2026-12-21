@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://www.masdap.mw/",
+    "reason": "TLS certificate validation failed because the certificate was expired; no certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.masdap.mw/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS certificate validation failed because the certificate was expired; no certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.mitc.mw/images/downloads/land-administration/Doing-Business-In-Malawi-BT-City-Council.pdf"
+  },
+  {
+    "url": "https://www.bccmw.com/planning.html"
+  },
+  {
+    "url": "https://www.lands.gov.mw/index.php/portfolio/departments-functions/department-of-surveys"
+  },
+  {
+    "url": "https://lims.lands.gov.mw/site/CustomHtml.aspx?PageID=d7f3f61d-4689-4280-a59a-b865f002dd60"
+  },
+  {
+    "url": "https://mappingtool.lands.gov.mw/register"
+  },
+  {
+    "url": "http://www.masdap.mw/"
+  },
+  {
+    "url": "http://www.masdap.mw/geoserver/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.bccmw.com/projects.html"
+  },
+  {
+    "url": "https://www.masdap.mw/catalogue/csw_to_extra_format/c874a25e-52a1-4fd0-b1a3-49dee9031ce7/blantyre_boundary.html"
+  },
+  {
+    "url": "https://geo-news365.esri-southafrica.com/Marketing/Malawi_write%20up.pdf"
+  }
+]

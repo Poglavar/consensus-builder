@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://galsup.gov.ye/"
+  },
+  {
+    "url": "https://moj.gov.ye/LawsMD/37",
+    "reason": "Prior queue evidence records this route as unsuccessful; not retried because it is a law page and cannot provide parcel geometry."
+  },
+  {
+    "url": "https://moj.gov.ye/LawsMD/8",
+    "reason": "Prior queue evidence records this route as unsuccessful; not retried because it is a law page and cannot provide parcel geometry."
+  },
+  {
+    "url": "https://doc.moj.gov.ye/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://yrsgisc.gov.ye/",
+    "reason": "DNS failure"
+  }
+]

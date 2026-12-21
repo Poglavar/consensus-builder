@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=23",
+    "reason": "Connection died before HTTP response after repeated retries"
+  },
+  {
+    "url": "https://smap.seoul.go.kr/imageProxy.do?svc=GEOSERVER&param=%2Fgeoserver%2Fseoul%2Fwfs%3Fservice%3DWFS%26version%3D1.0.0%26request%3DGetFeature%26typeName%3Dseoul%3Alp_pa_cbnd%26srsName%3DEPSG%3A4326%26outputFormat%3Dapplication%2Fjson%26propertyName%3Dpnu%2Cgeom%26CQL_FILTER%3DINTERSECTS%28geom%2CPOINT%28195154.34623497064%20543266.8600454606%29%29%26maxFeatures%3D3",
+    "reason": "HTTP 400 with an empty body. The request used a native EPSG:5186 INTERSECTS CQL point; exact pnu equality and bbox queries succeeded, so this unsupported/invalid point-filter form was not retried."
+  }
+]

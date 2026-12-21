@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-24",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2214",
+      "appCityId": "daejeon",
+      "cityName": "Daejeon",
+      "qualificationCityName": "Daejeon",
+      "cityId": "wup2025:2214",
+      "countryCode": "KR",
+      "country": "South Korea",
+      "sourceId": "kr-daejeon-city-o2map-cadastral-wfs",
+      "appCenterLatLon": [
+        36.3461964380978,
+        127.39195575042
+      ],
+      "wupPointLatLon": [
+        36.3461964380978,
+        127.39195575042
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "0a0f21ff1719b859605e784251e9616076008a428ff5edba6ff19b869db1b807",
+        "evidenceOriginalSha256": "0a0f21ff1719b859605e784251e9616076008a428ff5edba6ff19b869db1b807",
+        "evidenceExportSha256": "0a0f21ff1719b859605e784251e9616076008a428ff5edba6ff19b869db1b807"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "3326eef036b4bd5ad257dd158f3d6f6d1270021f16b8b5221466696d0a41f36c",
+        "evidenceExportSha256": "fa7a5b9a305afbe523f9313d22399ca12448393141570fec431ab75e3bf4c510",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "0a0f21ff1719b859605e784251e9616076008a428ff5edba6ff19b869db1b807",
+          "cacheSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+          "qualificationSha256": "3326eef036b4bd5ad257dd158f3d6f6d1270021f16b8b5221466696d0a41f36c"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "KR-DAEJEON-PNU-3017010600100890005",
+          "KR-DAEJEON-PNU-3017010600100890017",
+          "KR-DAEJEON-PNU-3017010600112770000"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "e06c26d43eab2643fbb36cbc3176f2d23615eee9f14aba2a099505833e99c949",
+        "evidenceExportSha256": "08754c3c04114088c559b6c138932ae0ffcea85bc049c63f3cd9f37ee36e9c4f",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32652",
+        "inputSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+        "evidenceOriginalSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+        "evidenceExportSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-24-bridge-2214-d35a5700bddf/2214/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "08754c3c04114088c559b6c138932ae0ffcea85bc049c63f3cd9f37ee36e9c4f",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "341bafe10bc232f75132d386e3fbbbbe534e5276692030b7343e5c745532f366",
+        "metricCrs": "EPSG:32652",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "kr-daejeon-city-o2map-cadastral-wfs",
+        "adapter": "wfs",
+        "endpoint": "https://gis.daejeon.go.kr/proxy/proxy.jsp?url=o2map/services/wfs",
+        "idField": "PNU",
+        "idFields": null,
+        "idPrefix": "KR-DAEJEON-PNU-",
+        "metricSrid": 32652,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "LSMD_CONT_LDREG_2024",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-24",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

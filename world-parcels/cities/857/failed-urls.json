@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://urmia.ir/",
+    "reason": "Connection timeout during current bounded GET."
+  },
+  {
+    "url": "http://esup.urmia.ir/",
+    "reason": "Connection timeout during current bounded GET."
+  },
+  {
+    "url": "https://www.ssaa.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://agrimap.maj.ir/",
+    "reason": "blocked-before-geometry"
+  },
+  {
+    "url": "http://agrimap.maj.ir/",
+    "reason": "HTTP fallback timed out."
+  },
+  {
+    "url": "https://agrimap.maj.ir/masahi-V2.zip",
+    "reason": "Documented official mobile-survey route timed out."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "TLS certificate expired; default verification rejected it and no exception was authorized."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "TLS certificate expired; default verification rejected it and no exception was authorized."
+  },
+  {
+    "url": "https://geoportal.maj.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://map.ssaa.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://gis.maj.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://cadastre.maj.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://map.gov.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://iransdi.ir/"
+  },
+  {
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/ArcGIS/rest/services/IRAN/FeatureServer/info"
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/0BLakgVcDpWpuh4i/arcgis/rest/services/Iran/MapServer"
+  },
+  {
+    "url": "https://mcs.mimt.gov.ir/mcs"
+  }
+]

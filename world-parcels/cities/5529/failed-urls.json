@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/36.8107872459797/34.6176386115012/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful route; official national route is known and excluded from new-source probing."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/hatay-bm/bagli-mudurlukler/mersin-kadastro-mudurlugu",
+    "reason": "Supplied prior unsuccessful route; current official custodian page was discovered through a separate route and no regional polygon service was found."
+  },
+  {
+    "url": "https://parselsorguv2.tkgm.gov.tr/",
+    "reason": "Supplied prior unsuccessful route; known TKGM provider excluded from new-source probing and not retried."
+  },
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/36.8107872459797/36.6176386115012/",
+    "reason": "Supplied prior HTTP 403; known TKGM provider excluded from new-source probing and not retried."
+  },
+  {
+    "url": "https://aykome.mersin.bel.tr/",
+    "reason": "Official Mersin Büyükşehir Belediyesi AYKOME Kent Rehberi host returned HTTP 503 during the bounded request; no viewer configuration or parcel polygon was recovered, and repeated 5xx probing was stopped."
+  }
+]

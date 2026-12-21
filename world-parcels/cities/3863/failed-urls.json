@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://portal.miningcadastre.go.ke/arcgis/rest/services"
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer"
+  },
+  {
+    "url": "https://services2.arcgis.com/hUPR9iC6qnMcwWsa/ArcGIS/rest/services/Property_Map_Kenya_WFL1/FeatureServer/2"
+  },
+  {
+    "url": "https://www.manderalrds.co.ke/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=ELWAK-RESEARCH-NOT-A-REAL-PARCEL&srid=4326",
+    "reason": "403"
+  },
+  {
+    "url": "http://192.168.50.24/",
+    "reason": "timeout after 10s"
+  },
+  {
+    "url": "https://elwakmunicipality.co.ke/storage/Detailed%20land%20use%20Plan%20%281%29.%20pdf",
+    "reason": "timeout after 30s"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details"
+  },
+  {
+    "url": "https://lands.go.ke/land-survey-searches"
+  },
+  {
+    "url": "https://eprocedures.investkenya.go.ke/procedure/173/115?l=en"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Ccitycode%2Cgeometry&bbox=37.4535254078689%2C12.5917580498017%2C37.4535254078689%2C12.5917580498017&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Ccitycode%2Cgeometry&bbox=37.4035254078689%2C12.5417580498017%2C37.5035254078689%2C12.6417580498017&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Ccitycode%2Cgeometry&bbox=37.4535254078689%2C12.5917580498017%2C37.4535254078689%2C12.5917580498017&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Ccitycode%2Cgeometry&bbox=37.4035254078689%2C12.5417580498017%2C37.5035254078689%2C12.6417580498017&maxFeatures=3"
+  },
+  {
+    "url": "https://amhara.mui.gov.et/en/gonder-city-administration-2/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/maps"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  }
+]

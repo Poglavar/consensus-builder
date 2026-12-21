@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://visor.alcaldiademaracaibo.org/",
+    "reason": "fetch failed"
+  },
+  {
+    "url": "https://mapas.alcaldiademaracaibo.org/",
+    "reason": "fetch failed"
+  },
+  {
+    "url": "https://cpu.alcaldiabolivarianademaracaibo.org/quienes-somos/",
+    "reason": "fetch failed"
+  },
+  {
+    "url": "https://cpu.alcaldiabolivarianademaracaibo.org/tramites-omcat/",
+    "reason": "fetch failed"
+  },
+  {
+    "url": "https://cpu.alcaldiademaracaibo.org/quienes-somos/",
+    "reason": "Prior queue failure retained as context; current direct request failed DNS."
+  },
+  {
+    "url": "https://mapas.alcaldiademaracaibo.org/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Web retrieval returned HTTP 502 Bad Gateway; no capabilities or parcel layer schema."
+  },
+  {
+    "url": "https://mapas.alcaldiademaracaibo.org/api/layers/?limit=100",
+    "reason": "Anonymous route inaccessible; no layer catalog response."
+  },
+  {
+    "url": "https://mapas.alcaldiademaracaibo.org/catalogue/csw?service=CSW&version=2.0.2&request=GetCapabilities",
+    "reason": "Anonymous route inaccessible; no CSW response."
+  },
+  {
+    "url": "https://cpu.alcaldiademaracaibo.org/tramite/quieres-realizar-un-croquis-de-ubicacion-parcela-de-propiedad/",
+    "reason": "Direct DNS failure during a current municipal parcel-procedure recheck."
+  },
+  {
+    "url": "https://cpu.alcaldiademaracaibo.org/preguntas-y-respuestas-frecuentes/",
+    "reason": "Direct DNS failure during a current municipal cadastral-procedure recheck; the same first-party page was independently found in indexed search results."
+  },
+  {
+    "url": "https://services5.arcgis.com/MX70OJh403XO2W2E/ArcGIS/rest/services/Maracaibo/FeatureServer?f=pjson",
+    "reason": "HTTP 499 Token Required; no anonymous schema or geometry."
+  },
+  {
+    "url": "https://services5.arcgis.com/MX70OJh403XO2W2E/ArcGIS/rest/services/VENEZUELA/FeatureServer?f=pjson",
+    "reason": "HTTP 499 Token Required; no anonymous schema or geometry."
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "DNS resolution failed; no capabilities or feature response."
+  },
+  {
+    "url": "https://mapas.alcaldiademaracaibo.org/geoserver/ows"
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv"
+  },
+  {
+    "url": "https://services5.arcgis.com/MX70OJh403XO2W2E/ArcGIS/rest/services/Maracaibo/FeatureServer"
+  },
+  {
+    "url": "https://services8.arcgis.com/8C5rJdvqUvN2f8rY/ArcGIS/rest/services/Catastro/FeatureServer/0"
+  }
+]

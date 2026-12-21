@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Tendring_District_Council.zip",
+    "reason": "The initial no-cookie request returned HTTP 302 to the identical path, and the first automatic-follow attempt ended with an HTML redirect wrapper. The ordinary session route then yielded a signed S3 redirect and the signed object succeeded; this is a transport-flow failure, not source rejection."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception report ServiceUnavailable: Service WFS is disabled."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=inspire%3ACP.CadastralParcel&query_layers=inspire%3ACP.CadastralParcel&crs=EPSG%3A27700&bbox=616536.218146323%2C215238.70539299666%2C618036.218146323%2C216238.70539299666&width=50&height=50&i=25&j=25&info_format=application%2Fvnd.ogc.gml&feature_count=5",
+    "reason": "HTTP 200 ServiceException LayerNotQueryable because the published WMS cadastral layer has queryable=0."
+  },
+  {
+    "url": "https://tdc-fw-west.ukwest.cloudapp.azure.com/council/councils-assets/how-can-i-find-out-who-owns-land-if-it-not-tendring-district-council",
+    "reason": "TLS certificate hostname mismatch in the legacy council URL; no certificate exception was used. The current council search result was read separately and this route was not used as parcel evidence."
+  }
+]

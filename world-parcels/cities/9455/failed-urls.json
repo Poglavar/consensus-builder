@@ -1,0 +1,112 @@
+[
+  {
+    "url": "https://kannur.nic.in/en/survey-and-land-records/",
+    "reason": "Historical failed route supplied in the queue evidence; current discovery results identify the page as office/procedure prose without a parcel polygon endpoint."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/homenew.html",
+    "reason": "Historical failed/retired Bhu-Naksha route supplied in queue evidence; current service has moved to the known Ente Bhoomi host."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/home.html",
+    "reason": "Historical failed/retired Bhu-Naksha route supplied in queue evidence."
+  },
+  {
+    "url": "https://dslr.kerala.gov.in/en/sub-offices-2/"
+  },
+  {
+    "url": "https://gisportal.ncscm.res.in/server/rest/services/CZMP_STATES/CZMP_Kerala/MapServer/6",
+    "reason": "Held: completeness (129 parcels, 265 requests) {\"forcedPaging\":{\"errorType\":\"Error\",\"code\":\"parcel-source-unavailable\",\"httpStatus\":502}}"
+  },
+  {
+    "url": "https://opensdi.kerala.gov.in/",
+    "reason": "Current HTTPS connection failed with connection refusal; no public catalog/service configuration could be inspected."
+  },
+  {
+    "url": "https://gis.duk.ac.in/wlris/LRIS_shp/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Current WMS capabilities request timed out after 30 seconds with no response."
+  },
+  {
+    "url": "https://gis.duk.ac.in/wlris/LRIS_shp/wms?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Current WFS capabilities route did not return before the bounded request timeout; no vector parcel schema was obtained."
+  },
+  {
+    "url": "https://gis.duk.ac.in/wlris/gwc/service/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Current configured LRIS tile-service capabilities route timed out; no parcel layer was exposed."
+  },
+  {
+    "url": "https://gis.duk.ac.in/geoserver/wlris/wms?service=WMS&request=GetCapabilities",
+    "reason": "Alternative guessed GeoServer route returned HTTP 404; the viewer's actual current route is /wlris/LRIS_shp/wms."
+  },
+  {
+    "url": "http://www.kslublris.com/LRIS/Kerala/index.php",
+    "reason": "Historical LRIS route timed out; current official LRIS viewer is hosted at lris.kslub.kerala.gov.in."
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/layers.json",
+    "reason": "Current viewer support file returned HTTP 403; the JavaScript configuration still exposed only thematic LRIS layers."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 200 OGC exception report explicitly states Service WFS is disabled."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 200 OGC exception report explicitly states Service WFS is disabled."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms",
+    "reason": "All bounded Kannur GetFeatureInfo requests for the advertised Kerala cadastral layers returned zero features; this is a bounded service result, not an absence claim."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer?f=pjson",
+    "reason": "TLS verification failed on the HTTPS form; the official HTTP form was then inspected and contained no Kerala layer. No TLS verification was disabled."
+  },
+  {
+    "url": "https://bhunaksha.entebhoomi.kerala.gov.in/bhunaksha_v5_emaps/core/v2/map/export/geojson/130202",
+    "reason": "Known Ente Bhoomi Kannur 2 export POST returned HTTP 200 with a zero-byte body for the tested EPSG:32643 bbox; no geometry retained and no absence inferred."
+  },
+  {
+    "url": "https://bhunaksha.entebhoomi.kerala.gov.in/bhunaksha_v5_emaps/core/v2/map/export/fgb/130202",
+    "reason": "Known Ente Bhoomi export endpoint returned HTTP 405 for GET and a Whitelabel error for an empty POST body; the current adapter uses the GeoJSON route instead."
+  },
+  {
+    "url": "https://entebhoomi.kerala.gov.in/web/ilms/map"
+  },
+  {
+    "url": "https://gis.duk.ac.in/wlris/LRIS_shp/wms"
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0"
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms?service=WMS&request=GetCapabilities&version=1.3.0"
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0/query"
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/"
+  },
+  {
+    "url": "http://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer?f=pjson"
+  },
+  {
+    "url": "https://gis.townplanning.kerala.gov.in/tcp/"
+  },
+  {
+    "url": "https://entebhoomi.kerala.gov.in/web/ilms/map/view"
+  },
+  {
+    "url": "https://maptile.ksmart.lsgkerala.gov.in/"
+  },
+  {
+    "url": "https://bhuvan-app1.nrsc.gov.in/bhuvan2d/bhuvan/bhuvan2d.php"
+  },
+  {
+    "url": "https://www.geoportal.natmo.gov.in/dataset/kannur"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://lands.oyostate.gov.ng/oyo-giss.html",
+    "reason": "200 via first-party web fetch; local curl DNS failure"
+  },
+  {
+    "url": "https://surveyorgeneral.oyostate.gov.ng/",
+    "reason": "timeout / web fetch 400 timeout"
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "timeout / web fetch 400 timeout"
+  },
+  {
+    "url": "https://dspr.oysglands.com/"
+  },
+  {
+    "url": "https://las.oysglands.com/"
+  }
+]

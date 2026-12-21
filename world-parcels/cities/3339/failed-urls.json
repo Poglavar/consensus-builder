@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://landonline.lagosstate.gov.ng/search-ctc/search",
+    "reason": "Current live route could not be fetched anonymously: web fetch timed out and direct curl stopped at TLS certificate verification; indexed page only exposed a JavaScript shell. No login or TLS bypass was attempted."
+  },
+  {
+    "url": "https://maps.lagosstate.gov.ng/",
+    "reason": "Timed out after bounded retries with no response; no viewer configuration or service endpoint was observed."
+  },
+  {
+    "url": "https://ossgdeposit.lagosstate.gov.ng/survey/check.php",
+    "reason": "Timed out after bounded retries with no response; the indexed page is a plan-number certificate validation form, not an observed parcel polygon service."
+  },
+  {
+    "url": "http://gisapps.lagosstate.gov.ng/Lagis/WebPages/Map/FundyViewer.aspx",
+    "reason": "Legacy route timed out with no bytes; it is an older GIS URL and was not treated as current coverage."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "National geospatial-hub page timed out on direct web inspection; indexed discovery described NGDI as a coordinating framework, not a parcel endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/",
+    "reason": "Federal mandate page timed out on direct web inspection; no Epe-specific parcel service was advertised in the successful federal service pages."
+  },
+  {
+    "url": "https://ossg.org.ng/"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer/11?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer/14?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer/17?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer/11/query"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/DIGITAL_MAPPING_GROUP_6__MAP_OF_EPE_WFL1/FeatureServer/14/query"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "url": "https://donetska.land.gov.ua/icat/kadastr-i-reiestratsiia-napriamy-diialnosti/"
+  },
+  {
+    "url": "https://donetska.land.gov.ua/icat/kadastr-i-reiestriatsiia-napriamy-diialnosti/",
+    "reason": "Supplied historical failed URL; not retried verbatim."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/1410137700%3A00%3A001%3A0083",
+    "reason": "404 Not Found."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/1410137700%3A00%3A026%3A0221",
+    "reason": "404 Not Found."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/1410137700%3A01%3A001%3A0063",
+    "reason": "404 Not Found."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/1410137700%3A00%3A004%3A0122",
+    "reason": "404 Not Found."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/v2/geo/parcel?cadNum=1410137700%3A00%3A001%3A0083",
+    "reason": "404 HTML response."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/geo/parcel?cadNum=1410137700%3A00%3A001%3A0083",
+    "reason": "403 request not allowed."
+  },
+  {
+    "url": "https://map.land.gov.ua/geoserver/kadastr/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Bounded HTTPS timeout."
+  },
+  {
+    "url": "https://map.land.gov.ua/kadastrovi-vidomosti/1410137700%3A00%3A001%3A0083",
+    "reason": "Bounded HTTPS timeout."
+  },
+  {
+    "url": "http://map.land.gov.ua/geoserver/kadastr/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Bounded HTTP timeout."
+  },
+  {
+    "url": "https://api.kadastr.ua/api/cadastral/land-plot/get-polygon?cadastral_numbers%5B%5D=1410137700%3A00%3A001%3A0083&format=geojson",
+    "reason": "302 redirect; no geometry."
+  },
+  {
+    "url": "https://api.kadastr.ua/api/cadastral/land-plot/find-cadastral-number-by-point-for-guest?lat=47.9955306054976&lng=37.8033447160055",
+    "reason": "401 Unauthenticated at exact WUP point."
+  },
+  {
+    "url": "https://api.kadastr.ua/api/get-lists-for-guest",
+    "reason": "403 Empty captcha; no CAPTCHA bypass attempted."
+  },
+  {
+    "url": "https://geoproxy2.kadastr.ua/geoserver/gwc/service/tms/1.0.0/kadastr:cadastral_mapping@EPSG%3A900913@pbf/14/9912/-5695.pbf",
+    "reason": "403 Validation layer error at tile covering exact WUP point."
+  },
+  {
+    "url": "https://geoproxy1.kadastr.ua/geoserver/gwc/service/tms/1.0.0/kadastr:cadastral_mapping@EPSG%3A900913@pbf/14/9912/-5695.pbf",
+    "reason": "403 Validation layer error; stopped after repeated provider access failure."
+  },
+  {
+    "url": "https://public.donmbk.gov.ua/",
+    "reason": "Bounded request timeout; no current service configuration or parcel geometry."
+  },
+  {
+    "url": "https://opendatabot.ua/l/1410137700%3A00%3A001%3A0083",
+    "reason": "403 Cloudflare access block; no bypass attempted."
+  },
+  {
+    "url": "https://api.kadastr.ua/api/cadastral/land-plot/get-polygon"
+  },
+  {
+    "url": "https://geoproxy2.kadastr.ua/geoserver/gwc/service/tms/1.0.0/kadastr:cadastral_mapping@EPSG:900913@pbf/{z}/{x}/{-y}.pbf"
+  },
+  {
+    "url": "https://map.land.gov.ua/geoserver/kadastr/ows"
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/{cadnum}"
+  },
+  {
+    "url": "https://data.gov.ua/api/3/action/package_search?q=%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%20%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%96%20%D0%B4%D1%96%D0%BB%D1%8F%D0%BD%D0%BA%D0%B8&rows=100"
+  },
+  {
+    "url": "https://data.gov.ua/api/3/action/package_search?q=1410137700&rows=100"
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/v2/geo/parcel and https://nsdi.gov.ua/api/geo/parcel"
+  },
+  {
+    "url": "https://data.gov.ua/api/3/action/package_search"
+  },
+  {
+    "url": "https://opendatabot.ua/l/1410137700"
+  }
+]

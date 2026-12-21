@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "488",
+      "appCityId": "tijuana",
+      "cityName": "Tijuana",
+      "qualificationCityName": "Tijuana",
+      "cityId": "wup2025:488",
+      "countryCode": "MX",
+      "country": "Mexico",
+      "sourceId": "mx-tijuana-implan-catastro-wms",
+      "appCenterLatLon": [
+        32.4947895827471,
+        -116.955328873562
+      ],
+      "wupPointLatLon": [
+        32.4947895827471,
+        -116.955328873562
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "8b07c950e259396d23b6c8edbb5ddc0caea27da27afbeac5a65c6f711acead80",
+        "evidenceOriginalSha256": "8b07c950e259396d23b6c8edbb5ddc0caea27da27afbeac5a65c6f711acead80",
+        "evidenceExportSha256": "8b07c950e259396d23b6c8edbb5ddc0caea27da27afbeac5a65c6f711acead80"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "54fda1bc7eeb1676d0028db8e43b40ff3a32eef89afe07b558ee6fa2efa518cf",
+        "evidenceExportSha256": "a72026b3dec0736f4175ae9fd8b850cc8b63fd8b955e9687cfd8d7d26b28befb",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "8b07c950e259396d23b6c8edbb5ddc0caea27da27afbeac5a65c6f711acead80",
+          "cacheSha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+          "qualificationSha256": "54fda1bc7eeb1676d0028db8e43b40ff3a32eef89afe07b558ee6fa2efa518cf"
+        },
+        "featureCount": 2,
+        "sampleIds": [
+          "MX-TIJUANA-CF127016",
+          "MX-TIJUANA-CF127047"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+          "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "92ec1c33b08b940b3670cd693d80a4fd22a1be02003eb133b1e78b1b280eaf6d",
+        "evidenceExportSha256": "d42b48f23d28dcadb4ec6c6da90878c08184892b1f56fc6809644009f28782e8",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32611",
+        "inputSha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+        "evidenceOriginalSha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+        "evidenceExportSha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+        "featureCount": 2
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-488-3965efbf6595/488/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "d42b48f23d28dcadb4ec6c6da90878c08184892b1f56fc6809644009f28782e8",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "acdc88709704a52737709cfb0d09b2f197d821603b330b7f70b905c232f1a553",
+        "metricCrs": "EPSG:32611",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "mx-tijuana-implan-catastro-wms",
+        "adapter": "implan-wms",
+        "endpoint": "https://gemelodigital.implantijuana.gob.mx/geoserver-local-proxy/wms",
+        "idField": "cve_cat",
+        "idFields": null,
+        "idPrefix": "MX-TIJUANA-",
+        "metricSrid": 32611,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "catastro_pub:predios-211126_Predios",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": 4326,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

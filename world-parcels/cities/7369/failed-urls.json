@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://imlis.im.gov.ng/app/dashboard",
+    "reason": "404"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/f260b805efe546d8bc334457779a745e?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://services7.arcgis.com/RSrjiwExqNw8c4sj/arcgis/rest/services/service_9113bbcde4b844d8b48564dae4844538/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://axxpoint.imostate.gov.ng/pdf/IMSG_Lands_Administration_and_Geographic_Law.pdf",
+    "reason": "502"
+  },
+  {
+    "url": "https://lands.im.gov.ng/"
+  },
+  {
+    "url": "https://lands.im.gov.ng/department"
+  },
+  {
+    "url": "https://lands.im.gov.ng/services"
+  },
+  {
+    "url": "https://lands.im.gov.ng/contact"
+  },
+  {
+    "url": "https://mdeeg.im.gov.ng/news/governor-hope-uzodinma-commissions-imo-state-land-information-service-centre"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/app/login"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/robots.txt"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/"
+  },
+  {
+    "url": "https://imogis.com/lander"
+  }
+]

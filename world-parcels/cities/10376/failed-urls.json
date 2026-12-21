@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://www.hunan.gov.cn/topic/yjsycb/bszn/dspdbyjs/202104/t20210407_16441575.html",
+    "reason": "<urlopen error [SSL: BAD_ECPOINT] bad ecpoint (_ssl.c:1082)>"
+  },
+  {
+    "url": "http://222.240.168.19:7388/",
+    "reason": "promising-but-blocked; no geometry observed; not a qualification candidate"
+  },
+  {
+    "url": "https://zrzy.shaoyang.gov.cn/",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "502"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/",
+    "reason": "Direct HTTPS request timed out after 10 seconds."
+  },
+  {
+    "url": "http://hunan.tianditu.gov.cn/",
+    "reason": "Direct HTTP request timed out after 6 seconds."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Direct HTTPS request timed out after 6 seconds; the page was separately observed through web discovery, but no direct viewer configuration was available."
+  },
+  {
+    "url": "http://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Direct HTTP request timed out after 6 seconds."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/SHAOYANG/",
+    "reason": "Direct HTTPS request timed out after 6 seconds; the official node was separately identified through web discovery."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/SHAOYANG/portal/map/index.html",
+    "reason": "Web fetch reported the URL inaccessible; no current viewer JavaScript/configuration or parcel geometry was exposed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/SHAOYANG/portal/services/index.html",
+    "reason": "Web fetch reported the URL inaccessible; no service directory or parcel geometry was exposed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/SHAOYANG/portal/service/index.html",
+    "reason": "Web fetch reported the URL inaccessible; no service directory or parcel geometry was exposed."
+  },
+  {
+    "url": "https://www.shaoyang.gov.cn/",
+    "reason": "Official city root timed out in web fetch; indexed official content was reviewed instead."
+  },
+  {
+    "url": "http://www.hnsyfdc.com/",
+    "reason": "Official registration-centre URL from the Hunan government procedure timed out after 8 seconds."
+  },
+  {
+    "url": "https://www.hnsyfdc.com/",
+    "reason": "Official registration-centre HTTPS URL timed out after 8 seconds."
+  },
+  {
+    "url": "http://hnsyfdc.com/",
+    "reason": "Registration-centre bare-domain HTTP fallback timed out after 8 seconds."
+  },
+  {
+    "url": "https://hnsyfdc.com/",
+    "reason": "Registration-centre bare-domain HTTPS fallback timed out; no parcel service response."
+  },
+  {
+    "url": "http://www.hunanbdc.com.cn:7388/",
+    "reason": "Promising official Shaoyang registration entry timed out after 8 seconds; concrete retry action is a China-reachable public-network retry and viewer/API inspection."
+  },
+  {
+    "url": "https://www.hunanbdc.com.cn:7388/",
+    "reason": "HTTPS connection to the promising official viewer host/port timed out after 8 seconds."
+  },
+  {
+    "url": "http://www.hunanbdc.com.cn/",
+    "reason": "Default-port HTTP fallback timed out after 8 seconds."
+  },
+  {
+    "url": "https://www.hunanbdc.com.cn/",
+    "reason": "Default-port HTTPS fallback timed out after 8 seconds."
+  },
+  {
+    "url": "https://222.240.168.19:7388/",
+    "reason": "HTTPS connection to the older official Hunan one-window host/port timed out after 10 seconds."
+  },
+  {
+    "url": "https://hunan.gov.cn/topic/yjsycb/bszn/dspdbyjs/202104/t20210407_16441575.html",
+    "reason": "Inherited failed URL from the queue: SSL BAD_ECPOINT; not retried because official indexed content was available and the URL is a procedure page, not a parcel-vector endpoint."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://datdai.baria-vungtau.gov.vn/",
+    "reason": "DNS resolution failure; this URL was already listed as a prior failed queue route and was not repackaged."
+  },
+  {
+    "url": "https://atlas.baria-vungtau.gov.vn/",
+    "reason": "Genuinely new official provincial cadastral-map lead, but blocked before service configuration or polygon response."
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo",
+    "reason": "Genuinely new documented cadastral-coordinate API route, but blocked by TLS certificate validation before any response or geometry could be observed; not a candidate."
+  },
+  {
+    "url": "https://atlas-sotnmt.baria-vungtau.gov.vn/",
+    "reason": "DNS resolution failure after bounded retries; alternate official Atlas host unavailable."
+  },
+  {
+    "url": "https://ttcntttnmt-sotnmt.baria-vungtau.gov.vn/CongKhai/pTrangChu.aspx",
+    "reason": "DNS resolution failure; official centre page unavailable."
+  },
+  {
+    "url": "https://sotnmt.baria-vungtau.gov.vn/",
+    "reason": "TLS certificate expired; verification was not disabled."
+  },
+  {
+    "url": "https://sonnmt.baria-vungtau.gov.vn/",
+    "reason": "TLS certificate expired; verification was not disabled."
+  },
+  {
+    "url": "http://sonnmt.baria-vungtau.gov.vn/portal/",
+    "reason": "HTTP 404; no public cadastral service route."
+  },
+  {
+    "url": "https://vungtau.baria-vungtau.gov.vn/",
+    "reason": "Connection failure to official city portal."
+  },
+  {
+    "url": "http://atlas.baria-vungtau.gov.vn/",
+    "reason": "DNS resolution failure; HTTP did not provide an alternate route."
+  },
+  {
+    "url": "http://vietnam.diagioi.gov.vn:8081/gservices/rest/ogc/gsv_data/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS/connection failure; indexed documentation describes an administrative-boundary service, not parcels."
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo?lat=10.3844600300315&lng=107.12930260452",
+    "reason": "TLS certificate validation failed before response; no geometry observed."
+  },
+  {
+    "url": "https://vn2000.vn/api/thongtindiachinh?vido=10.3844600300315&kinhdo=107.12930260452",
+    "reason": "Public endpoint documented in GIS Việt Nam page but inaccessible through the web fetch due TLS/service accessibility; no geometry observed."
+  },
+  {
+    "url": "https://www.vn2000.vn/api/locationinfo?lat=10.3844600300315&lng=107.12930260452",
+    "reason": "Host variant was not reachable and certificate validation also failed; no geometry observed."
+  }
+]

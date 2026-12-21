@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=33.4789065,-8.911512,33.4791065,-8.911312,EPSG:4326&maxFeatures=3",
+    "reason": "Timed out after 25 seconds with no response for the exact WUP-point micro-window."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=33.4789065,-8.911512,33.4791065,-8.911312,EPSG:4326&maxFeatures=1",
+    "reason": "Retry of the exact WUP-point micro-window timed out with no response after the bounded retry."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=33.477,-8.9134,33.481,-8.9094,EPSG:4326&maxFeatures=3&startIndex=3",
+    "reason": "HTTP 200 but returned a WFS ServiceException XML response: cannot do natural order without a primary key."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=33.477,-8.9134,33.481,-8.9094,EPSG:4326&maxFeatures=3&startIndex=3&sortBy=uid",
+    "reason": "Timed out after 30 seconds with no response while testing an explicit sort for offset paging."
+  }
+]

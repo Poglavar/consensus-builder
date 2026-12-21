@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "8199",
+    "id": "samarinda",
+    "name": "Samarinda",
+    "country": "Indonesia",
+    "countryCode": "ID",
+    "point": [
+      117.146215066518,
+      -0.495342688995459
+    ],
+    "currency": {
+      "locale": "id-ID",
+      "code": "IDR"
+    }
+  },
+  "descriptor": {
+    "id": "ID-SAMARINDA-KANTAH-GEOTAS-WFS-BIDANG-TERDAFTAR",
+    "name": "Samarinda Kantor Pertanahan GEOTAS registered land parcels",
+    "adapter": "wfs",
+    "endpoint": "https://geoserver.atrbpnsamarinda.my.id/geoserver/ows",
+    "version": "2.0.0",
+    "featureType": "ANALISIS_SPASIAL_ATRBPNSMD:MAPS_Bidang_Tanah_Terdaftar",
+    "geometryField": "geometry",
+    "nativeIdMode": "feature-id",
+    "featureIdParameter": "featureID",
+    "idField": null,
+    "idType": "string",
+    "idPattern": "^MAPS_Bidang_Tanah_Terdaftar\\.[0-9]+$",
+    "idPrefix": "ID-SAMARINDA-GEOTAS-",
+    "outFields": [],
+    "requestProperties": true,
+    "pageSize": 250,
+    "idBatchSize": 80,
+    "maxFeatures": 5000,
+    "maxBboxKm2": 1,
+    "maxResponseBytes": 8388608,
+    "minRequestIntervalMs": 250,
+    "countryCode": "ID",
+    "cityIds": [
+      "samarinda"
+    ],
+    "metricSrid": 32750,
+    "sourceCrs": "EPSG:4326",
+    "responseCrs": "CRS:84",
+    "returnsWGS84": true,
+    "scope": "Initial qualification of two registered-parcel records in a central Samarinda window; citywide completeness is unverified. Service extent is not a city boundary.",
+    "attribution": "Kantor Pertanahan Kota Samarinda / ATR-BPN; GEOTAS; Komputerisasi Kegiatan Pertanahan (downloaded 13 August 2025).",
+    "licence": "Uncertain: anonymous public access; no explicit reuse licence established.",
+    "licenceUrl": "https://geotas.atrbpnsamarinda.my.id/",
+    "capabilities": {
+      "exactIds": true,
+      "areaEnumeration": true
+    },
+    "defaultForCity": false
+  },
+  "sampleIds": [
+    "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.24220",
+    "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.23980"
+  ],
+  "metricEpsg": 32750,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "registered-cadastral-parcels",
+    "evidence": [
+      "evidence/retained-viewer-purpose.json",
+      "evidence/viewer-purpose.json",
+      "evidence/source-metadata.json"
+    ],
+    "reason": "First-party land-office viewer identifies Bidang Tanah Terdaftar as registered land parcels from Komputerisasi Kegiatan Pertanahan. Parcel WFS is distinct from planning and government-asset overlays."
+  },
+  "evidenceFiles": [
+    "evidence/input-binding.json",
+    "evidence/currency-evidence.json",
+    "evidence/retained-bounded-provenance.json",
+    "evidence/retained-bounded-response.geojson",
+    "evidence/retained-parcel-capabilities.xml",
+    "evidence/retained-parcel-schema.xsd"
+  ],
+  "followUps": [
+    "Storage/native CRS, native wire axes, datum operation/grid and independent alignment remain unverified; WFS advertised EPSG:4326 is not storage-CRS proof. No offsets or geometry repairs are applied.",
+    "Known .25352 multipart ring self-intersection and envelope-only selection are retained for later geometry/topology review; distinct native IDs are never deduplicated by shape.",
+    "Area enumeration, production paging/limits, authoritative city boundary and coverage, explicit absence and application binding are second-pass checks. No citywide completeness follows from bounded cells.",
+    "Long-term native FID continuity, historic/overlap semantics, source currency after the 13 August 2025 download, reuse licence and required attribution remain unverified."
+  ]
+}

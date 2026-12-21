@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://adgis.adamawastate.gov.ng/ova_sev/digital-land-mapping-and-cadastral-services/",
+    "reason": "403"
+  },
+  {
+    "url": "https://lands.adamawastate.gov.ng/ova_sev/lands-records/"
+  },
+  {
+    "url": "https://asupda.adamawastate.gov.ng/about/board-structure/"
+  },
+  {
+    "url": "https://das.adamawastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/wp-json/",
+    "reason": "403"
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/wp-json/wp/v2/pages?search=cadastral",
+    "reason": "403"
+  },
+  {
+    "url": "https://lands.adamawastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://das.adamawastate.gov.ng/login",
+    "reason": "403"
+  },
+  {
+    "url": "https://laas.adamawastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://laas.adamawastate.gov.ng/portal",
+    "reason": "403"
+  },
+  {
+    "url": "https://alarms.adamawastate.gov.ng/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://asupda.adamawastate.gov.ng/",
+    "reason": "403"
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://moj.gov.iq/contact_us.php"
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.9455/"
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.8999/"
+  },
+  {
+    "url": "https://www.moj.gov.iq/tashkelat.7/"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "Anonymous GET returned HTTP 418 with a WAF page stating the request was intercepted. The indexed first-party description is a deed/map request for a property, not a public parcel layer; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51259/10039/cat",
+    "reason": "Anonymous GET returned HTTP 418 with the same WAF interception page. The Ministry article describes the service as initially enabled in selected Baghdad directorates, not an anonymous Karbala polygon service."
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/index/new-service/10947",
+    "reason": "HTTP 200 Vue single-page shell only; current route is an authenticated real-estate transaction service and exposed no anonymous parcel geometry, schema or download. No login or personal/ownership request was made."
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/index/new-service/10700",
+    "reason": "HTTP 200 Vue single-page shell only; current route is an authenticated real-estate-request service and exposed no anonymous parcel geometry, schema or download. No login or personal/ownership request was made."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a",
+    "reason": "HTTP 200 official service listing, but its land entries are state-land ownership/location and informal-settlement themes, not cadastral parcels. No map/API/configuration link for parcel geometry was exposed."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "The linked official IGP view returned HTTP 302 to a generic portal page with no map, layer configuration, service endpoint, CRS or polygon response. The underlying theme is state-land location, not the cadastral parcel fabric."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/",
+    "reason": "HTTP 200 portal shell and service index; current first-party navigation exposes thematic point/location services but no cadastral parcel API or downloadable polygon dataset."
+  },
+  {
+    "url": "https://karbala.gov.iq/news/3567"
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.10043/"
+  }
+]

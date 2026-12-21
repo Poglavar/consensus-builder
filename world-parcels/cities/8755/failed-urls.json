@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://www.qj.gov.cn/",
+    "reason": "Queue-supplied prior failure; retained as inherited evidence and not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://www.qj.gov.cn/uploadfile/2023/0228/20230228091052508.pdf",
+    "reason": "Queue-supplied prior failure; the current municipal HTML route was checked instead."
+  },
+  {
+    "url": "https://dnr.yn.gov.cn/",
+    "reason": "Current bounded HTTPS request timed out before response; official search-result pages were available through indexed routes."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/TdtDevService/list?pageNum=1&pageSize=200&delFlag=1&siteId=530000000000",
+    "reason": "Initial bounded request timed out during DNS resolution."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/TdtDevService/list?pageNum=1&pageSize=200&delFlag=1&siteId=530000000000&keywords=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 200 JSON response code 401: authentication required; no catalog record or geometry."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/TdtDevService/list?pageNum=1&pageSize=200&delFlag=1&siteId=530000000000&keywords=%E5%AE%97%E5%9C%B0",
+    "reason": "HTTP 200 JSON response code 401: authentication required; no catalog record or geometry."
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/TdtDevService/list?pageNum=1&pageSize=200&delFlag=1&siteId=530000000000&keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7",
+    "reason": "HTTP 200 JSON response code 401: authentication required; no catalog record or geometry."
+  },
+  {
+    "url": "https://www.ynbdcdj.cn:8081/ynwwsq/",
+    "reason": "Official province-wide registration portal documented for Qujing; ordinary HTTPS landing request timed out with no bytes."
+  },
+  {
+    "url": "http://www.ynbdcdj.cn:8081/ynwwsq/",
+    "reason": "Same normalized portal host/path over HTTP also timed out; no alternate route was observed."
+  },
+  {
+    "url": "https://www.qj.gov.cn/html/2021/bmzz_0915/73478.html"
+  },
+  {
+    "url": "https://yunnan.tianditu.gov.cn/index"
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/TdtDevService/list"
+  },
+  {
+    "url": "https://maps1.ynmap.cn/service/vectorTile/maps/tdt_vector_tile_cipher/style.json"
+  },
+  {
+    "url": "https://app.ynmap.cn/demo/qjyn/"
+  }
+]

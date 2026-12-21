@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "330",
+  "cityName": "Perth",
+  "sourceId": "au-wa-landgate-slip-cadastre-no-attributes",
+  "candidateSha256": "61eb1cffaae6aa9cb72d3ffbdaba1b02e4a35ca11cf06bd3b49651719872ad6b",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 2
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32750",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+  "featureCount": 3,
+  "sampleIds": [
+    "AU-WA-LGATE-001-OBJECTID-107508",
+    "AU-WA-LGATE-001-OBJECTID-673889",
+    "AU-WA-LGATE-001-OBJECTID-933165"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:29.279Z",
+      "queryHash": "3e9bc5476f1e71aac6984db922aab853ce1cfbd5d132d9caa7efec67e288bab7",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1006
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:30.293Z",
+      "queryHash": "3e9bc5476f1e71aac6984db922aab853ce1cfbd5d132d9caa7efec67e288bab7",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 936
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:31.231Z",
+      "queryHash": "96fa2ff9bae2b3e7cbeedf22f691819c9edbb1ffc532d4f12732c427eeacc441",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 361
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:31.596Z",
+      "queryHash": "3e9bc5476f1e71aac6984db922aab853ce1cfbd5d132d9caa7efec67e288bab7",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1232
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:32.829Z",
+      "queryHash": "3e9bc5476f1e71aac6984db922aab853ce1cfbd5d132d9caa7efec67e288bab7",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 345
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "services.slip.wa.gov.au",
+      "method": "GET",
+      "startedAt": "2026-10-20T23:13:33.177Z",
+      "queryHash": "96fa2ff9bae2b3e7cbeedf22f691819c9edbb1ffc532d4f12732c427eeacc441",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 1249
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

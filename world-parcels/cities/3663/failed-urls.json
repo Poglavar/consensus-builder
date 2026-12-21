@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://kentrehberi.denizli.bel.tr/tanitim.html",
+    "reason": "Inherited unsuccessful route supplied in queue context; current discovery used the live viewer/index and script instead."
+  },
+  {
+    "url": "https://adres.denizli.bel.tr/arcgis/rest/services/yayinlar/sorgu/MapServer/3/query",
+    "reason": "400"
+  }
+]

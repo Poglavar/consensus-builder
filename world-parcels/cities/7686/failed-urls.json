@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://katgis.org.ng/",
+    "reason": "blocked_pending_public_parcel_route"
+  },
+  {
+    "url": "https://katsinastate.gov.ng/2026/02/18/governor-radda-unveils-katsina-daura-and-funtua-2025-2040-masterplans/"
+  },
+  {
+    "url": "https://katsinastate.gov.ng/ova_sev/land-administration/"
+  },
+  {
+    "url": "https://katgis.org.ng/services"
+  },
+  {
+    "url": "https://mols.kt.gov.ng/guidelines/"
+  },
+  {
+    "url": "https://osgof.gov.ng/services/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://katgis.org.ng/services/digital-mapping",
+    "reason": "404"
+  },
+  {
+    "url": "https://katgis.org.ng/services/gis-analysis",
+    "reason": "404"
+  },
+  {
+    "url": "https://katgis.org.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://katgis.org.ng/viewer",
+    "reason": "404"
+  },
+  {
+    "url": "https://katgis.org.ng/public-map",
+    "reason": "404"
+  },
+  {
+    "url": "https://katgis.org.ng/api",
+    "reason": "404"
+  }
+]

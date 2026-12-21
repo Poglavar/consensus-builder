@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://www.kgeop.go.kr/info/infoMap.do?initMode=L",
+    "reason": "Prior queue evidence: unsuccessful route; not retried because the failure is already recorded and no current working route was found."
+  },
+  {
+    "url": "http://map.kgeop.go.kr:20000/bag/api/map/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Prior queue evidence: unsuccessful route; not retried because the failure is already recorded and no current working route was found."
+  },
+  {
+    "url": "https://www.eum.ne.kr:9001/MapPlan/?req=search&version=20261014&layer=FA&mbr=967534.554,1868650.790,967534.554,1868650.790",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.eum.ne.kr:9002/MapPlan/?req=search&version=20261014&layer=FA&mbr=967534.554,1868650.790,967534.554,1868650.790",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.cheonan.go.kr/",
+    "reason": "HTTP 403 from municipal homepage; no parcel endpoint exposed."
+  },
+  {
+    "url": "https://gis.cheonan.go.kr/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://gmap.cheonan.go.kr/tcpor",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://cngis.chungnam.go.kr/",
+    "reason": "HTTP 404 with one-byte response."
+  },
+  {
+    "url": "https://cngis.chungnam.go.kr/public/main.do",
+    "reason": "HTTP 404 with one-byte response; official regional portal route unavailable."
+  },
+  {
+    "url": "http://cngis.chungnam.go.kr/public/main.do",
+    "reason": "HTTP request timed out without a response."
+  },
+  {
+    "url": "https://kras.chungnam.go.kr/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://kras.chungnam.go.kr/land_info/info/baseInfo/baseInfo.do",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://www.eum.ne.kr:9001/MapPlan?req=code&version=20261014&mbr=967534.554,1868650.790,967534.554,1868650.790&tiles=tile0&levelId=14&accuracy=true",
+    "reason": "HTTP 302 to the slash-normalized endpoint, followed by HTTP 403."
+  },
+  {
+    "url": "https://www.eum.go.kr/web/mp/mpMapDetGisAjaxXml.jsp",
+    "reason": "Anonymous address-search POST with the viewer's selectGisAddrList operation returned an empty JSON object; no PNU or geometry."
+  },
+  {
+    "url": "https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30563",
+    "reason": "TLS connection died before an HTTP response."
+  },
+  {
+    "url": "https://api.vworld.kr/req/data?service=data&request=GetFeature&version=2.0.0&data=LP_PA_CBND_BUBUN&geomFilter=POINT(127.135999932899 36.815486546904)&geometry=true&format=json",
+    "reason": "TLS connection died before an HTTP response; no credential was supplied."
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "TLS connection died before an HTTP response."
+  }
+]

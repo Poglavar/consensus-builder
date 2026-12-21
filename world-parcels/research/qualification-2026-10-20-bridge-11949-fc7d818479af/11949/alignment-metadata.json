@@ -1,0 +1,9 @@
+{
+  "nativeCrs": "EPSG:32646",
+  "nativeAxisOrder": "east-north",
+  "evidenceFile": "viewer.js",
+  "evidenceSha256": "b725a42109a0eb55e0ed7e3c375b3e9412815c0587d4bb00c03c3606d903d766",
+  "evidenceUrl": "https://bhunaksha.assam.gov.in/assets/index-qVUqnX9k.js",
+  "declaration": "Client sends crs:32646 and x/y following EPSG:3857 to EPSG:32646 transform; parses returned WKT with dataProjection EPSG:32646.",
+  "limitation": "Viewer wire CRS only; no survey datum realization, publisher operation or grid metadata was independently established."
+}

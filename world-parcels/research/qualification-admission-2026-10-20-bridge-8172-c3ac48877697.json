@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "8172",
+      "appCityId": "baltimore",
+      "cityName": "Baltimore",
+      "qualificationCityName": "Baltimore",
+      "cityId": "wup2025:8172",
+      "countryCode": "US",
+      "country": "United States",
+      "sourceId": "us-md-baltimore-city-realproperty-ob",
+      "appCenterLatLon": [
+        39.3242171668751,
+        -76.6248975263197
+      ],
+      "wupPointLatLon": [
+        39.3242171668751,
+        -76.6248975263197
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "5e87bdc9f82abfd371022b74916514cf59883d955ee6b4c4e7d142a10a131c65",
+        "evidenceOriginalSha256": "5e87bdc9f82abfd371022b74916514cf59883d955ee6b4c4e7d142a10a131c65",
+        "evidenceExportSha256": "5e87bdc9f82abfd371022b74916514cf59883d955ee6b4c4e7d142a10a131c65"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "cd86a39439347ca954473331e3b2b78bb6b24da28e2bb6c52cdfd48688d9d0ad",
+        "evidenceExportSha256": "47a8df501fc46d389c1d886dce92523764852767b61f22c315511cf3225cbda7",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "5e87bdc9f82abfd371022b74916514cf59883d955ee6b4c4e7d142a10a131c65",
+          "cacheSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+          "qualificationSha256": "cd86a39439347ca954473331e3b2b78bb6b24da28e2bb6c52cdfd48688d9d0ad"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "US-MD-BALTIMORE-REALPROPERTY-OB-3559 001",
+          "US-MD-BALTIMORE-REALPROPERTY-OB-2318 001",
+          "US-MD-BALTIMORE-REALPROPERTY-OB-6429 011"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "49986124c69edb4aec15af3a972ea53ce4540f766b3aba0f064b5ebdfcf6eab3",
+        "evidenceExportSha256": "bbcc751570be7e66670eb90e75a7bf0e05ec5ea00829feb7612ee70b61da5b40",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32618",
+        "inputSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+        "evidenceOriginalSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+        "evidenceExportSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-8172-c3ac48877697/8172/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "bbcc751570be7e66670eb90e75a7bf0e05ec5ea00829feb7612ee70b61da5b40",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "759b9b3cb3a7b854a83e9dacacfe242c95b7c93f4e937a9e477c55ef5bcbb059",
+        "metricCrs": "EPSG:32618",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "us-md-baltimore-city-realproperty-ob",
+        "adapter": "arcgis",
+        "endpoint": "https://geodata.baltimorecity.gov/egis/rest/services/CityView/Realproperty_OB/FeatureServer/0",
+        "idField": "BLOCKLOT",
+        "idFields": null,
+        "idPrefix": "US-MD-BALTIMORE-REALPROPERTY-OB-",
+        "metricSrid": 32618,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

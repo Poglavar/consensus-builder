@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Supplied prior failed URL; known HMLR route and intentionally not retried under the new-source-only policy."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Supplied prior failed URL; known HMLR route and intentionally not retried under the new-source-only policy."
+  },
+  {
+    "url": "https://data.gov.uk/api/action/package_search?q=Liverpool%20parcel&rows=100",
+    "reason": "HTTP 200 returned the National Data Library technical-difficulties HTML page rather than JSON; the alternate official CKAN endpoint was used."
+  },
+  {
+    "url": "https://geoserver.liverpool.gov.uk/geoserver/OpenData/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Service responded, but its complete advertised workspace contains only Prow and Wards; no cadastral parcel layer."
+  },
+  {
+    "url": "https://geoserver.liverpool.gov.uk/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Service responded, but the 247-layer public catalog contains no layer documented as cadastral parcels."
+  },
+  {
+    "url": "https://geoserver.liverpool.gov.uk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Basemaps%3Aland&resultType=hits",
+    "reason": "The generic land layer matched 47,845 polygons but had no cadastral parcel purpose or safe parcel identity."
+  },
+  {
+    "url": "https://geoserver.liverpool.gov.uk/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Basemaps%3Aland&count=1&outputFormat=application%2Fjson",
+    "reason": "One Polygon was returned with empty properties and only a service-generated id; it is not actionable cadastral evidence."
+  },
+  {
+    "url": "http://mapspublic.liverpool.gov.uk/mapthatpublic/Default.aspx",
+    "reason": "Connection failed; legacy HTTP public viewer route did not accept a connection."
+  },
+  {
+    "url": "https://mapspublic.liverpool.gov.uk/mapthatpublic/Default.aspx",
+    "reason": "Connection reset by peer; legacy HTTPS public viewer route did not yield a response."
+  },
+  {
+    "url": "https://try.dynamicmaps.co.uk/mapthat/login.html?user=guest&mtapi=488d877d-5245-4e84-9226-8bdf51b8fae6",
+    "reason": "Anonymous viewer route returned login HTML, not parcel geometry; no login was attempted."
+  },
+  {
+    "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?fq=organization%3Aliverpool-city-council&rows=100"
+  },
+  {
+    "url": "https://geoserver.liverpool.gov.uk/geoserver/ows"
+  },
+  {
+    "url": "https://try.dynamicmaps.co.uk/mapthat/login.html"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS certificate verification failed because the host presented a self-signed certificate; no source-specific TLS exception was authorized, so viewer configuration and WFS/CSW layers were not inspected."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP redirected to the same HTTPS host and then failed the same certificate verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ssgi-wfs",
+    "reason": "TLS verification failed with an untrusted issuer; no Woldia layer, resource URL or polygon response was obtained."
+  },
+  {
+    "url": "http://data.moa.gov.et/dataset/ssgi-wfs",
+    "reason": "HTTP redirected to HTTPS and failed certificate verification."
+  },
+  {
+    "url": "https://data.gov.et/dataset/?q=Woldia",
+    "reason": "DNS resolution failed from the request environment; no catalog response was available."
+  },
+  {
+    "url": "https://data.gov.et/dataset/?q=Weldiya",
+    "reason": "The catalog URL was inaccessible through the search tool and no indexed Woldia/Weldiya parcel dataset was found."
+  },
+  {
+    "url": "https://data.gov.et/dataset/?q=%E1%8B%88%E1%88%8D%E1%8B%B5%E1%8B%AB",
+    "reason": "Amharic catalog search was inaccessible through the search tool and no indexed Woldia parcel dataset was found."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Public eLand platform page timed out; no Woldia endpoint, layer or polygon response was exposed by search metadata."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/en/woldia-city-administration/",
+    "reason": "The official page is reachable but is a descriptive city profile, not a parcel geometry service; no WFS, ArcGIS, OGC API or polygon download is exposed."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/?s=Woldia+cadastral",
+    "reason": "Official Amhara search returned no Woldia cadastral result."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/?s=%E1%8B%88%E1%88%8D%E1%8B%B5%E1%8B%AB+%E1%8B%AB%E1%8B%B3%E1%88%B5%E1%89%B0%E1%88%AD",
+    "reason": "Official Amhara Amharic search returned no Woldia cadastral result."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Reachable official e-Land viewer is hard-coded for Addis Ababa (AA-ADS); it is not a Woldia source."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ncrprs_cadaster/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Reachable WFS is a real Addis cadastral service, but all inspected parcel-layer extents are Addis-only and do not cover Woldia."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Reachable official e-Land viewer is explicitly Adama-scoped; no Woldia or cross-city parcel service was exposed."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Woldia%20Ethiopia",
+    "reason": "Public ArcGIS catalog returned zero results."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=(Woldia%20OR%20Weldiya%20OR%20Woldiya)%20AND%20(parcel%20OR%20cadastral%20OR%20cadastre)",
+    "reason": "Public ArcGIS catalog returned zero Woldia parcel/cadastral results."
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9984784/",
+    "reason": "The Woldia study mirror presented a reCAPTCHA wall; the equivalent Frontiers publisher article was used for discovery evidence, but neither exposed parcel geometry."
+  },
+  {
+    "url": "https://www.frontiersin.org/journals/sustainable-resource-management/articles/10.3389/fsrma.2025.1555564/full"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  }
+]

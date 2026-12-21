@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://mpwr.gov.so/",
+    "reason": "Direct current request returned HTTP 403 with a Cloudflare challenge/blocked response; no viewer JavaScript or parcel service configuration was obtained."
+  },
+  {
+    "url": "https://mpwr.gov.so/services/",
+    "reason": "Official services page exposes cadastral registration of permanent houses as an administrative service, but no anonymous parcel map, API, WFS/OGC endpoint or polygon download."
+  },
+  {
+    "url": "https://mpwr.gov.so/departments/",
+    "reason": "Official departments page identifies Directorate of Land Survey and Designing but exposes no parcel data service."
+  },
+  {
+    "url": "https://mpwr.gov.so/registration/",
+    "reason": "Somali registration page is a company/engineer registration workflow and provides no land-parcel geometry service."
+  },
+  {
+    "url": "https://mpwr.gov.so/wp-content/uploads/2025/06/NTP.pdf",
+    "reason": "HTTP 200 official National Transformation Plan; it describes future land survey/GIS and establishment of a cadastral system, but contains no Qoryooley parcel layer."
+  },
+  {
+    "url": "https://mpwr.gov.so/wp-content/uploads/2025/06/SOMALI-NATIONAL-INFRASTRUCTURE-STRATEGY-SNIS.pdf",
+    "reason": "HTTP 200 official strategy; it calls for a roadmap for reconstruction of the national land cadastre and registry, but provides no parcel geometry service."
+  },
+  {
+    "url": "https://mopw.sw.so/",
+    "reason": "HTTP 200 current response is a South West State Ministry of Public Works maintenance page; no public map/API/configuration."
+  },
+  {
+    "url": "https://mopw.sw.so/wp-content/uploads/2024/04/Urban-Land-Law-English_FINAL-Approved.pdf",
+    "reason": "HTTP 200 legal document establishes registry duties and map-related records, but Article 19(2) describes browsing after written request; no anonymous parcel polygons or service endpoint."
+  },
+  {
+    "url": "https://dooyshabeellestate.org/about",
+    "reason": "Official page confirms Qoryooley district membership but exposes no cadastral map, polygon download, WFS/OGC service or parcel API; direct TLS request failed with an SNI/unrecognized-name error and TLS verification was not disabled."
+  },
+  {
+    "url": "https://faoswalim.org/repositories/digital-map-catalogue",
+    "reason": "Official catalogue links to the SWALIM GeoServer but is not itself a cadastral parcel dataset; capabilities inspection found no parcel/cadastre layer."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS 2.0.0 capabilities with 373 feature types; no parcel, cadastral, plot, lot or property-boundary layer name was present."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:som_settlements_assorted&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=44.5205885912%2C1.7777037897%2C44.5405885912%2C1.7977037897%2CEPSG%3A4326&count=100",
+    "reason": "HTTP 200 with eight Point settlement features in the bounded Qoryooley window; wrong data type for cadastral parcel discovery."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:som_adm3_districts_unocha&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=44.5205885912%2C1.7777037897%2C44.5405885912%2C1.7977037897%2CEPSG%3A4326&count=10",
+    "reason": "HTTP 200 with three administrative MultiPolygon district features, including Qoryooley district SO2305; administrative boundaries are excluded."
+  },
+  {
+    "url": "https://sintad.solutions/",
+    "reason": "Non-first-party vendor marketing page claims cadastral mapping and a Land Management Portal but publishes no public endpoint, layer, download, ID scheme or Qoryooley binding; portal cards resolve to '#.'"
+  },
+  {
+    "url": "https://sintad.solutions/wp-json/wp/v2/search?search=cadastral&per_page=20",
+    "reason": "HTTP 200 empty JSON array; no public cadastral project or service record returned."
+  },
+  {
+    "url": "https://nbs.gov.so/terms-of-use-for-open-data-portals-and-datasets/",
+    "reason": "Official open-data terms are available, but no cadastral polygon resource or Qoryooley parcel service was identified in the SNBS routes."
+  },
+  {
+    "url": "https://microdata.nbs.gov.so/",
+    "reason": "Official survey catalogue contains parcel-related survey attributes but no georeferenced cadastral polygon dataset; survey data was not treated as parcel geometry."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "HTTP 200 official programme page, but no parcel layer, download, or anonymous geometry endpoint is exposed."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/",
+    "reason": "HTTP 200 service-procedure page; no cadastral polygon service or map API is exposed."
+  },
+  {
+    "url": "https://cfmis.lgkp.gov.pk/public/auctions/131/",
+    "reason": "HTTP 200 official locality/procurement record for Yar Hussain cattle fair; not cadastral data."
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "timeout/unavailable in bounded request"
+  },
+  {
+    "url": "https://geoportal.gov.pk/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 to administrative login; anonymous parcel geometry cannot be probed without credentials."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "HTTP 200 citizen-login landing page; it requires personal account/CNIC workflow and exposes no anonymous parcel geometry."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "HTTP 200 project page leads to a public merged-district administrative web map, not a Swabi parcel dataset."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6c7e1f092a61442dbcbae15d0dac3284/data",
+    "reason": "HTTP 200 public feature collection is District_Map tehsil/district status polygons, not cadastral parcels."
+  },
+  {
+    "url": "https://www.slrdirkalam.com/gissection.php",
+    "reason": "HTTP 200 official GIS prose/images for Dir Lower, Dir Upper, and Kalam/Swat; geographic scope is inapplicable to Yar Hussain."
+  },
+  {
+    "url": "https://www.slrdirkalam.com/googlemap.php",
+    "reason": "HTTP 200 image-only project maps for Dir/Kalam; no parcel polygons or download route."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "HTTP 200 GIS Hub description without a public cadastral viewer or parcel endpoint."
+  },
+  {
+    "url": "https://www.agrigis.kp.gov.pk/",
+    "reason": "HTTP 200 agricultural GIS landing page; no cadastral parcel layer in current configuration."
+  }
+]

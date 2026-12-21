@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://cqqj.gov.cn/bm/qghzrzyj/",
+    "reason": "Supplied failed route was reachable as an official Qijiang page, but Qijiang is not the applicable Jiangjin district for Zheba and the page exposed no parcel service."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/4d887b0e-be62-4b58-a0d6-33d41faf2700",
+    "reason": "Anonymous exact WUP-point request returned 登录失效，请重新登录！; no FID or parcel geometry. This is an access/session blocker, not an exact-point absence claim."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/b138124a-3cd6-4ce1-a991-ff117a3c12b9",
+    "reason": "Anonymous parcel-plan request without an authorized FID returned 无效请求。; no polygon or safe ID."
+  },
+  {
+    "url": "https://chongqing.tianditu.gov.cn/",
+    "reason": "Anonymous TLS request timed out; no current Chongqing TianDiTu configuration or parcel layer could be inspected."
+  },
+  {
+    "url": "http://www.tianditucq.com/",
+    "reason": "Legacy official map link timed out; no viewer or parcel response."
+  },
+  {
+    "url": "https://www.tianditucq.com/",
+    "reason": "Certificate hostname mismatch; TLS verification was not disabled and no service response was accepted."
+  }
+]

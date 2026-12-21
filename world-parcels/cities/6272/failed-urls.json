@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.oaxaca.gob.mx/detalle-portal/iceo/?id=56&page_servicios=1&page_tramites=1"
+  },
+  {
+    "url": "https://sig.oaxaca.gob.mx/SIG/",
+    "reason": "Direct HTTPS request failed TLS certificate verification; the publicly indexed page is a username/password login wall. No certificate bypass, login or access-control circumvention was attempted."
+  },
+  {
+    "url": "https://desarrollo12.geoportal.mx/",
+    "reason": "Direct request client could not resolve the host; the indexed generic UI did not establish an official Oaxaca authority or expose a verifiable parcel service, so it was not treated as a source."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Timed out after 30 seconds with no response; layer-specific metadata/schema and bounded GetFeature routes were used instead."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aa__20_PARCELAS_RAN_20200&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&propertyName=PAR_ID%2CMUN_ID%2CNA_ID%2CNA_TIPO%2CNA_CVEUNIC%2CNUC_POLIGO%2CZPAR_ZONA%2CPAR_CVE%2CCLAVE%2CDES_TIPOPR%2CPAR_CLASET%2CDESC_CT%2CPAR_USOSUE%2CDES_US%2CAREA%2CID_Geo_N&bbox=-96.78%2C17.075%2C-96.68%2C17.15%2CEPSG%3A4326&CQL_FILTER=MUN_ID%3D67",
+    "reason": "Provider returned an OGC exception because bbox and CQL_FILTER are mutually exclusive in this GeoServer route; the request was corrected to a bbox-only probe and a separate municipality-filtered probe."
+  }
+]

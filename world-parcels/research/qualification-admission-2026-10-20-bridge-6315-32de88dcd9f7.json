@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "6315",
+      "appCityId": "gaziantep",
+      "cityName": "Gaziantep",
+      "qualificationCityName": "Gaziantep",
+      "cityId": "wup2025:6315",
+      "countryCode": "TR",
+      "country": "Turkey",
+      "sourceId": "tr-sehitkamil-keos-imar-parcels",
+      "appCenterLatLon": [
+        37.0505785072048,
+        37.3758827160868
+      ],
+      "wupPointLatLon": [
+        37.0505785072048,
+        37.3758827160868
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "1bde2e73ee6d2feec1fc504ebf957e40a1be45e98dc32363564f525111dec931",
+        "evidenceOriginalSha256": "1bde2e73ee6d2feec1fc504ebf957e40a1be45e98dc32363564f525111dec931",
+        "evidenceExportSha256": "1bde2e73ee6d2feec1fc504ebf957e40a1be45e98dc32363564f525111dec931"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "bd55a0c4af9079cb38809234f29506d23596fe31c18152f2c843cef0487b7f8c",
+        "evidenceExportSha256": "a5958aa496f6b2173dd456a72569bc0143a2054b46a6ae6639fab2b1c090662e",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "1bde2e73ee6d2feec1fc504ebf957e40a1be45e98dc32363564f525111dec931",
+          "cacheSha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+          "qualificationSha256": "bd55a0c4af9079cb38809234f29506d23596fe31c18152f2c843cef0487b7f8c"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "tr-sehitkamil-keos-imar-parcels:OBJECTID=1562445",
+          "tr-sehitkamil-keos-imar-parcels:OBJECTID=1419275",
+          "tr-sehitkamil-keos-imar-parcels:OBJECTID=1566189"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+          "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "3077fd37710af4eaebefb76f5288c1bffd4fa495df606025c18a43bc8fd4e2ad",
+        "evidenceExportSha256": "a7d034b0f1636f7a3c97c9b6797952266e69b297c10dfd022c70466d81851b8c",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32637",
+        "inputSha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+        "evidenceOriginalSha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+        "evidenceExportSha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-6315-32de88dcd9f7/6315/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "a7d034b0f1636f7a3c97c9b6797952266e69b297c10dfd022c70466d81851b8c",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "151c64d45e9daccd3a984228918205af276782df49526db3f0755f0b70651e1a",
+        "metricCrs": "EPSG:32637",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "tr-sehitkamil-keos-imar-parcels",
+        "adapter": "sehitkamil-keos-exact",
+        "endpoint": "https://keos.sehitkamil.bel.tr/imardurumu/service/imarsvc.aspx",
+        "idField": "OBJECTID",
+        "idFields": null,
+        "idPrefix": "tr-sehitkamil-keos-imar-parcels:OBJECTID=",
+        "metricSrid": 32637,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

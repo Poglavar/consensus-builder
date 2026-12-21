@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "8042",
+      "appCityId": "gujranwala",
+      "cityName": "Gujranwala",
+      "qualificationCityName": "Gujranwala",
+      "cityId": "wup2025:8042",
+      "countryCode": "PK",
+      "country": "Pakistan",
+      "sourceId": "pk-pulse-gujranwala-cadastral",
+      "appCenterLatLon": [
+        32.1597101035345,
+        74.1820231235573
+      ],
+      "wupPointLatLon": [
+        32.1597101035345,
+        74.1820231235573
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "6f0af17d375ee8bcf89814f7f7621bcaa5a282284721c9e6ccbe6529f17fe952",
+        "evidenceOriginalSha256": "6f0af17d375ee8bcf89814f7f7621bcaa5a282284721c9e6ccbe6529f17fe952",
+        "evidenceExportSha256": "6f0af17d375ee8bcf89814f7f7621bcaa5a282284721c9e6ccbe6529f17fe952"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "68cb730ccdffef042d675dfb065b5186cc65f17aece15e5623990609bb04f016",
+        "evidenceExportSha256": "c4c1cec9430d0a6216379a6ad311228156d1cd5f27feb28a599c70bc5a28b5c7",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "6f0af17d375ee8bcf89814f7f7621bcaa5a282284721c9e6ccbe6529f17fe952",
+          "cacheSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+          "qualificationSha256": "68cb730ccdffef042d675dfb065b5186cc65f17aece15e5623990609bb04f016"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "PK-PULSE-GUJRANWALA-4772502",
+          "PK-PULSE-GUJRANWALA-4772503",
+          "PK-PULSE-GUJRANWALA-4772507"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "3ee4b5f5abfe0fe043b457bf18a20082efedb86b8452b8f79502cafb0e8d03bc",
+        "evidenceExportSha256": "dfd2062eb00114657bf0a881ac570e7b0cd31f6e940286930505b168dfcbae14",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32643",
+        "inputSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+        "evidenceOriginalSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+        "evidenceExportSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-8042-67bb4f7b5baa/8042/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "dfd2062eb00114657bf0a881ac570e7b0cd31f6e940286930505b168dfcbae14",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+        "metricCrs": "EPSG:32643",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "pk-pulse-gujranwala-cadastral",
+        "adapter": "pulse-public",
+        "endpoint": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8",
+        "idField": "OBJECTID",
+        "idFields": null,
+        "idPrefix": "PK-PULSE-GUJRANWALA-",
+        "metricSrid": 32643,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "offset",
+          "idsQueryMode": "offset",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

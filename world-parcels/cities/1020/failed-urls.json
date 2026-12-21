@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://geoide.minvu.cl/server/rest/services/Hosted/PREDIOS_VALPARAISO/FeatureServer/0/query?where=1%3D1&geometry=-71.5026149529519%2C-33.0407839941597&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=fid%2Ccomuna%2Ccut_com%2Ccut_reg%2Ccut_prov&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=50",
+    "reason": "HTTP 200 with zero features at the unchanged exact WUP point; recorded as a point/window miss, not evidence of absent citywide cadastre."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5e1844b62dd04badb8c233f91cbab8e4?f=pjson",
+    "reason": "HTTP 400 Item does not exist or is inaccessible; the official MINVU GeoIDE service and layer metadata remained publicly readable, so no item-metadata claim was made."
+  }
+]

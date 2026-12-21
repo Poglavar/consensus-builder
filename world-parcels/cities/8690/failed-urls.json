@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://tagis.tarabastate.gov.ng/robots.txt and /sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/layers/?page=1&page_size=100&q=parcel",
+    "reason": "404"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "timeout after 10s connect timeout"
+  },
+  {
+    "url": "https://tagis.tarabastate.gov.ng/tagis-api/index.php",
+    "reason": "blocked"
+  }
+]

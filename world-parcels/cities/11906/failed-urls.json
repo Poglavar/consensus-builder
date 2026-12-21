@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://www.lishui.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.lishui.gov.cn/api-gateway/jpaas-lssjkf-web-server/interface/opendata/getVisualData",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.lishui.gov.cn/art/2024/7/11/art_1229830585_5328568.html",
+    "reason": "Supplied historical route did not provide usable parcel-service evidence."
+  },
+  {
+    "url": "https://data.lishui.gov.cn/"
+  },
+  {
+    "url": "https://data.lishui.gov.cn/api-gateway/jpaas-lssjkf-web-server/interface/index/queryBaseData",
+    "reason": "Supplied historical failed catalog route; current viewer inspection identified queryOpenBaseData instead."
+  },
+  {
+    "url": "https://data.lishui.gov.cn/api-gateway/jpaas-lssjkf-web-server/interface/opendata/queryOpenBaseData"
+  },
+  {
+    "url": "https://zrzyj.lishui.gov.cn/",
+    "reason": "HTTP 403; no anonymous local bureau service was exposed."
+  },
+  {
+    "url": "https://www.liandu.gov.cn/",
+    "reason": "HTTP 403; no anonymous local branch service was exposed."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=%E4%B8%BD%E6%B0%B4",
+    "reason": "HTTP 200 authorization code 401; no division response and no parcel route."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/atlas-vtile/index.html",
+    "reason": "HTTP 420 custom-pages error."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list.do",
+    "reason": "HTTP 200 service failure: missing authorization parameter."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/detail.do",
+    "reason": "HTTP 200 service failure: missing authorization parameter."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/service/base/detail.do",
+    "reason": "HTTP 200 service failure: missing authorization parameter."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/node/tree/using.do",
+    "reason": "HTTP 200 service failure: missing authorization parameter."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 custom-pages error; no public parcel route exposed."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 custom-pages error; no public parcel route exposed."
+  },
+  {
+    "url": "https://data.lishui.gov.cn/api-gateway/jpaas-lssjkf-web-server/interface/opendata/queryBaseDataDetail?baseDataId=19825"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/RSComplat/rest/site/getSiteByAreaCode?areaCode=331100"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/rescenter/index.html"
+  }
+]

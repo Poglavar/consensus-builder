@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://datamzp.gov.ua/geoportal",
+    "reason": "Prior failed route supplied by the queue; not retried in this attempt."
+  },
+  {
+    "url": "https://datamzp.gov.ua/mistobudivniy-kadastr",
+    "reason": "Prior failed route supplied by the queue; not retried in this attempt."
+  },
+  {
+    "url": "https://datamzp.gov.ua/geoportal/plan-zonuvannya/map",
+    "reason": "Prior failed route supplied by the queue; not retried in this attempt."
+  },
+  {
+    "url": "https://gis.zoda.gov.ua/",
+    "reason": "HTTP 502 Nginx response."
+  },
+  {
+    "url": "https://gis.zoda.gov.ua/geoportal",
+    "reason": "HTTP 502/404-style Nginx response; no viewer."
+  },
+  {
+    "url": "https://gis.zoda.gov.ua/server/rest/services",
+    "reason": "HTTP 502/404-style Nginx response; no REST service listing."
+  },
+  {
+    "url": "https://map.land.gov.ua/geoserver/kadastr/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=kadastr:parcels&maxFeatures=5&outputFormat=application%2Fjson&bbox=35.1538406,47.8170445,35.1938406,47.8570445",
+    "reason": "Timed out without headers or body."
+  },
+  {
+    "url": "https://map.land.gov.ua/kadastrovi-vidomosti/2310100000%3A06%3A001%3A0011",
+    "reason": "Timed out without a response."
+  },
+  {
+    "url": "https://e.land.gov.ua/back/cadaster/?cad_num=2310100000%3A06%3A001%3A0011",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat=47.8370444928225&lon=35.1738406167036",
+    "reason": "HTTP 302 Location: /login; anonymous access blocked."
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat=47.8370444928225&lon=35.1938406167036",
+    "reason": "HTTP 302 Location: /login; anonymous access blocked."
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat=47.8570444928225&lon=35.1738406167036",
+    "reason": "HTTP 302 Location: /login; anonymous access blocked."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api-user/wfs/8950274395397807/addr_street?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; legacy example route not live."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api-user/wfs/8950274395397807/parcel?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; legacy example route not live."
+  },
+  {
+    "url": "https://data.gki.com.ua/api-user/wfs/8950274395397807/addr_street?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; documented/example route not live."
+  },
+  {
+    "url": "https://data.gki.com.ua/api/v2/gis/wfs/default/parcels?REQUEST=GetCapabilities",
+    "reason": "HTTP 404; no live parcel layer at the tested route."
+  },
+  {
+    "url": "https://kadastrova-karta.com/dilyanka/2310100000%3A06%3A001%3A0011",
+    "reason": "HTTP 404; no parcel page for the tested Zaporizhzhia cadastral number."
+  },
+  {
+    "url": "https://kadastrova-karta.com/search?q=2310100000%3A06%3A001%3A0011",
+    "reason": "HTTP 200 search response stated that no result was found; no geometry or ID returned."
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat={latitude}&lon={longitude}"
+  },
+  {
+    "url": "https://kadastrova-karta.com/tiles/maps/kadastr/land_polygons/{z}/{x}/{y}.pbf"
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://acager.org/portalgis/maps/Open-cities-ngaoundere-maps-data.zip",
+    "reason": "403"
+  },
+  {
+    "url": "https://plateforme-urbaine.cm/api/qgis/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "500"
+  },
+  {
+    "url": "https://qgis.plateforme-urbaine.cm/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "QGIS project file/MAP parameter error"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/docs/"
+  },
+  {
+    "url": "https://acager.org/portalgis/downloads/Basics.zip"
+  },
+  {
+    "url": "https://acager.org/portalgis/downloads/Building.zip"
+  },
+  {
+    "url": "https://acager.org/portalgis/downloads/Limits.zip"
+  },
+  {
+    "url": "https://acager.org/portalgis/fr/"
+  },
+  {
+    "url": "https://acager.org/portalgis/en/"
+  },
+  {
+    "url": "https://acager.org/geoserver/"
+  },
+  {
+    "url": "https://acager.org/geoserver/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.armp.cm/details?id_publication=6285&type_publication=AMI"
+  }
+]

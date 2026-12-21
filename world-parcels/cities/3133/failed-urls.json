@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&resultType=hits&srsName=EPSG%3A4326&bbox=36.6441032162482%2C-3.42643947086754%2C36.7441032162482%2C-3.32643947086754%2CEPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=0&sortBy=uid&propertyName=uid%2Cgeom&CQL_FILTER=INTERSECTS%28geom%2CPOINT%2836.6941032162482%20-3.37643947086754%29%29",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=5&sortBy=uid&propertyName=uid%2Cgeom&bbox=36.6841032162482%2C-3.38643947086754%2C36.7041032162482%2C-3.36643947086754%2CEPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3A%20spatial_units37&resultType=hits&srsName=EPSG%3A4326&bbox=36.6941032162482%2C-3.37643947086754%2C36.6941032162482%2C-3.37643947086754%2CEPSG%3A4326",
+    "reason": "request timeout/no usable response"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=0&propertyName=id%2Cuid%2Clot_id%2Clot_number%2Cgeom&bbox=36.700000%2C-3.420000%2C36.730000%2C-3.400000%2CEPSG%3A4326",
+    "reason": "HTTP 400: GeoServer could not use natural order without a primary key; retry with explicit sortBy=id returned three polygons."
+  },
+  {
+    "url": "https://arusha.go.tz/",
+    "reason": "Direct curl DNS resolution timed out; no parcel service was found. Regional discovery used official Ministry/e-Ardhi routes instead."
+  },
+  {
+    "url": "https://www.arusha.go.tz/",
+    "reason": "Direct curl DNS resolution timed out; no parcel service was found. Regional discovery used official Ministry/e-Ardhi routes instead."
+  },
+  {
+    "url": "https://arushacc.go.tz/",
+    "reason": "Direct curl DNS resolution timed out in this environment; the official city site was still observed through search results and no public parcel-vector service was identified."
+  },
+  {
+    "url": "https://www.arushacc.go.tz/",
+    "reason": "Direct curl DNS resolution timed out in this environment; the official city site was still observed through search results and no public parcel-vector service was identified."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=0&sortBy=id&propertyName=id%2Cuid%2Clot_id%2Clot_number%2Cgeom&bbox=36.700000%2C-3.420000%2C36.730000%2C-3.400000%2CEPSG%3A4326",
+    "reason": "400"
+  }
+]

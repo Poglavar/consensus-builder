@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities",
+    "reason": "Saved exception response says: Service WFS is disabled. The official downloadable GML route is usable and supplies the parcel polygons."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "http://152.200.137.106:7050/geoportal-cartagena/api/capas/terrenos?bbox=invalid",
+    "reason": "400"
+  },
+  {
+    "url": "https://seguimientopot.cartagena.gov.co/geodata-midas",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.cartagena.gov.co/noticias/amb-catastro-cartagena-habilita-su-pagina-web-facilita-tramites-acceso-informacion",
+    "reason": "Prior recorded unsuccessful route; equivalent/current official notice was readable during discovery."
+  },
+  {
+    "url": "https://planeacion.cartagena.gov.co/midas",
+    "reason": "Prior recorded unsuccessful route; current Planeación cadastral page was used instead."
+  },
+  {
+    "url": "https://catastro.cartagena.gov.co/",
+    "reason": "Prior recorded unsuccessful route; current AMB Catastro Cartagena portal was used instead."
+  },
+  {
+    "url": "https://sigi.igac.gov.co/habilitacion/rest/services/sinic/SINIC_DA/FeatureServer/3?f=pjson",
+    "reason": "Timed out during bounded anonymous metadata request/retries."
+  },
+  {
+    "url": "https://sigi.igac.gov.co/habilitacion/rest/services/sinic/SINIC_DA/FeatureServer/3/query",
+    "reason": "Direct bounded query route was inaccessible/timed out; national fallback not qualified."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/views/d7hk-qg8h/rows.csv?accessType=DOWNLOAD",
+    "reason": "400; non-tabular blob does not support rows requests."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/v3/views/d7hk-qg8h/export.zip",
+    "reason": "406; requested export type unavailable for this blob."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/v3/views/d7hk-qg8h/export.shp",
+    "reason": "404; no such export route."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/views/d7hk-qg8h/content",
+    "reason": "404; no service found for this URL."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/views/d7hk-qg8h/download",
+    "reason": "404; no service found for this URL."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/v3/views/d7hk-qg8h/content",
+    "reason": "404; no service found for this URL."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/v3/views/d7hk-qg8h/download",
+    "reason": "404; no service found for this URL."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/assets/4a17be63-7d6d-4148-8811-b6433b4befac?download=true",
+    "reason": "404; blob route did not resolve the public file."
+  },
+  {
+    "url": "https://www.datos.gov.co/api/views/d7hk-qg8h/files/4a17be63-7d6d-4148-8811-b6433b4befac?download=true&filename=Cartografia_Catastro_AMB_Cartagena.zip",
+    "reason": "Timed out during bounded HEAD request; 1.2 GB blob was not retried further."
+  }
+]

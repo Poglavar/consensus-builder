@@ -31,12 +31,12 @@ describe('yielding is a macrotask, not an await', () => {
         expect(ui).toContain('window.yieldToBrowser = yieldToBrowser;');
     });
 
-    it('is taken between replay members, on the clock (work-slicer.js; behaviour: replay-slicing.test.js)', () => {
+    it('is taken between replay members', () => {
         const loop = manager.slice(
             manager.indexOf('        for (const proposal of appliedList) {'),
             manager.indexOf('        this._lastRebuildProfile = {')
         );
-        expect(loop).toContain('await slicer.checkpoint();');
+        expect(loop).toContain('await window.yieldToBrowser();');
     });
 
     it('is taken between batch-created blocks', () => {

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.changzhi.gov.cn/xxgkml/zfxxgkml/szfgzbm/sgtzyj/czsrmzf/zzjg_204/zyzz_205/202205/t20220531_2540105.shtml",
+    "reason": "Inherited queue failed URL; not retried because current bureau and registry routes were available."
+  },
+  {
+    "url": "https://www.changzhi.gov.cn/xxgkml/zfxxgkml/czsrmzf/gzdt_3400/tzgggs/202207/P020220708329966505348.pdf",
+    "reason": "Inherited queue failed URL; not retried because current bureau, open-data, and official cadastral-download routes were checked instead."
+  },
+  {
+    "url": "https://www.changzhi.gov.cn/xwzx/jrzz/202410/t20241014_2970040.shtml",
+    "reason": "Inherited queue failed URL; not retried because current first-party registry and cadastral-map routes were checked instead."
+  },
+  {
+    "url": "http://cz.sxzwfw.gov.cn/icity/icity/departmental_matters?deptid=1404014600",
+    "reason": "HTTP 301 then timeout"
+  },
+  {
+    "url": "https://cz.sxzwfw.gov.cn/icity/icity/departmental_matters?deptid=1404014600",
+    "reason": "Bounded anonymous HTTPS request timed out; no login, credentials, or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=4&storeId=806&storeName=%E9%95%BF%E6%B2%BB%E5%B8%82%E8%A7%84%E5%88%92%E5%92%8C%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%B1%80",
+    "reason": "HTTP 502 Bad Gateway from the national catalogue organization query; no parcel record or service endpoint obtained."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Bounded direct GET timed out in this environment; search-indexed official material was still reviewed, but no parcel endpoint was inferred from the timeout."
+  },
+  {
+    "url": "https://www.changzhi.gov.cn/odweb"
+  },
+  {
+    "url": "https://www.changzhi.gov.cn/xxgkml/zfxxgkml/szfgzbm/sgtzyj/czsrmzf/BDCDJ/fvfg/202312"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do"
+  },
+  {
+    "url": "https://cz.sxzwfw.gov.cn/icity/icity/departmental_matters"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://gansu.tianditu.gov.cn/lanzhou/",
+    "reason": "Prior city evidence marked this route unsuccessful; not repeated because the current /lanzhou/icenter and /lanzhou/map-services routes were available."
+  },
+  {
+    "url": "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620100MB153667553622015001000&taskHandleItem=11620100MB15366755362201500100001",
+    "reason": "Prior evidence marked this route unsuccessful; the current official service page is a standard-map procedure and not a parcel geometry source."
+  },
+  {
+    "url": "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620100MB153667553622015008000&taskHandleItem=11620100MB15366755362201500800001",
+    "reason": "Prior evidence marked this route unsuccessful; current search/index evidence identifies it as a registration-records procedure, not an anonymous parcel geometry source."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/subjectlayer",
+    "reason": "Anonymous GET returned HTTP 404; the viewer's deeper POST route was tried separately."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/subjectlayer/layercataloggroup/selectbyfilter",
+    "reason": "Anonymous JSON POST using the viewer's published filter shape timed out after 45 seconds with no response bytes; no retry was made."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/fmserver",
+    "reason": "Anonymous GET returned HTTP 404; no feature-service metadata or parcel layer was exposed."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/lanzhou/map-services/18"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/lanzhou/map-services/19"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/lanzhou/map-services/27"
+  }
+]

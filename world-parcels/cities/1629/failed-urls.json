@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3/query",
+    "reason": "The unchanged WUP-point bbox request timed out after 40 seconds without a response body; later exact native-object-ID reads on the same layer succeeded."
+  },
+  {
+    "url": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/MapServer/3/query",
+    "reason": "The unchanged WUP-point bbox returned zero features, and a MapServer geometry-return request on a positive bbox returned attributes without geometry. MapServer was therefore used for bounded counts/IDs and FeatureServer exact-ID reads supplied the retained geometry."
+  },
+  {
+    "url": "https://jupem2u.kul.jupem.gov.my/MyLot/index.html",
+    "reason": "The official viewer returned only a JavaScript-required shell in this environment; no anonymous parcel polygon endpoint was established from that UI."
+  }
+]

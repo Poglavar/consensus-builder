@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://urbangametheory.xyz/data/hmlr/af29bc44f39eefffff610c64df4d14dfe40?bad",
+    "reason": "A malformed manifest test URL returned HTTP 404; the corrected immutable release manifest then returned HTTP 200. This is not evidence of source absence."
+  },
+  {
+    "url": "https://maps.worcester.gov.uk/wccmla/",
+    "reason": "The official city property-information viewer timed out for anonymous retrieval; no repeated probing or access-control bypass was attempted."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://galsup.gov.ye/",
+    "reason": "timeout / curl exit 28 after 20 seconds; web fetch timeout"
+  },
+  {
+    "url": "https://yrsgisc.gov.ye/project_data.aspx",
+    "reason": "DNS failure / curl exit 6"
+  },
+  {
+    "url": "https://survey-authority.gov.ye/",
+    "reason": "bounded request failed; root/www DNS/availability failure"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://www.naenara.com.kp/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.koreanarchitecture.gov.kp/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://nkinfo.unikorea.go.kr/NKMap/"
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/info/infoMap.do"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/info/infoMap.do?initMode=L"
+  },
+  {
+    "url": "https://nkinfo.unikorea.go.kr/NKMap/assets/index-CcTTNTiO.js"
+  },
+  {
+    "url": "https://nkinfo.unikorea.go.kr/NKMap/gis/nkmapAutocompleteFastApi.do?q=%EC%82%AC%EB%A6%AC%EC%9B%90&size=10&category=all"
+  },
+  {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/search/searchNKMapFastApi.do?q=%EC%82%AC%EB%A6%AC%EC%9B%90&page=1&size=10"
+  },
+  {
+    "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=4348"
+  },
+  {
+    "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK220187/OTKCRK220187.pdf"
+  },
+  {
+    "url": "https://www.archives.go.kr/next/newmanager/publishmentSubscriptionDetail.do?keytype=&keyword=&page=1&prt_seq=162069"
+  }
+]

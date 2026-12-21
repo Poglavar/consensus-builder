@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/"
+  },
+  {
+    "url": "https://www.auejsb.ma/fr"
+  },
+  {
+    "url": "https://ourgeoportail.auejsb.ma/"
+  },
+  {
+    "url": "https://geoportail-invest.auejsb.ma/"
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/index.jsp"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search"
+  },
+  {
+    "url": "https://communeeljadida.ma/"
+  },
+  {
+    "url": "https://federation-majal.ma/fr/Agence/el-jadida"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/présentation/réseau-des-blocs-fonciers/",
+    "reason": "403"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/produits-et-formalités/produits/cadastre/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/arproduits-et-formalités/produits/cadastre/",
+    "reason": "403"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/nos-métiers/cartographie/cartographie-urbaine/",
+    "reason": "403"
+  }
+]

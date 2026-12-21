@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://www.gybdcwx.cn/declaration/bdc-affix/user-houses",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.gybdcwx.cn/declaration/wyc/getArchivesFileQuery",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.gybdcwx.cn/common/pc/index.html"
+  },
+  {
+    "url": "http://www.scgis.net:83/defaultRest/services/zg_tdgh/",
+    "reason": "Connection timeout after 10 seconds; endpoint was planning service from official catalog, not a cadastral candidate"
+  },
+  {
+    "url": "https://www.scgis.net.cn/imap/iMapServer/DefaultRest/services/SCLocationx/",
+    "reason": "Connection timeout/no response within 20 seconds; official viewer configuration route for administrative search, not a parcel layer"
+  },
+  {
+    "url": "https://zrzy.cngy.gov.cn/"
+  },
+  {
+    "url": "http://sichuan.tianditu.gov.cn/guangyuan/"
+  },
+  {
+    "url": "https://data.cngy.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "http://sichuan.tianditu.gov.cn/guangyuan/portal/api/public/service/list"
+  },
+  {
+    "url": "https://data.cngy.gov.cn/api-open-platform/public/directory/data/page"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://cadis.citizen.gov.gh/",
+    "reason": "TLS hostname mismatch: the served certificate names auth.citizen.gov.gh; the web fetch also timed out. TLS verification was not disabled or bypassed."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/",
+    "reason": "HTTP 200 landing page, but the usable functions are account/application workflows and no anonymous parcel geometry or schema was exposed."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/vDW0_zcD",
+    "reason": "HTTP 200 returned the same Lands Commission welcome/login page; no public parcel layer."
+  },
+  {
+    "url": "https://elis.lc.gov.gh/",
+    "reason": "HTTP 200 credentialed ELIS login wall; no anonymous map/API response."
+  },
+  {
+    "url": "https://auth.citizen.gov.gh/",
+    "reason": "HTTP 200 Cadis authentication/OIDC landing page only; no parcel map or geometry route was exposed anonymously."
+  },
+  {
+    "url": "https://www.lc.gov.gh/contact-us/csau/",
+    "reason": "HTTP 200 official procedure page; requires licensed-surveyor/client/site-plan materials and exposes no parcel polygons."
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/",
+    "reason": "HTTP 200 fee schedule confirms cadastral/parcel-plan services but contains no downloadable or queryable geometry."
+  },
+  {
+    "url": "https://luspa.gov.gh/spatial-plans/",
+    "reason": "HTTP 200 planning-document route; planning zones/spatial plans are not cadastral parcel polygons."
+  },
+  {
+    "url": "https://luspa.gov.gh/brong-ahafo-east-regional-office/",
+    "reason": "HTTP 200 office/contact page only; it is also a nearby Bono East route rather than Kato's Bono regional jurisdiction."
+  },
+  {
+    "url": "https://bema.gov.gh/index",
+    "reason": "HTTP 200 municipal site with no public GIS/parcel endpoint or downloadable parcel geometry."
+  },
+  {
+    "url": "https://bema.gov.gh/uploads/documents/2025%20AAP%20final.pdf",
+    "reason": "HTTP 200 official action-plan PDF mentions property/parcel digitisation work but publishes no parcel polygons or service endpoint."
+  },
+  {
+    "url": "https://data.gov.gh/search?query=parcel",
+    "reason": "Direct request failed to connect and web retrieval returned a gateway/availability error; indexed results did not identify a Kato/Berekum parcel dataset."
+  },
+  {
+    "url": "https://data.gov.gh/search?query=cadastral",
+    "reason": "Direct request failed to connect; no indexed first-party Kato/Berekum parcel layer was found."
+  },
+  {
+    "url": "https://data.gov.gh/search?query=land",
+    "reason": "Direct request failed to connect; no indexed first-party Kato/Berekum parcel layer was found."
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://www.brr.gov.gh/b-Reforms?xxE=Ng%3D%3D"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=(Ghana%20OR%20GHA)%20(parcel%20OR%20cadastral%20OR%20land%20parcels)"
+  },
+  {
+    "url": "https://services8.arcgis.com/BuDSiwZVG3gNaQUz/arcgis/rest/services/Accra_Lands/FeatureServer/3?f=pjson"
+  }
+]

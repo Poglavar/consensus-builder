@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.binzhou.gov.cn/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://nrp.jining.gov.cn/art/2025/2/28/art_60570_2731005.html",
+    "reason": "Supplied historical failure retained and not retried; neighboring-city news/procedure route, not a Binzhou parcel service."
+  },
+  {
+    "url": "http://data.binzhou.gov.cn/gateway/api/1/bdcdj_jsydsyq2",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13562&y=6355&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13562&y=6355&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.binzhou.gov.cn/zwgk/",
+    "reason": "HTTPS request failed with SSL_ERROR_SYSCALL; no local parcel route obtained."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Official advertised WFS route returned HTTP 400; no capabilities, schema, CRS, or polygon."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Official advertised WFS route returned HTTP 400; no capabilities, schema, CRS, or polygon."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wms&service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Official advertised WMS route returned HTTP 400; no capabilities or geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wms&service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Official advertised WMS route returned HTTP 400; no capabilities or geometry."
+  },
+  {
+    "url": "http://bzdata.sd.gov.cn/binzhou/catalog/F46234556283420EB818AEBFE2EFDA1B"
+  },
+  {
+    "url": "http://bzdata.sd.gov.cn/binzhou/map/GetMapDataListByPage"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z={z}&x={x}&y={y}&shape=shape"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z={z}&x={x}&y={y}"
+  }
+]

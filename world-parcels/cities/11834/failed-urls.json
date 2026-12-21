@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jcms1/web3549/site/attach/0/f127888d9ff14f74938ecd5624cf8d6e.pdf?fileName=f127888d9ff14f74938ecd5624cf8d6e.pdf",
+    "reason": "Prior queue failure supplied as historical evidence; not retried because it was not a parcel service route."
+  },
+  {
+    "url": "https://www.yw.gov.cn/art/2024/12/20/art_1229142865_1816464.html",
+    "reason": "Prior queue failure supplied as historical evidence; not retried because it was an agency/news page, not a parcel service endpoint."
+  },
+  {
+    "url": "https://www.yw.gov.cn/art/2025/4/17/art_1229667834_59525858.html",
+    "reason": "Prior queue failure supplied as historical evidence; current search used the official result as procurement evidence, not as a parcel endpoint."
+  },
+  {
+    "url": "https://www.yw.gov.cn/art/2022/2/17/art_1229138433_24207.html",
+    "reason": "Prior queue failure supplied as historical evidence; not retried because it was an agency/news page, not a parcel service endpoint."
+  },
+  {
+    "url": "https://www.yw.gov.cn/col/col1229123254/index.html",
+    "reason": "Current direct access was unsuccessful (HTTP 403/web timeout); official search evidence still identified the local natural-resources custodian, but no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.yw.gov.cn/col/col1229143250/index.html",
+    "reason": "Current direct access was unsuccessful (HTTP 403/web timeout); official search evidence identified planning information, not a parcel endpoint."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=浙江省&dc=330782",
+    "reason": "HTTP 200 with application code 401 未授权; administrative search route, not parcel geometry."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/rescenter/resources/base/list/new.do",
+    "reason": "HTTP 200 with application failure 未携带授权参数，非法访问！; no resource listing or parcel layer."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "HTTP 200 with application failure 未携带授权参数，非法访问！; alternate resource-list path did not provide a public service."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404; current official catalog viewer route unavailable."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 service-unavailable/anti-automation response; no parcel layer was verified."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 service-unavailable/anti-automation response; no parcel layer was verified."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/search/list"
+  }
+]

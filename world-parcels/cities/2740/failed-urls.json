@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/public",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail-data/query-parcelle/query-parcelle/localites",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail-data/query-parcelle/query-parcelle/AllLots",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail-data/query-commune",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1/districts",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://econsultation.dgi.gouv.ci/life_beta/accueil.jsp",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.mairieyamoussoukro.ci/mairie/service_technique"
+  },
+  {
+    "url": "https://yamoussoukro.district.ci/district.php"
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/"
+  },
+  {
+    "url": "https://www.dgi.gouv.ci/SITE_CADASTRE/index.php"
+  },
+  {
+    "url": "https://geoportail.afor.ci/"
+  },
+  {
+    "url": "https://www.servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1./234/27"
+  },
+  {
+    "url": "https://www.bceao.int/sites/default/files/inline-files/Plan%20cadastral.pdf"
+  },
+  {
+    "url": "http://sigfu.gouv.ci/public"
+  }
+]

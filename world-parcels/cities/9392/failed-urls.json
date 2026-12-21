@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://www.yanshi.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.ly.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.hnzwfw.gov.cn/410381000000/?enterprise_zt=15&region=410381000000&webId=55",
+    "reason": "Supplied route did not yield a parcel geometry service; current Luoyang procedure route was checked separately and exposed only a JavaScript/procedural service record."
+  },
+  {
+    "url": "https://oss.ly.gov.cn/upload-file/files/20260423/dc34e6b861a74b6ea0799bc00d23ca11.pdf",
+    "reason": "Supplied PDF route was not a parcel-vector service; no geometry endpoint was obtained."
+  },
+  {
+    "url": "https://yanshi.gov.cn/upload/content/file/20251103/1762163276292493.pdf",
+    "reason": "Supplied PDF route was not a parcel-vector service; no geometry endpoint was obtained."
+  },
+  {
+    "url": "https://www.lysbdc.cn/",
+    "reason": "Bounded HTTPS connect timeout; no public viewer, configuration, layer metadata or polygon response."
+  },
+  {
+    "url": "https://lybnrp.ly.gov.cn/",
+    "reason": "Bounded HTTPS connect timeout; no current Luoyang natural-resources portal or parcel response."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike",
+    "reason": "HTTP 200 but keyword searches 地籍, 宗地, 洛阳 and 偃师 each returned zero catalog records; no parcel source was available to probe."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcie"
+  }
+]

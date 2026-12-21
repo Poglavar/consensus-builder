@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://ancfcc.gov.ma/ReseauBlocsFonciersAr/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/efoncier/sigest.aspx",
+    "reason": "403"
+  },
+  {
+    "url": "http://geo.ancfcc/geoserver/wfs",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "http://taamir.gov.ma/karazal/",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://communetaza.ma/",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://www.autt.ma/fr/contenu/nos-e-services"
+  },
+  {
+    "url": "https://www.region-fes-meknes.ma/provinces/%D8%AA%D8%A7%D8%B2%D8%A9/"
+  }
+]

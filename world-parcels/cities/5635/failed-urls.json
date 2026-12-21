@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/general-news/e-registry-operational/",
+    "reason": "Inherited failed URL supplied by the queue; not retried because it is a news page and prior evidence already records the unsuccessful route."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Inherited failed URL supplied by the queue; not retried because it is agency prose without a known parcel endpoint."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SDCCenters",
+    "reason": "Inherited failed URL supplied by the queue; not retried because current SDC information is available on the current Revenue & Estate page."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Inherited failed URL supplied by the queue; not retried because the route is an ownership/e-Fard workflow requiring personal information and no public geometry was evidenced."
+  },
+  {
+    "url": "http://gis.unhabitat.org.pk/doger",
+    "reason": "Historical DLRR GIS service link from the project presentation was inaccessible; the web probe normalized it to HTTPS and reported that the URL was not accessible."
+  },
+  {
+    "url": "https://gis.unhabitat.org.pk/doger",
+    "reason": "Anonymous HTTPS GET failed with DNS resolution error; no response body or parcel geometry."
+  },
+  {
+    "url": "https://geonode.pakistangis.org/",
+    "reason": "Anonymous HTTPS request timed out and the web probe reported the host inaccessible; no dataset catalog or geometry."
+  },
+  {
+    "url": "http://geonode.pakistangis.org/documents/93",
+    "reason": "GeoNode specification-document link from PakistanGIS was inaccessible via the web probe; it was not parcel data in any event."
+  },
+  {
+    "url": "https://geonode.pakistangis.org/documents/93",
+    "reason": "Anonymous web probe reported the GeoNode document URL inaccessible; no parcel data or geometry."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "Anonymous request redirected to the Admin Portal login; no geometry was returned and no access control was bypassed."
+  },
+  {
+    "url": "https://www.kpexcise.gov.pk/app/adp-272/",
+    "reason": "Official Nowshera property-survey project route returned HTTP 403 to the web fetch; no public parcel endpoint was exposed."
+  },
+  {
+    "url": "https://nowshera.kp.gov.pk/"
+  },
+  {
+    "url": "https://lubca.gkp.pk/downloads/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/dlr-msg/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/"
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/"
+  },
+  {
+    "url": "https://portal.kpminerals.gov.pk/Portal/CustomHtml.aspx?PageID=81961213-ed59-460b-ae4f-985a38b8bba2"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
+  },
+  {
+    "url": "https://pakistangis.org/"
+  },
+  {
+    "url": "https://unhabitat.org.pk/digitization-of-land-records/"
+  },
+  {
+    "url": "https://www.seerab.com/nowshera/"
+  }
+]

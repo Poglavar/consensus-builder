@@ -1,0 +1,100 @@
+[
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "HTTPS certificate verification failed because the server certificate was expired; no TLS exception was used. An HTTP alternate page was inspected only for public links and exposed no parcel endpoint."
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/",
+    "reason": "HTTP 200 landing page, but public workflow requires login/account creation and no anonymous parcel map/API/download was exposed."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/stats",
+    "reason": "HTTP 401 Access token required; protected survey workflow, not an anonymous parcel source."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/validated",
+    "reason": "HTTP 401 Access token required; no credentials or bypass attempted."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/map",
+    "reason": "HTTP 404 Route not found: GET /api/map."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/area-officer/map",
+    "reason": "HTTP 404 Route not found: GET /api/area-officer/map."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/docs",
+    "reason": "HTTP 404 Route not found; the API root advertises /api/docs but no public documentation was served."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_UPDATED_FRAME_AUGUST/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=5.46036463909778%2C7.43558088192632&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CGlobalID%2CLGA_NAME%2CFRAME_ID&returnGeometry=true&outSR=4326&resultRecordCount=10",
+    "reason": "HTTP 200 valid empty response at the exact WUP point; the layer is also a survey frame, not cadastral parcels."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_UPDATED_FRAME_AUGUST/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=5.45036463909778%2C7.42558088192632%2C5.47036463909778%2C7.44558088192632&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CGlobalID%2CLGA_NAME%2CFRAME_ID&returnGeometry=true&outSR=4326&resultRecordCount=10",
+    "reason": "HTTP 200 valid empty response in the 0.02-degree WUP-centred window; this is a bounded extent miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_NEW_BILLING_LISTDATABAE_/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=5.45036463909778%2C7.42558088192632%2C5.47036463909778%2C7.44558088192632&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CID%2CPROPERTY_ID&returnGeometry=true&outSR=4326&resultRecordCount=10",
+    "reason": "HTTP 200 valid empty response in the bounded Emure window; live layer metadata identifies Point building/land-use-charge records, not parcel polygons."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_NEW_FRAME_gdb/FeatureServer/0",
+    "reason": "Live Polygon frame layer, but published Ado-centred extent and frame/page fields show wrong purpose and no Emure parcel source."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_IRS_COMPOUND_AND_ESTATES_WITH_ID/FeatureServer/0",
+    "reason": "Live Point layer with compound/estate and land-use-charge context; not parcel polygons and schema includes unsafe owner/address fields that were not requested."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_IRS_DATAUPDATE/FeatureServer/0",
+    "reason": "Live Point layer with Ado-only published extent; not an Emure parcel source."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Map_of_Ado_Ekiti_WFL1/FeatureServer",
+    "reason": "Live public Ado map service contains roads, buildings, landuse and boundary layers, not cadastral parcels; third-party ownership and wrong city scope prevent use."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official cadastral-database/procedure page, but no anonymous Emure polygon service or downloadable parcel layer was exposed."
+  },
+  {
+    "url": "https://lands.fmhud.gov.ng/billing-portal",
+    "reason": "Official land-repository billing page; no anonymous parcel geometry or map API."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/map and https://lmis.ekitistate.gov.ng/api/area-officer/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/about-ekiti/local-government"
+  },
+  {
+    "url": "https://ekitistate.gov.ng/wp-content/uploads/2026/Ekiti_State_2026_Communities_Needs.pdf"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/executive-council/mdas/ministry-of-housing-and-urban-development"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/archives/30844"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api"
+  },
+  {
+    "url": "https://osgof.gov.ng/services/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Ekiti"
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_UPDATED_FRAME_AUGUST/FeatureServer/0"
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/EKITI_NEW_BILLING_LISTDATABAE_/FeatureServer/0"
+  }
+]

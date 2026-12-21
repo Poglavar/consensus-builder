@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://nrp.jinan.gov.cn/gsarchive/control___rJrUzdEHz",
+    "reason": "403"
+  },
+  {
+    "url": "http://60.208.121.161:8083/bdcApiNew/index.html",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://60.208.121.161:8083/bdcApiNew/index.html",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getTbListPage?type=table",
+    "reason": "500"
+  },
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://60.208.121.162:81/oshs/",
+    "reason": "Connect timeout; registration shell unavailable and no parcel geometry."
+  },
+  {
+    "url": "https://www.laiwu.gov.cn/",
+    "reason": "TLS internal-error alert from the official root; no certificate bypass was authorized."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/skygeoesbmengine/services/resource/data/full.json?pagesize=1000&pageindex=1&specCode=00100010005",
+    "reason": "302 to CAS login; anonymous catalog access stopped before layer enumeration."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/skygeoesbmengine/services/catalog/gategoty/view.json?type=DATA&itypes=0",
+    "reason": "302 to CAS login; no anonymous service catalog response."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/skygeoesbmengine/services/servicemanager/datacatalog/root.json",
+    "reason": "302 to CAS login; no anonymous data catalog response."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getTbListPage",
+    "reason": "HTTP 200 but all tested anonymous minimal/Chinese cadastral search bodies returned status 0, 信息为空, and no layer or geometry."
+  }
+]

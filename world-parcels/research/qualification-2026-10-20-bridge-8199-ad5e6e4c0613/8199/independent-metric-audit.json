@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32750",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 2,
+  "validFeatureCount": 2,
+  "perFeature": [
+    {
+      "id": "MAPS_Bidang_Tanah_Terdaftar.23980",
+      "geometrySha256": "7c7ac18c1bca7247f9bd2f76eb8981cb9aafcaa3d50362b98410b6350917c198",
+      "boundsMetric": {
+        "minX": 516469.3321702683,
+        "minY": 9945286.348646674,
+        "maxX": 516484.0633445553,
+        "maxY": 9945296.580266172,
+        "widthM": 14.731174287036993,
+        "heightM": 10.23161949776113,
+        "aspectRatio": 1.4397695585005335
+      },
+      "areaM2": 79.9794750047405,
+      "invalidReasons": []
+    },
+    {
+      "id": "MAPS_Bidang_Tanah_Terdaftar.24220",
+      "geometrySha256": "bcf0e16c65d69e2384fa13910fe5872168847fc330abee8bd68ea0f29205688b",
+      "boundsMetric": {
+        "minX": 516402.05305705045,
+        "minY": 9945289.061060512,
+        "maxX": 516463.679687983,
+        "maxY": 9945346.029693695,
+        "widthM": 61.62663093255833,
+        "heightM": 56.96863318234682,
+        "aspectRatio": 1.0817642532391827
+      },
+      "areaM2": 1948.1658330048563,
+      "invalidReasons": []
+    }
+  ],
+  "invalidCount": 0,
+  "invalid": [],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": true
+}

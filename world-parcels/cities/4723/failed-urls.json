@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after 6 seconds; DNS resolved 41.111.165.232 and no HTTP response completed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/geo_services/",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Connection timed out after 6 seconds."
+  },
+  {
+    "url": "https://www.wilayasetif.dz/accueil-2/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.wilayasetif.dz/CTOIC/Fr/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.wilayasetif.dz/CTOIC/Fr/aide.html",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/BO_2021_S1_BIS.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/2022_S1.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://tresor.mf.gov.dz/wp-content/uploads/2024/02/Recueil_DGC_fr_2014.pdf",
+    "reason": "Connection timed out after 12 seconds."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://data.gov.dz/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.wilayasetif.dz/CTOIC/Fr/SITE/index.html",
+    "reason": "502"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://www.anfu.dz/"
+  },
+  {
+    "url": "https://biblio-iast.univ-setif.dz/opac_css/index.php?id=7060&lvl=notice_display"
+  }
+]

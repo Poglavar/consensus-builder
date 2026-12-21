@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "330",
+      "appCityId": "perth",
+      "cityName": "Perth",
+      "qualificationCityName": "Perth",
+      "cityId": "wup2025:330",
+      "countryCode": "AU",
+      "country": "Australia",
+      "sourceId": "au-wa-landgate-slip-cadastre-no-attributes",
+      "appCenterLatLon": [
+        -31.9309765692238,
+        115.856116711566
+      ],
+      "wupPointLatLon": [
+        -31.9309765692238,
+        115.856116711566
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "61eb1cffaae6aa9cb72d3ffbdaba1b02e4a35ca11cf06bd3b49651719872ad6b",
+        "evidenceOriginalSha256": "61eb1cffaae6aa9cb72d3ffbdaba1b02e4a35ca11cf06bd3b49651719872ad6b",
+        "evidenceExportSha256": "61eb1cffaae6aa9cb72d3ffbdaba1b02e4a35ca11cf06bd3b49651719872ad6b"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "3f5794a37cff97140646701dd66545cfb1a08d38ab8bbb64297311d1e2d14fa8",
+        "evidenceExportSha256": "f5a7f55bad3d83206de8b81a60a30e600656ebe8c2f9c2e3aad14ff8908d8dd1",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "61eb1cffaae6aa9cb72d3ffbdaba1b02e4a35ca11cf06bd3b49651719872ad6b",
+          "cacheSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+          "qualificationSha256": "3f5794a37cff97140646701dd66545cfb1a08d38ab8bbb64297311d1e2d14fa8"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "AU-WA-LGATE-001-OBJECTID-107508",
+          "AU-WA-LGATE-001-OBJECTID-673889",
+          "AU-WA-LGATE-001-OBJECTID-933165"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "3c69faf5f51f42e56e28459d78d21a1373c9b48fda81a41aeb214399fc235a17",
+        "evidenceExportSha256": "0a9dcb99caa9d5c3ee54361b8d75a68e30108879158296fe9f5f8e4b2f8cb8d4",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32750",
+        "inputSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+        "evidenceOriginalSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+        "evidenceExportSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-330-161671b92cb4/330/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "0a9dcb99caa9d5c3ee54361b8d75a68e30108879158296fe9f5f8e4b2f8cb8d4",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "bd5a160f03230c03dc95ced373d54f109658d96979f50189845f3bd2c14c0db1",
+        "metricCrs": "EPSG:32750",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "au-wa-landgate-slip-cadastre-no-attributes",
+        "adapter": "arcgis",
+        "endpoint": "https://services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Property_and_Planning_WFS/MapServer/47",
+        "idField": "objectid",
+        "idFields": null,
+        "idPrefix": "AU-WA-LGATE-001-OBJECTID-",
+        "metricSrid": 32750,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

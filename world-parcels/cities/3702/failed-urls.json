@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The ordinary public route timed out during bounded requests and produced no usable response body; this did not block the official download archive, whose GML schema and fields were inspected directly."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported `ServiceUnavailable: Service WFS is disabled`; the official WMS and local-authority GML download remained available."
+  }
+]

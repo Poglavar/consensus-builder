@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/NEGERI_SEMBILAN/MapServer/52",
+    "reason": "certificate verification failure locally"
+  },
+  {
+    "url": "https://jpbd.ns.gov.my/perkhidmatan/sistem-maklumat-geografi-negeri-sembilan/",
+    "reason": "Normal TLS verification failed locally with an untrusted certificate chain; no verification bypass was attempted. Official web search result and other state pages were used as discovery evidence."
+  },
+  {
+    "url": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/LOT_05/MapServer/0/query",
+    "reason": "Wrong service path returned an HTML application/error page rather than ArcGIS JSON; the official iPLAN/LOT_05 path was then used."
+  }
+]

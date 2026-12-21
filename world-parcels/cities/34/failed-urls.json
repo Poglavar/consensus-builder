@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://molrg.gov.gm/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://gambia.gov.gm/ministry-of-lands-and-regional-government/",
+    "reason": "TLS verification failure / web-reader timeout"
+  },
+  {
+    "url": "https://moj.gov.gm/registrar-generals-department/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://kanifing.gm/wp-content/uploads/2020/03/Serrekunda-KMC-MBALIT-Residential.pdf",
+    "reason": "401"
+  },
+  {
+    "url": "https://kanifing.gm/our-rates/"
+  },
+  {
+    "url": "https://lookerstudio.google.com/s/gWreiNwGDto"
+  }
+]

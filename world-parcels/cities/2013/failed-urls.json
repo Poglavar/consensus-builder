@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home",
+    "reason": "Direct HTTPS request timed out after 8 seconds on the current endpoint; indexed page text was available but current viewer JavaScript/configuration and parcel responses could not be retrieved."
+  },
+  {
+    "url": "https://minhdu.gov.cm/planification/nord-ouest/studies",
+    "reason": "Direct HTTPS request timed out after 8 seconds; the indexed page was checked and did not list a Kumbo parcel dataset."
+  },
+  {
+    "url": "https://gs.geoportal.cm/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "The current Geoportal viewer JavaScript references this WFS host, but DNS resolution failed (Could not resolve host); no capabilities/schema or feature response was obtained."
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/search?q=parcel",
+    "reason": "HTTP 404; the catalog search route does not support this guessed query path. The documented dataset list route was used instead."
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/catalog/search?q=cadastre",
+    "reason": "HTTP 404; no such catalog route. The documented /api/v1/datasets catalog was queried and contained no cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.kumbocouncil.org/",
+    "reason": "Historical council URL from an official PNDP document; current DNS resolution failed."
+  },
+  {
+    "url": "http://www.kumbocouncil.org/",
+    "reason": "Historical council URL retry over HTTP; current DNS resolution failed."
+  },
+  {
+    "url": "https://kumbocouncil.org/",
+    "reason": "Historical council hostname without www; current DNS resolution failed."
+  },
+  {
+    "url": "https://minepat.gov.cm/wp-content/uploads/2022/07/cdmt-synthese-2025-2027-37-MINDCAF-ajs-fr-pdf.pdf",
+    "reason": "Official budget PDF host timed out during direct retrieval; the indexed official result was used only for the exact 'Service Départemental du Cadastre de Bui à Kumbo' custody evidence, not as a parcel source."
+  },
+  {
+    "url": "https://kumbocouncil.com/"
+  },
+  {
+    "url": "https://kumbocouncil.com/departments-services"
+  },
+  {
+    "url": "https://kumbocouncil.com/documents"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/contact/"
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/organisation/"
+  },
+  {
+    "url": "https://geoportal.cam/"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/metadata.json"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/download?bbox=10.660,6.190,10.700,6.230&format=geojson"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/download?bbox=10.190,6.665,10.230,6.695&format=geojson"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/snippets"
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/docs/"
+  },
+  {
+    "url": "https://www.pndp.org/documents/20_CDP_Kumbo.pdf"
+  },
+  {
+    "url": "https://www.afdb.org/fileadmin/uploads/afdb/Documents/Project-and-Operations/Cameroon%20-%20Diagnostic%20Study%20for%20Modernization%20of%20the%20Lands%20and%20Surveys%20Sectors%20FR.pdf"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/minhduetude/public/downloaddoc?pathdoc=%2Fvar%2Fwww%2Fdocuments%2F97%2FDocs%2FSUMMARY-OF-THE-DIAGNOSIS-OF-KUMBO-AND-URBAN-PERSPCTIVES-%28print%29-cor-TM.pdf"
+  }
+]

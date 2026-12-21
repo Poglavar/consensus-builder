@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://dbku.sarawak.gov.my/page-0-431-433-GISKU.html",
+    "reason": "Retained prior failed route; no municipal anonymous parcel endpoint was evidenced. Not retried because the current state route supplied a concrete official alternative."
+  },
+  {
+    "url": "https://elasis.sarawak.gov.my/",
+    "reason": "Retained prior failed root-route attempt; the current eMap route is a distinct working viewer path."
+  },
+  {
+    "url": "https://landsurvey.sarawak.gov.my/",
+    "reason": "Retained prior failed root-route attempt; official Land and Survey pages and eLASIS subroutes were reachable."
+  },
+  {
+    "url": "https://gislink.sarawak.gov.my/server/rest/services/eLASIS_M/Lot_Boundary/MapServer/0?f=pjson",
+    "reason": "Direct ArcGIS REST layer returned HTTP 200 with body error code 499 Token Required. The official viewer proxy is the concrete anonymous access route; no token was requested or used."
+  }
+]

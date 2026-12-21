@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "8199",
+  "cityName": "Samarinda",
+  "sourceId": "ID-SAMARINDA-KANTAH-GEOTAS-WFS-BIDANG-TERDAFTAR",
+  "candidateSha256": "e41f2094c66f637db11eb313e6d9b7d3dda42c6464316957a3e200a998419cad",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 2,
+      "returnedCount": 2
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 2
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+      "featureCount": 2,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32750",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+  "featureCount": 2,
+  "sampleIds": [
+    "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.24220",
+    "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.23980"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geoserver.atrbpnsamarinda.my.id",
+      "method": "GET",
+      "startedAt": "2026-10-20T20:47:55.658Z",
+      "queryHash": "4f464da097de3159b1bde9eec2028c5fc1a2e330b332afa421cc1202f3437339",
+      "safeParamNames": [
+        "count",
+        "featureID"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 250,
+      "httpStatus": 200,
+      "elapsedMs": 1174
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geoserver.atrbpnsamarinda.my.id",
+      "method": "GET",
+      "startedAt": "2026-10-20T20:47:56.843Z",
+      "queryHash": "4f464da097de3159b1bde9eec2028c5fc1a2e330b332afa421cc1202f3437339",
+      "safeParamNames": [
+        "count",
+        "featureID"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 250,
+      "httpStatus": 200,
+      "elapsedMs": 217
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

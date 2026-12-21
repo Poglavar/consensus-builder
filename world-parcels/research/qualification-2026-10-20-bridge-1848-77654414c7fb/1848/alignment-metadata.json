@@ -1,0 +1,7 @@
+{
+  "nativeCrs": "EPSG:3003",
+  "description": "Elenco grafico delle particelle agricole presenti in SIARL – GIS con uso suolo GIS riscontrato da fotointerpretazione\nElaborato su sistema di coordinate EPSG 3003\n\nPer collegare lo shapefile al dato tabellare https://www.dati.lombardia.it/d/8t7w-8tqw è necessario usare il campo ID_PARTICE.",
+  "metadataUrl": "https://dati.lombardia.it/api/views/68w7-gci9",
+  "safeSourceMetadataFile": "source-metadata.json",
+  "safeSourceMetadataSha256": "2de89d2bddcc5485a39da79dd26e2422b0d6247e4ff00c4f7619d0d960bcf7c1"
+}

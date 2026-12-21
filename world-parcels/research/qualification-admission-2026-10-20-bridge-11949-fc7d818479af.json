@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "11949",
+      "appCityId": "guwahati",
+      "cityName": "Guwahati",
+      "qualificationCityName": "Guwahati",
+      "cityId": "wup2025:11949",
+      "countryCode": "IN",
+      "country": "India",
+      "sourceId": "in-as-assam-bhunaksha-parcels",
+      "appCenterLatLon": [
+        26.1501700092523,
+        91.7579305026308
+      ],
+      "wupPointLatLon": [
+        26.1501700092523,
+        91.7579305026308
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "7d277a783f818524938731a5064486afa5f7f20d0af6135139b7927d11bba513",
+        "evidenceOriginalSha256": "7d277a783f818524938731a5064486afa5f7f20d0af6135139b7927d11bba513",
+        "evidenceExportSha256": "7d277a783f818524938731a5064486afa5f7f20d0af6135139b7927d11bba513"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "f590fd8607f26ebce7e7c218ab680e616eddefed31c88c390a8ea65ac83c3325",
+        "evidenceExportSha256": "269370329f1e04be2b150a8dd0791abcfac7776d4080d45be614fe32c2ec5ce5",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": true
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ],
+          "candidateSha256": "7d277a783f818524938731a5064486afa5f7f20d0af6135139b7927d11bba513",
+          "cacheSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+          "qualificationSha256": "f590fd8607f26ebce7e7c218ab680e616eddefed31c88c390a8ea65ac83c3325"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "assam-bhunaksha:240103010120001:805",
+          "assam-bhunaksha:240103020220001:798",
+          "assam-bhunaksha:240103020920001:887"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+          "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "4318327afe8d67ee3a587acdeccc879d2a3dc55242de8ee8baaeaa6a98bd9672",
+        "evidenceExportSha256": "eca4c704f34e573796323612aeaadb04e0b4a2abcdd160bb70084448bf3e40ec",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32646",
+        "inputSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+        "evidenceOriginalSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+        "evidenceExportSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/alignment-report.json",
+        "independentAlignment": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/independent-alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-11949-fc7d818479af/11949/initial-review.json"
+      },
+      "alignment": {
+        "status": "verified",
+        "report": {
+          "schemaVersion": 1,
+          "passed": true,
+          "sourceId": "in-as-assam-bhunaksha-parcels",
+          "cityCode": "11949",
+          "contractSha256": "890a5146f096f718d50bd4c8259e0cc6d33b99b845efc02f298367d8b20ba6ef",
+          "evidenceSha256": "901d9df0bfab5077521015079fda17a4481639e7024a7b02b506c6313592cd32",
+          "metadataSha256": "8bd5a2e709265e94dfb876d95dc907bf8224dc1209368146c1528955a479724b",
+          "nativeSha256": "ce765f8f4237921b8b31a7f634e0b23903c9014ff54f8f557570f1ec98de5cd3",
+          "cacheSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+          "nativeCrs": "EPSG:32646",
+          "nativeAxisOrder": "east-north",
+          "outputCrs": "EPSG:4326",
+          "coordinateOperation": "Inverse of UTM zone 46N + axis order change (2D)",
+          "operationPipeline": "proj=pipeline step inv proj=utm zone=46 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+          "operationAccuracyM": 0,
+          "bestOperationAvailable": true,
+          "ballparkAllowed": false,
+          "toleranceM": 0.25,
+          "maxVertexDifferenceM": 3.0323680660148918e-9,
+          "featureCount": 3,
+          "samples": [
+            {
+              "parcelId": "assam-bhunaksha:240103010120001:805",
+              "nativeVertexCount": 42,
+              "adapterVertexCount": 42,
+              "maxVertexDifferenceM": 3.0323680660148918e-9,
+              "maxBoundaryDifferenceM": 4.640800260932449e-9
+            },
+            {
+              "parcelId": "assam-bhunaksha:240103020220001:798",
+              "nativeVertexCount": 17,
+              "adapterVertexCount": 17,
+              "maxVertexDifferenceM": 2.8627289016710175e-9,
+              "maxBoundaryDifferenceM": 3.7215016216302917e-9
+            },
+            {
+              "parcelId": "assam-bhunaksha:240103020920001:887",
+              "nativeVertexCount": 51,
+              "adapterVertexCount": 51,
+              "maxVertexDifferenceM": 1.7722179214083128e-9,
+              "maxBoundaryDifferenceM": 2.6744108907032397e-9
+            }
+          ],
+          "maxBoundaryDifferenceM": 4.640800260932449e-9,
+          "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+          "operationChoiceUnresolved": false,
+          "sourceGeometryChanged": false,
+          "fittedOffsetApplied": false,
+          "sourceGeoreferencing": "unverified",
+          "limitations": [
+            "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+            "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+          ]
+        },
+        "evidenceExportSha256": "5c8cdfb14ab5bd23114cb42ce1981923ea4c50804fca3028413bb560303a23cd"
+      },
+      "independentMetricAudit": {
+        "sha256": "eca4c704f34e573796323612aeaadb04e0b4a2abcdd160bb70084448bf3e40ec",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+        "metricCrs": "EPSG:32646",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "in-as-assam-bhunaksha-parcels",
+        "adapter": "assam-bhunaksha",
+        "endpoint": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/parcel_info",
+        "idField": "locationCode",
+        "idFields": [
+          "locationCode",
+          "TEXTPARCEL"
+        ],
+        "idPrefix": "assam-bhunaksha:",
+        "metricSrid": 32646,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

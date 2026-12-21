@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://provo.gov/891/GIS",
+    "reason": "403"
+  },
+  {
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer/0",
+    "reason": "Held at the geometry gate: all source checks (classification, exact IDs, absence, sampling, completeness, binding) passed but the independent metric audit failed with 182 material overlap pairs (total 787 m2, max 108.4 m2 = 17% of the smaller parcel; 87 pairs involve IDs ending 500, the rest are between ordinary IDs; 0 invalid, 0 duplicate IDs) among 157 cached UGRC statewide polygons around Prov…"
+  },
+  {
+    "url": "https://gispublicweb.provo.gov/ArcGIS/rest/services/Parcel/FeatureServer/1/query?geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&geometry=-111.714794014436,40.3078525920474&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 zero-feature exact-point response at the unchanged WUP point; this is local coverage evidence only, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://gispublicweb.provo.gov/ArcGIS/rest/services/Parcel/FeatureServer/1/query?where=SITE_CITY%20%3D%20%27Provo%27%20AND%20SITE_STATE%20%3D%20%27UT%27&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&geometry=-111.74,40.29,-111.69,40.33&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 zero-feature result with the initial esriSpatialRelIntersects probe; corrected EnvelopeIntersects probing still found zero in the unchanged WUP window."
+  }
+]

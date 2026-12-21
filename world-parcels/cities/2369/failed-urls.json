@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2",
+    "reason": "Excluded as wrong-purpose and currently unavailable; not a candidate."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 401 Unauthorized."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 401 Unauthorized."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&styles=ParcelData&srs=EPSG:4326&bbox=121.0184,14.5822,121.0194,14.5832&width=200&height=200&query_layers=denr_parcel_data&info_format=application/json&x=100&y=100&feature_count=5",
+    "reason": "HTTP 200 with zero features at the WUP exact-point window; the point is outside the source metadata bbox."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&styles=ParcelData&srs=EPSG:4326&bbox=120.9685,14.6285,120.9715,14.6315&width=400&height=400&query_layers=denr_parcel_data&info_format=application/json&x=200&y=200&feature_count=5&buffer=10",
+    "reason": "HTTP 200 with zero features in a bounded Tondo/Manila northern-overlap probe."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&styles=ParcelData&srs=EPSG:4326&bbox=120.9535,14.6335,120.9565,14.6365&width=400&height=400&query_layers=denr_parcel_data&info_format=application/json&x=200&y=200&feature_count=5&buffer=10",
+    "reason": "HTTP 200 with zero features in a bounded Manila northern-overlap grid probe; the full 24-window grid had zero features."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2?f=json",
+    "reason": "HTTP 200 application-error HTML instead of layer JSON."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2/query?f=geojson&where=1%3D1&geometry=121.018907505467%2C14.5826934866925&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 application-error HTML instead of a query response."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/"
+  },
+  {
+    "url": "https://geoportal.gov.ph/"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/fetchlayers"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/metadata/denr_parcel_data"
+  },
+  {
+    "url": "https://geoportal.gov.ph/webapi/api/getlayerdetails/denr_parcel_data"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&request=GetCapabilities"
+  },
+  {
+    "url": "https://securedmaps.makati.gov.ph/arcgis/rest/services/Testing/Makati_BaseMap/MapServer/125/query"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&styles=ParcelData&srs=EPSG%3A4326&bbox=120.9865%2C14.636%2C120.9885%2C14.638&width=400&height=400&query_layers=denr_parcel_data&info_format=application%2Fjson&x=200&y=200&feature_count=3&buffer=5&propertyName=lotnumber"
+  }
+]

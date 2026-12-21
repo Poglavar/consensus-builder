@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.rdc-cadastre.cd/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key%2Cconfig_value&is_active=eq.true",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://caid.cd/?page_id=12024"
+  },
+  {
+    "url": "https://haut-lomami.gouv.cd/ and https://www.haut-lomami.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude%2Cprovince%2Cville%2Cparcel_type&latitude=gte.-9.4714396&latitude=lte.-9.4314396&longitude=gte.25.7494496&longitude=lte.25.7894496&limit=100",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude%2Cprovince%2Cville%2Cparcel_type&latitude=gte.-9.4514396&latitude=lte.-9.4114396&longitude=gte.25.7694496&longitude=lte.25.8094496&limit=100",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude%2Cprovince%2Cville%2Cparcel_type&latitude=gte.-9.4714396&latitude=lte.-9.4314396&longitude=gte.25.7894496&longitude=lte.25.8294496&limit=100",
+    "reason": "401"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/"
+  },
+  {
+    "url": "https://www.ceni.cd/index.php/manuel-electoral/villes-et-communes-de-la-republique-democratique-du-congo-telles-que-reprises-dans"
+  }
+]

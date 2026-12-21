@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://www.dol.go.th/chiangmai/home/"
+  },
+  {
+    "url": "https://www.dol.go.th/home/"
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/",
+    "reason": "HTTPS connection to landsmaps.dol.go.th timed out after a bounded 10-second connect timeout; the web research fetch also timed out. No login, credentials, CAPTCHA bypass, or TLS exception was used."
+  },
+  {
+    "url": "https://data.go.th/dataset/mapland-parcel",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.go.th/api/3/action/package_show?id=mapland-parcel",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.chiangmai.go.th/web2556/",
+    "reason": "522"
+  },
+  {
+    "url": "https://www.dol.go.th/landmap/services",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.dol.go.th/landmap/services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://data.go.th/dataset/mapland-parcel?is_fullscreen=1",
+    "reason": "HTTP 403 Cloudflare access denial."
+  },
+  {
+    "url": "https://www.data.go.th/dataset/mapland-parcel",
+    "reason": "HTTP 403 Cloudflare access denial."
+  },
+  {
+    "url": "https://dolwms.dol.go.th/intranet/",
+    "reason": "Connection refused/failed on the older DOL WMS route documented by NSO."
+  },
+  {
+    "url": "http://dolwms.dol.go.th/intranet/",
+    "reason": "Connection failed on the older HTTP route documented by NSO."
+  },
+  {
+    "url": "https://dolwms.dol.go.th/",
+    "reason": "Connection failed on the older DOL WMS host root."
+  },
+  {
+    "url": "http://dolwms.dol.go.th/",
+    "reason": "Connection failed on the older DOL WMS host root."
+  },
+  {
+    "url": "http://gis.chiangmai.go.th/web2556/",
+    "reason": "Bounded request timed out before an HTTP response."
+  },
+  {
+    "url": "https://www.dol.go.th/landmap/services/",
+    "reason": "HTTP 404; no public parcel service at this route."
+  },
+  {
+    "url": "https://www.dol.go.th/landmap/services/api",
+    "reason": "HTTP 404; no public parcel service at this route."
+  },
+  {
+    "url": "https://www.dol.go.th/landmap/search-result/",
+    "reason": "HTTP 404; current DOL CMS route did not expose a parcel search service."
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/LDD_PLM_WM/FeatureServer/1/query?where=1%3D1&geometry=98.9888206765246%2C18.7682807782154%2C99.0088206765246%2C18.7882807782154&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPARCEL_ID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Initial query form returned HTTP 400; a corrected ArcGIS JSON request to the same layer returned HTTP 200 with zero features."
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/LDD_PLM_WM/FeatureServer/1"
+  }
+]

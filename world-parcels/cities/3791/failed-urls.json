@@ -1,0 +1,84 @@
+[
+  {
+    "url": "http://www.igvsb.gob.ve/",
+    "reason": "Prior route unsuccessful; no usable national parcel service was obtained. Not retried."
+  },
+  {
+    "url": "https://www.igvsb.gob.ve/",
+    "reason": "Prior route unsuccessful; no usable national parcel service was obtained. Not retried."
+  },
+  {
+    "url": "https://geoportal.igvsb.gob.ve/",
+    "reason": "Prior route unsuccessful; no usable national parcel service was obtained. Not retried."
+  },
+  {
+    "url": "http://ide.igvsb.gob.ve/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Prior WFS capabilities route unsuccessful; no usable Caracas parcel layer was obtained. Not retried."
+  },
+  {
+    "url": "https://www.alcaldiadecaracas.gob.ve/, https://datos.gob.ve/"
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/LAS_MARIAS/FeatureServer?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/LAS_MARIAS/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/LAS_MARIAS/FeatureServer/1?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/LAS_MARIAS/FeatureServer/2?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/2?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/3?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/4?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/5?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/6?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/7?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/8?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/9?f=pjson",
+    "reason": "HTTP 200 JSON error 400; requested layerId was not found while enumerating the service."
+  },
+  {
+    "url": "https://www.alcaldiadecaracas.gob.ve/",
+    "reason": "Prior municipal route unsuccessful. The current official SIGAT portal was checked instead."
+  },
+  {
+    "url": "https://datos.gob.ve/",
+    "reason": "Prior national open-data route unsuccessful; no usable Caracas parcel service was obtained. Not retried."
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/1/parametros-registro-inmueble",
+    "reason": "HTTP 403 JSON: No tiene acceso al recurso solicitado. Public SIGAT API route is an access blocker and exposes no parcel geometry to this anonymous probe; no login or bypass attempted."
+  },
+  {
+    "url": "https://services1.arcgis.com/KW17JmMsgLshtD2K/arcgis/rest/services/CAL_Recreo/FeatureServer/0"
+  }
+]

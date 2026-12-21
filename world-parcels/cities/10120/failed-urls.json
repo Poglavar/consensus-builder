@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://gtj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c1305c_5fb3bcd2a40661f2aebb98a8/",
+    "reason": "Prior failed URL supplied by the queue; not retried because the current equivalent official report page was successfully read."
+  },
+  {
+    "url": "https://bzdt.shandongmap.cn/home",
+    "reason": "Official link; HTTPS connection timed out after bounded anonymous request."
+  },
+  {
+    "url": "http://bzdt.shandongmap.cn/home",
+    "reason": "Official link's HTTP form; connection timed out after bounded anonymous request."
+  },
+  {
+    "url": "https://bzdt.shandongmap.cn/",
+    "reason": "Official standard-map host root; connection timed out after bounded anonymous request."
+  },
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/",
+    "reason": "Official survey-catalog link; connection to port 8000 timed out after bounded anonymous request."
+  },
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/index.html",
+    "reason": "Alternate catalog entry path; connection to port 8000 timed out after bounded anonymous request."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&request=GetCapabilities",
+    "reason": "Official cadastral-district service metadata route returned HTTP 400 parameter error; layer is also the wrong feature class for parcel admission."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&tablename=djq063022&request=GetCapabilities",
+    "reason": "Official cadastral-district WFS route with table name returned HTTP 400 parameter error."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13561&y=6393&shape=shape",
+    "reason": "Official cadastral-district vector-tile request returned HTTP 400 parameter error; no geometry retained."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13561&y=6393&shape=shape",
+    "reason": "Official cadastral-subdistrict vector-tile request returned HTTP 400 parameter error; no geometry retained."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z={z}&x={x}&y={y}&shape=shape"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022"
+  },
+  {
+    "url": "https://gtj.zibo.gov.cn/land/index.html"
+  },
+  {
+    "url": "https://bzdt.shandongmap.cn/home and http://58.59.31.66:8000/catalog/portal/"
+  }
+]

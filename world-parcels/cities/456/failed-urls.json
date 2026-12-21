@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.hodeidah-gov.com/?no=2550",
+    "reason": "Supplied prior failed municipal/local route; not retried. No parcel endpoint was evidenced by current searches."
+  },
+  {
+    "url": "https://galsup.gov.ye/?p=2192",
+    "reason": "Supplied prior failed official GALSUP article route; not retried. Current search/index evidence still exposed no anonymous parcel API."
+  },
+  {
+    "url": "https://galsup.gov.ye/",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://services3.arcgis.com/zzx360cQZtAqci2x/ArcGIS/rest/services/Yemen/FeatureServer/0",
+    "reason": "Usable ArcGIS response, but it is a national administrative/country boundary, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://services3.arcgis.com/zzx360cQZtAqci2x/ArcGIS/rest/services/Yemen/FeatureServer/0/query",
+    "reason": "Returned one Yemen MultiPolygon with FID/NAME/ISO_A3 only; wrong source purpose."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/arcgis/rest/services/yemen/FeatureServer/0",
+    "reason": "Point layer named Nearest Features with unrelated fields and extent; not parcel geometry or Hodeidah coverage."
+  },
+  {
+    "url": "https://moh-alsaraf.site/",
+    "reason": "Official-style service documentation only; no anonymous parcel polygons or downloadable cadastral layer."
+  },
+  {
+    "url": "https://agoye.gov.ye/page.php?id=374",
+    "reason": "Registration-law/procedure page; no public parcel geometry endpoint."
+  },
+  {
+    "url": "https://cso-ye.org/%D9%85%D8%B1%D9%83%D8%B2-%D9%86%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9/",
+    "reason": "Official statistical GIS-center material; no cadastral parcel API or polygon download for Hodeidah."
+  }
+]

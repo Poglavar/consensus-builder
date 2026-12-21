@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://bhunaksha.rajasthan.gov.in/"
+  },
+  {
+    "url": "https://bhunaksha.rajasthan.gov.in/georef_gmaps.html"
+  },
+  {
+    "url": "https://apnakhata.rajasthan.gov.in/"
+  },
+  {
+    "url": "https://rajdharaa.rajasthan.gov.in/citizenudh/index"
+  },
+  {
+    "url": "https://www.lsg.urban.rajasthan.gov.in/content/dam/raj/udh/organizations/ctp/pdf/Bandikui%20Maps.pdf"
+  },
+  {
+    "url": "https://lsg.urban.rajasthan.gov.in/content/dam/raj/udh/udh%20department/pdf/Notifications/Dausa%20Bandikui%20Notification.pdf"
+  },
+  {
+    "url": "https://lsg.urban.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/order2019/sep/WardParisiman/bandikui.pdf"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/15/23353/13824.pbf",
+    "reason": "Supplemental public tile GET denied; no fresh parcel-category or polygon response. Earlier positive proof remains intact. Origin of denial unresolved."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/{z}/{x}/{y}.pbf"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_registered_parcel"
+  },
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2030%20Lakk.%2029.pdf"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatia-institute-ssgi",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://www.bssco.gov.et/seera/labsii/Labsii%20Lak%20229%20bara%202012.pdf"
+  },
+  {
+    "url": "https://www.bssco.gov.et/seera/labsii/Labsii%20lak%20187%20bara%202006.pdf"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/uploaded/documents/Bishoftu_AddressBook.pdf"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://arsinegelle.gov.et/ and candidate variants arsinegellecity.gov.et, arsinegellecityadmn.gov.et, negelearsi.gov.et, negelearsicity.gov.et, negelearsi.oromia.gov.et, arsi-negele.gov.et, arsinegele.gov.et"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://nigerstate.gov.ng/niger-state-ministry-of-lands-and-survey/"
+  },
+  {
+    "url": "https://www.nigisservices.com/"
+  },
+  {
+    "url": "https://www.nigisservices.com/index.php/information/landfolio-5"
+  },
+  {
+    "url": "https://nogp.nigerstate.gov.ng/wp-content/uploads/NIGER-STATE-URBAN-DEVELOPMENT-GUIDELINES-FOR-DEVELOPMENT-PERMITS.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodata-centre/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/"
+  },
+  {
+    "url": "https://www.nigisservices.com/index.php/information/maps"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=parcel&page_size=100"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=cadastral&page_size=100"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=Kontagora&page_size=100"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Kontagora%20parcel"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Kontagora"
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/arcgis/rest/services/NIGER_ENUMERATION_SCALEUP/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/777f586560e049158518c18de36ba09c/data?f=pjson"
+  }
+]

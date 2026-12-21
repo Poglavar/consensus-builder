@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://guangdong.tianditu.gov.cn/map/sysconf/findAll.do",
+    "reason": "404"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/map/wfsConfig/queryEntityByType.do?wfsconfig.serviceType=1",
+    "reason": "404"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/map/layerClassify/findAllLayers.do",
+    "reason": "404"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/map/index.html"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156440000",
+    "reason": "418"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetTopicUserResource&format=json",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限; no anonymous catalog or parcel layer metadata."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Menu/DC_PUBLICMAP_SYS.gis?format=json",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetCity&format=json",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Debugger/UserInfo.gis?INFO_FORMAT=application/x-json",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限; no anonymous session identity was exposed."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/Tile/ArcGISREST/hzdzdtvector.gis?f=pjson",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限; base-map tile metadata unavailable."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/ArcGIS/MapService/Catalog/SDE.DIGITALBOLUO.gis?f=pjson",
+    "reason": "HTTP 200 but first-party response says 您没有访问此系统的权限; this configured example is not a Huidong parcel layer."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/statics/config.js",
+    "reason": "HTTP 404; current config is under /huizhou/static-tdt/config.js."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/eMap/",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://gis.huizhou.gov.cn/ArcGIS/MapService/Catalog/SDE.DIGITALBOLUO.gis?f=pjson",
+    "reason": "DNS resolution failed; old hostname was found only as a legacy reference in current JavaScript and was not treated as an active service."
+  },
+  {
+    "url": "https://data.huizhou.gov.cn/",
+    "reason": "DNS resolution failed; no official open-data catalog response."
+  },
+  {
+    "url": "https://data.huizhou.gov.cn/search?keyword=%E5%9C%B0%E7%B1%8D",
+    "reason": "DNS resolution failed; no official open-data search response."
+  },
+  {
+    "url": "https://data.huizhou.gov.cn/search?keyword=%E5%AE%97%E5%9C%B0",
+    "reason": "DNS resolution failed; no official open-data search response."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/Debugger/UserInfo.gis?INFO_FORMAT=application/x-json",
+    "reason": "Permission-denied body; no anonymous session identity."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature"
+  }
+]

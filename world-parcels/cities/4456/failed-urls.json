@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.leon.gob.mx/tesoreria/direccion-general.php?id=1",
+    "reason": "Historical unsuccessful parcel-source attempt supplied by the queue; the current page was re-found and used only as first-party Catastro authority evidence, not as a polygon endpoint."
+  },
+  {
+    "url": "https://www.leon.gob.mx/appportal/consultacartografica/",
+    "reason": "Historical unsuccessful parcel-source attempt supplied by the queue; current page is a municipal cadastral value-plan/PDF index and does not expose parcel polygons."
+  },
+  {
+    "url": "https://www.plataformaleon.gob.mx/descarga.php",
+    "reason": "Checked current municipal downloads page; listed KMZ/PDF/planning and development datasets, but no cadastral parcel polygon download."
+  },
+  {
+    "url": "https://www.plataformaleon.gob.mx/mapamunicipio.php",
+    "reason": "The page itself is not a parcel endpoint; it was successful only as a viewer-discovery route and is documented under checked municipal URLs."
+  },
+  {
+    "url": "https://plataformaleon.gob.mx/geoexplorer/composer/",
+    "reason": "Historical route was not itself a parcel endpoint; current configuration was successfully inspected and followed to WFS."
+  },
+  {
+    "url": "https://plataformaleon.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Historical failed route supplied by the queue; current recheck returned HTTP 200 and is documented as a successful capabilities probe above."
+  },
+  {
+    "url": "https://plataformaleon.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=implan%3Apredios_piloto",
+    "reason": "Historical OWS schema route did not yield the usable schema; current viewer-derived /geoserver/wfs schema route succeeded."
+  },
+  {
+    "url": "https://www.plataformaleon.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=implan%3Apredios_piloto",
+    "reason": "Historical failed route supplied by the queue; current viewer-derived /geoserver/wfs route succeeded for the same layer and schema."
+  },
+  {
+    "url": "https://geoinfo.iplaneg.net/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 503 twice (with one bounded retry); provider unavailable, retries stopped."
+  },
+  {
+    "url": "https://sistemas.leon.gob.mx/Platav/",
+    "reason": "Official Catastro appraisal page is a login wall and is not an anonymous parcel-geometry service; no credentials or bypass attempted."
+  },
+  {
+    "url": "https://plataformaleon.gob.mx/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=implan%3Apredios_piloto&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-101.6675%2C21.1237%2C-101.6664%2C21.1247&count=3&propertyName=objectid%2Cgeom",
+    "reason": "Successful HTTP 200 with zero features because the exact WUP window is outside the pilot extent; not treated as service failure or citywide absence."
+  }
+]

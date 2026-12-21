@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "5833",
+    "name": "Brasília",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "point": [
+      -48.0700472501807,
+      -15.8351282505532
+    ],
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-df-seduh-cadastro-territorial-lotes-registrados",
+    "name": "IDE/DF SEDUH Cadastro Territorial — Lotes Registrados",
+    "adapter": "arcgis",
+    "endpoint": "https://www.geoservicos.ide.df.gov.br/arcgis/rest/services/Publico/CADASTRO_TERRITORIAL/MapServer/10",
+    "idField": "pu_ciu",
+    "idType": "string",
+    "objectIdField": "objectid",
+    "idPrefix": "BR-DF-SEDUH-CIU-",
+    "outFields": [
+      "objectid",
+      "pu_ciu",
+      "pu_tipo"
+    ],
+    "attributeFilters": {
+      "pu_tipo": 1
+    },
+    "attributeNotNull": [
+      "pu_ciu"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 50,
+    "idBatchSize": 5,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "maxConcurrentQueries": 1,
+    "countryCode": "BR",
+    "metricSrid": 32723,
+    "nativeCrs": "EPSG:31983",
+    "responseCrs": "EPSG:4326",
+    "cityIds": [
+      "5833"
+    ],
+    "capabilities": {
+      "exactId": true,
+      "bbox": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "scope": "DF registered-lot source. Observed Brasília scope is bounded to Taguatinga RA3 and Plano Piloto RA1 samples; the receipt exact-WUP box was empty. Neither extent nor bounded samples prove citywide completeness.",
+    "operator": "Government of the Federal District / SEDUH / IDE/DF",
+    "attribution": "Government of the Federal District / SEDUH / IDE/DF",
+    "catalogueUrl": "https://www.geoservicos.ide.df.gov.br/arcgis/rest/services/Publico/CADASTRO_TERRITORIAL/MapServer/10?f=pjson",
+    "licenceNote": "Anonymous public access observed; no explicit application-reuse licence established in service/layer metadata. Terms remain a second-pass follow-up.",
+    "evidenceFile": "evidence/classification.json"
+  },
+  "sampleIds": [
+    "BR-DF-SEDUH-CIU-0134IV5D0265",
+    "BR-DF-SEDUH-CIU-0134IV5D0507",
+    "BR-DF-SEDUH-CIU-0134IV5D0332",
+    "BR-DF-SEDUH-CIU-0120IV5C0011",
+    "BR-DF-SEDUH-CIU-0120IV5C0005"
+  ],
+  "metricEpsg": 32723,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/classification.json",
+      "evidence/source-service.json",
+      "evidence/source-layer.json"
+    ]
+  },
+  "identityProvenance": {
+    "kind": "native",
+    "field": "pu_ciu",
+    "recipe": "BR-DF-SEDUH-CIU- followed by the exact source pu_ciu string; leading zeroes preserved. objectid used only for complete transport manifests."
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "distributedAcrossCity": false,
+    "basis": "Receipt samples in Taguatinga and Plano Piloto. Initial exact reads test these known IDs, not area completeness. No 13-cell deep review requested."
+  },
+  "followUps": [
+    "Native EPSG:31983 metadata observed; independent wire-axis, datum/operation/grid and control-point alignment proof remains unverified. No fitted offset or source geometry changes.",
+    "Current/historic pu_ciu semantics and uniqueness beyond exact sample reads remain unverified.",
+    "Wider coverage, pagination under larger windows, completeness and app source binding require second-pass review.",
+    "Explicit reuse terms and lineage to historical IDE/DF aliases remain unverified."
+  ]
+}

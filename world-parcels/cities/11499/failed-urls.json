@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://bhunaksha.bihar.gov.in/index.jsp"
+  },
+  {
+    "url": "https://bhagalpur.nic.in/service/land-records/"
+  },
+  {
+    "url": "https://bhagalpur.nic.in/subdivision-blocks/"
+  },
+  {
+    "url": "https://bhunaksha.bihar.gov.in/rest/MapInfo/getVVVVExtentGeoref"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24325/14007.pbf",
+    "reason": "The reviewed indianopenmaps Bihar NCOG mirror currently returns HTTP 504 on normal-TLS GETs of the exact reviewed tile and its required neighbouring tile. Both independent exact-ID qualifier reads failed with upstream HTTP 504, leaving no usable current polygon cache, and fresh real-app reads also failed HTTP 504. The source was available earlier in this attempt; this is a current upstream availability block, not evidence of absent parcels or a permanent outage."
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "5248",
+      "appCityId": "toluca",
+      "cityName": "Toluca",
+      "qualificationCityName": "Toluca",
+      "cityId": "wup2025:5248",
+      "countryCode": "MX",
+      "country": "Mexico",
+      "sourceId": "mx-sedatu-situ-ran-parcelas-2020",
+      "appCenterLatLon": [
+        19.2890968271045,
+        -99.6265552780563
+      ],
+      "wupPointLatLon": [
+        19.2890968271045,
+        -99.6265552780563
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "8769b66e9e868c258c347355544c5e4fc0fa3cef0bedc1be41c194463fbc8922",
+        "evidenceOriginalSha256": "8769b66e9e868c258c347355544c5e4fc0fa3cef0bedc1be41c194463fbc8922",
+        "evidenceExportSha256": "8769b66e9e868c258c347355544c5e4fc0fa3cef0bedc1be41c194463fbc8922"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "780c111ecc107ab24c04e45fb6c4d0d146ffd1483d14e8286e0a50ae011a0c01",
+        "evidenceExportSha256": "69eaeebbfa95416c92cccf3761041c15cf171aebc2e709e8ac771e15fa32010b",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "8769b66e9e868c258c347355544c5e4fc0fa3cef0bedc1be41c194463fbc8922",
+          "cacheSha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+          "qualificationSha256": "780c111ecc107ab24c04e45fb6c4d0d146ffd1483d14e8286e0a50ae011a0c01"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "MX-SEDATU-RAN-2020-15106003-0100000100000000504",
+          "MX-SEDATU-RAN-2020-15106003-0100000100000000505",
+          "MX-SEDATU-RAN-2020-15106003-0100000100000000506"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "8210021b665c6202f10d4f791a8d6abdd33a7fdd2f5467dcd4f513a6b6ba0086",
+        "evidenceExportSha256": "b97b3cb88a32d8709efb71e5816d5a3c81b4d2c235d7292f22325e4a3007c20e",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32614",
+        "inputSha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+        "evidenceOriginalSha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+        "evidenceExportSha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-5248-ccef7f2372ff/5248/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "b97b3cb88a32d8709efb71e5816d5a3c81b4d2c235d7292f22325e4a3007c20e",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "6fcca4151c19a5085b05b80c8ba4834054497ee14c49c4491a5b714ee9a127e8",
+        "metricCrs": "EPSG:32614",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "mx-sedatu-situ-ran-parcelas-2020",
+        "adapter": "wfs",
+        "endpoint": "https://ide.sedatu.gob.mx/geoserver/ows",
+        "idField": "CLAVE",
+        "idFields": null,
+        "idPrefix": "MX-SEDATU-RAN-2020-",
+        "metricSrid": 32614,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "geonode:a__15_PARCELAS_RAN_2020",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

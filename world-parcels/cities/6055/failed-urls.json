@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/graphql",
+    "reason": "HTTP 200 GraphQL error"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "web open timeout; direct GET DNS failure"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/wp-content/uploads/2022/01/ANNEXE-21-LUALABA.pdf",
+    "reason": "web open 502; direct host DNS failure"
+  },
+  {
+    "url": "https://provincelualaba.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  }
+]

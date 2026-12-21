@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://mapas.montesclaros.mg.gov.br/",
+    "reason": "502"
+  },
+  {
+    "url": "https://financas.montesclaros.mg.gov.br/comunicado/plataforma-de-mapas-digitais-de-montes-claros",
+    "reason": "Supplied prior failed route, but current request succeeded with official prose only; no vector endpoint was embedded."
+  },
+  {
+    "url": "https://portal.montesclaros.mg.gov.br/decreto/com-numero/decreto-n-4888-21-de-novembro-de-2024",
+    "reason": "Supplied prior failed route, but current request succeeded with cadastral-registry rules only; no parcel geometry endpoint."
+  },
+  {
+    "url": "https://tesetecnologia.com.br/criacao-de-sig-para-montes-claros-mg/",
+    "reason": "Historical project description is accessible and describes past parcel vectorization, but it is not a current first-party public parcel service or geometry download."
+  },
+  {
+    "url": "https://geo.montesclaros.mg.gov.br/",
+    "reason": "Supplied prior failed route; not retried because the current official announcement exposed the distinct mapas host instead."
+  },
+  {
+    "url": "https://geoprocessamento.montesclaros.mg.gov.br/",
+    "reason": "Supplied prior failed route; not retried because the current official announcement exposed the distinct mapas host instead."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/MapServer/0",
+    "reason": "403"
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/MapServer/layers?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/MapServer/0/query",
+    "reason": "403"
+  },
+  {
+    "url": "http://mapas.montesclaros.mg.gov.br/",
+    "reason": "HTTP 301 only redirected to the blocked HTTPS root; no parcel service response."
+  },
+  {
+    "url": "https://www.mapas.montesclaros.mg.gov.br/",
+    "reason": "DNS resolution failed; not used as a new source and no parcel response."
+  },
+  {
+    "url": "https://mapas.montesclaros.mg.gov.br/index.html",
+    "reason": "HTTP 502; no viewer HTML or parcel endpoint."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/MapServer/0?f=pjson",
+    "reason": "HTTP 403 Cloudflare security page; no layer JSON obtained by direct anonymous GET."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Montes%20Claros&uf=MG&page=0&size=3",
+    "reason": "Bounded anonymous GET timed out after 25 seconds plus one bounded retry; no token or credentials used."
+  },
+  {
+    "url": "https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_para_fins_de_levantamentos_estatisticos/censo_demografico_2022/mapas_e_descritivos_de_setores_censitarios/MG/3143302/",
+    "reason": "Official static statistical urban-sector maps, not a cadastral parcel polygon dataset."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas"
+  }
+]

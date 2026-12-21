@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://zrzyj.mdj.gov.cn/mdjszrzyj/c100457/202508/1017682/files/2024%E5%B9%B4%E5%BA%A6%E7%89%A1%E4%B8%B9%E6%B1%9F%E5%B8%82%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%B1%80%E9%83%A8%E9%97%A8%E5%86%B3%E7%AE%97%E5%85%AC%E5%BC%80%E8%AF%B4%E6%98%8E.pdf"
+  },
+  {
+    "url": "http://www.mdjsbdcdjzx.org.cn/third-auth/jis/validate",
+    "reason": "400"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/chaotu76/iserver/services/map-ugcv5-BIGHLJHeiLongJiangShengDiShiJie/rest/maps/BIGHLJ_%E9%BB%91%E9%BE%99%E6%B1%9F%E7%9C%81%E5%9C%B0%E5%B8%82%E7%95%8C.json",
+    "reason": "502"
+  },
+  {
+    "url": "https://zrzyj.mdj.gov.cn/mdjszrzyj/c100457/202508/1017680/files/2024%E5%B9%B4%E5%BA%A6%E7%89%A1%E4%B8%B9%E6%B1%9F%E5%B8%82%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%B1%80%EF%BC%88%E6%9C%AC%E7%BA%A7%EF%BC%89%E9%83%A8%E9%97%A8%E5%86%B3%E7%AE%97%E5%85%AC%E5%BC%80%E8%AF%B4%E6%98%8E.pdf",
+    "reason": "Prior queue failure URL; not retried because it is unsuccessful evidence, not proof of absent cadastre."
+  },
+  {
+    "url": "https://hljcg.hlj.gov.cn/uploader-gpms/upload/commoninfo/2024/11/28/1732777241475_583.pdf",
+    "reason": "Official procurement-contract link timed out after two bounded attempts; no endpoint or geometry could be extracted."
+  },
+  {
+    "url": "https://www.mdjsbdcdjzx.org.cn/third-auth/jis/validate",
+    "reason": "TLS connection refused from the HTTPS variant; the official link is HTTP and the HTTP route is ticket-gated."
+  },
+  {
+    "url": "http://www.mdjsbdcdjzx.org.cn/",
+    "reason": "HTTP redirects through OAuth/login and ends at the Heilongjiang SSO login form; no public parcel data."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/chaotu/iserver/services/map-StopCar/rest/maps/StopC",
+    "reason": "HTTP 404/redirect to an unavailable route; configuration identifies it as a parking map, not cadastral parcels."
+  }
+]

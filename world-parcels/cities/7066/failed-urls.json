@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://www.americana.sp.gov.br/americana-index.php?a=secretaria_15_unidade",
+    "reason": "Prior retained attempt treated this successful first-party page as a custody page, not a parcel geometry service; no geometry endpoint was exposed there."
+  },
+  {
+    "url": "https://www.americana.sp.gov.br/americana-index.php?a=servicos",
+    "reason": "Prior retained attempt found service links but no parcel geometry in the catalogue page itself."
+  },
+  {
+    "url": "https://nfse.americana.sp.gov.br/iptu/certCadastral.aspx",
+    "reason": "Accessible tax/certificate interface; no safe parcel geometry endpoint was exposed and no unsafe property fields were requested."
+  },
+  {
+    "url": "https://planejamento.americana.sp.gov.br/mapa",
+    "reason": "Anonymous connection timed out before HTML, JavaScript, configuration, schema, or geometry."
+  },
+  {
+    "url": "http://planejamento.americana.sp.gov.br/mapa",
+    "reason": "Official HTTP route also timed out; HTTP/HTTPS variants are not treated as distinct sources."
+  },
+  {
+    "url": "https://planejamento.americana.sp.gov.br/mapa/",
+    "reason": "Trailing-slash retry timed out; not a new endpoint."
+  },
+  {
+    "url": "https://planejamento.americana.sp.gov.br/",
+    "reason": "Anonymous root request timed out before viewer configuration."
+  },
+  {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OGC exception explicitly reported that WFS is disabled; no feature type or polygon response."
+  }
+]

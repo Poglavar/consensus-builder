@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://ptg.melaka.gov.my/portal/web/melaka-tengah/home",
+    "reason": "Retained prior queue evidence marks this PTG route unsuccessful; it was not retried because the current official GIS service supplied a concrete vector source."
+  },
+  {
+    "url": "https://mygdispatial.melaka.gov.my/arcgis/rest/services/AGENSI/JUPEM/FeatureServer/2?f=pjson",
+    "reason": "Direct HTTPS GET failed TLS verification because the host certificate was expired. No credentials or TLS bypass were used; the same public service responded over HTTP."
+  },
+  {
+    "url": "https://mygdispatial.melaka.gov.my/arcgis/rest/services/AGENSI/JUPEM/FeatureServer/0?f=pjson",
+    "reason": "The exact candidate layer also failed TLS verification because the host certificate was expired; no TLS bypass was used."
+  }
+]

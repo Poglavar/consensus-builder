@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "2354",
+    "name": "Shymkent",
+    "country": "Kazakhstan",
+    "countryCode": "KZ",
+    "point": [
+      69.5992009029268,
+      42.3369257073586
+    ],
+    "currency": {
+      "locale": "ru-KZ",
+      "code": "KZT"
+    }
+  },
+  "descriptor": {
+    "id": "kz-shymkent-rgis-aisgzk-merge1",
+    "name": "Shymkent Regional GIS AISGZK cadastral parcels",
+    "adapter": "wfs",
+    "endpoint": "https://geo-shym.kz/geoserver/gis_shymkent/ows",
+    "featureType": "gis_shymkent:aisgzk_shymkent_merge1",
+    "version": "1.1.0",
+    "geometryField": "geom",
+    "idField": "cad_number",
+    "idType": "string",
+    "idPattern": "^[0-9]+$",
+    "idPrefix": "KZ-SHYMKENT-AISGZK:",
+    "parcelNumberField": "cad_number",
+    "outFields": [
+      "cad_number"
+    ],
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 20,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 1,
+    "maxConcurrentQueries": 2,
+    "countryCode": "KZ",
+    "metricSrid": 32642,
+    "sourceCrs": "EPSG:10941",
+    "cityIds": [
+      "shymkent"
+    ],
+    "scope": "Bounded observed Shymkent AISGZK cadastral parcels. No legal municipal boundary, citywide completeness, survey accuracy or currentness claim.",
+    "attribution": "Shymkent Regional GIS / AISGZK cadastral parcels; public cadastral-number polygons. Currentness and independent native-CRS alignment unverified.",
+    "catalogueUrl": "https://geo-shym.kz/",
+    "licenceNote": "Anonymous public access observed; no explicit reuse licence established. Confirm reuse terms with the custodian.",
+    "capabilities": {
+      "areaEnumeration": true
+    },
+    "caveats": [
+      "Native cad_number strings are preserved; wider uniqueness and current/historic validity semantics remain unverified. Conflicting same-ID geometry is rejected.",
+      "Advertised native EPSG:10941 differs from discovery BBOX EPSG:32642. Production exact reads request CRS:84 output; independent datum/operation/grid and axis evidence remains a second-pass follow-up.",
+      "Only geom,cad_number are requested. No owner, address, tax/account or other personal attributes are read.",
+      "Source polygons, holes and precision remain unchanged; no snapping, simplification, clipping, fitted offset or repair.",
+      "Area bounds, stable enumeration, paging/transfer limits and source binding require second-pass checks. Initial exact-ID reads do not establish these capabilities against this provider.",
+      "Discovery observed a boundary touch and a tiny overlap in a different bounded west sample; these rows were retained. No historic/current interpretation was established."
+    ]
+  },
+  "sampleIds": [
+    "KZ-SHYMKENT-AISGZK:193091221109",
+    "KZ-SHYMKENT-AISGZK:193091221097",
+    "KZ-SHYMKENT-AISGZK:19309122433"
+  ],
+  "metricEpsg": 32642,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/indexed-map-purpose.json",
+      "evidence/schema.xml",
+      "evidence/target-feature-type.xml",
+      "evidence/safe-wire-exact.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/first-party-requests.json",
+    "evidence/currency-provenance.json",
+    "evidence/alignment-status.json"
+  ],
+  "followUps": [
+    "Native EPSG:10941 versus discovery EPSG:32642 BBOX semantics; independent wire-axis, datum/operation/grid and alignment proof.",
+    "Source-wide cadastral-ID uniqueness, refresh stability, and current/historic semantics.",
+    "Paging, limits, bounded area completeness and source binding. No citywide completeness claim.",
+    "Overlap semantics and explicit licence/reuse terms."
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "b5b1ec88b9add809068ff4b573d2033a1dfd9b16a233e39a526cd9e7276ced7d",
+    "cityIdentitySha256": "4afe2ae049ce169a8e59a2a3b4751870575d33e19912cb2fc32e62fc8ea2ddf0",
+    "packetSha256": "798a62a8dc94dfeb4a668d23f8ca2c2350f8d3026b8d664434809e87c2b1511d",
+    "reviewSha256": "a1631de27099fa09d2e4b11ceb9a5966800198080ad39626108f40001c41d0f6"
+  }
+}

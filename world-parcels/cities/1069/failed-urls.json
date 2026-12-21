@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3/api/parsel/38.4159/27.1428",
+    "reason": "404"
+  },
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3/api/parsel/38.4170/27.1350",
+    "reason": "404"
+  },
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3/api/parsel/38.4250/27.1300",
+    "reason": "404"
+  },
+  {
+    "url": "https://ucbp-api.tucbs.gov.tr/metaveri/metaveriSorgulama/getDetailAllKucuk",
+    "reason": "401"
+  },
+  {
+    "url": "https://cbs.izmir.bel.tr/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 302 redirected to an unrelated google.com.tr URL; no service catalogue response."
+  },
+  {
+    "url": "https://cbs.izmir.bel.tr/arcgis/rest/services/CbsTakpasBelediye/MapServer?f=pjson",
+    "reason": "HTTP transport 200 but ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://cbs.izmir.bel.tr/arcgis/rest/services/CbsTakpasBelediye/MapServer/0?f=pjson",
+    "reason": "HTTP transport 200 but ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://cbs.izmir.bel.tr/arcgis/rest/services/CbsTakpasBelediye/FeatureServer/0?f=pjson",
+    "reason": "HTTP transport 200 but ArcGIS response code 500: featureserver extension not found."
+  },
+  {
+    "url": "https://kentrehberi.izmir.bel.tr/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 301 redirected to cbs.izmir.bel.tr; no independent root catalogue response."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+  },
+  {
+    "url": "https://verisozlugu.tucbs.gov.tr/"
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/projeler/tamamlanan-projeler/megsis"
+  },
+  {
+    "url": "https://ish.izmir.bel.tr/projects"
+  }
+]

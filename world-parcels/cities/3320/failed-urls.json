@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.changwon.go.kr/cwportal/gu/11098/11607/11640.web?amode=view&cpage=928&gcode=1129&idx=395551",
+    "reason": "Queue-provided prior failed URL; retained as starting evidence and not retried. It is a municipal cadastral-map notice, not a machine-readable parcel endpoint."
+  },
+  {
+    "url": "https://gis.gyeongnam.go.kr/srp/srpInfo.do",
+    "reason": "TLS certificate verification failed; TLS verification was not disabled, so no regional layer configuration or polygon response was inspected."
+  },
+  {
+    "url": "http://gis.gyeongnam.go.kr/srp/srpInfo.do",
+    "reason": "HTTP 302 redirect to the same HTTPS route whose certificate could not be verified; no parcel geometry response."
+  },
+  {
+    "url": "http://map.kgeop.go.kr:20000/bag/api/map/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Official K-GeoP viewer JavaScript advertised this WFS host, but DNS resolution failed in the research environment. The successful getJusoList route was used instead."
+  },
+  {
+    "url": "http://api.kgeop.go.kr:20000/bag/api/map/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Alternative official K-GeoP API host advertised by viewer configuration did not resolve DNS; no capabilities or geometry response."
+  },
+  {
+    "url": "https://kgeop.go.kr/pmap/mapGale/lyr/getTocLayerList.do",
+    "reason": "Viewer-compatible POST without an authenticated session redirected to sessionExpired; the public GET default-layer configuration remained available and exposed the required cadastral layer metadata."
+  },
+  {
+    "url": "https://kgeop.go.kr/pmap/proxy/proxyUrl.jsp?url=http%3A%2F%2Fmap.kgeop.go.kr%3A20000%2Fbag%2Fapi%2Fmap%2Fwfs%3Fservice%3DWFS%26version%3D1.1.0%26request%3DGetCapabilities",
+    "reason": "Official viewer proxy returned HTTP 200 with zero-length content; no WFS capabilities or feature response."
+  },
+  {
+    "url": "https://kgeop.go.kr/pmap/proxy/proxyUrl.jsp?url=http://map.kgeop.go.kr:20000/bag/api/map/wfs?service=wfs&version=1.1.1&request=GetCapabilities",
+    "reason": "Official viewer proxy returned HTTP 200 with zero-length JSON content; no WFS capabilities or feature response."
+  },
+  {
+    "url": "https://kgeop.go.kr/info/layer/getDefaultLayerList.do",
+    "reason": "A viewer-style POST returned HTTP 406 Not Acceptable; a public GET to the same official configuration URL succeeded and was used for layer evidence."
+  }
+]

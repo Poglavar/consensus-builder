@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://gtzy.dl.gov.cn/ , https://zrzyj.dl.gov.cn/ , https://data.dl.gov.cn/ , https://www.dl.gov.cn/ , https://www.dlgis.com/"
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/ , https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "TLS certificate has expired; request stopped before HTTP response; no TLS bypass used."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/dalian/",
+    "reason": "Current page fetch timed out through the research web client; indexed page was used only to establish platform authority and advertised API categories."
+  },
+  {
+    "url": "https://www.dljp.gov.cn/dt/001002/20250716/2b8164a8-93d4-4fb7-94ea-73a34ee5566f.html",
+    "reason": "TLS certificate chain could not be verified; request stopped before HTTP response; no TLS bypass used."
+  },
+  {
+    "url": "https://www.dljp.gov.cn/govxxgk/ziranziyuanjujinpuxinqufenju/2025-10-11/2ce76c1a-fad4-435b-833a-24cb8113a197.html",
+    "reason": "Current page fetch timed out through the research web client."
+  },
+  {
+    "url": "https://fcjyw.dlhitech.gov.cn/bszn/9577.shtml",
+    "reason": "Current page fetch failed with a Unicode decoding error in the research web client; indexed official text was sufficient to establish procedure-only evidence, not parcel geometry."
+  },
+  {
+    "url": "https://www.dl.gov.cn/col/col139/index.html",
+    "reason": "Current page was inaccessible through the research web client; no public-data catalog contents or parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services"
+  },
+  {
+    "url": "https://z.mnr.gov.cn/"
+  }
+]

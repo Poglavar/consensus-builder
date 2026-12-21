@@ -1,0 +1,105 @@
+[
+  {
+    "url": "https://www.khanhhoa.gov.vn/vi/chi-dao-dieu-hanh-cua-ubnd-tinh/co-cau-to-chuc-cua-van-phong-dang-ky-dat-dai-khanh-hoa-truc-thuoc-so-nong-nghiep-va-moi-truong-tinh-khanh-hoa"
+  },
+  {
+    "url": "https://gisportal.khanhhoa.gov.vn/",
+    "reason": "Official GIS host resolved to 42.116.171.125 but HTTPS connection timed out; no viewer response."
+  },
+  {
+    "url": "https://gisportal.khanhhoa.gov.vn/public/8192/",
+    "reason": "Official public viewer timed out; no JavaScript, configuration, layer metadata or geometry."
+  },
+  {
+    "url": "http://gisportal.khanhhoa.gov.vn/public/8192/",
+    "reason": "HTTP fallback also timed out; no service response."
+  },
+  {
+    "url": "https://gis.khanhhoa.gov.vn/",
+    "reason": "Official legacy GIS host resolved to 27.71.106.14 but HTTP/HTTPS requests timed out."
+  },
+  {
+    "url": "http://gis.khanhhoa.gov.vn/",
+    "reason": "HTTP fallback timed out; no service response."
+  },
+  {
+    "url": "https://gis.khanhhoa.gov.vn/public/8192/",
+    "reason": "Legacy GIS public path timed out; no service response."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal=",
+    "reason": "Official VNSDI configured API returned HTTP 500 because the portal URL is empty; no catalog or parcel service."
+  },
+  {
+    "url": "https://gisevn.esrivn.net/portal?f=pjson",
+    "reason": "Viewer configuration points here, but DNS returned NXDOMAIN; no ArcGIS portal metadata."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal",
+    "reason": "Configured ArcGIS portal redirected to /portal/home then returned HTTP 500 Web Adaptor error."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest/search?f=pjson&q=parcel",
+    "reason": "Configured ArcGIS search returned HTTP 500 Web Adaptor error; no item metadata or geometry."
+  },
+  {
+    "url": "https://water.esrivn.net/portal",
+    "reason": "Alternative ArcGIS host referenced by VNSDI JavaScript timed out; no service metadata."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/12/3290/1907",
+    "reason": "Current viewer-documented parcel tile route returned HTTP 404 ENOENT; no tile."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/13/6580/3814",
+    "reason": "Current viewer-documented parcel tile route returned HTTP 404 ENOENT; no tile."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/14/13160/7629",
+    "reason": "Current viewer-documented parcel tile route returned HTTP 404 ENOENT; no tile."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/15/26320/15259",
+    "reason": "Current viewer-documented parcel tile route returned HTTP 404 ENOENT; no tile."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/16/52640/30519",
+    "reason": "Current viewer-documented parcel tile route returned HTTP 404 ENOENT; no tile."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/dgn-data/web-call/read-land-by-location",
+    "reason": "Current viewer-listed parcel read route returned HTTP 404 for the exact-point POST; no geometry."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/dgn-data/web-call/read-info-land-location-upgrade",
+    "reason": "Current viewer-listed parcel read route returned HTTP 404 for the exact-point POST; no geometry."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/dgn-data/web-call/planning-data/read-land-info-by-location",
+    "reason": "Current viewer-listed location route returned HTTP 404 for the exact-point POST; no geometry."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/map-data/get-data-location",
+    "reason": "Exact WUP point lookup returned HTTP 201 with feature:null and zero parcel polygons."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/read-data/get-uri-with-location",
+    "reason": "Exact WUP point lookup returned HTTP 201 with feature:null and only an administrative URI."
+  },
+  {
+    "url": "https://thongtin.land/tin-tuc-quy-hoach/1846/ban-do-dia-chinh-xa-vinh-thanh-tp-nha-trang-khanh-hoa",
+    "reason": "Page is a third-party article/catalog entry; it exposed no downloadable polygon dataset or anonymous feature endpoint."
+  },
+  {
+    "url": "https://apithongtinland.thongtin.land/v1/mbtiles/{z}/{x}/{y}"
+  },
+  {
+    "url": "https://nhatrang.khanhhoa.gov.vn/tin-bai/uy-ban-nhan-dan/kiem-tra-cong-tac-do-dac-lap-ban-do-dia-chinh-lap-ho-so-dia-chinh-va-hoan-thanh-co-so-du-lieu-dat-dai-tren-dia-ban-phuong-nha-trang-2066"
+  },
+  {
+    "url": "https://www.khanhhoa.gov.vn/vi/hoat-dong-cua-lanh-dao-tinh/day-nhanh-tien-do-xay-dung-co-so-du-lieu-dat-dai"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  }
+]

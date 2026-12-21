@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://b-cadastre.andf.bj:9293/all-commune",
+    "reason": "Anonymous GET timed out after 20 seconds with no response; no retry was made because the public WFS route was already working."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=efb:parcel_zone_declaree&resultType=hits&bbox=2.90,11.08,2.98,11.18,EPSG:4326&CQL_FILTER=zone_declaree_type%20IN%20(%27Parcelle%20avec%20TF%27,%27Parcelle%20avec%20nom%27,%27Parcelle%20sans%20nom%27)",
+    "reason": "GeoServer returned an exception because bbox and cql_filter were mutually exclusive; the combined spatial/type check was rerun as one CQL_FILTER and returned zero."
+  },
+  {
+    "url": "https://mairiekandi.bj/",
+    "reason": "Official municipal homepage loaded but exposed no cadastral map, parcel API or polygon download."
+  },
+  {
+    "url": "https://mairiekandi.bj/documents",
+    "reason": "Municipal documents page exposed contingency and road-resettlement documents, not a parcel polygon dataset."
+  },
+  {
+    "url": "https://mairiekandi.bj/prestations",
+    "reason": "Municipal services page exposed a generic foncier tax service, not a parcel geometry source."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "ValueError: worker returned no structured answer"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.92479418804951%2C11.14479418804951%2C2.94479418804951%2C11.16479418804951%2CEPSG%3A4326&maxFeatures=3&propertyName=boundary%2Cnup%2Ccommune_name",
+    "reason": "HTTP 200 with zero features in the north bounded control window; bounded miss only, not citywide absence."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.93379418804951%2C11.12779418804951%2C2.93579418804951%2C11.12979418804951%2CEPSG%3A4326&maxFeatures=3&propertyName=boundary%2Cnup%2Ccommune_name",
+    "reason": "HTTP 200 with zero features in the tiny exact-WUP-point control window; exact-point/map-extent miss only, not citywide absence."
+  }
+]

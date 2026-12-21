@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "345",
+    "name": "Managua",
+    "country": "Nicaragua",
+    "countryCode": "NI",
+    "point": [
+      -86.2552053666942,
+      12.1262758109836
+    ],
+    "currency": {
+      "locale": "es-NI",
+      "code": "NIO"
+    }
+  },
+  "descriptor": {
+    "id": "ni-ineter-dgcf-nc-managua-wfs",
+    "name": "INETER DGCF Managua cadastral parcels",
+    "adapter": "wfs",
+    "endpoint": "https://mapserveride.ineter.gob.ni/geoserver/wfs",
+    "featureType": "wsINETER-DGCF:nc-managua",
+    "version": "2.0.0",
+    "geometryField": "the_geom",
+    "idField": "nc",
+    "idType": "string",
+    "idPattern": "^[0-9]{14}$",
+    "idPrefix": "NI-INETER-NC-",
+    "outFields": [
+      "nc"
+    ],
+    "parcelNumberField": "nc",
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 1,
+    "minRequestIntervalMs": 500,
+    "countryCode": "NI",
+    "cityIds": [
+      "345"
+    ],
+    "metricSrid": 32616,
+    "sourceCrs": "EPSG:32616",
+    "scope": "Official INETER DGCF nc-managua cadastral layer. Positive bounded Managua samples; municipal/metropolitan completeness and record currentness are unverified.",
+    "attribution": "INETER – Dirección General de Catastro Físico",
+    "catalogueUrl": "https://consultacf.ineter.gob.ni/",
+    "licenceUrl": "https://idec.ineter.gob.ni/agrimensuras/terminos/",
+    "licenseStatus": "Reuse and attribution obligations require second-pass review; public access is not a reuse grant."
+  },
+  "sampleIds": [
+    "NI-INETER-NC-53841006371517",
+    "NI-INETER-NC-53842220562118",
+    "NI-INETER-NC-53843312144016",
+    "NI-INETER-NC-53736910753415"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-purpose.html",
+      "evidence/source-metadata.json"
+    ],
+    "reason": "INETER DGCF describes registered-parcel consultation and public cadastral cartography. The DGCF WFS exposes nc-managua MultiSurface parcels and native nc cadastral numbers."
+  },
+  "metricEpsg": 32616,
+  "cellSizeDegrees": 0.001,
+  "evidenceFiles": [
+    "evidence/source-purpose.html",
+    "evidence/source-metadata.json",
+    "evidence/discovery-capabilities.xml",
+    "evidence/discovery-describe.xml",
+    "evidence/currency-metadata.json",
+    "evidence/locale-metadata.json",
+    "evidence/metadata-requests.json"
+  ],
+  "followUps": [
+    "Independent native EPSG:32616 alignment, datum/operation/grid proof and wire-axis review.",
+    "Provider paging/transfer limits, global native nc uniqueness and historic/current semantics.",
+    "Municipal/metropolitan coverage, completeness, topology and overlaps. No citywide or 13-cell coverage claim.",
+    "Reuse terms, attribution obligations and production source/city binding remain unverified."
+  ]
+}

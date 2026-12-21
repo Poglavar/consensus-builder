@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "5923",
+    "name": "Kazan",
+    "country": "Russian Federation",
+    "countryCode": "RU",
+    "appCityId": "kazan",
+    "point": [
+      49.1497492505748,
+      55.798632491807
+    ],
+    "currency": {
+      "locale": "ru-RU",
+      "code": "RUB"
+    }
+  },
+  "descriptor": {
+    "id": "ru-tatarstan-karta-cadastre-2011",
+    "name": "Republic of Tatarstan Geoportal cadastral parcels (March 2011)",
+    "adapter": "tatarstan-cadastre",
+    "endpoint": "https://karta.tatar.ru/GIS/AJAX/CadastreGeom",
+    "idPrefix": "ru-tatarstan-karta-cadastre-2011:geometry-sha256:",
+    "identityKind": "geometry-sha256-v1",
+    "outFields": [],
+    "queryMode": "exact-geometry-reference",
+    "capabilities": {
+      "point": false,
+      "exactId": true,
+      "bbox": false,
+      "areaEnumeration": false,
+      "geometry": "full-wgs84"
+    },
+    "countryCode": "RU",
+    "cityIds": [
+      "kazan"
+    ],
+    "sourceCrs": "spatialreferencing.org:900913",
+    "projection": "EPSG:3857",
+    "responseSrid": 3857,
+    "metricSrid": 32639,
+    "maxConcurrentQueries": 1,
+    "defaultForCity": false,
+    "operator": "Republic of Tatarstan Geoportal",
+    "attribution": "Republic of Tatarstan Geoportal — cadastral parcels (March 2011).",
+    "viewerUrl": "https://karta.tatar.ru/",
+    "layerConfigEndpoint": "https://karta.tatar.ru/GIS/AJAX/LayersSections",
+    "layerId": 36,
+    "scope": "One reviewed Kazan interior parcel read by an exact public lookup key. No point search, area enumeration, citywide or regional completeness established.",
+    "dataCurrency": {
+      "kind": "historical",
+      "label": "March 2011",
+      "currentRegistryStatus": "unverified"
+    },
+    "licenceNote": "Reuse licence and any attribution requirements are unverified; first-party public access is not a reuse grant.",
+    "evidenceFile": "evidence/source-metadata.json",
+    "identityRecipe": "Prefix + SHA256 of UTF-8 recursively sorted-key JSON {type,crs,coordinates} using ECMAScript number serialization, then ~ plus the public provider lookup key. Preserve native coordinate/ring/component order and values. The retained sample hash matches the discovery Python recipe. Native cadastral number association is unverified."
+  },
+  "sampleIds": [
+    "ru-tatarstan-karta-cadastre-2011:geometry-sha256:1699c3a1577598de142b6ce1d1176c537f251d7927e5fbfeb79116789e286300~1700053"
+  ],
+  "metricEpsg": 32639,
+  "cellSizeDegrees": 0.001,
+  "areaEnumeration": false,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/layer-purpose.body",
+      "evidence/layer-purpose-request.json"
+    ],
+    "reason": "Fresh first-party layer 36 CadastreLayer explicitly titles the layer cadastral parcels (March 2011); full polygon returned by its CadastreGeom endpoint."
+  },
+  "alignmentEvidence": {
+    "file": "evidence/projection-evidence.json",
+    "sha256": "77af96addff8dd8376b050d7c55c002e7b7883b69dc42edc6fa2b0fc36143560"
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/identity-evidence.json",
+    "evidence/central-native.body",
+    "evidence/central-native-request.json",
+    "evidence/currency-evidence.json"
+  ],
+  "inputBinding": {
+    "cityIdentitySha256": "f836206085ad5005ce8aa38d1f6946784f870928261985824c203f4b15cf8da2",
+    "receiptCanonicalSha256": "2979b99e19067492c6a3c6fbe2b39594df94bf5f74dcc21c874e66a7e6f9b23e",
+    "packetSha256": "15f5b5879aebee4743a5c005051c7108b2cb0541359be63e575732314078ecb2",
+    "reviewSha256": "d2aa724b9f222811583e503d840113d18bd2dc52d773d6a3ae46ef28b23fb462"
+  },
+  "followUps": [
+    "Authoritative 900913/EPSG equivalence, native wire axes, storage datum, coordinate operation and any grids.",
+    "Native cadastral-number to provider-lookup association.",
+    "March 2011 historic semantics; no claim of current registry status.",
+    "Area discovery/enumeration, transfer limits and coverage beyond the one reviewed interior parcel.",
+    "Full geometry/topology/overlap, completeness and binding review.",
+    "Reuse licence and mandatory attribution wording."
+  ]
+}

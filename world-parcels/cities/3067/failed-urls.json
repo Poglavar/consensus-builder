@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Initial qualification passed for three unchanged parcel outlines using documented native-key-plus-geometry-hash references. Six tests pass. Prior overlaps, version semantics, alignment, licence, currentness and citywide completeness remain follow-ups."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Prior saved research recorded a transport failure; current metadata and bounded queries succeeded, so the old failure is not a current blocker."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson",
+    "reason": "Prior saved research recorded an unsuccessful metadata fetch; the current metadata request succeeded."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Current HTTP-200 central Reeston bbox and exact WUP-point probes returned zero IDs. This is a bounded extent miss for the mirror, not an access failure or evidence of citywide absence."
+  },
+  {
+    "url": "https://gis.ecotp.gov.za/geoserver/ecpg/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Prior saved research recorded an unsuccessful regional WFS route; no first-party parcel layer was retained from it."
+  },
+  {
+    "url": "https://buffalocity.gov.za/department_view.php?id=91c2fd1",
+    "reason": "Prior saved research recorded an unsuccessful fetch; current official page access was checked, but it did not expose a machine-readable parcel endpoint."
+  },
+  {
+    "url": "https://www.buffalocity.gov.za/folder.php?id=zGBnm9etu",
+    "reason": "Prior saved research recorded an unsuccessful fetch; current official document-index access succeeded and exposed the cadastral manuals."
+  },
+  {
+    "url": "http://gis.bcmm.gov.za/",
+    "reason": "Prior saved research recorded an unavailable municipal GIS host; no TLS bypass or access-control workaround was attempted."
+  },
+  {
+    "url": "https://gis.ecotp.gov.za/pages/gis_api_documentation.html",
+    "reason": "Prior saved research recorded an unsuccessful fetch; no usable regional parcel API was evidenced."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e?f=pjson",
+    "reason": "Prior saved research recorded an unsuccessful portal-item metadata route; the public REST layer was used instead."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json",
+    "reason": "Prior saved research recorded an unsuccessful portal-item data route; the public REST layer was used instead."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22/data?f=json",
+    "reason": "Prior saved research recorded an unsuccessful portal-item data route; the public REST layer was used instead."
+  },
+  {
+    "url": "https://arcgis.bvm.gov.za/arcgis/rest/services/Directorates/PublicServices_Internal/MapServer/17",
+    "reason": "Prior saved research recorded an unsuccessful unrelated municipal ArcGIS route; it was not treated as Reeston cadastral evidence."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson&objectIds=91%2C94%2C95",
+    "reason": "Current provider response was JSON error code 400 for the GeoJSON multi-object request; the same IDs returned full geometry through f=json esriJSON."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Current TLS-verified curl failed because the host certificate chain could not be verified; no TLS bypass was used."
+  },
+  {
+    "url": "https://ecprov.gov.za/AboutUs/Municipalities"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer?f=pjson"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2?f=pjson"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query"
+  }
+]

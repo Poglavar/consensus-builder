@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://radiokogi.ng/kogi-govt-moves-to-digitise-land-administration/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Approved_Parcels.zip",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcels.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/addresspoint.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/beacons.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/suburbs.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.datacentral.com.ng/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://datacentral.com.ng/",
+    "reason": "DNS resolution failure"
+  }
+]

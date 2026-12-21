@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://gis.wajir.go.ke/geoserver/wfs",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://gis.wajir.go.ke/api/resource/?filter%7Bresource_type.in%7D=dataset&limit=100&offset=0",
+    "reason": "HTTP 404; obsolete GeoNode API route. The current /api/v2/datasets route succeeded and exposed dataset 500."
+  }
+]

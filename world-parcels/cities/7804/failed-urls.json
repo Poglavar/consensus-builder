@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "http://twuep.com.et/"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ssgi-wfs"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.moa.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.twuep.com.et/",
+    "reason": "TLS hostname verification failure"
+  },
+  {
+    "url": "https://twuep.com.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://twuep.com.et/portfolio.html"
+  },
+  {
+    "url": "https://justice.gov.et/en/directives/urban-cadastral-survey-directive-no-735-2013/"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/maps"
+  }
+]

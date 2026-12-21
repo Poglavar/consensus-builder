@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://www.gdqy.gov.cn/qygtzyj/attachment/0/172/172296/1989971.pdf",
+    "reason": "Official PDF fetch timed out through the web fetcher; search metadata still identified its registration-center mandate. The same URL was present in the inherited failed-URL list and was not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://www.gdqy.gov.cn/",
+    "reason": "HTTP 412 anti-bot/CT2-WAAP challenge; no local government page body or map link could be followed anonymously."
+  },
+  {
+    "url": "https://www.gdqy.gov.cn/attachment/0/82/82182/1548920.pdf",
+    "reason": "Official Qingyuan basic-survey-plan PDF returned HTTP 412 Precondition Failed from the web fetcher; no service endpoint or parcel geometry obtained."
+  },
+  {
+    "url": "https://www.gdqy.gov.cn/attachment/0/73/73132/1501544.pdf",
+    "reason": "Official Qingyuan basic-survey-plan PDF returned HTTP 412 Precondition Failed from the web fetcher; no service endpoint or parcel geometry obtained."
+  },
+  {
+    "url": "https://www.gdqy.gov.cn/attachment/0/111/111984/1686164.pdf",
+    "reason": "Official Qingyuan cadastral-data guidance PDF returned HTTP 412 Precondition Failed from the web fetcher; no service endpoint or parcel geometry obtained."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ResourcesCenter/resource/list.html",
+    "reason": "HTTP 404 on the current resource-catalog route referenced by the portal configuration."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 502 Bad Gateway from the official national geospatial catalog route."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF interception; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/",
+    "reason": "HTTP 200 application shell, but current bundled route guard requires authenticated session state; no anonymous parcel geometry or safe-ID response."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/eMap/",
+    "reason": "HTTP 200 viewer; current configuration exposes no Qingyuan cadastral layer and only generic/private internal services."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/nr-gdland-web/",
+    "reason": "HTTP 200 official land-market application; excluded as offered-land/land-market content, not cadastral parcel fabric."
+  },
+  {
+    "url": "https://www.qingxin.gov.cn/zwgk/zfwj/gfxwj/content/post_489719.html"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/portal/index?region=441800"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/statics/config.js"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/eMap/js/app.js"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/eMap/config/application.js"
+  },
+  {
+    "url": "https://nr.gd.gov.cn/"
+  }
+]

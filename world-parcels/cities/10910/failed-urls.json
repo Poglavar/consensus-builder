@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://www.lyg.gov.cn/zglygzfmhwz/szfwj1/content/zwgk_783a1c4c71c64f3c8fe9f4a8985808cc.html"
+  },
+  {
+    "url": "https://lyg.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=1132070001425271963000715001007&iddept_yw_inf=113207000142527196300071500100705&ql_kind=07&webId=10",
+    "reason": "Supplied historical failed route; not retried because it did not expose a distinct parcel-vector service."
+  },
+  {
+    "url": "https://lyghz.jszwfw.gov.cn/col/col173479/",
+    "reason": "Supplied historical failed route; not retried because it did not expose a distinct parcel-vector service."
+  },
+  {
+    "url": "http://data.lyg.gov.cn/",
+    "reason": "HTTP 200 nginx default page; advertised municipal open-data service was not present."
+  },
+  {
+    "url": "http://data.lyg.gov.cn/visitor/kfw.do?params=",
+    "reason": "HTTP 504 Gateway Timeout."
+  },
+  {
+    "url": "http://www.lyg.gov.cn/data?userId=",
+    "reason": "HTTP 404; no public data portal response."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/map",
+    "reason": "Redirected to the official viewer; no cadastral parcel layer was exposed."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/map/",
+    "reason": "Official viewer resolved to a template page with base/imagery configuration only; no parcel layer was exposed."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/lianyungang/map/",
+    "reason": "HTTP 200 viewer, but current configuration lists imagery/base/terrain/history/thematic services and no parcel vector layer."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/services",
+    "reason": "HTTP 403 after redirect; service directory blocked and no parcel response."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/services/0199ff4eaa390e8e3275995baed10017/arcgis/tile?f=pjson",
+    "reason": "HTTP 403; configured route is imagery, not parcel data."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156320000",
+    "reason": "HTTP 418 WAF block; no catalogue response."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 WAF block; no national portal response."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=877",
+    "reason": "HTTP 418 WAF block; no service-directory response."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Lianyungang%20parcel%20OR%20cadastral&f=json&num=100",
+    "reason": "HTTP 200 catalog search; returned no cadastral parcel service. The Lianyungang feature-service hit was a non-cadastral members layer."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=(Haizhou%20OR%20Lianyungang)%20(parcel%20OR%20cadastral%20OR%20land%20OR%20plot%20OR%20%E5%AE%97%E5%9C%B0)&f=json&num=100",
+    "reason": "HTTP 200 catalog search, but no Haizhou/Lianyungang cadastral parcel service was returned."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/index"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  }
+]

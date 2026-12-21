@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "7221",
+    "name": "Sylhet",
+    "country": "Bangladesh",
+    "countryCode": "BD",
+    "iso2": "BD",
+    "iso3": "BGD",
+    "point": [
+      91.8714155501162,
+      24.894989393421
+    ],
+    "currency": {
+      "locale": "en-BD",
+      "code": "BDT"
+    }
+  },
+  "descriptor": {
+    "id": "bd-map-land-sylhet-municipality-sa-plots",
+    "name": "Bangladesh Ministry of Land — Sylhet Municipality SA survey plots (sheet 015)",
+    "adapter": "bd-map-land",
+    "endpoint": "https://map.land.gov.bd/getGeomByCode",
+    "idType": "string",
+    "idFields": [
+      "m_code",
+      "gid"
+    ],
+    "idPattern": "^SYL_SYL_SYS_091_015_SA:(0|[1-9][0-9]{0,14})$",
+    "idPrefix": "BD-MAP-LAND-",
+    "outFields": [
+      "m_code",
+      "gid"
+    ],
+    "nativeNamespace": "SYL_SYL_SYS_091_015_SA",
+    "sheetForm": {
+      "tableName": "syl_syl",
+      "mauzaVal": "609162000091",
+      "sheetVal": "015"
+    },
+    "cityIds": [
+      "sylhet"
+    ],
+    "countryCode": "BD",
+    "metricSrid": 32646,
+    "sourceCrs": "EPSG:4326",
+    "pageSize": 250,
+    "maxFeatures": 5000,
+    "maxResponseBytes": 8388608,
+    "maxBboxKm2": 4,
+    "maxConcurrentQueries": 1,
+    "defaultForCity": false,
+    "catalogueUrl": "https://map.land.gov.bd/",
+    "attribution": "Government of Bangladesh Ministry of Land / Department of Land Records and Surveys; Mauza and Plot Based National Digital Land Zoning Project.",
+    "scope": "Partial source: only 091-Sylhet Municipality SA sheet 015. Exact gid reads are additionally matched to its native m_code.",
+    "licenceNote": "Source-specific redistribution terms and rate limits unverified; official public viewer access does not establish a reuse licence.",
+    "caveats": [
+      "SA survey geometry is historical; currentness and revision semantics unverified.",
+      "EPSG:4326 is the viewer wire CRS, not independent proof of storage datum or survey alignment.",
+      "No citywide completeness claim. Sheet queries report incomplete area coverage; unmatched exact IDs remain unresolved.",
+      "Wider discovery recorded two self-intersections in 7642 plots; no geometry repair or filtering is applied."
+    ]
+  },
+  "sampleIds": [
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7601",
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7602",
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7660"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/first-party-purpose.json",
+      "evidence/viewer-contract.js",
+      "evidence/live-exact-contract-1.json",
+      "evidence/source-metadata.json"
+    ],
+    "reason": "First-party digitized mouza survey plots in plot geometry mode, distinct from landuse and zoning overlays."
+  },
+  "metricEpsg": 32646,
+  "cellSizeDegrees": 0.001,
+  "qualificationScope": "Initial parcel-availability-v1: classification, fresh exact composite identity reads, stable geometry and usable polygons. Detailed coverage and CRS provenance deferred.",
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/discovery-scope.json",
+    "evidence/currency-source.json"
+  ]
+}

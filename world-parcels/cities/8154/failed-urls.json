@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Prior queue evidence marked this route failed; current retry succeeded with HTTP 200."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8"
+  },
+  {
+    "url": "https://mckamoke.lgpunjab.org.pk/map/",
+    "reason": "Prior queue evidence recorded an unsuccessful municipal map route; the current 2025 base-map PDF was used instead."
+  },
+  {
+    "url": "https://mckamoke.lgpunjab.org.pk/wp-content/uploads/2023/02/Base-Map_Kamoke_10.02.23.pdf",
+    "reason": "Prior queue evidence recorded an unsuccessful/retired 2023 base-map URL; current 2025 PDF loaded, but both are document maps rather than vector parcel datasets."
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Prior queue evidence recorded an unsuccessful www-host route; the current bare-host PLRA page was reviewed separately."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer",
+    "reason": "499"
+  },
+  {
+    "url": "https://onlinefard.punjab-zameen.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp",
+    "reason": "timeout"
+  }
+]

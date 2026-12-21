@@ -1,0 +1,96 @@
+[
+  {
+    "url": "https://kot-kediri.atrbpn.go.id/",
+    "reason": "Supplied prior failed URL was rechecked: current official local office shell returned 200 but exposed no public parcel-vector service."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/",
+    "reason": "Supplied prior national viewer URL was not used as a new source by itself; current /peta, catalog, and configured WFS route were checked instead."
+  },
+  {
+    "url": "https://services8.arcgis.com/22aEWILt579igsi8/arcgis/rest/services/Parcels_Kediri/FeatureServer",
+    "reason": "The public ArcGIS item reported subscription canceled and the service/layer endpoints returned token required. No purpose metadata or geometry response was observed; no credentials or token was requested."
+  },
+  {
+    "url": "https://satupeta.kedirikota.go.id/geoserver/kediri/wfs",
+    "reason": "Current first-party portal manifest contains no cadastral layer; capability request returned 503."
+  },
+  {
+    "url": "https://satupeta.kedirikota.go.id/geoserver/kediri/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://satupeta.kedirikota.go.id/geoserver/kediri/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://satupeta.kedirikota.go.id/peta-data/info?id=150&lat=-7.81500491087017&lng=112.025931424207",
+    "reason": "500"
+  },
+  {
+    "url": "https://sitr.jatimprov.go.id/",
+    "reason": "403"
+  },
+  {
+    "url": "https://sitr.jatimprov.go.id/webgis",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=umum%3APersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=112.0200049109%2C-7.8200049109%2C112.0300049109%2C-7.8100049109%2CEPSG%3A4326&propertyName=nib",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=umum%3APersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=112.001%2C-7.820%2C112.006%2C-7.812%2CEPSG%3A4326&propertyName=nib",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/27b1757bb1e34d1a98bbcc1f54073106?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Anonymous capabilities request timed out after 20 seconds; no retry was made."
+  },
+  {
+    "url": "https://gistaru.atrbpn.go.id/arcgis/rest/services?f=pjson",
+    "reason": "Anonymous ArcGIS service-list request timed out after 18 seconds; no parcel service response."
+  },
+  {
+    "url": "https://mail.sitr.jatimprov.go.id/webgis",
+    "reason": "TLS certificate hostname mismatch; no certificate exception or TLS bypass was authorized."
+  },
+  {
+    "url": "https://api.satudatadev.jatimprov.go.id/api/mapset?search=tanah",
+    "reason": "DNS resolution failed; no provincial geospatial API response."
+  },
+  {
+    "url": "https://services8.arcgis.com/mpSDBlkEzjS62WgX/arcgis/rest/services/Persil_Kediri/FeatureServer/0",
+    "reason": "Although the endpoint returned polygons, observed attributes prove planning/zoning purpose rather than cadastral parcels; it is excluded, not a qualification candidate."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter[default][_eq]=true&filter[status][_eq]=published&fields=*,fields.*"
+  },
+  {
+    "url": "https://www.atrbpn.go.id/berita/mengenal-bhumi-atrbpn-cara-menelusuri-informasi-pertanahan-lewat-peta-digital"
+  },
+  {
+    "url": "https://kedirikota.go.id/p/berita/10112400/kota-kediri-dideklarasikan-sebagai-kota-lengkap-oleh-menteri-atrbpn-republik-indonesia"
+  },
+  {
+    "url": "https://satupeta.kedirikota.go.id/peta-data/index"
+  },
+  {
+    "url": "https://mail.sitr.jatimprov.go.id/"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://settlement.gov.bd/",
+    "reason": "Provided prior failed/known-provider route; not retried under the new-source-only policy."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Provided prior failed/known-provider route; not retried under the new-source-only policy."
+  },
+  {
+    "url": "https://dlrs.gov.bd/",
+    "reason": "Provided prior unsuccessful route; official DLRS portal results were checked instead."
+  },
+  {
+    "url": "https://belkuchi.sirajganj.gov.bd/pages/static-pages/697fbb1335ce18e1c06cbe5f",
+    "reason": "Provided prior unsuccessful local route; not retried."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Current forThana request for Sirajganj code 5088 returned an empty array and current forMauza request for Belkuchi code 508811 returned an empty array; no parcel enumeration."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "Current exact-point, surrounding-point and four inside-administrative-extent forPlot requests all returned HTTP 200 empty arrays with no gid or geometry."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable; no plot schema or feature response."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=89.598,24.145,89.619,24.166,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "HTTP 200 XML ServiceException: dmms PostgreSQL connection rejected by pg_hba.conf; no features."
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200",
+    "reason": "Service was reachable but current capabilities exposed no cadastral parcel layer; only non-parcel administrative, infrastructure and thematic layers."
+  },
+  {
+    "url": "https://gis.lged.gov.bd/Map/Public/published-map",
+    "reason": "Service was reachable but exposed no cadastral parcel layer; content was roads/infrastructure/thematic mapping."
+  },
+  {
+    "url": "https://sob.gov.bd/pages/static-pages/6922dce0933eb65569e1284b",
+    "reason": "Official page exposed topographic/GIS products and an order route, not an anonymous Belkuchi cadastral parcel service."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search-mouzas",
+    "reason": "Novel endpoint, but rejected as non-actionable: it returns map-document metadata and image previews, not parcel polygons or a parcel geometry service."
+  },
+  {
+    "url": "https://dlrms-stg.land.gov.bd/",
+    "reason": "Novel host, but rejected as non-actionable: public UI describes certified-record and mouza-map ordering; current configuration exposed no anonymous polygon dataset."
+  },
+  {
+    "url": "https://rsk.land.gov.bd/login",
+    "reason": "HTTP 403 login/access wall; no credentials or bypass attempted."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search?division=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80&district=%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C&upazila=%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%95%E0%A7%81%E0%A6%9A%E0%A6%BF&mouza=&page=1&limit=21",
+    "reason": "HTTP 400 for a location-search request with unsupported/incorrect location parameter form; the portal's working mouza-name search was then used and returned metadata only."
+  },
+  {
+    "url": "https://ecds.bbs.gov.bd/",
+    "reason": "Public BBS GIS page exposed environmental, statistical and administrative layers, not cadastral parcels."
+  },
+  {
+    "url": "https://sob.portal.gov.bd/pages/static-pages/6922dd32933eb65569e13e50",
+    "reason": "Official GIS page exposed topographic products and order-based access, not an anonymous Belkuchi parcel-vector service."
+  },
+  {
+    "url": "https://mowjabd.vercel.app/",
+    "reason": "Non-government map-image aggregator; DLRMS-linked downloads are mouza-sheet images, not observed parcel polygons."
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  }
+]

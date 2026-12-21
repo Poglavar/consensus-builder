@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.deltastate.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "timeout"
+  }
+]

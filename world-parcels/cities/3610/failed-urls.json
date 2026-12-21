@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.igca.gov.ao/sitemap.xml",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.aomain.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.aoruntime.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.aocommon.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao790.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao299.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao350.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao170.js (malformed no-slash probe)/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://ggpen-maps.onrender.com/api/embed-url",
+    "reason": "400"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0/query",
+    "reason": "client timeout after 15 seconds; HTTP 000"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0"
+  }
+]

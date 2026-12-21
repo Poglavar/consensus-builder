@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "5157",
+      "appCityId": "portland",
+      "cityName": "Portland",
+      "qualificationCityName": "Portland",
+      "cityId": "wup2025:5157",
+      "countryCode": "US",
+      "country": "United States",
+      "sourceId": "us-or-oregonmetro-rlis-taxlots-public-row",
+      "appCenterLatLon": [
+        45.5016258135209,
+        -122.684292174309
+      ],
+      "wupPointLatLon": [
+        45.5016258135209,
+        -122.684292174309
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d189ea72a0cc60e943ddb6ec8a3c0684d324a099dc62b5201e01e78a747b5e05",
+        "evidenceOriginalSha256": "d189ea72a0cc60e943ddb6ec8a3c0684d324a099dc62b5201e01e78a747b5e05",
+        "evidenceExportSha256": "d189ea72a0cc60e943ddb6ec8a3c0684d324a099dc62b5201e01e78a747b5e05"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "ba4a24aeeebd820c36e66c671f65ecccdeee2b99486520cb72673e7a29df69ab",
+        "evidenceExportSha256": "e9333cfdc940cbcd5b5809b8d861799a67b314226d702918d39b30867f0a8b7f",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "d189ea72a0cc60e943ddb6ec8a3c0684d324a099dc62b5201e01e78a747b5e05",
+          "cacheSha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+          "qualificationSha256": "ba4a24aeeebd820c36e66c671f65ecccdeee2b99486520cb72673e7a29df69ab"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "US-OR-RLIS-1S1E09AA  -03100",
+          "US-OR-RLIS-1S1E09AA  -80008",
+          "US-OR-RLIS-1S1E09AA  -70001"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "50ebbb0305254da13a8d4a62005634edb1fe8904be9519de58a07d1c81d45600",
+        "evidenceExportSha256": "df415492f5dcd0f7b9f169d24f2365d9a375f38028c598634b8b5fe9d91580c1",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32610",
+        "inputSha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+        "evidenceOriginalSha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+        "evidenceExportSha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-5157-a3a88b05d563/5157/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "df415492f5dcd0f7b9f169d24f2365d9a375f38028c598634b8b5fe9d91580c1",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "eb94a3e68883818356dfc58ae52383b87e096c05777590752e5c10cde06d8307",
+        "metricCrs": "EPSG:32610",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "us-or-oregonmetro-rlis-taxlots-public-row",
+        "adapter": "arcgis",
+        "endpoint": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3",
+        "idField": "TLID",
+        "idFields": null,
+        "idPrefix": "US-OR-RLIS-",
+        "metricSrid": 32610,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

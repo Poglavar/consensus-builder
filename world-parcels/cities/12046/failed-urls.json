@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://zrzyj.putian.gov.cn/",
+    "reason": "fetch failed"
+  },
+  {
+    "url": "https://zrzyj.putian.gov.cn/qlyx/bdcdjgg/201911/t20191121_1426557.htm",
+    "reason": "Prior queue evidence: fetch failed; not retried as proof of absent cadastre."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/putian/TDT/index.html",
+    "reason": "Anonymous GET timed out after 20 seconds."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "Anonymous current portal fetch timed out; no service configuration was recovered."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "Anonymous GET timed out after 12 seconds."
+  },
+  {
+    "url": "http://www.tdt.fj.cn/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.tdt.fj.cn/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://app.fjmap.net/Chcgzhfw/",
+    "reason": "Anonymous GET timed out after 12 seconds."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=cataLogStore&storeID=22&storeName=%E7%A6%8F%E5%BB%BA%E7%9C%81%E5%9F%BA%E7%A1%80%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E4%B8%AD%E5%BF%83",
+    "reason": "HTTP 502 Bad Gateway; no catalog or parcel layer response."
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202310/12/508153/article.html; https://www.webmap.cn/commres.do?method=tianMap"
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://www.yantai.gov.cn/cms_files/complat3/49/attach/202512/3f5a7c5d99424be5a01a179fd9eb2a7c.pdf",
+    "reason": "Prior queue evidence records this official attachment as an unsuccessful route; it was not treated as parcel geometry evidence in this attempt."
+  },
+  {
+    "url": "https://www.yantai.gov.cn/art/2020/7/7/art_99956_52027.html"
+  },
+  {
+    "url": "https://www.yantai.gov.cn/art/2022/3/29/art_41950_2972963.html"
+  },
+  {
+    "url": "https://ytfushan.gov.cn/col/col13662/art/2026/art_f1ed54f5f3754f05b438e8d0ed4ffc10.html"
+  },
+  {
+    "url": "https://ytfushan.gov.cn/",
+    "reason": "DNS/HTTPS connection failure from this environment; the old host did not yield a usable response."
+  },
+  {
+    "url": "https://www.ytfushan.gov.cn/",
+    "reason": "HTTPS DNS resolution timed out; the HTTP version of the official host redirected to a reachable homepage."
+  },
+  {
+    "url": "https://www.ytbdcdj.org.cn:8081/ytkfspt/html/login.html",
+    "reason": "Official homepage link timed out during bounded anonymous GET; no response body or service schema was obtained."
+  },
+  {
+    "url": "https://www.ytbdcdj.org.cn:18081/ycx",
+    "reason": "Official homepage link timed out during bounded anonymous GET; no response body or service schema was obtained."
+  },
+  {
+    "url": "http://123.130.113.22:65012/",
+    "reason": "Official homepage 以图查房 link timed out during bounded anonymous GET; no response body or parcel endpoint was obtained."
+  },
+  {
+    "url": "https://61.156.14.236:16125/portal/home",
+    "reason": "Official Yantai homepage 多测合一 link timed out; it was not shown to be a parcel service."
+  },
+  {
+    "url": "https://fgwapp.yantai.gov.cn:8088/home",
+    "reason": "Official homepage link failed DNS resolution; it was labeled a policy service, not a parcel service."
+  },
+  {
+    "url": "https://gtdc.mnr.gov.cn/shareportal/",
+    "reason": "Official national geospatial sharing route failed DNS resolution from this environment; no parcel response was obtained."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13713&y=6346&shape=shape",
+    "reason": "The official catalog's 地籍区 tile route returned HTTP 400 with a parameter error. It is a cadastral-district tile service, not an observed parcel layer."
+  },
+  {
+    "url": "https://gtj.yantai.gov.cn/"
+  },
+  {
+    "url": "https://www.ytfushan.gov.cn/col/col13662/art/2026/art_d8bbd6aaee814f45bce698609d6061d8.html"
+  },
+  {
+    "url": "https://www.yantai.gov.cn/col/col11800/art/2026/art_a278b124eefc46c0943a28f3ffbb0432.html"
+  },
+  {
+    "url": "http://www.ytfushan.gov.cn/"
+  },
+  {
+    "url": "https://gkcx.ytlands.cn:4328/web/index.html"
+  },
+  {
+    "url": "https://chcg.ytlands.cn:4326/"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  }
+]

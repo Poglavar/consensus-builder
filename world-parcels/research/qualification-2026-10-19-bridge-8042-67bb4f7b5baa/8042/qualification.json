@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "8042",
+  "cityName": "Gujranwala",
+  "sourceId": "pk-pulse-gujranwala-cadastral",
+  "candidateSha256": "6f0af17d375ee8bcf89814f7f7621bcaa5a282284721c9e6ccbe6529f17fe952",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 5
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32643",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "fd38afb922a280b9d2888efc5b9938247972f36074e5479bca2fd86bceffe823",
+  "featureCount": 3,
+  "sampleIds": [
+    "PK-PULSE-GUJRANWALA-4772502",
+    "PK-PULSE-GUJRANWALA-4772503",
+    "PK-PULSE-GUJRANWALA-4772507"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 4,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "lis.pulse.gop.pk",
+      "method": "GET",
+      "startedAt": "2026-10-19T18:32:09.421Z",
+      "queryHash": "0288d333cfef466ed46428bf4d6163cca85a139b0ea824087246460fbdb16005",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 2671
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "gismaps.punjab-zameen.gov.pk",
+      "method": "GET",
+      "startedAt": "2026-10-19T18:32:12.096Z",
+      "queryHash": "af790bf41d598cbf9c6b7f44ef8d3e25d5c401132a57edaf94a690c400645548",
+      "safeParamNames": [
+        "resultOffset",
+        "resultRecordCount",
+        "where"
+      ],
+      "pageLimitParam": "resultRecordCount",
+      "pageLimit": 500,
+      "offsetParam": "resultOffset",
+      "offset": 0,
+      "httpStatus": 200,
+      "elapsedMs": 980
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "lis.pulse.gop.pk",
+      "method": "GET",
+      "startedAt": "2026-10-19T18:32:13.083Z",
+      "queryHash": "0288d333cfef466ed46428bf4d6163cca85a139b0ea824087246460fbdb16005",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 303
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "gismaps.punjab-zameen.gov.pk",
+      "method": "GET",
+      "startedAt": "2026-10-19T18:32:13.387Z",
+      "queryHash": "af790bf41d598cbf9c6b7f44ef8d3e25d5c401132a57edaf94a690c400645548",
+      "safeParamNames": [
+        "resultOffset",
+        "resultRecordCount",
+        "where"
+      ],
+      "pageLimitParam": "resultRecordCount",
+      "pageLimit": 500,
+      "offsetParam": "resultOffset",
+      "offset": 0,
+      "httpStatus": 200,
+      "elapsedMs": 207
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

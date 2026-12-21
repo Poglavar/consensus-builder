@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://geoportail.cdig.td/api/datasets/?limit=100",
+    "reason": "HTTP 200 but total_count=0; no parcel dataset or geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=parcelle&page=1&page_size=50",
+    "reason": "HTTP 200 but 53 document resources only; no parcel vector layer, geometry or safe parcel ID."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=cadastre&page=1&page_size=100",
+    "reason": "HTTP 200 but search returned document resources only; no cadastral parcel vector."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=foncier&page=1&page_size=100",
+    "reason": "HTTP 200 but search returned document resources only; no land-parcel vector."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=lotissement&page=1&page_size=100",
+    "reason": "HTTP 200 but search returned document resources only; no parcel geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=parcellaire&page=1&page_size=100",
+    "reason": "HTTP 200 but search returned document resources only; no parcel geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?search=Adre&page=1&page_size=100",
+    "reason": "HTTP 200 but Adre result was a hydrogeological document, not cadastral parcels."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/maps/?page=1&page_size=100&search=parcelle",
+    "reason": "HTTP 200 with total=0; no parcel map resource."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/datasets/?page=1&page_size=100",
+    "reason": "HTTP 200 with total=0; no parcel dataset."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/ows",
+    "reason": "HTTP 404; no public OGC endpoint at this guessed route."
+  },
+  {
+    "url": "https://finances.gouv.td/",
+    "reason": "TLS certificate subject mismatch; no TLS verification bypass used."
+  },
+  {
+    "url": "https://finances.gouv.td/index.php/component/search/?searchword=cadastre&searchphrase=all&Itemid=101",
+    "reason": "TLS certificate subject mismatch; official search route not inspected."
+  },
+  {
+    "url": "http://finances.gouv.td/",
+    "reason": "HTTP 404 OVH 'Site not installed' page; no cadastral source."
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/GjgkQADsh6qwpaom/arcgis/rest/services/Cadastre_groupe/MapServer",
+    "reason": "Cadastral-looking map service is wrong extent (approximately 14.39–14.88°N, 61.23–60.81°W), outside Chad, and Map/TilesOnly rather than a usable Adré feature service."
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/GjgkQADsh6qwpaom/arcgis/rest/services/Cadastre_groupe/MapServer/2",
+    "reason": "Parcelle_2015 layer schema is polygonal but wrong extent and Map-only; no Adré feature response."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/"
+  },
+  {
+    "url": "https://amenagement.gouv.td/index.php/academics/"
+  },
+  {
+    "url": "https://amenagement.gouv.td/index.php/?s=cadastre"
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/GjgkQADsh6qwpaom/arcgis/rest/services/Cadastre_groupe/MapServer/2?f=pjson"
+  },
+  {
+    "url": "https://services.arcgis.com/VOR9uZif5NvDxeND/ArcGIS/rest/services/CARO_Chad_CP_WebMap/FeatureServer"
+  }
+]

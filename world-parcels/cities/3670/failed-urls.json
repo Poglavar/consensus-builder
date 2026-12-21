@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "official_partial_geometry_held_no_zanzibar_match"
+  },
+  {
+    "url": "https://shehiaapi.planningznz.go.tz/boundary/api/scope/me",
+    "reason": "401"
+  },
+  {
+    "url": "https://shehiaapi.planningznz.go.tz/building/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://shehiaapi.planningznz.go.tz/kaya/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://shehiaapi.planningznz.go.tz/auth/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ardhismz.go.tz/"
+  },
+  {
+    "url": "https://www.zanzibarassembly.go.tz/storage/documents/Budgets/all/1677742840.pdf"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/"
+  },
+  {
+    "url": "https://shehia.planningznz.go.tz/"
+  },
+  {
+    "url": "https://shehiaapi.planningznz.go.tz/wms/collections/"
+  },
+  {
+    "url": "https://www.landtribunalsmz.go.tz/Documents/Zanzibar%20Land%20Laws___2017.pdf"
+  }
+]

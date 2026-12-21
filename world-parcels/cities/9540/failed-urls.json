@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://www.tangshan.gov.cn/u/cms/www/201704/27081322d9l3.pdf",
+    "reason": "Prior city evidence URL supplied in the queue was unsuccessful; no parcel dataset was obtained from it."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.peopleapp.com/rmharticle/30029636716",
+    "reason": "Search result is an authenticated personal/authorized real-estate-registration procedure, not an anonymous parcel polygon source."
+  },
+  {
+    "url": "https://zhujianju.tangshan.gov.cn/tszjj/gzdt/20220601/1433148.html",
+    "reason": "Prior city evidence URL supplied in the queue was unsuccessful for parcel geometry; no polygon service was obtained."
+  },
+  {
+    "url": "https://zygh.tangshan.gov.cn/",
+    "reason": "Municipal natural-resources portal timed out after a bounded 20-second request."
+  },
+  {
+    "url": "https://www.tangshan.gov.cn/",
+    "reason": "Municipal government portal timed out after a bounded request from this environment."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Public catalog request returned HTTP 418; no bypass attempted."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156130000",
+    "reason": "Public catalog request returned HTTP 418; no bypass attempted."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/geoesbmengine/services/servicemanager/datacatalog/root.json",
+    "reason": "Official catalog route redirected to the CAS login wall; no login or credentials used."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/geoesbmengine/services/catalog/resource/view.json",
+    "reason": "Official resource catalog route redirected to the CAS login wall; no login or credentials used."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/geoesbmengine/services/catalog/resource/service",
+    "reason": "Official service catalog route redirected to the CAS login wall; no login or credentials used."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区/queryResults.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍区.rjson"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区.rjson"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区/layers.rjson"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区/queryResults.json?returnContent=true"
+  }
+]

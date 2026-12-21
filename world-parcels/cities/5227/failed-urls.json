@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/202?f=pjson",
+    "reason": "500"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "400"
+  },
+  {
+    "url": "https://gis.durban.gov.za/cmv-cgis/viewer/?config=cgisPublicViewer"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/apps/experiencebuilder/experience/?id=a9a8f908e82c443b9cb7bede69f5985e&page=Page&views=Legend"
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/Property_Viewer/MapServer"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo"
+  },
+  {
+    "url": "https://gis.durban.gov.za/server/rest/services/WebViewers/External_Cadastral_Services_Publisher/MapServer/17"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  }
+]

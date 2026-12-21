@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=CRS%3A84&propertyName=boundary%2Cnup%2Ccommune_name&count=20&startIndex=0&bbox=2.62122651952885%2C6.50666879735021%2C2.62322651952885%2C6.50866879735021%2CCRS%3A84",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=CRS%3A84&propertyName=boundary%2Cnup%2Ccommune_name&count=20&startIndex=0&bbox=2.61222651952885%2C6.49766879735021%2C2.63222651952885%2C6.51766879735021%2CCRS%3A84",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "Held: protocol, exact ID rereads, 13-cell sampling, forced paging and binding passed in a bounded Porto-Novo neighbourhood, but the 264-feature metric audit found one invalid polygon and nine material overlaps (largest 25,095 m², 98.9% of the smaller parcel). The tested point differs from the WUP centre and is recorded in diagnostics; citywide coverage is unverified."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.62122651935021%2C6.50666879735021%2C2.62322651935021%2C6.50866879735021%2CEPSG%3A4326&count=3&startIndex=0&propertyName=boundary%2Cnup%2Ccommune_name",
+    "reason": "Fresh retry returned HTTP 400; WFS 1.0.0 with typeName, EPSG:4326 and maxFeatures returned the same bounded parcel area successfully."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.62122651935021%2C6.50666879735021%2C2.62322651935021%2C6.50866879735021%2CEPSG%3A4326&maxFeatures=3&startIndex=3&propertyName=boundary%2Cnup%2Ccommune_name",
+    "reason": "HTTP 200 but XML ServiceException: natural-order paging requires a primary key or explicit sort; retry with sortBy=nup succeeded."
+  },
+  {
+    "url": "https://georisk.gouv.bj/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Connection timed out after 25 seconds; repeated access was stopped."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=CRS%3A84&propertyName=boundary%2Cnup%2Ccommune_name&count=20&startIndex=0&bbox=2.61222651935021%2C6.49766879735021%2C2.63222651935021%2C6.51766879735021%2CCRS%3A84",
+    "reason": "HTTP 400 in saved evidence."
+  }
+]

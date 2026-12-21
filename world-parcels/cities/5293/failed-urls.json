@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/",
+    "reason": "Queue-provided prior failed route; current SDC evidence was obtained through the live KPLR SDC page/API instead."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SDCCenters",
+    "reason": "Queue-provided prior failed route; current request returned the SDC page, but it contained service-center metadata only and no parcel polygons."
+  },
+  {
+    "url": "https://kplr.gkp.pk/",
+    "reason": "Queue-provided prior failed route; current request returned the KPLR portal, but no anonymous parcel geometry was exposed."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/wp-content/uploads/2020/08/Establishment-of-SDCs.pdf",
+    "reason": "Queue-provided prior failed PDF route; not retried because current first-party SDC/API pages provided fresher evidence."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 to /Account/Login?code=0 and then login page; no credentials used and no polygon response."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord/Index",
+    "reason": "HTTP 404; no public route at this path."
+  },
+  {
+    "url": "https://kplr.gkp.pk/Home/GetMoza?patwarID=20",
+    "reason": "HTTP 404; no public anonymous mauza response at the inspected route and no geometry."
+  },
+  {
+    "url": "https://nsdi.gov.pk/data-search-engine/",
+    "reason": "Bounded request timed out; the live NSDI navigation instead exposed the current Data Search Engine at the first-party /Detail/... URL, which was inspected successfully."
+  },
+  {
+    "url": "https://lcbkp.gov.pk/pages/tmas-in-khyber-pakhtunkhwa?lang=en",
+    "reason": "TLS certificate expired in the direct curl request; TLS verification was not disabled. The official search result was still reviewed, but it is a TMA directory and not a parcel service."
+  }
+]

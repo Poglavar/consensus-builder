@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "12128",
+      "appCityId": "taipei",
+      "cityName": "Taipei",
+      "qualificationCityName": "Taipei",
+      "cityId": "wup2025:12128",
+      "countryCode": "TW",
+      "country": "Taiwan",
+      "sourceId": "tw-taipei-udd-tpgos-cadastral-parcels",
+      "appCenterLatLon": [
+        25.0220284820622,
+        121.463758329509
+      ],
+      "wupPointLatLon": [
+        25.0220284820622,
+        121.463758329509
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "5a0a2c75400eb84274b5540ec107ff50915abb2578a8fdc3fd56a6fc2b82113d",
+        "evidenceOriginalSha256": "5a0a2c75400eb84274b5540ec107ff50915abb2578a8fdc3fd56a6fc2b82113d",
+        "evidenceExportSha256": "5a0a2c75400eb84274b5540ec107ff50915abb2578a8fdc3fd56a6fc2b82113d"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "c573ac8c5af972a3cff274715d676aa233ea2796918f6704bd448c0f6e213071",
+        "evidenceExportSha256": "4cb02682d10bfb9c8af3d32524189965a7cc88b1ce0f04e3ce2fdde4bee602bb",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "5a0a2c75400eb84274b5540ec107ff50915abb2578a8fdc3fd56a6fc2b82113d",
+          "cacheSha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+          "qualificationSha256": "c573ac8c5af972a3cff274715d676aa233ea2796918f6704bd448c0f6e213071"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "TW-TAIPEI-TPGOS-000805490002",
+          "TW-TAIPEI-TPGOS-000805490004",
+          "TW-TAIPEI-TPGOS-065401660000"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "c7e6e3672eddbb438bef4daf8183d0b2105d95e0c9b6995168405504e7b6e08b",
+        "evidenceExportSha256": "5b1495ecfeead119ce11c29fed6a7c108b82586cf2a0ddf4d03231bde714d995",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32651",
+        "inputSha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+        "evidenceOriginalSha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+        "evidenceExportSha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-12128-b44503bb5bcc/12128/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "5b1495ecfeead119ce11c29fed6a7c108b82586cf2a0ddf4d03231bde714d995",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "93ab26521d298a6263818b77cdc82a4941fd6a7376a1cf80ae51c61b1491c740",
+        "metricCrs": "EPSG:32651",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "tw-taipei-udd-tpgos-cadastral-parcels",
+        "adapter": "arcgis",
+        "endpoint": "https://arcgiserv.gov.taipei/server/rest/services/GWH3857/G97_A_LNPAR_P/MapServer/0",
+        "idField": "THEKEY",
+        "idFields": null,
+        "idPrefix": "TW-TAIPEI-TPGOS-",
+        "metricSrid": 32651,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "offset",
+          "idsQueryMode": "offset",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [
+          "The first-party viewer labels this layer 臺北市地籍圖, defines MapServer_ICLND as 資訊局 地籍 MapServer, selects sublayer 0, and displays cadastral section (段名) and parcel lot (地號). The separate MapServer_ICOGC is 地段, distinguishing section boundaries from this parcel layer. First-party layer metadata is esriGeometryPolygon with THEKEY string and ogr_fid OID. Anonymous exact THEKEY reads return the retained full parcel polygons."
+        ],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

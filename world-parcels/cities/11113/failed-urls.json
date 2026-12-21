@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/odisha/odisha4kgeo/14/11991/7228.pbf",
+    "reason": "The reviewed indianopenmaps snapshot endpoint currently denies ordinary anonymous HTTP access from this worker: the provider returned HTTP 403, Server cloudflare, body error code: 1010. The exact unchanged qualifier independently retried the bounded tile twice through the production adapter; both requests timed out after 20 seconds, so neither exact IDs nor stable usable polygons could be established. This is an observed snapshot-access limitation here, not evidence of absent cadastral parcels o"
+  }
+]

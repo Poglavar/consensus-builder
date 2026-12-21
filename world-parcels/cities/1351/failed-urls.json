@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://haitidata.org/geoserver/rest/about/version?pretty=true",
+    "reason": "HTTP 401 Basic authentication; public WFS used instead."
+  },
+  {
+    "url": "https://haitidata.org/catalogue/",
+    "reason": "HTTP 404; not a current public catalog route."
+  },
+  {
+    "url": "https://haitidata.org/api/",
+    "reason": "HTTP 404; not a current public HaitiData API route."
+  },
+  {
+    "url": "https://haitidata.org/geonode/",
+    "reason": "HTTP 404; no current public GeoNode route; no bypass attempted."
+  },
+  {
+    "url": "https://cnigs.ht/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 404 on legacy CNIGS website host; current HaitiData WFS checked separately."
+  },
+  {
+    "url": "https://portauprince.ht/",
+    "reason": "Connection refused; no reachable municipal map/API."
+  },
+  {
+    "url": "https://www.portauprince.ht/",
+    "reason": "Connection refused; no reachable municipal map/API."
+  },
+  {
+    "url": "https://ciat.gouv.ht/autorites-regionales",
+    "reason": "HTTP 503 during direct fetch; official search result available, but no parcel service."
+  },
+  {
+    "url": "https://ciat.gouv.ht/legislation-institutions-foncier/",
+    "reason": "HTTP 503 during direct fetch; indexed CIAT pilot text supplied the accessible evidence."
+  },
+  {
+    "url": "https://haitidata.org/geoserver/wfs"
+  },
+  {
+    "url": "https://staging.haitidata.org/geoserver/wfs"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items"
+  },
+  {
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/ArcGIS/rest/services/HAITI/FeatureServer/0"
+  },
+  {
+    "url": "https://haitidata.org/"
+  },
+  {
+    "url": "https://haitidata.org/mapstore/"
+  },
+  {
+    "url": "https://haitidata.org/mapstore/configs/localConfig.json"
+  },
+  {
+    "url": "https://haitidata.org/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://staging.haitidata.org/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=donnees_administratives:limite_commune"
+  },
+  {
+    "url": "https://haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=donnees_administratives:limite_commune&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-72.34%2C18.53%2C-72.30%2C18.57%2CEPSG%3A4326&count=5"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items?q=parcel&limit=100"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items?q=parcelle&limit=100"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items?q=cadastre&limit=100"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items?q=foncier&limit=100"
+  },
+  {
+    "url": "https://haiti.caribbeangeoportal.com/api/search/v1/collections/dataset/items?q=property&limit=100"
+  },
+  {
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/ArcGIS/rest/services/HAITI/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/ArcGIS/rest/services/HAITI/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson&resultRecordCount=3"
+  },
+  {
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/ArcGIS/rest/services/HAITI/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://www.cnmp.gouv.ht/acteurs/voir/945/Office%20National%20Du%20Cadastre"
+  },
+  {
+    "url": "https://www.cnmp.gouv.ht/acteurs/voir/998/Mairie%20de%20Port-au-Prince"
+  },
+  {
+    "url": "https://dgi.gouv.ht/attributions/"
+  },
+  {
+    "url": "https://mtptc.gouv.ht/accueil/le-ministere/page_oast.html"
+  },
+  {
+    "url": "https://www.haitidocs.org/doc/ciat-2017-cahiers-foncier-02-bas-peu-de-chose/text"
+  }
+]

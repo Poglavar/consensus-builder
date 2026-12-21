@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://www.sindhzameen.gos.pk/Default.aspx",
+    "reason": "Provided prior queue failure: hostname/certificate mismatch in the earlier direct read. The current official page was also reachable through the non-www host and web index, but it exposed no vector parcel endpoint."
+  },
+  {
+    "url": "https://map.sindhzameen.gos.pk/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/GIS%20EGP%20Files1/GIS/DMAP/Larkana/Aqil.jpg",
+    "reason": "Bounded GET timed out after 25 seconds with an incomplete 786432-byte JPEG response; the route is raster-only, not parcel polygons."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/pdf/listofdeh.pdf",
+    "reason": "Official map-page download link timed out in the web reader; it is a deh list document, not a parcel geometry service."
+  },
+  {
+    "url": "https://www.sphf.gos.pk/wp-content/uploads/2025/10/IFB-for-Geospatial-Mapping-in-District-Larkana.pdf",
+    "reason": "Official URL returned a verification loader in the web reader; indexed content identifies a procurement document, not a public parcel polygon route."
+  },
+  {
+    "url": "https://www.pprasindh.gov.pk/tenders/30323UrabnPolPDDEptKhi031116.pdf",
+    "reason": "Search-discovered Sindh planning procurement PDF timed out in the web reader; it describes requested planning shapefiles, not a public cadastral service."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx/bindTaluka"
+  }
+]

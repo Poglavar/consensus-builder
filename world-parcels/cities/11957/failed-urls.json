@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.megrevenuedm.gov.in/dlrs/dlrs_aboutus.html",
+    "reason": "Retained prior queue failure; current indexed/web recheck succeeded and confirmed the custodian page, but it still exposed no public parcel endpoint."
+  },
+  {
+    "url": "https://www.meghalaya.gov.in/dept/39",
+    "reason": "Direct curl attempt timed out; the same official page was subsequently read through indexed/web access."
+  },
+  {
+    "url": "https://khadc.nic.in/land_survey.html",
+    "reason": "Direct page fetch timed out/cache-missed; indexed official result confirmed survey/PDF content but no parcel endpoint."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gishosting/rest/services/MBDA_Test/Land_Resource/MapServer",
+    "reason": "ArcGIS REST service was listed in the official folder, but metadata fetch returned cache miss/inaccessible; no layer schema or geometry response."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gishosting/rest/services/MBDA_Test/High_Resolution_Village_Resource_Mapping/MapServer",
+    "reason": "ArcGIS REST service was listed in the official folder, but metadata fetch returned cache miss; no parcel purpose or geometry response."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gisportal/sharing/rest/search?q=land%20records&num=100&f=pjson",
+    "reason": "GeoHub portal search endpoint was inaccessible; no catalog result was used as evidence of parcel coverage."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gisportal/sharing/rest/search?q=cadastral&num=100&f=pjson",
+    "reason": "GeoHub portal search endpoint was inaccessible; no catalog result was used as evidence of parcel coverage."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gisportal/sharing/rest/search?q=parcel&num=100&f=pjson",
+    "reason": "GeoHub portal search endpoint was inaccessible; no catalog result was used as evidence of parcel coverage."
+  },
+  {
+    "url": "https://ngdrs.meghalaya.gov.in/NGDRS_ML/",
+    "reason": "State registration application route timed out; NGDRS is registration workflow evidence, not a verified parcel-geometry source."
+  },
+  {
+    "url": "https://www.mbda.gov.in/state-gis-uav-0/",
+    "reason": "Official MBDA GIS/UAV landing page timed out; indexed content pointed to the GeoHub but exposed no parcel download."
+  },
+  {
+    "url": "https://www.dilrmp.gov.in/physicalProgressReports/map/district-level/17",
+    "reason": "Official progress-report route returned cache miss; indexed page exposed statistics headings only, not parcel geometry."
+  },
+  {
+    "url": "https://smb.gov.in/",
+    "reason": "Shillong Municipal Board landing page timed out; indexed official content exposed civic services and no parcel map/API."
+  },
+  {
+    "url": "https://meghalayacmdashboard.in/gishosting/rest/services"
+  },
+  {
+    "url": "https://nesac.gov.in/scientific-programmes/remote-sensing-and-gis/urban-and-regional-planning/"
+  },
+  {
+    "url": "https://bhuvan-app1.nrsc.gov.in/state/ML"
+  }
+]

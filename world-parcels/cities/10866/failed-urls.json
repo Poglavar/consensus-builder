@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.leiyang.gov.cn/lyszrzyj/",
+    "reason": "HTTP 412 Precondition Failed"
+  },
+  {
+    "url": "https://www.leiyang.gov.cn/lyszrzyj/zwgk/gzjg/jgxx/20250217/i3582564.html",
+    "reason": "Queue-supplied prior failure; not retried because it is an agency-information page, not a parcel endpoint."
+  },
+  {
+    "url": "https://www.leiyang.gov.cn/lyszrzyj/rdzt/bdctydj/20200216/i1334379.html",
+    "reason": "Queue-supplied prior failure; rechecked with bounded HTTP/1.1 GET and received HTTP 412 Precondition Failed; indexed official content describes controlled registration queries, not public geometry."
+  },
+  {
+    "url": "https://www.leiyang.gov.cn/xxgk/bmxxgkml/szfgzbm/szrzyj/yhyshj/djcclc/20211122/i2542715.html",
+    "reason": "Queue-supplied prior failure; rechecked with bounded HTTP/1.1 GET and received HTTP 412 Precondition Failed; indexed official content describes controlled cadastral-map records, not public geometry."
+  },
+  {
+    "url": "http://222.247.40.204:8091/iserver/services/map-vec/wmts?service=WMTS&request=GetCapabilities",
+    "reason": "connection timeout after 8 seconds"
+  },
+  {
+    "url": "http://222.247.40.204:8091/iserver/services/map-vec/wmts",
+    "reason": "connection timeout after 8 seconds"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HENGYANG/LEIYANG/",
+    "reason": "direct curl connection timeout; web reader cache miss"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HENGYANG/LEIYANG/portal/services/index.html",
+    "reason": "Current web reader could not fetch this viewer subpage; no parcel service was identified."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HENGYANG/LEIYANG/portal/map/index.html",
+    "reason": "Current web reader could not fetch this viewer subpage; no parcel layer or geometry was observed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/subApp/resources/index.html",
+    "reason": "Provincial resource route timed out in the current web reader; the indexed Leiyang resource page was used instead."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/subApp/map/index.html",
+    "reason": "Provincial map route returned HTTP 404 in the current web reader; no parcel layer."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 502 Bad Gateway; no national Leiyang parcel catalogue record."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF; no bypass attempted."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF; no bypass attempted."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HENGYANG/LEIYANG/portal/resources/index.html"
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/serviceguideck.jsp?approve_id=192190"
+  }
+]

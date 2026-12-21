@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoportal.palembang.go.id/geoserver/palapa/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum",
+    "reason": "Anonymous GET returned HTTP 404; the current app uses this as a relative service identifier behind its proxy, not as a directly exposed public endpoint."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Anonymous request returned HTTP 404; no direct public WFS capabilities route was exposed."
+  },
+  {
+    "url": "http://geoportal.sumselprov.go.id:8080/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Concrete WFS route advertised by the official data.go.id Palembang land-use page timed out after 30 seconds. The page identifies this as 2012 land-use data, not cadastral parcels."
+  },
+  {
+    "url": "https://data.go.id/api/3/action/package_show?id=peta-penggunaan-tanah-kota-palembang",
+    "reason": "CKAN-style API route returned HTTP 404; the current dataset page itself was available and exposed the old WFS/WMS resource URLs."
+  },
+  {
+    "url": "https://kot-palembang.atrbpn.go.id/"
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/peta-penggunaan-tanah-kota-palembang"
+  },
+  {
+    "url": "https://dpmptsp.palembang.go.id/regulasi"
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://www.pingxiang.gov.cn/",
+    "reason": "Inherited queue failure; not retried and not treated as proof of cadastral absence."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=714",
+    "reason": "Inherited queue failure; alternate official catalogue routes were checked, but no parcel geometry was obtained."
+  },
+  {
+    "url": "https://gtghj.pingxiang.gov.cn/",
+    "reason": "Bounded HTTPS request returned HTTP 200 security/challenge shell; no page content, viewer configuration, or parcel endpoint was exposed."
+  },
+  {
+    "url": "https://gtghj.pingxiang.gov.cn/art/2025/5/28/art_507_1427726.html",
+    "reason": "Bounded HTTPS request returned the same security/challenge shell; no article content, viewer configuration, or parcel endpoint was exposed."
+  },
+  {
+    "url": "https://pxbdc.net/",
+    "reason": "Bounded HTTPS request timed out before receiving portal HTML or service configuration."
+  },
+  {
+    "url": "https://www.pxbdc.net/",
+    "reason": "Bounded HTTPS request timed out before receiving portal HTML or service configuration."
+  },
+  {
+    "url": "http://pxbdc.net/",
+    "reason": "Bounded HTTP fallback request timed out; no access control was bypassed."
+  },
+  {
+    "url": "http://www.pxbdc.net/",
+    "reason": "Bounded HTTP fallback request timed out; no access control was bypassed."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Official catalogue request returned HTTP 418 CloudWAF challenge; no bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "Official download-route request returned HTTP 418 CloudWAF challenge; no bypass was attempted."
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "Official TianDiTu data-source route returned HTTP 418 CloudWAF challenge; no bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do"
+  },
+  {
+    "url": "https://news.sohu.com/a/1077964115_121106832"
+  },
+  {
+    "url": "https://px.jxnews.com.cn/system/2022/12/05/019870214.shtml"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "promising_official_lead_blocked_before_layer_probe"
+  },
+  {
+    "url": "https://www.nic.gov.sd/public/projectDetails/3",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://api.sp.nctr.sd/slr/api/states",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://services6.arcgis.com/nEMEkLg8rZV7Ijyb/ArcGIS/rest/services/SudanMap/FeatureServer/0/query?where=1%3D1%20AND%20NAME%3D%27As%20Serief%27&outFields=OBJECTID_12%2CNAME&returnGeometry=true&f=json",
+    "reason": "499"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/plot-review",
+    "reason": "Redirected to the login page; no anonymous parcel geometry is exposed."
+  },
+  {
+    "url": "https://services6.arcgis.com/nEMEkLg8rZV7Ijyb/ArcGIS/rest/services/SudanMap/FeatureServer/0",
+    "reason": "Accessible metadata showed a point settlement layer, not cadastral parcel polygons; excluded as the wrong source type."
+  },
+  {
+    "url": "https://www.darfur-gov.com/ar/states",
+    "reason": "Regional page exposed no current parcel service, viewer configuration, or polygon download."
+  },
+  {
+    "url": "https://carequest.mashreqdevelopments.com/?Itemid=71&_=%2Fweb%2F20130907165642%2Fhttp%3A%2F%2Fwww.sudan.gov.sd%2Far%2Findex.php%23aU4iOhb7bFviY%2Fgyx3eiW2hMM2QKsyQ%3D&catid=43%3A2008-06-06-15-24-59&id=88%3A2008-07-22-22-07-20&option=com_content&view=article",
+    "reason": "Stale mirrored North Darfur government page returned a cache miss and no current parcel route."
+  }
+]

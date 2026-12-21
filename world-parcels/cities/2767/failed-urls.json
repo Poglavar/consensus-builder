@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=34.7425%2C-4.8323%2C34.7625%2C-4.8123%2CEPSG%3A4326&count=100&sortBy=uid",
+    "reason": "HTTP 200 but numberMatched=0 in exact-centre bounded window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=34.735%2C-4.85%2C34.765%2C-4.82%2CEPSG%3A4326&count=100&sortBy=uid",
+    "reason": "HTTP 200 but numberMatched=0 in south-central bounded window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://www.lands.go.tz/index.php/news/singida-yaanza-kutoa-hati-miliki-za-ardhi-kupitia-mfumo-wa-e-ardhi",
+    "reason": "Local curl probe failed DNS resolution; the official page was independently returned by current web search results and is documentary evidence only."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=34.7425,-4.8323,34.7625,-4.8123,EPSG:4326&propertyName=id,uid,geom&maxFeatures=3&sortBy=id",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in the exact-centre bounded window; not citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:survey_spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=34.7425,-4.8323,34.7625,-4.8123,EPSG:4326&propertyName=id,uid,geom&maxFeatures=3&sortBy=id",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in the exact-centre bounded window; not citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=34.7425,-4.8323,34.7625,-4.8123,EPSG:4326&propertyName=id,uid,geom&maxFeatures=3&sortBy=id",
+    "reason": "Timed out after 20 seconds with zero bytes while probing the WUP-centred spatial_units window; provider unresponsiveness for this request only, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units36&outputFormat=application/json&srsName=EPSG:4326&bbox=34.7425,-4.8323,34.7625,-4.8123,EPSG:4326&propertyName=id,uid,geom&maxFeatures=3&sortBy=id",
+    "reason": "Timed out after 20 seconds with zero bytes; EPSG:32736 variant did not produce a usable exact-centre response."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=34.745,-4.855,34.765,-4.835,EPSG:4326&propertyName=id,uid,region_name,district_name,ward_name,locality_name,lot_number,block_number,geom&maxFeatures=3&sortBy=id",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in the bounded north-of-centre window; establishes partial observed coverage only."
+  }
+]

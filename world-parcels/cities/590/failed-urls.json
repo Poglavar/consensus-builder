@@ -1,0 +1,111 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows",
+    "reason": "specific_but_blocked"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromialand.org/about"
+  },
+  {
+    "url": "https://oromialand.org/services"
+  },
+  {
+    "url": "https://oromialand.org/resources"
+  },
+  {
+    "url": "https://oromialand.org/assets/api-GQsxlrkQ.js"
+  },
+  {
+    "url": "https://oromialand.org/assets/home-Doniz0O3.js"
+  },
+  {
+    "url": "https://oromialand.org/assets/chunk-AYJ5UCUI-BM55dIVO.js"
+  },
+  {
+    "url": "https://oromialand.org/assets/index-CecBKeUr.js"
+  },
+  {
+    "url": "https://oromialand.org/assets/root-i0jCy636.js"
+  },
+  {
+    "url": "https://oromialand.org/assets/with-props-BsetS7zE.js"
+  },
+  {
+    "url": "https://oromialand.et/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://www.moa.gov.et/e-services/"
+  },
+  {
+    "url": "https://data.moa.gov.et/"
+  },
+  {
+    "url": "https://dambidollo.gov.et/"
+  },
+  {
+    "url": "https://www.dambidollo.gov.et/"
+  },
+  {
+    "url": "https://dembidolo.gov.et/"
+  },
+  {
+    "url": "https://www.dembidolo.gov.et/"
+  },
+  {
+    "url": "https://dambidollo.land.et/"
+  },
+  {
+    "url": "https://dembidolo.land.et/"
+  },
+  {
+    "url": "https://dambidollo.cloud.com.et/"
+  },
+  {
+    "url": "https://dembidolo.cloud.com.et/"
+  },
+  {
+    "url": "https://dambidollo.city.land.et/"
+  },
+  {
+    "url": "https://dembidolo.city.land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs%3Av_1_registered_parcel"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.801236%2C8.533885%2C34.801436%2C8.534085&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.7939858%2C8.5263364%2C34.8089858%2C8.5413364&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.775%2C8.526%2C34.794%2C8.541&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.809%2C8.526%2C34.828%2C8.541&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.794%2C8.541%2C34.809%2C8.558&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsname=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=34.794%2C8.509%2C34.809%2C8.526&maxFeatures=3"
+  }
+]

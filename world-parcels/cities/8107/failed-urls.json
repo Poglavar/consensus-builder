@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=511011000000&deptCode=12510902MBOP61623D&itemCode=511F0093300072-511011000000-000-12510902MBOP61623D-1-00&taskType=7",
+    "reason": "HTTP 200 registration-procedure HTML was readable, but it contained service guidance/materials only; no anonymous parcel map, vector API, geometry, or safe parcel ID was exposed."
+  },
+  {
+    "url": "https://www.sc.gov.cn/10462/c103107/2025/6/10/af619e447a8b41819aa7205409a0903c.shtml",
+    "reason": "HTTP 200 official article describes Neijiang's land-acquisition publication platform and 800+ notices, not cadastral parcel geometry or a parcel service."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failed; no national real-estate-registration service response."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=874",
+    "reason": "HTTP 502 Bad Gateway; no catalog or geometry response."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/zhfw/config/config.json",
+    "reason": "HTTP 200 current viewer configuration listed only raster natural-resource themes (terrain, imagery, land cover, ecology); no cadastral parcel layer or vector feature endpoint."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list?pageindex=1&pagesize=100",
+    "reason": "HTTP 200 first-party service catalog returned 7 services, all terrain, imagery, land-cover, or ecological themes; no cadastral parcel service."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "HTTP 418 CloudWAF response ('request suspected attack'); no catalog search or parcel data was available."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/?source=156510000",
+    "reason": "HTTP 418 CloudWAF response; no catalog data or parcel endpoint was available."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "HTTP 200 page exposed general Sichuan geospatial catalog prose and basic-map product categories, but no cadastral parcel layer, service endpoint, or polygon download."
+  },
+  {
+    "url": "https://www.scgis.net.cn/",
+    "reason": "Connection timed out after 20 seconds; no public platform page or parcel service metadata."
+  },
+  {
+    "url": "https://www.scgis.net/",
+    "reason": "Connection timed out after 20 seconds; the Sichuan map-open-platform host was not reachable from this environment."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list"
+  },
+  {
+    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/js/DataStructConfig.js"
+  }
+]

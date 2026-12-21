@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/benya.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/zemam_maps.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D8%AF%D9%82%D9%87%D9%84%D9%8A%D8%A9.jpeg"
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/testmoc/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.dakahliya.gov.eg/ and http://dakahliya.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.egypt.gov.eg/ and https://geoportal.mwri.gov.eg/portal"
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233"
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "timeout after 8 seconds"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/testmoc/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.dakahliya.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.egypt.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  }
+]

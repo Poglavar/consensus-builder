@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://agis.fcta.gov.ng/fctlands/index.html",
+    "reason": "Official cadastral scope page, but no anonymous parcel-vector endpoint exposed."
+  },
+  {
+    "url": "https://agis.fcta.gov.ng/fctlands/portal.html",
+    "reason": "Customer/authentication portal; no anonymous parcel polygon query. Map-download UI is not a real parcel response."
+  },
+  {
+    "url": "https://agis.fcta.gov.ng/fctlands/assets/js/portal.js",
+    "reason": "Current configuration confirms map generation is synthetic client-side demonstration code and exposes no public parcel geometry route."
+  },
+  {
+    "url": "https://agis.fcta.gov.ng/fctlands/api/",
+    "reason": "Returned 404 JSON; no public API index."
+  },
+  {
+    "url": "https://agis.fcta.gov.ng/fctlands/api/portal/request-otp",
+    "reason": "GET returned 404; no authentication request was submitted."
+  },
+  {
+    "url": "https://www.fcta.gov.ng/ova_dep/abuja-geographic-information-systems/",
+    "reason": "Official AGIS custodian page, but no public parcel layer or geometry endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official national cadastral mandate page, but no anonymous parcel geometry or download endpoint."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "WFS catalog contains energy, settlement, boundary and thematic layers, not cadastral parcels."
+  },
+  {
+    "url": "https://services3.arcgis.com/VYBpf26AGQNwssLH/arcgis/rest/services/FCT_gdb/FeatureServer/0/query?where=1%3D1&geometry=7.36644286267475%2C8.97982133955383&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+    "reason": "Exact point returned one Polygon, but it is an INEC/LGA/ward administrative polygon, not a cadastral parcel."
+  },
+  {
+    "url": "https://services3.arcgis.com/VYBpf26AGQNwssLH/arcgis/rest/services/FCT_gdb/FeatureServer/0/query?where=1%3D1&geometry=7.34644286267475%2C8.95982133955383%2C7.38644286267475%2C8.99982133955383&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=50&f=geojson",
+    "reason": "Returned two administrative ward/LGA polygons with source=INEC; excluded as wrong layer/purpose."
+  },
+  {
+    "url": "https://services5.arcgis.com/FmxVFcLfGZgh8t6m/arcgis/rest/services/Utako_Parcels/FeatureServer/0/query?where=1%3D1&geometry=7.34644286267475%2C8.95982133955383%2C7.38644286267475%2C8.99982133955383&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+    "reason": "Operational parcel layer, but bounded Rubuchi query returned count 0; service extent is Utako only."
+  },
+  {
+    "url": "https://services.arcgis.com/4SrAYCaubJDWUxZq/arcgis/rest/services/FCT_gdb/FeatureServer?f=pjson",
+    "reason": "Returned 499 Token Required; no token or access-control bypass used."
+  },
+  {
+    "url": "https://services.arcgis.com/4SrAYCaubJDWUxZq/arcgis/rest/services/Abuja_gdb/FeatureServer?f=pjson",
+    "reason": "Returned 499 Token Required; no token or access-control bypass used."
+  },
+  {
+    "url": "https://www.nagis.na.gov.ng/",
+    "reason": "Nasarawa State GIS/land authority, outside FCT; not applicable to Rubuchi."
+  },
+  {
+    "url": "https://kadgis.kdsg.gov.ng/resources/",
+    "reason": "Kaduna State parcel catalogue/access workflow, outside FCT; not applicable to Rubuchi."
+  },
+  {
+    "url": "https://services3.arcgis.com/VYBpf26AGQNwssLH/arcgis/rest/services/FCT_gdb/FeatureServer/0"
+  },
+  {
+    "url": "https://services5.arcgis.com/FmxVFcLfGZgh8t6m/arcgis/rest/services/Utako_Parcels/FeatureServer"
+  },
+  {
+    "url": "https://services5.arcgis.com/FmxVFcLfGZgh8t6m/arcgis/rest/services/Utako_Parcels/FeatureServer/0/query?where=1%3D1&geometry=7.440162426418515%2C9.063092689504739%2C7.442957839515361%2C9.066282287844537&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  }
+]

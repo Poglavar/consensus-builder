@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "11949",
+  "cityName": "Guwahati",
+  "sourceId": "in-as-assam-bhunaksha-parcels",
+  "candidateSha256": "7d277a783f818524938731a5064486afa5f7f20d0af6135139b7927d11bba513",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32646",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "in-as-assam-bhunaksha-parcels",
+      "cityCode": "11949",
+      "contractSha256": "890a5146f096f718d50bd4c8259e0cc6d33b99b845efc02f298367d8b20ba6ef",
+      "evidenceSha256": "901d9df0bfab5077521015079fda17a4481639e7024a7b02b506c6313592cd32",
+      "metadataSha256": "8bd5a2e709265e94dfb876d95dc907bf8224dc1209368146c1528955a479724b",
+      "nativeSha256": "ce765f8f4237921b8b31a7f634e0b23903c9014ff54f8f557570f1ec98de5cd3",
+      "cacheSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+      "nativeCrs": "EPSG:32646",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "Inverse of UTM zone 46N + axis order change (2D)",
+      "operationPipeline": "proj=pipeline step inv proj=utm zone=46 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+      "operationAccuracyM": 0,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 3.0323680660148918e-9,
+      "featureCount": 3,
+      "samples": [
+        {
+          "parcelId": "assam-bhunaksha:240103010120001:805",
+          "nativeVertexCount": 42,
+          "adapterVertexCount": 42,
+          "maxVertexDifferenceM": 3.0323680660148918e-9,
+          "maxBoundaryDifferenceM": 4.640800260932449e-9
+        },
+        {
+          "parcelId": "assam-bhunaksha:240103020220001:798",
+          "nativeVertexCount": 17,
+          "adapterVertexCount": 17,
+          "maxVertexDifferenceM": 2.8627289016710175e-9,
+          "maxBoundaryDifferenceM": 3.7215016216302917e-9
+        },
+        {
+          "parcelId": "assam-bhunaksha:240103020920001:887",
+          "nativeVertexCount": 51,
+          "adapterVertexCount": 51,
+          "maxVertexDifferenceM": 1.7722179214083128e-9,
+          "maxBoundaryDifferenceM": 2.6744108907032397e-9
+        }
+      ],
+      "maxBoundaryDifferenceM": 4.640800260932449e-9,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+  "featureCount": 3,
+  "sampleIds": [
+    "assam-bhunaksha:240103010120001:805",
+    "assam-bhunaksha:240103020220001:798",
+    "assam-bhunaksha:240103020920001:887"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:06.106Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 2360
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:08.472Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 2364
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:10.837Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 160
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:10.999Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 166
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:11.166Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 162
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "bhunaksha.assam.gov.in",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:16:11.330Z",
+      "queryHash": "96ba2d8d1dc1c29ea195291b453084651ce77dcd3ac5fec48e668589a67b1b2c",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 166
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+    "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+  ]
+}

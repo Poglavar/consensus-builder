@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://rasht.ir/",
+    "reason": "browser_fetch_timeout"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "browser_fetch_timeout"
+  },
+  {
+    "url": "https://fava.rasht.ir/",
+    "reason": "Provided prior unsuccessful route; not retried in this run."
+  },
+  {
+    "url": "https://nabzkhabar.ir/%D8%AA%D8%A8%D8%A7%D8%AF%D9%84-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA-%D8%B4%D9%87%D8%B1%DB%8C/",
+    "reason": "Search/report route was accessible as documentary evidence, but it is not a parcel service and exposed no machine-readable parcel geometry."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "403"
+  },
+  {
+    "url": "http://map.rasht.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS%26request=GetCapabilities%26version=2.0.0",
+    "reason": "Public retrieval tool reported the encoded capabilities URL inaccessible; no response layer or geometry was observed."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs"
+  }
+]

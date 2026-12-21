@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Queue-provided prior unsuccessful parcel route; not retried blindly because it is a known provider/source."
+  },
+  {
+    "url": "https://zsojessore.gov.bd/",
+    "reason": "Queue-provided prior unsuccessful local-registry route; current DNS failure is recorded for the maps route below."
+  },
+  {
+    "url": "https://settlement.gov.bd/",
+    "reason": "Queue-provided prior unsuccessful known-provider route; not retried blindly."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/",
+    "reason": "Queue-provided prior unsuccessful known-provider route; not retried blindly."
+  },
+  {
+    "url": "https://jessore.gov.bd/pages/static-pages/6981417735ce18e1c0701fe3",
+    "reason": "Queue-provided prior unsuccessful route; current search evidence confirms a procedure page but no public polygon service."
+  },
+  {
+    "url": "https://dlrs.gov.bd/site/page/2ac42327-9503-48bb-925b-511cc849c590/Jessore-",
+    "reason": "Queue-provided prior unsuccessful DLRS route; not retried blindly."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=89.19,23.14,89.23,23.19,EPSG:4326&maxFeatures=10&outputFormat=application/json",
+    "reason": "HTTP 200 OGC ServiceException: GeoServer PostgreSQL connection rejected by pg_hba.conf; no parcel response."
+  },
+  {
+    "url": "https://zsojessore.gov.bd/maps.html",
+    "reason": "DNS resolution failed; no local map or polygon response."
+  },
+  {
+    "url": "https://www.zsojessore.gov.bd/maps.html",
+    "reason": "DNS resolution failed for the www form; no local map or polygon response."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows"
+  }
+]

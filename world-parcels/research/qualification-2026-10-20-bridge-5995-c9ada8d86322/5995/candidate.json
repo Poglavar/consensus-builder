@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "5995",
+    "name": "Porto Alegre",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "iso3": "BRA",
+    "point": [
+      -51.1513513865416,
+      -30.0547897995897
+    ],
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-infrasa-sigef-incra-parcels",
+    "name": "INCRA SIGEF certified rural parcels, published by INFRASA",
+    "adapter": "arcgis",
+    "endpoint": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0",
+    "idField": "parcela_co",
+    "objectIdField": "objectid",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "idPrefix": "BR-INFRASA-SIGEF-",
+    "outFields": [
+      "objectid",
+      "parcela_co",
+      "municipio_",
+      "status"
+    ],
+    "attributeFilters": {
+      "municipio_": 4314902,
+      "status": "CERTIFICADA"
+    },
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "queryFormat": "geojson",
+    "pageSize": 2000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "maxConcurrentQueries": 1,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "countryCode": "BR",
+    "metricSrid": 32722,
+    "sourceCrs": "EPSG:4674",
+    "cityIds": [
+      "porto_alegre"
+    ],
+    "evidenceFile": "evidence/source-purpose.json",
+    "operator": "INCRA / SIGEF (originating system); INFRASA (publisher of this copy)",
+    "attribution": "INCRA / SIGEF · INFRASA geo.infrasa.gov.br · certified rural parcel boundaries",
+    "licenceNote": "No explicit reuse licence was found in the layer metadata or retained public item. Public availability does not establish redistribution permission; reuse terms remain a follow-up.",
+    "scope": "Only CERTIFICADA rural parcels with municipio_=4314902 in the INFRASA SIGEF copy. Observed bounded outskirts coverage inside Porto Alegre; no urban or citywide completeness claim.",
+    "discovery": {
+      "jurisdiction": {
+        "countryCode": "BR",
+        "basis": "INCRA georeferenced rural parcel system; this source descriptor restricts the national publication to IBGE municipality 4314902.",
+        "evidence": [
+          "https://www.gov.br/conecta/catalogo/apis/sigef-geo",
+          "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0?f=pjson"
+        ]
+      }
+    }
+  },
+  "sampleIds": [
+    "BR-INFRASA-SIGEF-042c8928-8ba6-443b-9b63-dc30f1634675",
+    "BR-INFRASA-SIGEF-bad85225-aa29-4bda-808d-906850b8ea1a",
+    "BR-INFRASA-SIGEF-5b9e04a9-6c1e-4320-83dd-f86072c1a4f4"
+  ],
+  "metricEpsg": 32722,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "https://www.gov.br/conecta/catalogo/apis/sigef-geo",
+      "https://sigef.incra.gov.br/",
+      "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0?f=pjson",
+      "evidence/source-purpose.json",
+      "evidence/incra-purpose.json",
+      "evidence/sigef-purpose.json",
+      "evidence/source-metadata.json"
+    ]
+  },
+  "coverage": {
+    "scope": "bounded-partial-rural-municipal",
+    "distributedAcrossCity": false,
+    "bbox": [
+      -51.16,
+      -30.19,
+      -51.13,
+      -30.16
+    ],
+    "municipalityFilter": "municipio_=4314902",
+    "evidenceFiles": [
+      "evidence/retained-southeast.geojson",
+      "evidence/retained-municipality.geojson",
+      "evidence/retained-ibge-boundary.geojson"
+    ],
+    "basis": "Positive retained full polygons in Porto Alegre municipal outskirts. Retained centre window is empty. National extent, 14 municipal records and bounded qualification cells do not demonstrate citywide coverage."
+  },
+  "identityEvidence": {
+    "kind": "native",
+    "field": "parcela_co",
+    "recipe": "BR-INFRASA-SIGEF- plus exact native lowercase UUID; objectid is transport-only.",
+    "evidenceFiles": [
+      "evidence/retained-municipality.geojson",
+      "evidence/source-metadata.json"
+    ],
+    "stabilityLimit": "Repeatability is checked now; durable UUID and geometry behavior across future refreshes remains unverified."
+  },
+  "followUps": [
+    "Independent EPSG:4674 to EPSG:4326 datum-operation/grid and wire-axis verification; requests use explicit outSR=4326 without fitting offsets or altering geometry.",
+    "Historical/current-validity and refresh semantics; CERTIFICADA alone is not proof of authoritative currentness.",
+    "Live forced paging, explicit absence, area enumeration and binding checks are deferred to second pass; mocked adapter tests do not prove provider behavior.",
+    "Reuse licence and publication/update lineage need confirmation before activation.",
+    "Detailed geometry quality, overlap and survey alignment, plus municipal completeness remain follow-ups."
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "8d8c61c21657ed1cc84e7fb3516f0b0d64bf120700d0d5ea3dd74c0030933f6d",
+    "cityIdentitySha256": "70e39d7a760352b0556078c884adeb7c469a9abe56f67ad9b8ee5ef79b7286cf",
+    "packetSha256": "2606db4fb6295dc8e4d8632f92d82e3506d14c7fe1d28a1570059aaec1393a50",
+    "reviewSha256": "f37674817b8835e4b31d3a493c09efbf05ce833f73960dcf1f45bd1eefd32050"
+  }
+}

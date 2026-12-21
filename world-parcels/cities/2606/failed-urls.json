@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://divo.ecommunes.ci/Communication/Index",
+    "reason": "Supplied prior attempt was recorded as unsuccessful without a reason; current refresh succeeded with HTTP 200."
+  },
+  {
+    "url": "https://divo.ecommunes.ci/MapServer/AgentLot.aspx",
+    "reason": "Supplied prior attempt was recorded as unsuccessful without a reason; current refresh succeeded with HTTP 200."
+  },
+  {
+    "url": "https://www.marchespublics.ci/activite_region/activiteregion/direction-regionale-du-goh-et-du-loh-djiboua289",
+    "reason": "Supplied prior attempt was recorded as unsuccessful; current web search/open confirmed only regional administrative coverage, not parcel geometry."
+  },
+  {
+    "url": "https://geoportail.afor.ci/",
+    "reason": "Current anonymous GET timed out after 30 seconds; no parcel response was observed."
+  },
+  {
+    "url": "https://dgi.gouv.ci/SITE_CADASTRE/index.php",
+    "reason": "Supplied prior attempt was recorded as unsuccessful; current refresh succeeded with HTTP 200 but exposed only prose/tax form, not parcel geometry."
+  },
+  {
+    "url": "https://www.opf.gouv.ci/annuaire-services-cadastre-pdf",
+    "reason": "Supplied prior attempt was unsuccessful; no parcel polygon service was evidenced."
+  },
+  {
+    "url": "https://divo.ecommunes.ci/MapServer/AgentLot.aspx/Query",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil; https://sigfu.gouv.ci/parcelles; https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/filters",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-5.37,5.82,-5.35,5.84&limit=3&detail=full",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-5.3608,5.8310,-5.3598,5.8320&limit=3&detail=full",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/extent",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/extent?department=DIVO",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels?department=DIVO&page=1&pageSize=3",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?department=DIVO&limit=1&detail=full",
+    "reason": "Supplied prior attempt failed; no current parcel response was observed."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "Current curl DNS resolution failed; web retrieval returned 502 Bad Gateway. No parcel vector response was observed."
+  }
+]

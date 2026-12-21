@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://sitio.sanluis.gob.mx/SanLuisVirtual/",
+    "reason": "Provided failed route; no usable public map/service response."
+  },
+  {
+    "url": "https://sitio.sanluis.gob.mx/SanLuisVirtual/AcercaDe",
+    "reason": "Provided failed route; no usable service documentation response."
+  },
+  {
+    "url": "https://sitio.sanluis.gob.mx/pagAyuntamientoCMS/storage/Medios/2026/03/GACETA%20272%20DGGTC%202026.pdf",
+    "reason": "Provided failed URL; no usable response during this run."
+  },
+  {
+    "url": "https://sitio.sanluis.gob.mx/",
+    "reason": "Provided failed municipal site route; no usable cadastral map/service was exposed."
+  },
+  {
+    "url": "https://catastro.sanluis.gob.mx/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://servicios.sanluis.gob.mx/scripts/cgiip.exe/WService=ingresos/cpadroncatastral/MENU_CPADCAT.r",
+    "reason": "Public cadastral-padron form only; no geometry response or anonymous polygon endpoint was exposed, and no personal/owner fields were requested."
+  },
+  {
+    "url": "https://services8.arcgis.com/8C5rJdvqUvN2f8rY/ArcGIS/rest/services/Catastro/FeatureServer/0",
+    "reason": "Live ArcGIS FeatureServer layer was reachable and polygonal but its EPSG:3857 extent is around longitude -89.33 / latitude 17.2, outside San Luis Potosí; excluded as wrong geographic scope."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/layers/?search=PIT24%20Parcelas%20San%20Luis%20Potos%C3%AD",
+    "reason": "GeoNode v2 installation returned HTTP 404; the documented API v2 resource route was used instead."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/datasets/?search=PIT24%20Parcelas%20San%20Luis%20Potos%C3%AD",
+    "reason": "GeoNode API route timed out without a response; the documented API v2 resource route was used instead."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/datasets/geonode:a__24_PARCELAS_RAN_2020/dataset_download",
+    "reason": "Official download route timed out after 20 seconds with no response; public WFS route succeeded and was retained as the concrete service lead."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Capabilities request timed out after 20 seconds with no response; the layer-specific WFS query and DescribeFeatureType requests succeeded."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Generic WMS capabilities request timed out without a response; no WMS route was needed because the layer-specific WFS route succeeded."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Generic WFS capabilities request timed out without a response; the layer-specific WFS query and DescribeFeatureType requests succeeded."
+  },
+  {
+    "url": "https://servicios.sanluis.gob.mx/",
+    "reason": "Current municipal services homepage returned HTTP 200 but only a minimal HTML shell; no anonymous parcel geometry/API route was exposed in the response."
+  },
+  {
+    "url": "https://irc.slp.gob.mx/servicios-Catastrales/",
+    "reason": "Current state cadastral page returned HTTP 200 and procedure evidence, but no anonymous parcel polygon service or download was exposed."
+  }
+]

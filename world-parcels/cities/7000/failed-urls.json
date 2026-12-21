@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  },
+  {
+    "url": "https://eservice.adamacity.gov.et/gada/welcome"
+  },
+  {
+    "url": "https://insa.gov.et/blog/Information-Network-Security-Administration-%28INSA%29-has-officially-handed-over-a-developed-3D-map-of-Adama-City-today."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows",
+    "reason": "qualification worker exited 1:"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=39.2700,8.5350,39.2760,8.5450,EPSG:4326&resultType=hits",
+    "reason": "HTTP 200 but returned XML numberOfFeatures=0 for a window that returned three positive GeoJSON parcel features; resultType=hits response was unusable for count/coverage and was not treated as evidence of absence."
+  }
+]

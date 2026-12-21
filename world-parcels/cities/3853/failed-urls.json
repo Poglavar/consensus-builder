@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/",
+    "reason": "Official page reachable, but no public parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog",
+    "reason": "Catalog reachable but contains document metadata, not parcel polygons."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=latest&limit=100",
+    "reason": "Latest document feed reachable but contains no parcel-vector data."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/sliders",
+    "reason": "Presentation endpoint, not a parcel source."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Service workflow reachable, but no anonymous parcel geometry was exposed."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf",
+    "reason": "Official digitization project PDF is scanned program documentation, not a downloadable parcel dataset."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "Current official Geoportail/OpenData link is a placeholder and no concrete parcel service was exposed."
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie",
+    "reason": "Official cartography module is marked coming soon/in development and exposes no parcel polygons."
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "Public app advertises Nord-Kivu/Sud-Kivu; no production Boende scope was established."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&province=ilike.*Tshuapa*&limit=5",
+    "reason": "First anonymous request returned HTTP 401 because an empty Bearer header was sent; corrected retry succeeded, so this failure is not evidence of absent data."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&province=eq.Tshuapa&ville=eq.Boende&parcel_number=not.ilike.*TEST*&limit=5",
+    "reason": "One malformed-key attempt returned HTTP 401 invalid API key; corrected public-key retry returned HTTP 200 empty."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/search?topicCat=planningCadastre",
+    "reason": "Catalogue search reachable but no Boende parcel polygon dataset was found."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-IGC-GOMA20",
+    "reason": "Reachable record is a Rutshuru JPEG/raster cadastral sheet, not Boende and not usable parcel polygons."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&province=eq.Tshuapa&ville=eq.Boende&limit=100"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  }
+]

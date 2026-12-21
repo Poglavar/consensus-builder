@@ -1,0 +1,99 @@
+[
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks?neighborhood_id=14",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "Anonymous HTTPS GET failed DNS resolution: Could not resolve host; no certificate exception or TLS bypass used."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "Anonymous HTTPS GET failed DNS resolution: Could not resolve host."
+  },
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "Anonymous HTTP GET failed DNS resolution: Could not resolve host."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "Documented legacy URL failed DNS resolution."
+  },
+  {
+    "url": "https://geoportal.gov.sd/about_en.html",
+    "reason": "Documented legacy URL failed DNS resolution."
+  },
+  {
+    "url": "http://www.geoportal.gov.sd/about_en.html",
+    "reason": "Documented www legacy URL failed DNS resolution."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/about_en.html",
+    "reason": "Documented www legacy URL failed DNS resolution."
+  },
+  {
+    "url": "https://southdarfur.gov.sd/",
+    "reason": "Likely official South Darfur state host failed DNS resolution."
+  },
+  {
+    "url": "http://southdarfur.gov.sd/",
+    "reason": "HTTP fallback also failed DNS resolution."
+  },
+  {
+    "url": "https://www.southdarfur.gov.sd/",
+    "reason": "Likely official www state host failed DNS resolution."
+  },
+  {
+    "url": "http://www.southdarfur.gov.sd/",
+    "reason": "HTTP www fallback also failed DNS resolution."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "Anonymous public API returned HTTP 404 Land not found; no geometry or parcel identity."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/states",
+    "reason": "Localized path from the public app redirected route was HTTP 404; the actual API base was then identified from current JavaScript as /api/slr/api/states."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/cities",
+    "reason": "Localized path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/neighborhoods",
+    "reason": "Localized path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/blocks",
+    "reason": "Localized path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/offices",
+    "reason": "Localized path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/slr/api/land/plots?partner_id=0",
+    "reason": "Localized path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/neighborhoods"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/offices"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://ggim.un.org/country-reports/documents/Sudan-2024-Country-Report.pdf"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://ggpen-maps.onrender.com/api/embed-url",
+    "reason": "400"
+  },
+  {
+    "url": "https://igca.gov.ao/",
+    "reason": "HTTP 000 timeout"
+  },
+  {
+    "url": "https://igca.gov.ao/index.php"
+  },
+  {
+    "url": "https://www.igca.gov.ao/",
+    "reason": "HTTP 000 timeout"
+  },
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "HTTP 000 timeout"
+  },
+  {
+    "url": "https://www.igca.gov.ao/contactos"
+  },
+  {
+    "url": "https://www.igca.gov.ao/atribuicoes"
+  },
+  {
+    "url": "https://igca.gov.ao/detalhes-noticias/16"
+  },
+  {
+    "url": "https://minjusdh.gov.ao/web/noticias/saurimo-ganha-um-novo-edificio-integrado-dos-servicos-de-justica"
+  },
+  {
+    "url": "https://portaldocontribuinte.minfin.gov.ao/login",
+    "reason": "TLS verification failure"
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "5106",
+  "cityName": "Bombay Heights",
+  "sourceId": "za-kzncogta-surveyor-general-cadastral-2026",
+  "candidateSha256": "0cfa1cf9128b0b8534a1ff98d9d00600ee475e893dee311fd00a128699afed28",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "ed93b4bb1a9ba86f2baeccaac4284755f4bb2810c08a5e4f08ffa4f73c115729",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32736",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "ed93b4bb1a9ba86f2baeccaac4284755f4bb2810c08a5e4f08ffa4f73c115729",
+  "featureCount": 3,
+  "sampleIds": [
+    "ZA-KZNCOGTA-SG2026-N0FT03730000021600000-31a7d0c900fd6f3e3361bfeb4c030ca8fc0b003f00a9a320666a89a4757e2e73",
+    "ZA-KZNCOGTA-SG2026-N0FT03730000003100000-eb15ed5da9e4a6ef7bca21faacc7a0eec77ceff547fc09a91a674aaf11a0e360",
+    "ZA-KZNCOGTA-SG2026-N0FT03730000003200000-8d12b0121181f214a3437d12d24ac44ce09d75dd1a6848d234c739a12067d5a3"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:20.927Z",
+      "queryHash": "31cc2950221694848f2521f16f7b300c7f87d8736a031b25300c4dc68461a32d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1306
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:22.244Z",
+      "queryHash": "31cc2950221694848f2521f16f7b300c7f87d8736a031b25300c4dc68461a32d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1146
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:23.393Z",
+      "queryHash": "b23131b17b3fd93c86b0c1cad3e6f85018b17338551d464910eca6c49b77fb47",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 312
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:23.712Z",
+      "queryHash": "31cc2950221694848f2521f16f7b300c7f87d8736a031b25300c4dc68461a32d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 746
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:24.460Z",
+      "queryHash": "31cc2950221694848f2521f16f7b300c7f87d8736a031b25300c4dc68461a32d",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 688
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "giswebmaps1.kzncogta.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-24T17:55:25.150Z",
+      "queryHash": "b23131b17b3fd93c86b0c1cad3e6f85018b17338551d464910eca6c49b77fb47",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 727
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

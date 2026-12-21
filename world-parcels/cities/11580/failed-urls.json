@@ -1,0 +1,74 @@
+[
+  {
+    "url": "http://61.177.139.228:38080/Apps/wxdj/index.html",
+    "reason": "Connection timed out after bounded 8-second connect timeout; historical public route was not usable."
+  },
+  {
+    "url": "http://djt.wxbdc.net/map/index.html",
+    "reason": "HTTP 400: plain HTTP request was sent to the HTTPS port; official page link is stale on protocol and was retried at HTTPS."
+  },
+  {
+    "url": "https://www.wxbdc.net/Apps/wxdj/index.html",
+    "reason": "HTTP 302 to qyy.wuxi.gov.cn SSO; no anonymous parcel response."
+  },
+  {
+    "url": "https://www.wxbdc.net/",
+    "reason": "HTTP 302 to the Wuxi government SSO route; no anonymous parcel response."
+  },
+  {
+    "url": "https://www.wxbdc.net/index.html",
+    "reason": "HTTP 302 to the Wuxi government SSO route; no anonymous parcel response."
+  },
+  {
+    "url": "https://wxbdc.net/Apps/wxdj/index.html",
+    "reason": "HTTP 302 to the Wuxi government SSO route; no anonymous parcel response."
+  },
+  {
+    "url": "https://www.wxbdc.net/sxdk/index.html",
+    "reason": "HTTP 404; this guessed route was not the cadastral viewer."
+  },
+  {
+    "url": "https://www.wxbdc.net/sxdj/index.html",
+    "reason": "HTTP 404; this guessed route was not the cadastral viewer."
+  },
+  {
+    "url": "https://www.wxbdc.net/gateway/sxd-api/api/module/getCategoryList",
+    "reason": "HTTP 403 JSON response: ticket为空,请携带ticket访问资源; current one-window query catalog requires an authenticated ticket."
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3/query?where=1%3D1&geometry=120.4%2C31.55%2C120.44%2C31.59&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=ZDDM%2CBSM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400: Pagination is not supported; the same endpoint succeeded when the unsupported resultRecordCount parameter was removed."
+  },
+  {
+    "url": "https://data.wuxi.gov.cn/data/catalog/catalogDepart.htm",
+    "reason": "Connection timed out after bounded request; no catalog response."
+  },
+  {
+    "url": "http://data.wuxi.gov.cn/data/catalog/catalogDepart.htm",
+    "reason": "Connection timed out after bounded request; no catalog response."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/wuxi/",
+    "reason": "Viewer route timed out in the bounded web fetch; the official municipal cadastral viewer provided the actionable ArcGIS route instead."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution timed out in the bounded request; national one-window portal was not usable for an anonymous geometry probe."
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3/query?where=1%3D1&geometry=120.52%2C31.55%2C120.521%2C31.551&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=ZDDM%2CBSM&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero features in this small tested east-edge subwindow; local empty result only, not a citywide absence finding."
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3/query?where=1%3D1%26ZDDM%3D%27320213013030GB00029%27&geometry=120.28927%2C31.58164%2C120.28930%2C31.58167&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=ZDDM%2CBSM&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Current probe construction error: the ampersand was encoded inside the where value, so ArcGIS returned HTTP 200 with error code 400. The corrected bounded query then returned one polygon."
+  },
+  {
+    "url": "https://zrzy.wuxi.gov.cn/ztzl/yhyshjdjcczl/index.shtml",
+    "reason": "Fresh bounded curl attempt timed out during DNS resolution; official search results and the live viewer/configuration still provided first-party evidence."
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3/query?where=ZDDM%3D%27320214001187GB00020%27&outFields=ZDDM%2CFID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero features for a mistaken/nonexistent exact ZDDM; this is an ID-local miss, not a citywide absence finding."
+  }
+]

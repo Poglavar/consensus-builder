@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://kzio.kzn.ru/",
+    "reason": "Queue-provided prior failed route; treated as unavailable local registry lead and not blindly retried."
+  },
+  {
+    "url": "https://gis.kzn.ru/",
+    "reason": "Queue-provided prior failed route; no usable public parcel service established."
+  },
+  {
+    "url": "https://mgis.kzn.ru/Account/Login",
+    "reason": "Queue-provided prior route is a login wall; no anonymous parcel-vector access."
+  },
+  {
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Official map route timed out within the bounded request timeout."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=16%3A50%3A050139%3A133",
+    "reason": "Official search route timed out within the bounded request timeout."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1?text=16%3A50%3A050139%3A133&limit=11&tolerance=4",
+    "reason": "Legacy official feature route timed out within the bounded request timeout."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v1/intersects?typeIntersect=fullObject",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://admininvmap.tatarstan.ru/api/component/render/tile?resource=104&nd=204&z=12&x=2607&y=1279",
+    "reason": "403"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Novel official cadastral WMS capabilities request timed out at 25 seconds."
+  },
+  {
+    "url": "https://open.tatarstan.ru/data/dataset",
+    "reason": "Official regional open-data catalog timed out in bounded web and direct requests; no parcel vector established."
+  },
+  {
+    "url": "https://cgko.tatarstan.ru/tat/2021-2022.htm",
+    "reason": "Official cadastral-valuation archive page timed out; no polygon download route observed."
+  },
+  {
+    "url": "https://mzio.tatarstan.ru/file/pub/pub_4870262.pdf",
+    "reason": "Official Ministry geoinformation-portal PDF route timed out in bounded fetch; search evidence was descriptive only and supplied no vector endpoint."
+  },
+  {
+    "url": "https://rosreestr.tatarstan.ru/index.htm/news/2444552.htm",
+    "reason": "Official Tatarstan Rosreestr NSPD article route timed out in bounded fetch; the search result was used as discovery evidence."
+  },
+  {
+    "url": "https://rosreestr.tatarstan.ru/index.htm/news/2373794.htm",
+    "reason": "Official Tatarstan Rosreestr NSPD article route timed out in bounded fetch; the search result was used as discovery evidence."
+  },
+  {
+    "url": "https://kk.reestr54.ru/kazan/",
+    "reason": "Commercial Novosibirsk cadastral-engineer map clone; page exposed no first-party parcel-vector endpoint."
+  },
+  {
+    "url": "https://kazan-kadastr.ru/publichnaya-karta/",
+    "reason": "Commercial cadastral-services page; no public parcel-vector endpoint or official custodianship."
+  },
+  {
+    "url": "https://karta.tatar.ru/GIS/AJAX/CadastreGeom"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v1/intersects"
+  },
+  {
+    "url": "https://admininvmap.tatarstan.ru/api/component/render/tile"
+  }
+]

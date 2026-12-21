@@ -1,6 +1,12 @@
 // World-view coverage lookups (frontend/js/world/world-coverage.js) against the committed
 // frontend/data/world-coverage.json: tier at a point and place search.
-import { describe, it, expect } from 'vitest';
+import { expect } from 'vitest';
+
+// Admission uses Vitest; independent city checks use node --test. Register the
+// same cases with the active runner, keeping every assertion in both checks.
+const { describe, it } = process.env.NODE_TEST_CONTEXT
+    ? await import('node:test')
+    : await import('vitest');
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -137,7 +143,7 @@ describe('liveSummary', () => {
 });
 
 describe('tierAt', () => {
-    it.each([
+    for (const [cityId, sourceId, lat, lon, name, outsideLat, outsideLon] of [
         ['sydney', 'au-nsw-six-cadastre-lot', -33.8585, 151.0795, 'Sydney', -33.8585, 151.4],
         ['sao_paulo', 'br-sp-geosampa-lote-cidadao', -23.55052, -46.6333, 'São Paulo', -23.55052, -46.3],
         ['birmingham', 'gb-hmlr-browser-v1', 52.5053948519651, -1.95888767064615, 'Birmingham', 52.4975, -1.6],
@@ -166,11 +172,13 @@ describe('tierAt', () => {
         ['amsterdam', 'nl-pdok-brk-kadastrale-kaart', 52.3725, 4.9000, 'Amsterdam', 52.37, 5.25],
         ['cape_town', 'za-cct-land-parcels', -33.9258, 18.4194, 'Cape Town', -33.9258, 18.75],
         ['montreal', 'ca-qc-cadastre-bd-allegee', 45.50375, -73.569, 'Montreal', 45.50375, -73.4]
-    ])('routes %s through its source and respects its bounded entry area', (cityId, sourceId, lat, lon, name, outsideLat, outsideLon) => {
-        expect(coverage.tierAt(lat, lon)).toMatchObject({ kind: 'live-city', cityId, sourceId });
-        expect(coverage.searchPlaces(name)[0]).toMatchObject({ cityId, sourceId });
-        expect(coverage.tierAt(outsideLat, outsideLon).cityId).not.toBe(cityId);
-    });
+    ]) {
+        it(`routes ${cityId} through its source and respects its bounded entry area`, () => {
+            expect(coverage.tierAt(lat, lon)).toMatchObject({ kind: 'live-city', cityId, sourceId });
+            expect(coverage.searchPlaces(name)[0]).toMatchObject({ cityId, sourceId });
+            expect(coverage.tierAt(outsideLat, outsideLon).cityId).not.toBe(cityId);
+        });
+    }
 
     it('opens Bogotá through its source and keeps neighbouring municipalities outside the entry area', () => {
         expect(coverage.tierAt(4.60975, -74.08175)).toMatchObject({ kind: 'live-city', cityId: 'bogota', sourceId: 'co-bogota-uaecd-lote' });
@@ -240,15 +248,16 @@ describe('tierAt', () => {
         expect(siberia).toMatchObject({ kind: 'country', cc: 'RU' });
     });
 
-    it('answers England and Wales as full regions inside a partial United Kingdom', () => {
+    it('shows England as mostly covered after its failed city check, with Wales fully covered inside a partial United Kingdom', () => {
         const lakeDistrict = coverage.tierAt(54.45, -3.05);
-        expect(lakeDistrict).toMatchObject({ kind: 'region', regionId: 'GB-ENG', coverage: 'full', tier: 'source', country: 'United Kingdom' });
+        expect(lakeDistrict).toMatchObject({ kind: 'region', regionId: 'GB-ENG', coverage: 'mostly', tier: 'source', country: 'United Kingdom' });
+        expect(lakeDistrict.note).toMatch(/failed in .*Liverpool.*; \d+ of \d+ checked cities work/);
         expect(lakeDistrict.note).toMatch(/registered freehold/);
         expect(lakeDistrict.coverageSources.length).toBeGreaterThan(0);
         expect(coverage.tierAt(52.3, -3.6)).toMatchObject({ kind: 'region', regionId: 'GB-WLS', coverage: 'full' });
         expect(coverage.tierAt(57.3, -4.9)).toMatchObject({ kind: 'region', regionId: 'GB-SCT', coverage: 'partial' });
         expect(coverage.searchPlaces('United Kingdom')[0]).toMatchObject({ kind: 'country', cc: 'GB', coverage: 'partial' });
-        expect(coverage.searchPlaces('England')[0]).toMatchObject({ kind: 'region', regionId: 'GB-ENG', coverage: 'full' });
+        expect(coverage.searchPlaces('England')[0]).toMatchObject({ kind: 'region', regionId: 'GB-ENG', coverage: 'mostly' });
     });
 
     it('prefers a live city over a registry city at the same place', () => {
@@ -279,9 +288,11 @@ describe('country coverage axis', () => {
         expect(search).toMatchObject({ kind: 'country', tier: 'live', coverage: 'partial', coverageSources: scopeSources });
     });
 
-    it.each(['full', 'partial', 'none', 'unknown'])('uses the %s coverage label for country places', coverageLevel => {
-        expect(WorldCoverage.statusKey({ kind: 'country', tier: 'live', coverage: coverageLevel })).toBe(`world.coverage.${coverageLevel}`);
-    });
+    for (const coverageLevel of ['full', 'partial', 'none', 'unknown']) {
+        it(`uses the ${coverageLevel} coverage label for country places`, () => {
+            expect(WorldCoverage.statusKey({ kind: 'country', tier: 'live', coverage: coverageLevel })).toBe(`world.coverage.${coverageLevel}`);
+        });
+    }
 
     it('keeps city and live-city labels on their operational tier', () => {
         expect(WorldCoverage.statusKey({ kind: 'city', tier: 'source', coverage: 'full' })).toBe('world.tier.source');
@@ -329,15 +340,32 @@ describe('region coverage axis', () => {
 describe('searchPlaces', () => {
     it('is diacritic-insensitive both ways', () => {
         expect(coverage.searchPlaces('sibenik')[0]).toMatchObject({ kind: 'live-city', cityId: 'sibenik', name: 'Šibenik' });
-        expect(coverage.searchPlaces('São')[0].name).toBe('São Paulo');
-        expect(coverage.searchPlaces('sao paulo')[0].name).toBe('São Paulo');
+        const fixture = WorldCoverage.create({ countries: [], cities: [], liveCities: [
+            { id: 'accented-city', name: 'São Paulo', cc: 'BR', lat: -23.5, lon: -46.6 },
+            { id: 'plain-city', name: 'Sao Tome', cc: 'ST', lat: 0.3, lon: 6.7 },
+            { id: 'shorter-prefix', name: 'Saoner', cc: 'IN', lat: 21.4, lon: 78.9 }
+        ] });
+        expect(fixture.searchPlaces('São').map(place => place.name)).toContain('São Paulo');
+        expect(fixture.searchPlaces('sao paulo')[0].name).toBe('São Paulo');
+        expect(fixture.searchPlaces('São Tome')[0].name).toBe('Sao Tome');
     });
 
     it('ranks prefix matches above substrings and configured cities above others', () => {
-        const hits = coverage.searchPlaces('bel');
-        expect(hits[0]).toMatchObject({ kind: 'live-city', cityId: 'belgrade' });
-        const idx = name => hits.findIndex(h => h.name === name);
-        if (idx('Belgium') >= 0) expect(idx('Belgium')).toBeGreaterThan(0);
+        // A newly admitted shorter prefix (Belém) can precede Belgrade. Keep the
+        // ranking contract deterministic as the production city inventory grows.
+        const fixture = WorldCoverage.create({
+            countries: [{ cc: 'BE', name: 'Belgium', tier: 'source', center: [50, 4], rings: [] }],
+            cities: [{ id: 'registry-belize', name: 'Belize', cc: 'BZ', tier: 'source', lat: 17, lon: -88 }],
+            liveCities: [
+                { id: 'belgrade', name: 'Belgrade', cc: 'RS', lat: 44.8, lon: 20.5 },
+                { id: 'substring', name: 'Abelland', cc: 'AA', lat: 0, lon: 0 },
+                { id: 'belem', name: 'Belém', cc: 'BR', lat: -1.4, lon: -48.4 }
+            ]
+        });
+        const hits = fixture.searchPlaces('bel');
+        expect(hits.map(hit => hit.name)).toEqual(['Belém', 'Belgrade', 'Belize', 'Belgium', 'Abelland']);
+        expect(hits.map(hit => hit.kind)).toEqual(['live-city', 'live-city', 'city', 'country', 'live-city']);
+        expect(coverage.searchPlaces('belgrade')[0]).toMatchObject({ kind: 'live-city', cityId: 'belgrade' });
     });
 
     it('finds countries with a flyable centre', () => {

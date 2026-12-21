@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://budget.gouv.dj/ddecf/",
+    "reason": "curl status 60 certificate validation failure"
+  },
+  {
+    "url": "https://www.ddcf-dj.com/",
+    "reason": "curl status 6 DNS resolution failure"
+  },
+  {
+    "url": "https://www.guichet-unique.dj/permis-de-construire",
+    "reason": "curl status 7 connection failure"
+  }
+]

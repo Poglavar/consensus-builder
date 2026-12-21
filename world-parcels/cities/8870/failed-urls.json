@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://bogis.bornostate.gov.ng/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/applications",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/api/health",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/storage"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2"
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/{map,maps,gis,viewer,api,parcels}",
+    "reason": "404"
+  }
+]

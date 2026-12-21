@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "10770",
+    "name": "Tianjia‘an",
+    "country": "China",
+    "countryCode": "CN",
+    "iso2": "CN",
+    "iso3": "CHN",
+    "point": [
+      116.983100814725,
+      32.6391465373332
+    ],
+    "currency": {
+      "locale": "zh-CN",
+      "code": "CNY"
+    }
+  },
+  "descriptor": {
+    "id": "cn-huainan-mapshine-cadastral-parcels",
+    "name": "Huainan cadastral map — 宗地",
+    "adapter": "huainan-mapshine",
+    "endpoint": "https://mapshine.cn/hnbdc/Zongdi/SpatialQuery",
+    "countryCode": "CN",
+    "cityIds": [
+      "10770"
+    ],
+    "defaultForCity": false,
+    "idPrefix": "CN-HUAINAN-MAPSHINE-",
+    "idField": "id",
+    "idType": "string",
+    "idPattern": "^(0|[1-9][0-9]{0,19})$",
+    "identityKind": "native-feature-id",
+    "geometryField": "geom",
+    "outFields": [
+      "id"
+    ],
+    "parcelNumberField": "id",
+    "sourceCrs": "EPSG:4326",
+    "responseSrid": 4326,
+    "boundsSrid": 4326,
+    "nativeAxisOrder": "east-north",
+    "metricSrid": 32650,
+    "maxBboxKm2": 1,
+    "maxResponseBytes": 4194304,
+    "maxFeatures": 1000,
+    "maxConcurrentQueries": 1,
+    "timeoutMs": 20000,
+    "idLookupBounds": {
+      "2814": [
+        116.9821,
+        32.6381,
+        116.9841,
+        32.6401
+      ]
+    },
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "areaCompleteness": false,
+      "authoritativeAbsence": false,
+      "geometry": "full-wgs84"
+    },
+    "exactIdMethod": "fresh-bounded-spatial-query-and-native-id-match",
+    "exactIdScope": "Only seeded native-ID locator windows or locators learned from bounded reads. Every read fetches source geometry afresh. Unknown IDs are unresolved, never authoritative absence.",
+    "operator": "淮南市自然资源和规划局",
+    "attribution": "淮南市自然资源和规划局 / 淮南市地籍图查询系统",
+    "catalogueUrl": "https://mapshine.cn/hnbdc/zongdi/Index",
+    "metadataUrl": "https://mapshine.cn/hnbdc/Zongdi/Notice",
+    "licenceNote": "No open-data or programmatic reuse licence established. Notice limits eligible applicants and each application to one property, retains query records, and prohibits disclosure and misuse. Reuse/admission requires follow-up; this initial technical pass repeats only the reviewed single-property locator.",
+    "scope": "One retained parcel around the immutable Tianjia‘an point only; notice states Huainan city jurisdiction. No district-boundary, area enumeration completeness, or citywide availability claim.",
+    "coordinateInterpretation": "Viewer explicitly parses returned WKT as 4326, XY longitude latitude. Storage CRS/datum, operation/grid and positional accuracy remain unverified. Source notice says displayed data has publisher-side precision reduction. Adapter applies no transformation, offset, rounding, clipping or repair."
+  },
+  "sampleIds": [
+    "CN-HUAINAN-MAPSHINE-2814"
+  ],
+  "metricEpsg": 32650,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/notice.html",
+      "evidence/zongdi_map.js",
+      "evidence/viewer.html",
+      "evidence/source-metadata.json"
+    ]
+  },
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "7b8f1480694c74b3eba518c34a2e85e0a1984bf72a8c75c1395c8d5dc3dd194c"
+  },
+  "evidenceFiles": [
+    "evidence/first-party-requests.json",
+    "evidence/source-metadata.json",
+    "evidence/discovery-safe.json",
+    "evidence/currency-provenance.json"
+  ],
+  "inputBindings": {
+    "receiptCanonicalSha256": "aa26e5d58d9696f8f32a0db9f864daab9423d743a3ded06ec90d76fe9bef594d",
+    "cityIdentitySha256": "c2cb90c87275ba804d62cf005e9d6a703bdeaac6d9b6b65278a278342536cfc6",
+    "packetSha256": "112456dd1ec9cba03d8a8af67038265fc1371709524aeeeb0bfb30e178820bb5"
+  },
+  "followUps": [
+    "Native storage CRS, datum, wire-axis corroboration, operation/grid and independent alignment remain unverified; no offset fitted.",
+    "Publisher precision reduction method and positional accuracy are unknown.",
+    "Query eligibility, one-property application limit, retention, attribution and reuse permission require review before wider use.",
+    "District boundary correspondence and area/citywide completeness remain unknown; no 13-cell/deep review requested or performed.",
+    "Transfer limits/paging, historic/current semantics, cross-parcel overlaps, general ID stability and full runtime binding require second-pass review."
+  ]
+}

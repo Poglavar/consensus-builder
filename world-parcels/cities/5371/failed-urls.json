@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.redseagovernment.gov.sd/"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution timeout"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution timeout"
+  },
+  {
+    "url": "http://redseaplan.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution timeout"
+  },
+  {
+    "url": "http://redseahayia.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution timeout"
+  }
+]

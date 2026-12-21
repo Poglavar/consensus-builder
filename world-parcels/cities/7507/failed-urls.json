@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/ressources/documents"
+  },
+  {
+    "url": "https://ituri.gouv.cd/"
+  },
+  {
+    "url": "https://www.ituri.gouv.cd/"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://formation.gouv.cd/geoportail/"
+  },
+  {
+    "url": "https://cami.cd/mes-cartes/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5f33862234ff4d46b238524c095096ac/data?f=json"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/1d73b40eb3a74590bf17493280846268/data?f=json"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,province,ville,commune,quartier,latitude,longitude&province=eq.Ituri&ville=eq.Mongbwalu&limit=10"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,province,ville,commune,quartier,latitude,longitude&province=eq.Ituri&ville=eq.Bunia&limit=20"
+  },
+  {
+    "url": "https://medialibrary.uantwerpen.be/oldcontent/container2143/files/Publications/Annuaire/2012-2013/11-vanpuijenbroeck-schouten.pdf"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://www.arcgis.com/apps/instant/sidebar/index.html?appid=5f33862234ff4d46b238524c095096ac"
+  }
+]

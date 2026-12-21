@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "7420",
+    "name": "São Luís",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "point": [
+      -44.2387814400156,
+      -2.54724343400151
+    ],
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-incra-geonode-parcels",
+    "name": "INCRA SIGEF GEO georeferenced rural parcels",
+    "adapter": "wfs",
+    "endpoint": "https://geonodeincra.serpro.gov.br/geoserver/ows",
+    "featureType": "geonode:sigef_geo",
+    "version": "1.0.0",
+    "geometryField": "geometry",
+    "idField": "parcela_codigo",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "idPrefix": "BR-INCRA-GEONODE-",
+    "requestProperties": true,
+    "outFields": [
+      "parcela_codigo"
+    ],
+    "pageSize": 100,
+    "maxFeatures": 3000,
+    "maxBboxKm2": 4,
+    "metricSrid": 32723,
+    "countryCode": "BR",
+    "cityIds": [
+      "sao_luis"
+    ],
+    "operator": "Instituto Nacional de Colonização e Reforma Agrária (INCRA) / SIGEF",
+    "catalogueUrl": "https://geoportal.incra.gov.br/developer/",
+    "attribution": "INCRA / SIGEF GEO; GeoNode Incra WFS (geonodeincra.serpro.gov.br)",
+    "scope": "Bounded São Luís rural/georeferenced land parcels. Three discovery parcels lie within IBGE municipality 2111300. Urban fiscal cadastre and citywide completeness are not established.",
+    "licenceNote": "Public OGC access documented; dataset-specific reuse licence and attribution obligations require second-pass review.",
+    "sourceCrs": "EPSG:4674",
+    "defaultForCity": false,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "geometryQuery": true
+    }
+  },
+  "sampleIds": [
+    "BR-INCRA-GEONODE-808ac423-e98a-4810-8bc8-fa0bf7a75fdf",
+    "BR-INCRA-GEONODE-6a691fa4-6129-4584-9b9b-bc2ef486cfce",
+    "BR-INCRA-GEONODE-9d9b8751-ba89-431e-92eb-969b904474ec"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "https://www.gov.br/conecta/catalogo/apis/sigef-geo",
+      "https://geoportal.incra.gov.br/developer/",
+      "evidence/source-metadata.json"
+    ],
+    "reason": "INCRA describes certified georeferenced parcels and parcels in land regularization validated in SIGEF. The official developer page links the reviewed GeoNode WFS. This is rural/georeferenced property cadastre, with no urban completeness assertion."
+  },
+  "metricEpsg": 32723,
+  "cellSizeDegrees": 0.001,
+  "coverage": {
+    "scope": "bounded-sample",
+    "distributedAcrossCity": false,
+    "boundaryFile": "evidence/municipal-boundary.geojson",
+    "discoveryResponseFile": "evidence/discovery-safe-response.geojson",
+    "basis": "Three discovery polygons wholly within São Luís. Repeated east IDs add no independent area. Unretained west claims are not used."
+  },
+  "currencyEvidence": {
+    "file": "evidence/currency-config.json"
+  },
+  "followUps": [
+    "Declared default EPSG:4674; WFS 1.0 EPSG:4326 longitude/latitude output is requested. Independent native-coordinate, wire-axis, datum-operation and grid proof deferred; no fitted offset or geometry edits.",
+    "Same-session independent exact-read stability does not prove UUID lifecycle across refreshes, cancellations, subdivisions or historical states; no temporal/status predicate is applied.",
+    "WFS paging, transfer limits, explicit absence, area enumeration, overlaps and source binding require second-pass review.",
+    "Partial rural SIGEF coverage; municipal urban fiscal cadastre and citywide completeness remain unknown.",
+    "Confirm dataset-specific reuse licence and attribution terms before activation."
+  ]
+}

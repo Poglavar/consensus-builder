@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://hyjg.zrzyt.zj.gov.cn/"
+  },
+  {
+    "url": "https://cgfw.zjasm.net/"
+  },
+  {
+    "url": "https://www.tx.gov.cn/art/2025/1/10/art_1229401218_2542845.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.tx.gov.cn/",
+    "reason": "HTTP 403 from the municipal web front end; no parcel service response."
+  },
+  {
+    "url": "http://bdcdj.jiaxing.gov.cn:8181/hlw/Index.aspx",
+    "reason": "Connection/DNS timeout; no response."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 Cloud-WAF/blacklist page; no map or parcel response. Repeated access was not attempted."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=浙江省嘉兴市桐乡市",
+    "reason": "HTTP 200 application response code 401 未授权; no parcel geometry."
+  },
+  {
+    "url": "http://data.jiaxing.gov.cn/open/rest/v1/openDataCatalog/listPaging",
+    "reason": "HTTP 200 application response code 401 签名缺失; public catalog API could not be queried without an application signature."
+  },
+  {
+    "url": "https://data.jiaxing.gov.cn/",
+    "reason": "TLS certificate validation failed because the certificate was expired; no certificate exception was authorized or used."
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "url": "https://zygh.xm.gov.cn/zfxxgk/zfxxgkml/zzjg/jgcs/",
+    "reason": "Provided prior route; current web search found the page, but it is an agency directory and not a parcel service endpoint."
+  },
+  {
+    "url": "https://ixm.xm.gov.cn/yyzx/202209/t20220909_94940.htm",
+    "reason": "Official service listing is indexed, but direct HTTPS fetch timed out; the linked HTTP portal was checked separately."
+  },
+  {
+    "url": "https://bdc.zygh.xm.gov.cn/yhrzpt/",
+    "reason": "Official real-estate registration portal is a username/password login wall, not anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.jimei.gov.cn/xxgk/zdxxgk/gytdsyq/zsbcfa/202209/P020220909403056411277.pdf",
+    "reason": "Official Guankou/Jimei land-acquisition notice with a project map, not a cadastral parcel dataset or query service."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn/",
+    "reason": "HTTPS service entry could not be verified because the host certificate is expired; the HTTP wrapper only embeds this HTTPS URL."
+  },
+  {
+    "url": "https://chzx.zygh.xm.gov.cn/",
+    "reason": "HTTPS root was in the prior failed set; current HTTP entry was used instead and reaches an identity-gated application."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "Official Fujian map host timed out repeatedly within bounded timeout; no service configuration or geometry was observed."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "Official Fujian map root timed out; no parcel layer could be inspected."
+  },
+  {
+    "url": "http://fujian.tianditu.gov.cn/map",
+    "reason": "HTTP fallback also timed out; no parcel layer could be inspected."
+  },
+  {
+    "url": "http://map.zygh.xm.gov.cn/",
+    "reason": "HTTP returns a 534-byte wrapper whose iframe points to the unverifiable HTTPS map host; it contains no service configuration or geometry."
+  },
+  {
+    "url": "http://map.zygh.xm.gov.cn/home",
+    "reason": "Same public wrapper as the root; no parcel data or service configuration."
+  },
+  {
+    "url": "http://map.zygh.xm.gov.cn/index.html",
+    "reason": "Same public wrapper as the root; no parcel data or service configuration."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/",
+    "reason": "Public portal entry reaches a login bootstrap; no parcel geometry is exposed anonymously."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/Main/MztLogin",
+    "reason": "302 redirects to Fujian government identity login; anonymous parcel access is blocked."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/Main/Index",
+    "reason": "Portal exposes the 地籍宗地 actions, but those actions require digital-identity login."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/WorkBox/SUIndex",
+    "reason": "Anonymous shell loads, but the menu model is empty and no parcel view is available."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/WorkBox/Index",
+    "reason": "Anonymous shell loads, but no authenticated menu or parcel view is available."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/WorkBox/GetMenusModelByParentId",
+    "reason": "Anonymous request returned [] rather than service menus or parcel-layer metadata."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/Business/Main/MztAutoLogin",
+    "reason": "Direct unauthenticated route returned 404; no geometry endpoint was exposed."
+  },
+  {
+    "url": "http://gisapp.xmghszzx.com:8020/egovernment/index.html",
+    "reason": "Official i厦门 spatial-data query viewer URL timed out; no viewer configuration or parcel response was observed."
+  },
+  {
+    "url": "https://gisapp.xmghszzx.com:8020/egovernment/index.html",
+    "reason": "HTTPS alternate also failed to return within bounded timeout."
+  },
+  {
+    "url": "http://gisapp.xmghszzx.com/",
+    "reason": "Host root timed out; no public service metadata was observed."
+  },
+  {
+    "url": "https://gisapp.xmghszzx.com/",
+    "reason": "HTTPS host root timed out; no public service metadata was observed."
+  },
+  {
+    "url": "https://data.xm.gov.cn/",
+    "reason": "Official Xiamen open-data host did not resolve from this environment; no cadastral dataset could be checked."
+  },
+  {
+    "url": "http://data.xm.gov.cn/",
+    "reason": "HTTP fallback did not resolve; no cadastral dataset could be checked."
+  },
+  {
+    "url": "https://www.xmdatx.com/portal/index",
+    "reason": "Officially referenced Xiamen public-data development portal did not resolve from this environment; no cadastral dataset could be checked."
+  },
+  {
+    "url": "http://www.xmdatx.com/portal/index",
+    "reason": "HTTP fallback did not resolve; no cadastral dataset could be checked."
+  },
+  {
+    "url": "https://www.investxiamen.org.cn/detail/2501.html"
+  },
+  {
+    "url": "https://www.saac.gov.cn/daj/c100298/202403/5189e53e6fbf412d8172c547e6eef295.shtml"
+  }
+]

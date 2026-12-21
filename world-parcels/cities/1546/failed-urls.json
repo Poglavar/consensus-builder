@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/ZoningMap/FeatureServer/1/query",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/ZoningMap/FeatureServer/2?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.edmonton.ca/sites/default/files/public-files/assets/ParcelMappingNotice.pdf?cb=1635810792",
+    "reason": "Current web fetch returned 502; the same first-party notice was available through indexed official content and was used only for purpose/custodian evidence, not geometry."
+  },
+  {
+    "url": "https://data.edmonton.ca/stories/s/City-of-Edmonton-Parcel-Mapping-Change/9zth-y5hq/",
+    "reason": "Direct page open exposed no live polygon payload; it is a historical policy/story page and its current links are point-only or partner-distribution references."
+  },
+  {
+    "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/ZoningMap/FeatureServer/1?f=pjson",
+    "reason": "Prior attempt recorded HTTP 403; current arcgisintegration layer metadata was used instead."
+  },
+  {
+    "url": "https://maps.edmonton.ca/map.aspx",
+    "reason": "Prior attempt recorded an unusable UI route; current HTML/JavaScript was inspected for service context, but the viewer itself was not used as polygon evidence."
+  },
+  {
+    "url": "https://www.edmonton.ca/business_economy/maps-and-aerial-products",
+    "reason": "Prior attempt yielded product/prose information rather than an anonymous parcel polygon service."
+  },
+  {
+    "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/ZoningMap/FeatureServer/1",
+    "reason": "Prior attempt recorded HTTP 403; current arcgisintegration service was positive."
+  },
+  {
+    "url": "https://natural-resources.canada.ca/sites/nrcan/files/earthsciences/pdf/land-surveys/ArpentagesParcellesTenureTerresDuCanada.pdf",
+    "reason": "Current fetch returned 403; national documentation did not expose an Edmonton municipal parcel feature endpoint."
+  },
+  {
+    "url": "https://www.alberta.ca/find-land-titles-documents-plans",
+    "reason": "Current web fetch timed out; indexed official content describes SPIN2/ARLO title/plan workflows, not an anonymous parcel polygon API."
+  },
+  {
+    "url": "https://www5.agr.gc.ca/atlas/rest/services/mapservices/aafc_canada_land_parcels/MapServer/11?f=pjson",
+    "reason": "Current request returned HTTP 404; no live national parcel layer metadata or Edmonton geometry."
+  },
+  {
+    "url": "https://maps.geogratis.gc.ca/arcgis/rest/services/AAFC/canada_land_parcels/MapServer/15?f=pjson",
+    "reason": "Current canonical GeoGratis request returned HTTP 404; no live national parcel layer metadata or Edmonton geometry."
+  },
+  {
+    "url": "https://www.sagis.ca/arcgis/rest/services/mapservices/aafc_canada_land_parcels/MapServer/7",
+    "reason": "Indexed service reference could not be opened successfully; no parcel metadata or Edmonton geometry was obtained, so it was not used."
+  }
+]

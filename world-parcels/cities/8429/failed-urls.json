@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://land.jg.gov.ng/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/{map,maps,gis,gis/map,api/parcels,api/parcel,search/map}",
+    "reason": "404"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter%7Bkeywords__slug%7D=parcel",
+    "reason": "400"
+  },
+  {
+    "url": "https://land.jg.gov.ng/search/results"
+  }
+]

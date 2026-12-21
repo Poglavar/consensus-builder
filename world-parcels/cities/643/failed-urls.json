@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/ArcGIS/rest/services/ArcGisOnline_David_WFL1/FeatureServer/2/query?where=1%3D1&geometry=-76.934%2C17.986%2C-76.932%2C17.990&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CLV_NUMBER&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 but not an actionable Portmore result: the official metadata describes a Jamaica NLA cadastral dataset whose published extent is approximately longitude -76.6260 to -76.5541 and latitude 17.9649 to 18.0289, outside Portmore; the bounded Portmore-area query returned zero features. This was recorded as wrong extent, not evidence that Portmore lacks cadastre."
+  }
+]

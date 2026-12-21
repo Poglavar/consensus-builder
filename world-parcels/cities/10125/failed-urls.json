@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://eservices.tn.gov.in/eservicesnew/home.html",
+    "reason": "connection timeout after 20 seconds from shell"
+  },
+  {
+    "url": "https://eservices.tn.gov.in/",
+    "reason": "web fetch timeout/error"
+  },
+  {
+    "url": "https://theni.nic.in/survey-and-land-records/"
+  },
+  {
+    "url": "https://theni.nic.in/service/eland/"
+  },
+  {
+    "url": "https://tnglms.in/"
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/mapDigitization/village-level/5904"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/14/11718/7732.pbf",
+    "reason": "Current normal-TLS reads of the exact publisher-linked cadastral tile return HTTP 504 Gateway Timeout through the production backend and browser; a separate Python request returned HTTP 403. Both independent exact-ID qualification reads failed and no live polygons were obtained. The real Theni app loaded and its parcel fetch failed with the same HTTP 504. This establishes current route access failure from this worker, not absence of cadastral records or permanent source failure."
+  }
+]

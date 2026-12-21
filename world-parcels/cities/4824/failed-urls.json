@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.tuterritorio.gov.co/"
+  },
+  {
+    "url": "https://catastroenlinea.com.co/datosabiertos.aspx",
+    "reason": "Two initial direct form POST variants returned HTTP 500 invalid postback/event-validation errors because the dynamic Valledupar option had not first been populated. A corrected department postback then returned HTTP 200 and the download URL; the URL is retained as successful overall."
+  },
+  {
+    "url": "https://catastroenlinea.com.co/sig.aspx/GetListaSectores",
+    "reason": "HTTP 500 Unknown web method on the current deployed viewer; no retry/bypass attempted."
+  },
+  {
+    "url": "https://catastroenlinea.com.co/sig.aspx/GetCapaXmlBdWkt",
+    "reason": "HTTP 500 Unknown web method on the current deployed viewer; the stale editor script references it but the current endpoint does not expose it."
+  },
+  {
+    "url": "https://www.colombiaenmapas.gov.co/colombia-mapas/como-hacer-una-consulta-catastral/index.html",
+    "reason": "HTTP 404 obsolete indexed help URL; the current main viewer was checked instead and did not yield an anonymous safe parcel-vector response."
+  }
+]

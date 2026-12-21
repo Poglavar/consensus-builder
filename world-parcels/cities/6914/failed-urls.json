@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/"
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "HTTP 200 public ownership/e-Fard landing page, but no map, polygon, WFS, ArcGIS, GeoJSON, or downloadable parcel geometry route was exposed."
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/latest-home/"
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 to /Account/Login?code=0, followed by HTTP 200 login page; anonymous parcel geometry was not available and no login was attempted."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "HTTP 200 programme description; no public parcel layer or service endpoint exposed."
+  },
+  {
+    "url": "https://pndkp.gov.pk/download/haripur-asdi-release/",
+    "reason": "HTTP 200 official download page and PDF response; downloaded artifact is a 10-page scanned PDF, not usable parcel polygons."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "HTTP 200 official SDLR page, but the project is for merged districts and does not establish Haripur coverage or a public parcel geometry service."
+  },
+  {
+    "url": "https://haripur.kp.gov.pk/",
+    "reason": "HTTP 200 general Haripur district portal; no cadastral parcel dataset or public geometry route exposed."
+  },
+  {
+    "url": "https://www.dcharipur.pk/",
+    "reason": "HTTP 200 district administration portal; housing-scheme/public-service information only, no cadastral parcel polygons."
+  },
+  {
+    "url": "https://urbanpolicyunit.gkp.pk/wp-content/uploads/2024/06/25-06-2024-Task-C-Report-Draft-Master-Plan-Haripur.pdf",
+    "reason": "Official planning document/map route found in search; planning land-use/zoning material, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://urbanpolicyunit.gkp.pk/wp-content/uploads/2025/04/Volume-I-Master-Plan-of-Haripur-City-Report-2024-2042.pdf",
+    "reason": "Official planning report route found in search; land-suitability/master-plan maps are not cadastral parcel polygons."
+  },
+  {
+    "url": "https://lubca.gkp.pk/downloads/",
+    "reason": "Official KP land-use/building-control downloads expose Haripur master-plan material, not a cadastral parcel service."
+  }
+]

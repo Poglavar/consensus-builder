@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2961",
+  "name": "Ar-Riyāḑ (Riyadh)",
+  "countryCode": "SA",
+  "point": [
+    24.6927573912197,
+    46.7235425960895
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "sa-riyadh-municipality-remat-riyadh-parcel",
+      "name": "Riyadh Parcel (public rematalriyadh ArcGIS item)",
+      "adapter": "arcgis",
+      "endpoint": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0",
+      "idField": "FID",
+      "idType": "integer",
+      "objectIdField": "FID",
+      "idPrefix": "Riyadh_Parcel:FID:",
+      "outFields": [
+        "FID"
+      ],
+      "queryFormat": "geojson",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 2000,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "countryCode": "SA",
+      "metricSrid": 32638,
+      "sourceCrs": "EPSG:3857",
+      "returnsWGS84": true,
+      "scope": "Bounded observed Riyadh-area parcel polygons; published service extent is not municipal-boundary or citywide completeness evidence.",
+      "catalogueUrl": "https://www.arcgis.com/home/item.html?id=03b3a4f0485d40e7b84864ee4803ebf2",
+      "attribution": "Riyadh Parcel; public ArcGIS publisher rematalriyadh. Municipal affiliation is inferred, not authenticated by a government-to-item link.",
+      "licenceNote": "Public access; item licenseInfo/accessInformation absent. Reuse, caching and attribution permission require second-pass review.",
+      "cityIds": [
+        "2961"
+      ],
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      }
+    }
+  ]
+}

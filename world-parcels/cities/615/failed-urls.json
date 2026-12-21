@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer?f=pjson",
+    "reason": "406"
+  },
+  {
+    "url": "https://it.survey.gov.lk/nsdi/lis/index_fab.php",
+    "reason": "406"
+  },
+  {
+    "url": "https://it.survey.gov.lk/nsdi/index.php",
+    "reason": "406"
+  },
+  {
+    "url": "https://www.gis.colombo.mc.gov.lk/pages/home.php",
+    "reason": "500"
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0"
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0/query",
+    "reason": "406"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26305562c456f8cab04076b9eb100/data?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://makani.sharkia.gov.eg/",
+    "reason": "Public root redirects to a login wall; no anonymous parcel layer exposed."
+  },
+  {
+    "url": "https://makani.sharkia.gov.eg/login",
+    "reason": "Authentication required; no credentials used and no parcel geometry returned."
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/",
+    "reason": "Bounded request timed out; no public parcel endpoint observed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx",
+    "reason": "Official urban cadastre project prose only; named rollout excludes Al Yaudi and no public polygon service is linked."
+  },
+  {
+    "url": "https://www.esa.gov.eg/segelz.aspx",
+    "reason": "Official agricultural cadastre project prose only; no anonymous polygon endpoint or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Request/purchase procedure for digital maps, not an anonymous parcel dataset."
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx",
+    "reason": "Raster/PDF map catalogue; no parcel-vector service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D8%B4%D8%B1%D9%82%D9%8A%D8%A9.jpeg",
+    "reason": "Governorate raster image without parcel polygons or IDs."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?where=1%3D1&geometry=31.9382650606122%2C30.8605350467219&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 exact-point response contained zero features; layer is also non-cadastral asset inventory."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0",
+    "reason": "Public polygon layer is government asset inventory, not cadastral parcels; actual layer extent is a small Cairo window."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?where=1%3D1&geometry=31.49%2C30.07%2C31.67%2C30.14&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Positive control polygon ID 1 is outside Al Yaudi and is non-cadastral government-land inventory; not retained."
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Services_MIL1/MapServer/0",
+    "reason": "Neighbouring Kafr El Sheikh service; wrong governorate, wrong extent, and service/planning-request polygons rather than cadastral parcels."
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx and https://www.esa.gov.eg/segelz.aspx"
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "542",
+    "name": "Praha (Prague)",
+    "country": "Czechia",
+    "countryCode": "CZ",
+    "point": [
+      14.4460466671753,
+      50.0728145508303
+    ],
+    "currency": {
+      "locale": "cs-CZ",
+      "code": "CZK"
+    }
+  },
+  "descriptor": {
+    "id": "cz-praha-gspub-zakladni-mapa-parcely",
+    "name": "Praha Basic Map cadastral parcels (Parcely)",
+    "adapter": "arcgis",
+    "endpoint": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14",
+    "idField": "PARCKEY",
+    "idType": "string",
+    "idPattern": "^[0-9]{16}$",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "CZ-PRAHA-ZAKLADNI-MAPA-",
+    "outFields": [
+      "PARCKEY",
+      "OBJECTID"
+    ],
+    "queryFormat": "geojson",
+    "pageSize": 2000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "CZ",
+    "metricSrid": 32633,
+    "cityIds": [
+      "praha-prague"
+    ],
+    "operator": "Hlavní město Praha / Institut plánování a rozvoje hl. m. Prahy",
+    "attribution": "Hlavní město Praha / Prague municipal GIS",
+    "licenceNote": "Municipal reuse licence and precise attribution terms unresolved; second-pass review required.",
+    "scope": "Observed three full municipal parcel polygons at the queue point and retained west samples; citywide coverage and currentness unverified.",
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/parcel-purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/service-metadata.json"
+    ]
+  },
+  "sampleIds": [
+    "CZ-PRAHA-ZAKLADNI-MAPA-7271642015920000",
+    "CZ-PRAHA-ZAKLADNI-MAPA-7270242002720000",
+    "CZ-PRAHA-ZAKLADNI-MAPA-7270242011480010"
+  ],
+  "metricEpsg": 32633,
+  "cellSizeDegrees": 0.001,
+  "followUpEvidence": "evidence/follow-ups.json",
+  "currencyEvidence": "evidence/currency.json",
+  "discoveryEvidence": "evidence/discovery-bounded-provenance.json",
+  "receiptBinding": {
+    "receiptCanonicalSha256": "c4e1bb55340c51a9dde6aad25c956a7c0a92fa1891acf1d9b99f3df457cab5b0",
+    "cityIdentitySha256": "16358381f23531a21e9ca2ecef59286b3ad5bc0db3c633397f886f3c30389347",
+    "sourceId": "cz-praha-gspub-zakladni-mapa-parcely",
+    "endpoint": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14"
+  },
+  "limitations": [
+    "Native CRS metadata declares wkid 102067/latestWkid 5514; wire axes, datum operation and grid proof are unverified. Source outSR=4326 is retained unchanged; no offsets or local transformation applied.",
+    "Discovery bounded query returned one of three polygons outside its window. Preserve that response; investigate native EPSG:5514 filtering, xyTolerance=2 and axis order in second pass.",
+    "Paging beyond maxRecordCount=2000, maximum bbox area and complete membership remain untested in initial pass. Adapter uses ordered offsets and rejects repeated OIDs, conflicting native-key geometry and transfer truncation.",
+    "PARCKEY uniqueness outside the retained sample and PLATIOD/PLATIDO temporal semantics are unverified. No temporal filter or geometry deduplication is applied.",
+    "Cross-district geometry validity, overlaps, currentness and coverage remain unknown. No citywide completeness is inferred from the retained sample or any bounded cells.",
+    "Municipal licence and precise attribution terms remain unresolved; national CUZK terms are not applied to this municipal layer.",
+    "Source binding, explicit absence, area sampling, completeness and independent projection alignment are second-pass checks; no app admission or activation is performed."
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.impots.gouv.ne/",
+    "reason": "DNS resolution failure from the research environment (curl status 6). No retry was used."
+  },
+  {
+    "url": "https://impots.gouv.ne/",
+    "reason": "TLS certificate validation failed because the certificate was expired (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/Plan%20strategique%20DGI%202025%202027.pdf",
+    "reason": "Direct curl fetch was blocked by the same expired certificate validation failure; the search index exposed this official PDF and its Niamey cadastral-modernization summary, but no local copy was retained."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/PLAN%20STRATEGIQUE%202022-2024_221006_153627.pdf",
+    "reason": "Direct curl fetch was blocked by expired certificate validation; official indexed content was available through the web research route."
+  }
+]

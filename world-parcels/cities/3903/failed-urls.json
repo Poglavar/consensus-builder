@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Supplied prior failed national route; not retried because it is a known national service and new-source policy excludes repackaging it."
+  },
+  {
+    "url": "https://belgorod.geofsm.ru/mapadmin/",
+    "reason": "Supplied prior municipal route was rechecked and returned HTTP 410 Gone; no public parcel vector was available and no login was attempted."
+  },
+  {
+    "url": "https://portalgisogd.belregion.ru/agate_belgregion/map",
+    "reason": "Officially published regional GISOGD map path returned HTTP 404; no parcel vector response."
+  },
+  {
+    "url": "https://portalgisogd.belregion.ru/",
+    "reason": "Regional GISOGD host root returned HTTP 404; no current public service was exposed."
+  },
+  {
+    "url": "https://portalgisogd.belregion.ru/agate_belgregion/",
+    "reason": "Regional GISOGD project-root variant returned HTTP 404."
+  },
+  {
+    "url": "https://portalgisogd.belregion.ru/agate_belgregion/map/",
+    "reason": "Trailing-slash variant returned HTTP 404; trailing slash was not treated as a new endpoint."
+  },
+  {
+    "url": "https://kk.reestr54.ru/belgorod/",
+    "reason": "Viewer-center coordinate probe {new_kadnum: 4072877.0451524504,6550036.785292343; zoom:19} returned no resultlist/rent feature; this is a point miss only. The same endpoint returned positive parcels at the exact WUP and other bounded points."
+  }
+]

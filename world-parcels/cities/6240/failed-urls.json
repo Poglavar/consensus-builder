@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://deltastate.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.deltastate.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://deltastate.gov.ng/sabzz1/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.deltastate.gov.ng/wp-content/uploads/2024/07/Delta-State-2023-BERAP-Implementation-Progress-Report-1.pdf",
+    "reason": "502_or_timeout"
+  },
+  {
+    "url": "https://salb.un.org/en/data/nga",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.deltastate.gov.ng/wp-content/uploads/2024/12/Approved-Delta-State-BERAP-2025.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/"
+  },
+  {
+    "url": "https://nigeriareposit.nln.gov.ng/bitstreams/68935051-8d19-4729-ae09-c6c1f8d5f384/download"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.ondolandportal.org/map/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.ondolandportal.org/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ondolandportal.org/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/v1/",
+    "reason": "404"
+  }
+]

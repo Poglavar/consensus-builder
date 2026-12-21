@@ -1,0 +1,109 @@
+[
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/",
+    "reason": "Official Somali Regional State land-administration page reached and evidences registration/GIS procedures, but no anonymous cadastral parcel polygon endpoint or download was exposed."
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/",
+    "reason": "Official regional GIS directorate page reached and evidences property-boundary/spatial-database responsibilities, but no public Bike parcel service or polygon download was exposed."
+  },
+  {
+    "url": "https://ssgi.gov.et/mapping/",
+    "reason": "Official SSGI mapping page describes boundary/basic-map production and web mapping, but no public cadastral parcel endpoint for Bike was exposed."
+  },
+  {
+    "url": "https://ssgi.gov.et/%E1%8B%A8%E1%8C%82%E1%8B%AE%E1%88%B5%E1%8D%93%E1%88%BB%E1%88%8D-%E1%88%98%E1%88%A8%E1%8C%83-%E1%88%88%E1%8B%98%E1%88%98%E1%8A%93%E1%8B%8A-%E1%8B%A8%E1%88%98%E1%88%AC%E1%89%B5-%E1%8A%A0%E1%8C%A0/",
+    "reason": "Official Amharic SSGI land/geospatial information page provides institutional context, not a public Bike parcel polygon service."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ssgi-wfs",
+    "reason": "Official catalog page identifies SSGI-WFS and WFS resources; no Bike/Sitti parcel layer was identified, and direct verified access timed out/could not be read due the host certificate problem."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_show?id=ssgi-wfs",
+    "reason": "Anonymous CKAN API request failed TLS verification because the host presented a self-signed certificate; no resource URL or live feature response was obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Anonymous CKAN search request failed TLS verification because the catalog host presented a self-signed certificate."
+  },
+  {
+    "url": "https://data.gov.et/api/3/action/package_show?id=spacescienceandgeospatial",
+    "reason": "Official open-data mirror API request could not resolve its host from the request environment; no catalog resource response was obtained."
+  },
+  {
+    "url": "https://data.gov.et/dataset/spacescienceandgeospatial",
+    "reason": "Official open-data mirror dataset route returned a gateway failure when opened; indexed catalog content was used only as corroborating metadata, not as parcel geometry."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test",
+    "reason": "Official catalog search showed Bishoftu parcel-code/codification datasets only; no Bike parcel dataset."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatia-institute-ssgi&res_format=WFS",
+    "reason": "Official catalog search showed SSGI WFS resources and non-parcel thematic/boundary layers, but no Bike/Sitti parcel dataset."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Official national NSDI homepage is a promising WFS/WMS/CSW lead, but verified HTTPS access failed with a self-signed certificate before the page/API response could be read."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP route returned 302 to HTTPS; no insecure follow-up was used, and the HTTPS target failed certificate verification."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Promising official WFS capabilities route failed verified TLS with a self-signed certificate; no TLS exception was authorized."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Alternate official WFS route failed the same verified TLS certificate check before a capabilities response."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/layers/",
+    "reason": "Official NSDI layer-catalog route failed verified TLS with the same self-signed certificate."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/api/base/",
+    "reason": "Official NSDI REST API route failed verified TLS with the same self-signed certificate."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/rest/layers/",
+    "reason": "Official NSDI REST layer route failed verified TLS with the same self-signed certificate."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "Alternate official host failed verified TLS with a self-signed certificate."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Alternate official-host WFS capabilities route failed verified TLS with a self-signed certificate."
+  },
+  {
+    "url": "https://srseprlab.gov.et/",
+    "reason": "Official Somali Regional State bureau root was attempted from the request environment but did not resolve there; the specific official rural-land page was separately reached through web discovery."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Public eLand platform states current deployments in Bishoftu, Adama and Shagar, not Bike/Somali Region; no public Bike polygon route was exposed."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Official Adama city e-Land service is city-specific and not applicable to Bike; no Bike parcel coverage was evidenced."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official Addis Ababa e-Land service is city-specific and not applicable to Bike; no Bike parcel coverage was evidenced."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows",
+    "reason": "Current shared adapter/catalog source is bound to Addis Ababa only; it was not treated as a Bike source and no Bike polygon was retained."
+  },
+  {
+    "url": "https://justice.gov.et/en/directives/urban-cadastral-survey-directive-no-735-2013/",
+    "reason": "Official urban cadastral directive page provides legal/technical context but no Bike parcel geometry or public data endpoint."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows"
+  }
+]

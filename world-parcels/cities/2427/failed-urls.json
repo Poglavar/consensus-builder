@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://samarkand.uz/regional_government/regional_departments",
+    "reason": "Queue-provided prior failed URL; current search used the official open-data registry page instead of repeating the failed route."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "tls-certificate-error"
+  },
+  {
+    "url": "https://samkadastr.uz/",
+    "reason": "Anonymous HTTPS and HTTP attempts failed DNS resolution; no local viewer or parcel service was obtained."
+  },
+  {
+    "url": "https://dshk.uz/",
+    "reason": "HTTP redirected to HTTPS and the HTTPS route returned 403; indexed first-party description is urban-planning cadastre and does not establish a public registered-parcel layer."
+  },
+  {
+    "url": "https://data.egov.uz/rus/ai-data",
+    "reason": "The indexed official metadata page identifies Cadastre Agency dataset 3-008-0001 (real-estate contours/boundaries), but direct retrieval failed to connect and the indexed page supplied no concrete polygon endpoint or sample."
+  },
+  {
+    "url": "https://davreestr.uz/uz",
+    "reason": "Official registry route was checked through the public web fetch but returned an internal fetch error; it is a property-record procedure and no anonymous parcel geometry endpoint was established."
+  },
+  {
+    "url": "https://gis.kadastr.uz/",
+    "reason": "Legacy/pilot GIS route was inaccessible in the public web fetch; current first-party search points to open.ngis.uz instead. No polygon was observed."
+  }
+]

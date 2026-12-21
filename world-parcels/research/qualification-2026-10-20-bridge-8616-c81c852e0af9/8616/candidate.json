@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "8616",
+    "name": "Pune",
+    "country": "India",
+    "countryCode": "IN",
+    "iso3": "IND",
+    "point": [
+      73.8646449028678,
+      18.5340124107567
+    ],
+    "currency": {
+      "locale": "en-IN",
+      "code": "INR"
+    }
+  },
+  "descriptor": {
+    "id": "in-pune-pmc-revenue-survey",
+    "name": "PMC revenue-survey parcels (AutoDCR Revenue_1)",
+    "adapter": "wfs",
+    "endpoint": "https://iwmsgis.pmc.gov.in/geoserver/ows",
+    "featureType": "AutoDCR:Revenue_1",
+    "version": "1.0.0",
+    "geometryField": "geom",
+    "nativeIdMode": "feature-id",
+    "featureIdParameter": "featureID",
+    "idField": null,
+    "idType": "string",
+    "idPrefix": "in-pune-pmc-revenue-survey:",
+    "idPattern": "^Revenue_1\\.[0-9]+$",
+    "outFields": [],
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxResponseBytes": 8388608,
+    "countryCode": "IN",
+    "cityIds": [
+      "8616"
+    ],
+    "metricSrid": 32643,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "geometry": true,
+      "areaEnumeration": true
+    },
+    "operator": "Pune Municipal Corporation (PMC)",
+    "attribution": "Pune Municipal Corporation (PMC) \u2014 AutoDCR Revenue_1 revenue-survey layer.",
+    "licenceNote": "Anonymous public access observed; reuse licence and attribution terms require authority review before activation.",
+    "scope": "Bounded central Pune survey-parcel sample only. Municipality-wide distribution, completeness, mixed cadastral/TPS granularity and historic overlaps are unverified.",
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "sampleIds": [
+    "in-pune-pmc-revenue-survey:Revenue_1.6128",
+    "in-pune-pmc-revenue-survey:Revenue_1.6161",
+    "in-pune-pmc-revenue-survey:Revenue_1.6172"
+  ],
+  "metricEpsg": 32643,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json: PMC survey-number and village revenue reference polygons, distinct from user-drawn approval proposals.",
+      "evidence/pmc-purpose-excerpt.json: official survey-number plot identification notice.",
+      "evidence/pmc-viewer-script-excerpts.json: exact official Revenue_1 WFS used for village and survey-number selection.",
+      "evidence/pmc-revenue-schema.xml: published MultiPolygon revenue layer with village/survey fields."
+    ]
+  },
+  "currencyEvidence": {
+    "file": "evidence/currency-evidence.json"
+  },
+  "followUps": [
+    "Native CRS, datum/operation/grid and independent wire-axis/alignment proof are unverified; EPSG:32643 is a caller-selected metric analysis CRS only.",
+    "Area enumeration, paging for 53 central-window matches, survey-number/village uniqueness and native-ID longevity require second-pass checks.",
+    "Mixed cadastral/TPS granularity, duplicate/historic features, neighboring overlaps, municipality coverage and completeness remain unverified.",
+    "Licence/reuse terms, attribution and production city binding require review before activation; no catalog or city-config change."
+  ]
+}

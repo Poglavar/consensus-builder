@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://urbanunit.gov.pk/Download/publications/Files/16/2022/7%20%20Sargodha%20Urban%20Planning%20Plan.pdf",
+    "reason": "503"
+  },
+  {
+    "url": "https://sargodha.punjab.gov.pk/revenue-office",
+    "reason": "Direct curl timed out after 20 seconds; official page was nevertheless observed through web search and only lists Arazi Record Centers, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Direct curl DNS resolution timed out after 8 seconds; web search exposed the official GIS page, whose documented outputs are census/administrative mapping rather than cadastral parcels."
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "Direct curl DNS resolution timed out after 8 seconds; web search exposed official national mapping prose but no public Sargodha parcel-vector route."
+  },
+  {
+    "url": "https://lgcd.punjab.gov.pk/system/files/Metropolitan%20Corporation%20Sargodha.pdf",
+    "reason": "Connection timed out after 8 seconds. Search evidence identifies an administrative/mouza map PDF, not parcel polygons."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/wfs"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/sargodha/"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/portal/"
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/Default.aspx"
+  }
+]

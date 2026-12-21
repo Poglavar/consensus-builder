@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.beibei.gov.cn/ztlm_239/bdcdjfg/202403/P020240301359194377530.pdf",
+    "reason": "Current HTTP 200 PDF is an official cadastral/registration policy document, not a parcel polygon service or downloadable parcel dataset."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/b138124a-3cd6-4ce1-a991-ff117a3c12b9",
+    "reason": "promising-but-blocked"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "418"
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/032313b0d9bfd71e",
+    "reason": "Official cadastral-query API returned NoLoginException for an anonymous request. Credentials and login were not used."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/a5773a0a27303d8e",
+    "reason": "Official pre-query API returned NoLoginException for an anonymous request."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/0e1bee3f-6765-4194-9937-14d859ecdbb9",
+    "reason": "Official map/property query returned 登录失效，请重新登录; no geometry was exposed without authorization."
+  },
+  {
+    "url": "https://www.tianditucq.com/",
+    "reason": "Official Chongqing map link failed normal TLS hostname verification; no certificate exception was authorized."
+  },
+  {
+    "url": "https://tianditucq.com/",
+    "reason": "Bare-domain DNS resolution failed."
+  },
+  {
+    "url": "http://www.tianditucq.com/",
+    "reason": "HTTP fallback timed out."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/4d887b0e-be62-4b58-a0d6-33d41faf2700"
+  }
+]

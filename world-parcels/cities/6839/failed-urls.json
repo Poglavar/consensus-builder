@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://mcsadiqabad.lgpunjab.org.pk/map/",
+    "reason": "Prior supplied attempt was unsuccessful; current bounded HTTPS retry succeeded with HTTP 200 and returned the local map page."
+  },
+  {
+    "url": "https://mcsadiqabad.lgpunjab.org.pk/wp-content/uploads/2023/02/Base-Map_Sadaiqabad_22-Jan-2026.pdf",
+    "reason": "Prior supplied attempt was unsuccessful; current bounded HTTPS retry succeeded with HTTP 200, but the result is a PDF/base map rather than parcel polygons."
+  },
+  {
+    "url": "https://rykhan.punjab.gov.pk/Revenue_department",
+    "reason": "Current bounded HTTPS attempts timed out after 20 seconds; no local revenue page or parcel service was observed."
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Prior supplied attempt was unsuccessful; current bounded HTTPS retry succeeded with HTTP 200 and exposed the current viewer configuration."
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Prior supplied attempt was unsuccessful; current bounded HTTPS retry succeeded with HTTP 200 but exposed no separate Sadiqabad parcel-vector endpoint."
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/api/gis/token",
+    "reason": "500"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/rahim-yar-khan/",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/27",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  }
+]

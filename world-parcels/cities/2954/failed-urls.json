@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Initial direct refresh hit a transient DNS resolution timeout; the same official request later succeeded with normal TLS and a narrow host-resolution pin to 41.59.86.76."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=taspro:spatial_units36",
+    "reason": "Initial direct refresh hit a transient DNS resolution timeout; the same official request later succeeded with normal TLS and a narrow host-resolution pin to 41.59.86.76."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units36&outputFormat=application/json&propertyName=geom,uid&bbox=35.733,-6.173,35.753,-6.153,EPSG:4326&maxFeatures=3",
+    "reason": "The web fetch path reported this query URL as inaccessible; a direct official request to the same service later returned bounded GeoJSON successfully."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "The official MLHHSD e-Ardhi WFS currently returns HTTP 504 Gateway Time-out: an ordinary GetCapabilities request completed verified TLS and received the official nginx 504 response after 300.718 seconds. The current official portal JavaScript still configures this exact endpoint. Minimal uid/geom requests and both independent qualification UUID reads time out without usable polygons, and the real Dodoma app live bounds request also times out. This is a current upstream gateway availability limit"
+  }
+]

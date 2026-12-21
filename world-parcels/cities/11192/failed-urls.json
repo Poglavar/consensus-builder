@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://www.gdzwfw.gov.cn/portal/index?region=441200"
+  },
+  {
+    "url": "https://en.gdfao.gov.cn/2026-02/11/c_1015727.htm"
+  },
+  {
+    "url": "http://61.146.213.246:8081/OnlineMap/",
+    "reason": "Official Zhaoqing node direct-IP link timed out after 20 seconds. No retry was made; the same portal path was checked separately."
+  },
+  {
+    "url": "https://zrzyj.zhaoqing.gov.cn/",
+    "reason": "Official bureau domain identified by current search metadata did not resolve from the research environment."
+  },
+  {
+    "url": "http://zrzyj.zhaoqing.gov.cn/",
+    "reason": "HTTP alternative to the official bureau domain also failed DNS resolution."
+  },
+  {
+    "url": "https://www.zhaoqing.gov.cn/zqzyj/zwgk/",
+    "reason": "HTTP 404 on a guessed bureau information route; the valid current directory route was /zqzyj/gkmlpt/index."
+  },
+  {
+    "url": "https://www.zhaoqing.gov.cn/zqzyj/xxgkml/",
+    "reason": "HTTP 404 on a guessed bureau information route; no parcel endpoint was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "inherited unavailable route"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/zhaoqing/"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/zhaoqing/OnlineMap/"
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202403/13/512938/article.html"
+  },
+  {
+    "url": "https://www.cgs.gov.cn/zcwj/202311/t20231115_820780.html"
+  }
+]

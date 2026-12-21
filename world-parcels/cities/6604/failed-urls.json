@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://miveracruz.veracruzmunicipio.gob.mx/ver_ficha/28ddf490-ed37-11ea-b002-157e18c7cb76",
+    "reason": "Supplied as a prior failed URL. Current indexed page is reachable as a cadastral registration procedure, but it exposes no anonymous parcel polygon service; no login, owner data, or unsafe lookup was attempted."
+  },
+  {
+    "url": "https://veracruz.gizfmt.com.mx/map/1/veracruz-municipio",
+    "reason": "Viewer route exposed ZFMT/coastal, occupants and orthophoto layers, not a cadastral parcel layer; excluded as wrong purpose."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404/Forbidden from the public application host; no WFS capabilities or vector layer returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404/Forbidden; the viewer uses this as a service prefix, not as an anonymously readable WFS endpoint."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404/Forbidden; no WFS capabilities returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404/Forbidden; no direct public WMS capabilities returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/rest/layers",
+    "reason": "HTTP 404/Forbidden; no REST layer schema returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "The documented proxy rejected relative/HTML targets with HTTP 400; no public JSON feature response was obtained."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "HTTP 403 Forbidden from the anonymous WMS proxy route."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=bhumi_persil&QUERY_LAYERS=bhumi_persil",
+    "reason": "HTTP 403 Forbidden; no feature-info JSON or polygon returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "HTTP 401 Unauthorized for the current viewer parcel-identification request without its bearer token; no login/token bootstrap was attempted."
+  },
+  {
+    "url": "https://ben-connect.bengkuluprov.go.id/geospasial",
+    "reason": "Bounded direct retrieval timed out after 30 seconds. Search-indexed catalog content was still inspected and showed six thematic WMS datasets, none cadastral."
+  }
+]

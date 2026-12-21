@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://onlineservices.lc.gov.gh/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://cadis.citizen.gov.gh/",
+    "reason": "TLS hostname validation failure"
+  },
+  {
+    "url": "https://www.lc.gov.gh/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/land-registration-division-lrd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/contact-us/csau/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/storage/2025/01/RTI-Manual-2025-LANDS-COMMISSION.pdf"
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/vDW0_zcD"
+  },
+  {
+    "url": "https://elis.lc.gov.gh/"
+  },
+  {
+    "url": "https://data.gov.gh/format/arcgis"
+  },
+  {
+    "url": "https://luspa.gov.gh/spatial-plans/"
+  },
+  {
+    "url": "https://www.google.com/search?q=Kumasi+cadastral+parcels+GIS+Ghana+Lands+Commission+GELIS+official"
+  },
+  {
+    "url": "https://www.google.com/search?q=Kumasi+asase+nhoma+GIS+Lands+Commission+Ghana+official"
+  }
+]

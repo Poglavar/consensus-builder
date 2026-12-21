@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.lvliang.gov.cn/zfjgzd/llgtj/qlzrqd/index_5.html",
+    "reason": "Inherited queue failure; not retried because it is an old municipal listing route and no route-specific repair was available."
+  },
+  {
+    "url": "https://www.lvliang.gov.cn/zfjgzd/llgtj/jgjj/201906/t20190604_1290765.html",
+    "reason": "Inherited queue failure; not retried because it is agency prose rather than a parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.lvliang.gov.cn/llxxgk/zfxxgk/xxgkml/gbmwj/gjj/fdzdgknr_54882/jgjs_54883/202108/t20210830_1541722.html",
+    "reason": "Inherited queue failure; not retried because it is agency-description material rather than a parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.lvliang.gov.cn/zfjgzd/llgtj/qlzrqd/index_12.html",
+    "reason": "HTTP 404 on a current municipal natural-resources listing variant; no parcel service was returned."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Direct HTTPS GET timed out after 20 seconds with no response body."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/new_map/index.html",
+    "reason": "Direct HTTPS GET timed out after 25 seconds with no response body; viewer configuration and parcel service could not be inspected."
+  },
+  {
+    "url": "http://shanxi.tianditu.gov.cn/new_map/index.html",
+    "reason": "Direct HTTP GET timed out after 15 seconds with no response body."
+  },
+  {
+    "url": "http://ll.sxzwfw.gov.cn/icity/public/index",
+    "reason": "HTTP 301 redirected to HTTPS; the effective HTTPS service root timed out and returned no parcel response."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw"
+  }
+]

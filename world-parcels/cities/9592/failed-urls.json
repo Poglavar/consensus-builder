@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://tianjin.tianditu.gov.cn/static/help/note.html",
+    "reason": "Queue-provided prior failed route; current TLS verification failed because the certificate is expired. No certificate exception was authorized, so the route was not bypassed."
+  },
+  {
+    "url": "https://tianjin.tianditu.gov.cn/",
+    "reason": "Current official map home route failed TLS verification because the certificate is expired; no narrow certificate exception was authorized."
+  },
+  {
+    "url": "http://tianjin.tianditu.gov.cn/",
+    "reason": "HTTP fallback returned 301 to the same HTTPS home route and exposed no service content."
+  },
+  {
+    "url": "http://tianjin.tianditu.gov.cn/static/help/note.html",
+    "reason": "HTTP fallback returned 301 to the same HTTPS manual route and exposed no service content."
+  },
+  {
+    "url": "https://www.maptj.cn/",
+    "reason": "TLS certificate subject-name mismatch; no insecure retry or certificate exception."
+  },
+  {
+    "url": "https://data.tj.gov.cn/",
+    "reason": "HTTP 403 WAF response; no bypass."
+  },
+  {
+    "url": "https://open.data.tj.gov.cn/sjj/",
+    "reason": "Official open-data home timed out in the bounded direct request; indexed first-party catalogue evidence was used only for discovery context."
+  },
+  {
+    "url": "https://open.data.tj.gov.cn/sjj/80634cb172f44c77ad00a8377a2970b3.htm",
+    "reason": "Official Gulin/Binhai open-data detail route timed out in the bounded direct request; no parcel endpoint or geometry was obtained."
+  },
+  {
+    "url": "https://open.data.tj.gov.cn/cms/web/search/index.jsp?order=1&page=1036&query=&searchScope=0&sortField=publishDate",
+    "reason": "Official open-data search route timed out in the bounded direct request; no parcel dataset response was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national service catalogue returned HTTP 418 anti-automation response; no bypass."
+  },
+  {
+    "url": "https://open.data.tj.gov.cn/docs/2023-02/5189756e512f42b5ba9adea5dd64188c.pdf"
+  },
+  {
+    "url": "https://ghhzrzy.tj.gov.cn/zwgk_143/tzgg/202504/W020250421557684913010.pdf"
+  },
+  {
+    "url": "https://www.tj.gov.cn/sy/tjxw/202507/t20250719_6983945.html"
+  }
+]

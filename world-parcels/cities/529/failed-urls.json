@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://djougou.mairie.bj/fr/direction-daaf",
+    "reason": "HTTP 200 via HTTP/1.1 after curl HTTP/2 transport error"
+  },
+  {
+    "url": "https://cadastre.bj/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "400"
+  },
+  {
+    "url": "https://djougou.mairie.bj/fr/actualite/245115154",
+    "reason": "HTTP 200 via HTTP/1.1 after curl HTTP/2 transport error"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=boundary%2Cnup%2Ccommune_name&count=5&startIndex=0&cql_filter=nup%3D%27100436681%27",
+    "reason": "400"
+  },
+  {
+    "url": "https://georisk.gouv.bj/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Timed out after 25 seconds with TLS verification enabled; not retried further after a second bounded retry on the same host."
+  },
+  {
+    "url": "https://georisk.gouv.bj/geoserver/geonode/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds with TLS verification enabled; direct ANDF WFS was already available, so no further retries were made."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=efb%3Aefb_parcel_prod&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=1.68492594544747%2C9.6949553342533%2C1.70492594544747%2C9.7149553342533%2CEPSG%3A4326&maxFeatures=3&propertyName=boundary%2Cnup%2Ccommune_name",
+    "reason": "HTTP 200 but zero features in this bounded east window; treated as a point/window miss, not as evidence of citywide absence."
+  }
+]

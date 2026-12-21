@@ -1,0 +1,123 @@
+[
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/index.html",
+    "reason": "Prior supplied attempt failed; not retried because the current official viewer route was checked instead."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/config/index.js",
+    "reason": "Prior supplied attempt failed; not retried because current Guangdong Tianditu configuration routes were checked instead."
+  },
+  {
+    "url": "https://mapcarta.com/W923013154",
+    "reason": "Prior supplied attempt failed; general map/real-estate context, not a cadastral parcel source."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer?f=pjson",
+    "reason": "Prior supplied attempt failed; administrative-boundary vector tile route, not a parcel layer."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/gkcx/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/proxyHandler?resourceCatalog/queryResourceCatalogList",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156440000",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.gaozhou.gov.cn/",
+    "reason": "TLS wrong-version failure; the official HTTP site and local bureau route were checked successfully."
+  },
+  {
+    "url": "https://gaozhou.gov.cn/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://www.gaozhou.gov.cn/zwgk/",
+    "reason": "TLS wrong-version failure."
+  },
+  {
+    "url": "https://www.gaozhou.gov.cn/zwgk/zfxxgkml/szrzyj/",
+    "reason": "TLS wrong-version failure."
+  },
+  {
+    "url": "https://www.maoming.gov.cn/",
+    "reason": "TLS wrong-version failure."
+  },
+  {
+    "url": "https://zrzyj.maoming.gov.cn/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "http://www.gaozhou.gov.cn/mmgzzrzyj/",
+    "reason": "HTTP 403; the corrected official public-information route /mmgzzrzyj/gkmlpt/index loaded."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ResourcesCenter/resource/list.html",
+    "reason": "HTTP 404; current GeoResourceCenter route was checked instead."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj/gdzwfwwbdczt/index.html",
+    "reason": "HTTP 502 on prior official portal route."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/gkcx/js/chunk-2d2293f9.0a0e5fb2.js?v=1.0",
+    "reason": "HTTP 404 missing application chunk; no bypass attempted."
+  },
+  {
+    "url": "https://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E5%9C%B0%E7%B1%8D%E5%9B%BE&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "Incorrect non-JSONP search route returned HTTP 404; corrected official JSONP route was checked."
+  },
+  {
+    "url": "https://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E5%AE%97%E5%9C%B0&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "Incorrect non-JSONP search route returned HTTP 404; corrected official JSONP route was checked."
+  },
+  {
+    "url": "https://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E4%B8%8D%E5%8A%A8%E4%BA%A7&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "Incorrect non-JSONP search route returned HTTP 404; corrected official JSONP route was checked."
+  },
+  {
+    "url": "http://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E5%9C%B0%E7%B1%8D%E5%9B%BE&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "HTTP version of incorrect non-JSONP search route returned HTTP 404."
+  },
+  {
+    "url": "http://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E5%AE%97%E5%9C%B0&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "HTTP version of incorrect non-JSONP search route returned HTTP 404."
+  },
+  {
+    "url": "http://search.gd.gov.cn/site/668258?page=1&pagesize=20&isgkml=1&text=%E4%B8%8D%E5%8A%A8%E4%BA%A7&order=1&including_url_doc=1&including_attach_doc=1",
+    "reason": "HTTP version of incorrect non-JSONP search route returned HTTP 404."
+  },
+  {
+    "url": "http://www.gaozhou.gov.cn/mmgzzrzyj/gkmlpt/content/0/1",
+    "reason": "HTTP 404 on an unproductive local content route."
+  },
+  {
+    "url": "https://ysqgk.gd.gov.cn/mobile/668258/tips"
+  },
+  {
+    "url": "http://www.gaozhou.gov.cn/mmgzzrzyj/gkmlpt/index"
+  },
+  {
+    "url": "https://www.gdwc.gov.cn/zjwczrzy/gkmlpt/content/1/1912/post_1912331.html?jump=true"
+  }
+]

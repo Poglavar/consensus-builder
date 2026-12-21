@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://mis.eregistrationukgov.in/SRO_Scanning_Total_details.aspx"
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/",
+    "reason": "HTTPS connection timed out; official portal was evidenced by first-party links but no response was obtained."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/05/index.html",
+    "reason": "Documented Uttarakhand state viewer route timed out / was inaccessible; no JavaScript or API configuration was obtained."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/05/",
+    "reason": "State viewer directory route timed out."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/favicon.ico",
+    "reason": "Host timed out while checking a static viewer asset; no service response was obtained."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/robots.txt",
+    "reason": "Host timed out while checking the public site root metadata."
+  },
+  {
+    "url": "http://bhunaksha.uk.gov.in/05/index.html",
+    "reason": "HTTP fallback also timed out. TLS verification was not disabled."
+  },
+  {
+    "url": "http://bhunaksha.uk.gov.in/",
+    "reason": "HTTP fallback also timed out."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/",
+    "reason": "Official Uttarakhand RoR host timed out during direct request."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp",
+    "reason": "Official public RoR route timed out; no parcel geometry route was exposed."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/Bhulekh/",
+    "reason": "Official legacy RoR route returned HTTP 404; no parcel geometry route was exposed."
+  },
+  {
+    "url": "https://udgisproperty.uk.gov.in/",
+    "reason": "Official Uttarakhand GIS property-tax portal timed out; its first-party description identifies property-tax mapping, not cadastral parcels."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/home/map/05",
+    "reason": "TLS certificate chain validation failed with a self-signed certificate in the chain; the request was not retried with verification disabled. Search results showed only administrative/electoral layers."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/Property_Location/FeatureServer?f=pjson",
+    "reason": "ArcGIS error 499 Token Required. No credentials or token bypass attempted."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/Property_Location/MapServer?f=pjson",
+    "reason": "ArcGIS error 499 Token Required. No credentials or token bypass attempted."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/SRO_Circle_Rate_Main_Basemap/MapServer"
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/Property_Location/MapServer"
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/UKGAMS_Data/MapServer/0"
+  },
+  {
+    "url": "https://haridwar.nic.in/hi/service/%E0%A4%AD%E0%A5%82%E0%A4%AE%E0%A4%BF-%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A5%8D%E0%A4%B8/"
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/physcial/report/pdf/stateror"
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/gisportal/CitizenPortal/index.html"
+  },
+  {
+    "url": "https://onlinehrda.com/download/MasterPlan2041/Roorkee_Master_Plan_Draft_2041.pdf"
+  }
+]

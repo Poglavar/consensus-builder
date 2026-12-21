@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/"
+  },
+  {
+    "url": "https://www.auc.ma/e-services-2/geoportail/"
+  },
+  {
+    "url": "https://www.auc.ma/e-services-2/open-data/"
+  },
+  {
+    "url": "https://www.casablancacity.ma/fr/casa-maps"
+  },
+  {
+    "url": "https://www.casablancacity.ma/api/arcgis/fr"
+  },
+  {
+    "url": "https://www.casablancacity.ma/api/arcgis/2"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/arcgis/rest/services"
+  },
+  {
+    "url": "https://cadastre.ancfcc.gov.ma/"
+  }
+]

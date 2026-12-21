@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://mojca.gov.ss/",
+    "reason": "certificate_failure"
+  },
+  {
+    "url": "https://mojca.gov.ss/wp-content/uploads/2023/03/Land-Act-2009.pdf",
+    "reason": "certificate_failure"
+  },
+  {
+    "url": "https://mofp.gov.ss/wp-content/uploads/2023/11/NECFinalReport.pdf"
+  },
+  {
+    "url": "https://www.ssnbss.org/home/geographical-information-system/"
+  },
+  {
+    "url": "https://mop.gov.ss/open-blocks"
+  },
+  {
+    "url": "https://services3.arcgis.com/vQ3OYhyPnynK3Zqb/ArcGIS/rest/services/My_South_Sudan_/FeatureServer/0/query"
+  },
+  {
+    "url": "https://mofp.gov.ss/wp-content/uploads/2024/07/C4007224-Final-Full-ESIA-Report-SOUTH-SUDAN_18-July-2024.pdf"
+  },
+  {
+    "url": "https://www.mofp.gov.ss/laws/LandAct2009.pdf"
+  }
+]

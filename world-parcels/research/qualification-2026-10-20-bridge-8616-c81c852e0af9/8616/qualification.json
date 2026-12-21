@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "8616",
+  "cityName": "Pune",
+  "sourceId": "in-pune-pmc-revenue-survey",
+  "candidateSha256": "9995023e9f9e5c4683977b7d95c0400868997e1b7747f80f9a994f3b59ed7d83",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 4
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": false,
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "metric",
+        "reason": "Not established during initial qualification; investigate in the second pass."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+  "featureCount": 3,
+  "sampleIds": [
+    "in-pune-pmc-revenue-survey:Revenue_1.6128",
+    "in-pune-pmc-revenue-survey:Revenue_1.6161",
+    "in-pune-pmc-revenue-survey:Revenue_1.6172"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "iwmsgis.pmc.gov.in",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:37:20.263Z",
+      "queryHash": "da00cfab620498d7eaa28b0847930987b1a42e52015048889ea46e6bb5893fdd",
+      "safeParamNames": [
+        "count",
+        "featureID",
+        "maxFeatures"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 100,
+      "httpStatus": 200,
+      "elapsedMs": 2187
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "iwmsgis.pmc.gov.in",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:37:22.459Z",
+      "queryHash": "da00cfab620498d7eaa28b0847930987b1a42e52015048889ea46e6bb5893fdd",
+      "safeParamNames": [
+        "count",
+        "featureID",
+        "maxFeatures"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 100,
+      "httpStatus": 200,
+      "elapsedMs": 172
+    }
+  ],
+  "failures": {
+    "metric": {
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    }
+  },
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

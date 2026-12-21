@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.fuxin.gov.cn/content/2023/771727.html",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "TLS certificate expired on the verified request; TLS verification was not disabled and no source-specific exception was authorized."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "HTTP 418 CloudWAF response stating the request was intercepted as suspected attack behavior; no bypass was attempted."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.guang-an.gov.cn/zfxxgk/c112143/pc/content/content_1719206766334779392.html",
+    "reason": "Prior failed route supplied by the queue; no successful parcel-vector response was available."
+  },
+  {
+    "url": "https://www.guang-an.gov.cn/gasrmzfw/c00850/pc/content/content_1873916332023709696.html",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://gas.sczwfw.gov.cn/?areaCode=511600000000",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/guangan/portal/api/public/baseinfo",
+    "reason": "HTTP 404; the Guang'an node has no provincial portal API under this path."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/guangan/portal/api/public/citylink/all",
+    "reason": "HTTP 404; city links are served by the provincial root API, not the Guang'an node."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/guangan/html/services.html",
+    "reason": "HTTP 404; no city-node services catalogue was available at this path."
+  },
+  {
+    "url": "http://tdtguangan.scgis.net:9716/tdtga/map/map.html",
+    "reason": "Official Guang'an node link; current anonymous connection failed with DNS/connection timeout, including a bounded direct-IP resolution attempt. No map or parcel response was obtained."
+  },
+  {
+    "url": "https://tdtguangan.scgis.net:9716/tdtga/map/map.html",
+    "reason": "TLS endpoint failed to connect within the bounded timeout; no certificate exception was used."
+  },
+  {
+    "url": "http://tdtguangan.scgis.net/tdtga/map/map.html",
+    "reason": "Port-80 fallback timed out with no response."
+  },
+  {
+    "url": "http://tdtguangan.scgis.net:9716/tdtga/",
+    "reason": "Official city-node root timed out; no service configuration or parcel layer was returned."
+  },
+  {
+    "url": "https://www.scgis.net.cn/imap/iMapServer/DefaultRest/services/SCLocationx/",
+    "reason": "The referenced Sichuan location service route did not resolve within the bounded request; it was not a parcel endpoint."
+  }
+]

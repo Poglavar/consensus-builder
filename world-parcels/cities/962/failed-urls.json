@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=35.0895746163314,31.5314285857518&geometryType=esriGeometryPoint&inSR=4326&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero exact-point features; centre-point miss only."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=158046.29174604497,103864.98105286084,159046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero features in the central 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=159046.29174604497,103864.98105286084,160046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 count=0 in adjacent east 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=157046.29174604497,103864.98105286084,158046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 count=0 in adjacent west 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=158046.29174604497,104864.98105286084,159046.29174604497,105864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 count=0 in adjacent north 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=158046.29174604497,102864.98105286084,159046.29174604497,103864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 count=0 in adjacent south 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query?geometry=35.0895746163314,31.5314285857518&geometryType=esriGeometryPoint&inSR=4326&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero exact-point features; centre-point miss only."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query?geometry=158046.29174604497,103864.98105286084,159046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero features in the central 1 km² window."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query?geometry=159046.29174604497,103864.98105286084,160046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 count=0 in adjacent east 1 km² window."
+  },
+  {
+    "url": "https://geo.pla.pna.ps/",
+    "reason": "TLS certificate verification failed; no TLS exception was used."
+  },
+  {
+    "url": "http://geo.pla.pna.ps/",
+    "reason": "HTTP request timed out after 20 seconds; no alternate access control was attempted."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Withdomain/MapServer/0/query?geometry=158046.29174604497,103864.98105286084,159046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 zero central-window features."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query?geometry=158046.29174604497,103864.98105286084,159046.29174604497,104864.98105286084&geometryType=esriGeometryEnvelope&inSR=28191&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 zero central-window features."
+  }
+]

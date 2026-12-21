@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://www.moj.gov.iq/contact_us.php",
+    "reason": "Supplied prior failed URL; not retried. The current non-www Ministry contact page was used as custodian evidence only and exposes no parcel geometry endpoint."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 to /Default.aspx; no map, layer, schema, or polygon response."
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATAA.aspx",
+    "reason": "The portal states that spatial links/services are temporarily stopped; direct web fetch returned 502."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/",
+    "reason": "TLS certificate verification failed due unavailable local issuer; no TLS bypass was used."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/",
+    "reason": "HTTP 301 redirected to HTTPS, which failed the same TLS verification; no alternate API response."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Kirkuk%20Iraq%20parcel&num=100&f=json"
+  },
+  {
+    "url": "https://www.arcgis.com/home/item.html?id=6ab4a6798ac6446d8cb8ca9fddc8ed11"
+  },
+  {
+    "url": "https://www.iraqlandregistry.com/"
+  },
+  {
+    "url": "https://atlsmap.com/"
+  },
+  {
+    "url": "https://atlsmap.com/api/districts.php"
+  },
+  {
+    "url": "https://atlsmap.com/api/map_data.php?governorate_id=1&district_id=2&zoom=18&static=0&parcels=1&device=desktop&north=30.424&east=47.746&south=30.420&west=47.742&center_lat=30.422&center_lng=47.744"
+  }
+]

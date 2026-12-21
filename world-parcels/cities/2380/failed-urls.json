@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://dac.providencia.cl/Mapa/",
+    "reason": "Root route returned 'Acceso denegado'; a keyed public DataTramo viewer route was accessible and used."
+  },
+  {
+    "url": "https://dac.providencia.cl/Mapa/roles.kml",
+    "reason": "Accessible first-party parcel-role source, but it exposes 12,560 closed LineString placemarks rather than Polygon/MultiPolygon geometry."
+  },
+  {
+    "url": "https://geo.gobiernosantiago.cl/server/rest/services/Hosted/PRMS_Uso_suelo/FeatureServer/0",
+    "reason": "Metadata request timed out; search metadata identifies PRMS land-use zoning, not cadastral parcels."
+  },
+  {
+    "url": "https://arcgis.mma.gob.cl/server/rest/services/SIMBIO/SIMBIO_CATASTRO_BN/MapServer",
+    "reason": "Accessible polygon layer is 'Catastro de Bosque Nativo', a forest inventory layer, not cadastral parcels."
+  },
+  {
+    "url": "https://idembn.bienes.cl/geoserver/ppff_admin/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Accessible national WFS contains 'Propiedad Fiscal Administrada' layers; fiscal-property administration is not a general cadastral parcel dataset."
+  },
+  {
+    "url": "https://www4.sii.cl/mapasui/internet/",
+    "reason": "Official viewer loaded, but inspected public route exposes WMS image/feature-info behavior and no downloadable/vector parcel polygon endpoint."
+  },
+  {
+    "url": "https://services6.arcgis.com/vBbMl3xYkjxTE5tR/arcgis/rest/services/Parcelas_Estimadas_desde_Mapa_Catastral_SII/FeatureServer/0",
+    "reason": "Returned polygons only in Concepción; service description says they were manually digitized from SII map imagery and are approximate, so wrong city and not a Santiago cadastral source."
+  },
+  {
+    "url": "https://services9.arcgis.com/kKJR3Qt68ohAWuet/arcgis/rest/services/Predios_Santiago/FeatureServer/0"
+  },
+  {
+    "url": "https://services9.arcgis.com/agjMIky1yI5MrJLC/arcgis/rest/services/predios_providencia/FeatureServer/0"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://www.ethionsdi.gov.et/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.geoportal.gov.et/",
+    "reason": "unavailable via web open"
+  },
+  {
+    "url": "https://www.mtpf.gov.et/",
+    "reason": "Checked as a national/urban-planning lead; no actionable cadastral polygon endpoint was established in the retained evidence."
+  },
+  {
+    "url": "https://data.gov.et/",
+    "reason": "Checked as a national data-portal lead; no actionable cadastral polygon endpoint was established in the retained evidence."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "timeout via web open"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows",
+    "reason": "Qualifier exited 0: parcel classification, repeated exact IDs, stable geometry and three usable polygons passed. Four focused tests passed using the production WFS reader. Alignment, reuse terms, broader geometry defects and completeness remain follow-ups."
+  }
+]

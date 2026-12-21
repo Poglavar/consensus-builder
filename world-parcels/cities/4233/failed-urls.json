@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Redditch_Borough_Council.zip",
+    "reason": "The initial direct anonymous request returned HTTP 302 to the identical archive path. Repeating through the official catalogue/bootstrap cookie flow returned a signed S3 redirect and HTTP 200, so this is a transport-flow failure, not source rejection."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled. The official static GML download and WMS remained available."
+  },
+  {
+    "url": "https://www.redditchbc.gov.uk/residents/planning-and-building-control/land-charges/",
+    "reason": "HTTP 200 local land-charge procedure; it states the Redditch LLC register transferred to HM Land Registry and provides searches, but exposes no general cadastral parcel polygon download."
+  },
+  {
+    "url": "https://www.redditchbc.gov.uk/residents/planning-and-building-control/",
+    "reason": "HTTP 200 local service index; public planning/building-control links are not a cadastral parcel-vector source."
+  },
+  {
+    "url": "https://www.worcestershire.gov.uk/council-services/business/digital-worcestershire/geographic-information-system-maps",
+    "reason": "HTTP 200 regional GIS catalogue; listed public maps are thematic facilities, boundaries, rights of way, schools and streetlights, with no cadastral parcel layer or download."
+  },
+  {
+    "url": "https://gis.worcestershire.gov.uk/website/WccGISOnline/",
+    "reason": "Public regional map viewer is available, but the exposed public map topics/configuration did not evidence an anonymous cadastral parcel vector layer or safe parcel ID response."
+  }
+]

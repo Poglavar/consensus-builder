@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://www.reynosa.gob.mx/2026/09/19/invita-gobierno-de-reynosa-a-regularizar-el-predial-con-beneficio-de-quinquenio/",
+    "reason": "Retained prior failed route. Municipal Predial/Catastro purpose was re-established through the current portal and service pages; this notice did not expose parcel geometry."
+  },
+  {
+    "url": "https://intranet.reynosa.gob.mx/Tecnica/TramitesServicios/Informacion/150"
+  },
+  {
+    "url": "https://intranet.reynosa.gob.mx/Tecnica/TramitesServicios/Informacion/152"
+  },
+  {
+    "url": "https://www.reynosa.gob.mx/category/predial/",
+    "reason": "Current bounded curl returned HTTP 307 without a usable parcel service response; the page is a Predial service route, not an observed anonymous polygon endpoint."
+  },
+  {
+    "url": "https://www.reynosa.gob.mx/",
+    "reason": "Current bounded curl returned HTTP 307 without a usable parcel service response; the current indexed/web page was still usable as municipal purpose evidence and exposed no public polygon API."
+  },
+  {
+    "url": "https://sitam.tamaulipas.gob.mx/",
+    "reason": "HTTP 200 login page requires a domain username and password. No login, credential use or access-control bypass was attempted; no public parcel geometry was exposed."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "The generic capabilities response timed out after a bounded 30-second request. Layer-specific DescribeFeatureType and GetFeature requests remained usable; no repeated retry was made."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/geonode%3Aa__28_PARCELAS_RAN_2020",
+    "reason": "HTTP 500 GeoNode API error for the guessed layer-name detail route; it was not used as evidence against the layer because the public WFS was independently usable."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/a__28_PARCELAS_RAN_2020",
+    "reason": "HTTP 500 GeoNode API error for the guessed layer-name detail route; it was not used as evidence against the layer because the public WFS was independently usable."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/rest/workspaces/geonode/datastores/geonode_data/featuretypes/a__28_PARCELAS_RAN_2020.json",
+    "reason": "HTTP 401 on the protected GeoServer REST metadata route. No credentials were supplied; public WFS metadata was used instead."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/?page_size=1000",
+    "reason": "The broad catalogue request timed out without a response in the bounded request. It was not needed after the layer-specific WFS schema and geometry were verified."
+  }
+]

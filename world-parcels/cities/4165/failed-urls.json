@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A%D8%A9",
+    "reason": "521"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A",
+    "reason": "521"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/wms?service=WMS&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoportal.gov.sd/"
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/about"
+  },
+  {
+    "url": "https://aqari.nctr.sd/_next/static/chunks/1utq9kai72eiu.js"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/neighborhoods"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/offices"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  }
+]

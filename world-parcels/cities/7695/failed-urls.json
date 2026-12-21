@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://rivgis.gov.ng/",
+    "reason": "DNS/connection timed out on bounded requests; historical RIVGIS service could not be inspected."
+  },
+  {
+    "url": "https://www.rivgis.gov.ng/",
+    "reason": "DNS/connection timed out on bounded requests; no current viewer or API configuration."
+  },
+  {
+    "url": "https://www.sgriv.com/register",
+    "reason": "Public account-registration page only; Turnstile/account workflow and no anonymous parcel layer."
+  },
+  {
+    "url": "https://www.sgriv.com/login",
+    "reason": "Login wall; no anonymous map/API geometry. No credentials used."
+  },
+  {
+    "url": "https://www.sgriv.com/apply",
+    "reason": "HTTP 404; no public application/map route."
+  },
+  {
+    "url": "https://www.sgriv.com/map",
+    "reason": "HTTP 404; no public parcel map route."
+  },
+  {
+    "url": "https://www.sgriv.com/api",
+    "reason": "HTTP 404; no public parcel API route."
+  },
+  {
+    "url": "https://www.sgriv.com/robots.txt",
+    "reason": "HTTP 404; no public route inventory."
+  },
+  {
+    "url": "https://www.sgriv.com/sitemap.xml",
+    "reason": "HTTP 404; no public route inventory."
+  },
+  {
+    "url": "https://rsipa.riversstateapps.ng/lands-and-survey/",
+    "reason": "Official land-service procedure and RIVLANDS workflow, but no public parcel polygons, WFS, ArcGIS layer, or download."
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/",
+    "reason": "Generic application shell; no anonymous parcel map or geometry."
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/track_application.html",
+    "reason": "Application tracking page; no public parcel geometry or layer."
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/track_proposal.html",
+    "reason": "Proposal tracking page; no public parcel geometry or layer."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/login.html",
+    "reason": "Rivers physical-planning login wall; no anonymous cadastral parcel layer."
+  },
+  {
+    "url": "https://riversstate.gov.ng/",
+    "reason": "Current official state portal reachable, but no public cadastral parcel route exposed."
+  },
+  {
+    "url": "https://lands.riversstate.gov.ng/",
+    "reason": "DNS failure; no current Rivers lands subdomain."
+  },
+  {
+    "url": "https://survey.riversstate.gov.ng/",
+    "reason": "DNS failure; no current Rivers survey subdomain."
+  },
+  {
+    "url": "https://ogubolo.riversstate.gov.ng/",
+    "reason": "DNS failure; no current Ogu/Bolo land route."
+  },
+  {
+    "url": "https://moic.rv.gov.ng/category/lgas/ogu-bolo/",
+    "reason": "Official Ogu/Bolo LGA news category; no registry/map/parcel dataset."
+  },
+  {
+    "url": "https://rsphcmb.rv.gov.ng/health_facilities_cl/ogu-bolo/index.html",
+    "reason": "Previously indexed official local context page returned HTTP 404."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "National cadastral service information only; no anonymous Bolo/Rivers parcel geometry or download."
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/",
+    "reason": "National authority/repository prose only; no public parcel feature service for this city."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/base/?limit=100",
+    "reason": "Live catalog returned 30 energy/power/admin/context resources and no parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Live WFS returned 26 energy/power/admin/context feature types and no cadastral parcel type."
+  },
+  {
+    "url": "https://landsonline.ng/services/enquiry.html",
+    "reason": "Private/non-first-party enquiry workflow; no authoritative public parcel layer or anonymous polygons."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671",
+    "reason": "Timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/parcelles"
+  }
+]

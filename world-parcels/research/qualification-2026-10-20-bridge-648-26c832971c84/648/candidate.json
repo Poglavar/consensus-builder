@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "648",
+    "name": "Cochabamba",
+    "country": "Bolivia (Plurinational State of)",
+    "countryCode": "BO",
+    "point": [
+      -66.1739561318593,
+      -17.4013891412774
+    ],
+    "population2025": 1346672,
+    "currency": {
+      "locale": "es-BO",
+      "code": "BOB"
+    }
+  },
+  "descriptor": {
+    "id": "bo-inra-geoserver-sinacar-tierras-clasificacion",
+    "name": "INRA SINACAR rural agrarian cadastral parcels by classification",
+    "adapter": "wfs",
+    "endpoint": "https://geoserver.inra.gob.bo/geoserver/sinacar/ows",
+    "featureType": "sinacar:tierras_clasificacion",
+    "version": "1.0.0",
+    "idField": "id",
+    "idType": "integer",
+    "idPrefix": "bo-inra-sinacar-tierras_clasificacion:",
+    "geometryField": "geom",
+    "requestProperties": true,
+    "outFields": [
+      "id"
+    ],
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 5000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 500,
+    "countryCode": "BO",
+    "metricSrid": 32719,
+    "cityIds": [],
+    "operator": "Instituto Nacional de Reforma Agraria (INRA), SINACAR",
+    "scope": "National rural agrarian cadastral/property classification layer. Observed Cochabamba evidence is limited to three municipality-positive parcels in the south window [-66.19,-17.46,-66.14,-17.43], about 5–6 km south of the immutable city locator. This is not verified municipal urban cadastre or citywide coverage.",
+    "attribution": "Instituto Nacional de Reforma Agraria (INRA), SINACAR; Bolivia. Unchanged source geometry.",
+    "catalogueUrl": "https://sinacar.inra.gob.bo/",
+    "licenceStatus": "unverified",
+    "licenceNotes": "No explicit downstream licence located. WFS Fees NONE and AccessConstraints NONE do not establish reuse rights.",
+    "discovery": {
+      "jurisdiction": {
+        "countryCode": "BO",
+        "basis": "INRA first-party rural cadastral maintenance and national agrarian administrative geodatabase; viewer uses tierras_clasificacion.",
+        "evidence": [
+          "https://www.inra.gob.bo/unidad-de-gestion-catastral/",
+          "https://sinacar.inra.gob.bo/"
+        ]
+      }
+    }
+  },
+  "sampleIds": [
+    "bo-inra-sinacar-tierras_clasificacion:1686184",
+    "bo-inra-sinacar-tierras_clasificacion:1686806",
+    "bo-inra-sinacar-tierras_clasificacion:1694517"
+  ],
+  "metricEpsg": 32719,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "kind": "rural-agrarian-cadastral-property-records",
+    "evidence": [
+      "evidence/inra-cadastral-purpose.json",
+      "evidence/sinacar-viewer-config.json",
+      "evidence/sinacar-parcel-layer.json",
+      "evidence/wfs-capabilities.xml",
+      "evidence/wfs-schema.xml"
+    ],
+    "reason": "First-party INRA cadastral unit administers national rural cadastre/geodatabase from agrarian administrative procedures. Its viewer maps agrarian property by classification with tierras_clasificacion; matching WFS schema exposes native integer id and full geometry. This is systematic rural cadastral property evidence, not sale listings, proposed development or a planning-zone overlay.",
+    "evidenceUrls": [
+      "https://www.inra.gob.bo/unidad-de-gestion-catastral/",
+      "https://sinacar.inra.gob.bo/src_app_modules_geovisor_geovisor_module_ts.js",
+      "https://geoserver.inra.gob.bo/geoserver/sinacar/ows"
+    ]
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "sourceWindow": [
+      -66.19,
+      -17.46,
+      -66.14,
+      -17.43
+    ],
+    "distributedAcrossCity": false,
+    "citywideCompleteness": false,
+    "sampleFile": "evidence/discovery-sample.geojson",
+    "basis": "Saved discovery sample binds native IDs to full polygons in the southern municipality window; exact read repeatability is tested by the saved qualifier."
+  },
+  "countryMetadataEvidence": [
+    "evidence/country-currency.json",
+    "evidence/country-locale.json"
+  ],
+  "projectionReview": {
+    "status": "deferred",
+    "serviceAdvertisedCrs": "EPSG:4326",
+    "observedWireOrder": "longitude,latitude",
+    "nativeStorageCrs": "unknown",
+    "fittedOffsetApplied": false,
+    "geometryModified": false,
+    "note": "Metric EPSG:32719 is a local audit frame (WGS84 / UTM zone 19S), not an assertion about native storage. No independent alignment proof is claimed in this initial pass."
+  },
+  "followUps": [
+    "Only three saved south-window parcels are initially qualified; municipal urban cadastral coverage, all-city completeness and centre coverage are not established.",
+    "Native storage CRS, wire-axis interpretation beyond the observed WFS 1.0 EPSG:4326 longitude/latitude response, source datum realization and authoritative coordinate-operation/grid proof remain unverified; no offset or geometry change is applied.",
+    "Broader geometry validity, overlaps, cross-page duplicates, transfer limits, forced paging and complete area enumeration are second-pass work.",
+    "Native integer id is the source row key; durable lifecycle, renumbering and current/historic validity semantics are undocumented.",
+    "Public reuse licence/attribution terms require review before activation: Fees NONE and AccessConstraints NONE are not an explicit downstream licence.",
+    "Source binding, exact-point applicability and ownership/title legal meaning remain second-pass work.",
+    "Viewer separately hard-codes tierras_clasificacion although the ancillary wmslayers list omitted it in discovery; this pass confirms the code/schema, not all viewer overlays."
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "e1c93181293aafb9769d01814f79ce8fe307c70db5f3761eaabab603fd38ee51",
+    "cityIdentitySha256": "eea2f84c59769f562b4d742a9f153c234be54ec62bb0fa42d56c48819e5ddbb1",
+    "packetSha256": "37a90be0efd05decf22db3a06967104645e5e74377c83d16312e5c17bb0f82b4",
+    "reviewSha256": "669eb12b0e55c87550931718f95139a139a270fc0679bd82cc8cc0ba16d47d26",
+    "discoverySampleSha256": "54be855eacae4f32214d1d4591a8900e7e38f74c3684be0d7b9cc430682b18f5"
+  }
+}

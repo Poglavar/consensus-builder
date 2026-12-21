@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/api/v1/gis/public-config",
+    "reason": "404"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer/3?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer/3",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://akwaibomstate.gov.ng/",
+    "reason": "Prior attempt did not produce a usable response; current state online-services and LGA directory routes were found."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/land-search",
+    "reason": "Prior attempt did not produce a usable response; current refresh returned HTTP 200 but the public workflow gates parcel details behind validation/payment."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/faqs",
+    "reason": "Prior attempt did not produce a usable response; current official portal pages identify AkwaGIS as the state land GIS."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/about",
+    "reason": "Prior attempt did not produce a usable response; current official page was used for authority/purpose evidence."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/api/search/validate",
+    "reason": "Prior guessed route was unsuccessful; no credentialed or paid validation was attempted."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/search/validate",
+    "reason": "Prior guessed route was unsuccessful; no credentialed or paid validation was attempted."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/api/search/initiate",
+    "reason": "Prior guessed route was unsuccessful; no credentialed or paid search was attempted."
+  },
+  {
+    "url": "https://akwagis.akwaibomstate.gov.ng/search/initiate",
+    "reason": "Prior guessed route was unsuccessful; no credentialed or paid search was attempted."
+  }
+]

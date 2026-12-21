@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://zrzyhghj.zhengzhou.gov.cn/"
+  },
+  {
+    "url": "https://zrzyhghj.zhengzhou.gov.cn/map.jhtml"
+  },
+  {
+    "url": "https://zzbdc.zrzyhghj.zhengzhou.gov.cn:8443/chaxun/djcxnew.aspx",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcie"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/zhengzhou/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/zhengzhou/config.js"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/zhengzhou/api/portal/base/list"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://public.zhengzhou.gov.cn/D0102X/7832265.jhtml"
+  },
+  {
+    "url": "https://gcjs.zzdsj.zhengzhou.gov.cn/u/cms/www/202405/08172938u0g1.pdf"
+  },
+  {
+    "url": "https://sj.jiceng.zhengzhou.gov.cn/attachment/%E9%83%91%E5%B7%9E%E5%B8%82%E4%B8%8A%E8%A1%97%E5%8C%BA%E4%B8%8D%E5%8A%A8%E4%BA%A7%E7%99%BB%E8%AE%B0%E4%B8%AD%E5%BF%83%E9%80%9A%E8%BF%87%E7%BD%91%E4%B8%8A%E6%B8%A0%E9%81%93%E6%9F%A5%E8%AF%A2%E4%BF%A1%E6%81%AF%E5%8A%9E%E4%BA%8B%E6%8C%87%E5%8D%97.pdf",
+    "reason": "400"
+  }
+]

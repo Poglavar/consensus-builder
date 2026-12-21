@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://www.edogis.org/",
+    "reason": "TLS handshake failed with OpenSSL error 'tlsv1 alert internal error'. No certificate-verification bypass was used; the public HTTP route was inspected separately and exposed only the same WordPress land/map procedures, not a parcel vector service."
+  },
+  {
+    "url": "https://services.edostate.gov.ng/",
+    "reason": "HTTP 200 official service portal, but the page says 'Coming Soon' and exposes no land, cadastral, map or parcel endpoint."
+  },
+  {
+    "url": "http://www.edogis.org/map-shop/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs"
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/OSGOF%20CONTROLS%20WEBMAP.html"
+  }
+]

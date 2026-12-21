@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://opendata.lgln.niedersachsen.de/doorman/noauth/alkishb_wms",
+    "reason": "Prior unsuccessful route supplied in the queue and still referenced by the current Bremen viewer's ALKIS WMS configuration; not retried because WMS does not provide the required polygon response and the direct Bremen WFS succeeded."
+  },
+  {
+    "url": "https://geoportal.bremen.de/flurstuecksviewer/",
+    "reason": "Prior unsuccessful route supplied in the queue; the current public GeoPortal route is /geoportal/ and was successfully inspected instead."
+  },
+  {
+    "url": "https://www.geo.bremen.de/produkte/open-data-produktuebersicht-15654",
+    "reason": "Direct curl returned HTTP 403 in this environment. Official indexed/search content and the MetaVer record were available, and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://geodienste.bremen.de/wfs_hduk2958loah3976niun?SERVICE=WFS&REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=app:flurstuecke&SRSNAME=EPSG:4326&BBOX=53.075,8.827,53.085,8.837,EPSG:4326&MAXFEATURES=3",
+    "reason": "HTTP 200 with zero features because the WFS 1.1.0 BBOX axis order was supplied as latitude/longitude; the corrected longitude/latitude request returned positive parcel features."
+  }
+]

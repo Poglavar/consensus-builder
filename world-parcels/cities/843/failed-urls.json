@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-search",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "HTTP 500 Internal Server Error after bounded transient retries; not needed because the current dictionary and parcel-search routes returned Arua polygons."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/",
+    "reason": "HTTP 200 but official HTML said the LIS was temporarily unavailable at the root route; current data subroutes were separately available."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-commune",
+    "reason": "HTTP 200 empty array; no commune list was returned, so the official cadastral dictionary was used for Arua binding."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/localites",
+    "reason": "HTTP 200 empty array; no localite list was returned, but the municipality dictionary and parcel search were usable."
+  }
+]

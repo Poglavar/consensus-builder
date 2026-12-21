@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://maps.zh.ch/wfs/AVZHWFS"
+  },
+  {
+    "url": "https://www.stadt-zuerich.ch/geodaten/download/Amtliche_Vermessung_Stadt_Zuerich"
+  },
+  {
+    "url": "https://maps.zh.ch/wfs/AVZHWFS?service=WFS&version=2.0.0&request=GetFeature&typenames=ms:liegenschaften_f&bbox=8.52,47.37,8.55,47.40,urn:ogc:def:crs:EPSG::4326&resultType=hits",
+    "reason": "HTTP 200 WFS response but numberMatched=0 for a WGS84 bbox request; the same geographic window returned 7,371 after transforming the bbox to native EPSG:2056. Record as CRS/axis behavior to qualify, not as absence."
+  },
+  {
+    "url": "https://maps.zh.ch/wfs/AVZHWFS?service=WFS&version=2.0.0&request=GetFeature&typenames=ms:liegenschaften_f&bbox=2681675.792,1247135.735,2683894.292,1250502.532,urn:ogc:def:crs:EPSG::2056&srsName=EPSG:4326&outputFormat=application/json&count=3",
+    "reason": "HTTP 200 GeoJSON response but zero features while requesting 4326 output; native EPSG:2056 GeoJSON response returned three polygons. Reprojection/axis behavior remains a qualification follow-up."
+  }
+]

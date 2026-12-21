@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://gov.uz/oz/qarshish/sections/view/65875",
+    "reason": "Prior supplied failed URL; not retried because the current Uzbek route was tested instead. The current /uz route is an auction table without geometry."
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "Connection timeout before HTML/viewer JavaScript or geometry was returned; official public viewer."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "Connection timeout before ArcGIS REST service catalog metadata was returned."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services",
+    "reason": "Connection timeout on the same official ArcGIS REST service root; no alternate query-string form treated as a new source."
+  },
+  {
+    "url": "https://dshk.uz/",
+    "reason": "HTTP 403 Forbidden from the official State Urban-Planning Cadastre portal; no anonymous layer configuration or parcel response."
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "TLS certificate verification failed locally; no certificate exception was authorized, so the service was not probed with verification disabled."
+  },
+  {
+    "url": "https://gis.kadastr.uz/",
+    "reason": "DNS resolution failed; historical/pilot portal route did not yield a current service."
+  },
+  {
+    "url": "https://kadastr.uz/uz",
+    "reason": "Connection timeout from the current environment; no GIS endpoint exposed in the response."
+  },
+  {
+    "url": "https://davreestr.kadastr.uz/",
+    "reason": "Connection timeout; registry service was not anonymously reachable."
+  },
+  {
+    "url": "https://davreestr.kadastr.uz/login",
+    "reason": "Connection timeout; no login was attempted and no geometry route was exposed."
+  },
+  {
+    "url": "https://davreestr.uz/uz",
+    "reason": "Connection timeout; no public parcel geometry route was exposed."
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services"
+  },
+  {
+    "url": "https://dgov.uz/en/solution/detail/52/"
+  },
+  {
+    "url": "https://dgov.uz/uz/solution/detail/52/"
+  },
+  {
+    "url": "https://www.esri-cis.com/ru-ru/newsroom/user-story-case/cadastre-uzbekistan-geoinfocom"
+  },
+  {
+    "url": "https://gov.uz/uz/qarshish/sections/view/65875"
+  },
+  {
+    "url": "https://uzdkp.uz/"
+  }
+]

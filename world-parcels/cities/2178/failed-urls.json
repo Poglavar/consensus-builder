@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://map.land.gov.ua/"
+  },
+  {
+    "url": "http://map.land.gov.ua/",
+    "reason": "503"
+  },
+  {
+    "url": "https://map.land.gov.ua/kadastrova-karta"
+  },
+  {
+    "url": "https://map.land.gov.ua/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://map.land.gov.ua/map/ows?service=WMS&request=GetCapabilities"
+  },
+  {
+    "url": "https://e.land.gov.ua/back/cadmap/",
+    "reason": "404"
+  },
+  {
+    "url": "https://kadastr.live/"
+  },
+  {
+    "url": "https://cdn.kadastr.live/tiles/maps/kadastr/16/38076/22139.pbf"
+  },
+  {
+    "url": "https://gisis.kga.gov.ua/"
+  },
+  {
+    "url": "https://gis.kyivcity.gov.ua/",
+    "reason": "403"
+  },
+  {
+    "url": "https://map.kyivland.gov.ua/public/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://map.kyivland.gov.ua/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://map.kyivland.gov.ua/portal/sharing/rest/content/items?f=json&num=100",
+    "reason": "503 after timeout"
+  },
+  {
+    "url": "https://map.kyivland.gov.ua/portal/sharing/rest/portals/self?f=json",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gisserver-stage.kyivcity.gov.ua/mayno/rest/services?f=pjson",
+    "reason": "403 Cloudflare response"
+  },
+  {
+    "url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5?f=pjson",
+    "reason": "403 Cloudflare response on 2026-10-21; no retry after repeated 403 policy"
+  },
+  {
+    "url": "https://gisserver-stage.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5?f=pjson",
+    "reason": "403 Cloudflare response on 2026-10-21"
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat=50.481&lon=30.599",
+    "reason": "302 redirect to /login; anonymous parcel route was not usable"
+  },
+  {
+    "url": "https://nsdi.gov.ua/api-user/geo/parcel?lat=50.481&lon=30.599",
+    "reason": "404"
+  },
+  {
+    "url": "https://nsdi.gov.ua/portal/",
+    "reason": "redirects to /login when followed"
+  },
+  {
+    "url": "https://nsdi.gov.ua/map/",
+    "reason": "redirects to /login when followed"
+  },
+  {
+    "url": "https://nsdi.gov.ua/portal/2karta/",
+    "reason": "redirects to /login when followed"
+  },
+  {
+    "url": "https://nsdi.gov.ua/map",
+    "reason": "redirects to /login when followed"
+  },
+  {
+    "url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5",
+    "reason": "403"
+  },
+  {
+    "url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5/query?where=1%3D1&geometry=30.59%2C50.47%2C30.61%2C50.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cid%2Ccadnum&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=3"
+  }
+]

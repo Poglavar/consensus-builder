@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://it.survey.gov.lk/nsdi/lis/kml_service_tmp.php",
+    "reason": "Direct fetch returned HTTP 406 AppTrana suspicious-behavior block; indexed page lists Cadastre(Kandy).kmz but no binary was fetched."
+  },
+  {
+    "url": "https://survey.gov.lk/sdweb/pages_service_land_info.php?id=6e1880f44d8da29c58503d0342b63fb78f5b976a&l=s",
+    "reason": "Prior failed route retained; used only for official purpose context."
+  },
+  {
+    "url": "https://survey.gov.lk/sdweb/home.php",
+    "reason": "Prior failed route retained; no separate anonymous parcel endpoint identified."
+  },
+  {
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/title/title-registration",
+    "reason": "Prior failed route retained; procedural context, not a polygon endpoint."
+  },
+  {
+    "url": "https://kandy.mc.gov.lk/Division/Land",
+    "reason": "Prior failed route retained; no general public parcel layer evidenced."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer?f=pjson",
+    "reason": "Direct service metadata request returned HTTP 406; no bypass attempted."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0?f=pjson",
+    "reason": "Direct layer metadata request returned HTTP 406; no bypass attempted."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0/query?where=1%3D1&geometry=80.6175%2C7.2935%2C80.6200%2C7.2960&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=pcl_pg_id2&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 406 small follow-up query; not a no-coverage result."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0/query?where=1%3D1&geometry=80.6230%2C7.3065%2C80.6260%2C7.3095&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=pcl_pg_id2&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 406 small follow-up query; not a no-coverage result."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0/query?where=1%3D1&geometry=80.6050%2C7.2870%2C80.6080%2C7.2900&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=pcl_pg_id2&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 406 small follow-up query; not a no-coverage result."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0/query",
+    "reason": "406"
+  },
+  {
+    "url": "https://lis.survey.gov.lk/server/rest/services/Publishing_Server/LUSE_Cadastre_2026/MapServer/0"
+  }
+]

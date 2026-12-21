@@ -1,0 +1,51 @@
+[
+  {
+    "url": "http://www.ninacad.sprdf.ml/",
+    "reason": "HTTP 301 redirected to the www HTTPS host whose certificate subject mismatched; no insecure redirect target was accepted."
+  },
+  {
+    "url": "https://www.ninacad.sprdf.ml/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=sifMali%3Aparcelle&outputFormat=json&bbox=-4.105%2C14.519%2C-4.085%2C14.539",
+    "reason": "HTTP 200 but zero features because the current published layer extent does not reach Sévaré; this is a wrong-extent result, not provider absence."
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=sifMali%3Aparcelle&outputFormat=json&bbox=-4.085%2C14.519%2C-4.065%2C14.539",
+    "reason": "HTTP 200 but zero features in a second bounded Sévaré window; the window is outside the current published layer extent."
+  },
+  {
+    "url": "https://dndc.gouv.ml/connexion/",
+    "reason": "Protected account/password portal with anti-robot setup; no anonymous parcel geometry and no access control bypass attempted."
+  },
+  {
+    "url": "https://dgct.gouv.ml/mopti/",
+    "reason": "Official regional map/information page returned, but no cadastral parcel polygon layer, WFS, GeoJSON or download route was exposed."
+  },
+  {
+    "url": "https://crmopti.gouv.ml/?page_id=67",
+    "reason": "Official regional information page returned, but it exposed no public cadastral parcel geometry service."
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows"
+  },
+  {
+    "url": "https://ninacad.sprdf.ml/"
+  },
+  {
+    "url": "https://ninacad.sprdf.ml/api/Home/loadCommunes"
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=sifMali%3Aparcelle"
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=sifMali%3Aparcelle&outputFormat=json&bbox=-7.989%2C12.641%2C-7.985%2C12.644&maxFeatures=3"
+  },
+  {
+    "url": "https://geodata.sprdf.ml/geoserver/sifMali/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=sifMali%3Aparcelle&outputFormat=json&featureid=parcelle.1443633"
+  }
+]

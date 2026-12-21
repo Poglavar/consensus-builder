@@ -1,0 +1,123 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gistaru%3Apersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=109.087%2C-6.933%2C109.107%2C-6.913",
+    "reason": "403"
+  },
+  {
+    "url": "https://kta-cors-proxy.ms-ruang-imajinasi.workers.dev/?url=https%3A%2F%2Fatlas.atrbpn.go.id%2Fgeoserver%2Fgistaru%2Fows%3Fservice%3DWFS%26version%3D1.0.0%26request%3DGetFeature%26typeName%3Dgistaru%253Apersil%26outputFormat%3Dapplication%252Fjson%26srsName%3DEPSG%253A4326%26bbox%3D109.087%252C-6.933%252C109.107%252C-6.913",
+    "reason": "403"
+  },
+  {
+    "url": "https://tegalkab.ina-sdi.or.id/",
+    "reason": "502"
+  },
+  {
+    "url": "https://data.tegalkab.go.id/api/3/action/package_search?q=bidang%20tanah&rows=100",
+    "reason": "Zero matching datasets; no parcel geometry."
+  },
+  {
+    "url": "https://data.tegalkab.go.id/api/3/action/package_search?q=persil&rows=100",
+    "reason": "Zero matching datasets; no parcel geometry."
+  },
+  {
+    "url": "https://data.tegalkab.go.id/api/3/action/package_search?q=peta%20tanah&rows=100",
+    "reason": "Zero matching datasets; no parcel geometry."
+  },
+  {
+    "url": "https://data.tegalkab.go.id/api/3/action/package_search?q=BPN&rows=100",
+    "reason": "Zero matching datasets; no parcel geometry."
+  },
+  {
+    "url": "https://geoportal.jatengprov.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://geoportal.jatengprov.go.id/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://tegalkab.ina-sdi.or.id/geoserver/ows",
+    "reason": "HTTP 502 gateway failure."
+  },
+  {
+    "url": "https://tegalkab.ina-sdi.or.id/geoserver/wfs",
+    "reason": "HTTP 502 gateway failure."
+  },
+  {
+    "url": "https://tegalkab.ina-sdi.or.id/catalogue/",
+    "reason": "HTTP 502 gateway failure."
+  },
+  {
+    "url": "https://tegalkab.ina-sdi.or.id/api/",
+    "reason": "HTTP 502 gateway failure."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "HTTP 400 when the public proxy was asked to relay WMS XML; no polygon response."
+  },
+  {
+    "url": "https://mapservice.atrbpn.go.id/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Connection timeout; WMS is raster-only for this task."
+  },
+  {
+    "url": "https://mapservice.atrbpn.go.id/geoserver/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "Connection timeout; WMS is raster-only for this task."
+  },
+  {
+    "url": "https://gistaru.atrbpn.go.id/arcgis/rest/services?f=pjson",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/petabpn/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "http://geosvc.atrbpn.go.id/geoserver/petabpn/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Connection timeout."
+  },
+  {
+    "url": "https://lokageotegal.com/webgis.html",
+    "reason": "Static non-authoritative page with no parcel service."
+  },
+  {
+    "url": "https://lokageotegal.com/katalog-data.html",
+    "reason": "Static catalog with no cadastral parcel resource."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://geoportal.jatengprov.go.id/geoserver/ows",
+    "reason": "unavailable"
+  },
+  {
+    "url": "https://mapservice.atrbpn.go.id/geoserver/wms",
+    "reason": "unavailable/non-qualifying"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta"
+  },
+  {
+    "url": "https://data.tegalkab.go.id/api/3/action/package_search"
+  }
+]

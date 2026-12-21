@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout / curl 28 after 4-second connection bound"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout / curl 28 after 4-second connection bound"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "timeout / curl 28 after 4-second connection bound"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.wilaya-boumerdes.dz/ar/article/legacy-288",
+    "reason": "500"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.wilaya-boumerdes.dz/ar/article/legacy-620"
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/jo-francais/1992/F1992021.PDF"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  }
+]

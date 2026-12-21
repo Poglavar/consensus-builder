@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "4862",
+    "name": "Goiânia",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "iso2": "BR",
+    "iso3": "BRA",
+    "locId": 76,
+    "capital": false,
+    "point": [
+      -49.2865080463885,
+      -16.7044742060347
+    ],
+    "pop2025k": 2320.596,
+    "year": 2025,
+    "timeMid": 2025.5,
+    "populationUnit": "thousands",
+    "rank": 114,
+    "globalRank": 214,
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-goiania-prefeitura-siggo-feature-base-lote",
+    "name": "Goiânia SIGGO Feature_Base — Divisas de Lote",
+    "adapter": "arcgis",
+    "endpoint": "https://portalmapa.goiania.go.gov.br/servicogyn/rest/services/MapaServer/Feature_Base/MapServer/0",
+    "idField": "id",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[0-9]{12}$",
+    "idPrefix": "BR-GOIANIA-SIGGO-LOT-",
+    "outFields": [
+      "id",
+      "OBJECTID"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "offset",
+    "idsQueryMode": "offset",
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "sourceCrs": "EPSG:31982",
+    "countryCode": "BR",
+    "metricSrid": 32722,
+    "cityIds": [
+      "4862"
+    ],
+    "defaultForCity": true,
+    "operator": "Prefeitura de Goiânia / SIGGO / MUBDG",
+    "attribution": "MUBDG v. 23 - Prefeitura de Goiânia",
+    "licenceNote": "Official SIGGO terms permit map reproduction with source citation. A layer-specific machine-readable licence and bulk redistribution terms remain unverified.",
+    "scope": "Municipal cadastral lot-boundary layer. Three safe native-ID polygons near the unchanged Goiânia locator are used for initial qualification. Prior central/northwest bounded observations do not establish citywide completeness, legal title or currentness.",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    }
+  },
+  "sampleIds": [
+    "BR-GOIANIA-SIGGO-LOT-000100771113",
+    "BR-GOIANIA-SIGGO-LOT-000100775713",
+    "BR-GOIANIA-SIGGO-LOT-000101375858"
+  ],
+  "metricEpsg": 32722,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/lot-purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/viewer-config.json",
+      "evidence/web-map.json",
+      "https://portalmapa.goiania.go.gov.br/helpsiggo/HelpSIGGO/LOT.htm",
+      "https://www.goiania.go.gov.br/shtml/siggo/"
+    ],
+    "reason": "The municipal LOT entity defines legal lot subdivisions represented as polygons, including mergers and subdivisions, and documents its 12-character ID. The current municipal viewer/web map traces Feature_Base layer 0, named Divisas de Lote. This is a cadastral-lot record layer, not a sale listing or development-only planning overlay."
+  },
+  "identityProvenance": "Canonical namespace plus native 12-character municipal id copied unchanged, with leading zeroes preserved. OBJECTID is a safe row token for pagination only, never canonical identity. The id index is non-unique; global collision and historical/current semantics are unverified. Adapter rejects conflicting full geometries for the same native ID. Identical repeated outlines share a canonical key; no such duplicates were observed in the qualification sample.",
+  "currencyEvidence": {
+    "file": "evidence/currency-provenance.json"
+  },
+  "followUps": [
+    "Global native-ID uniqueness and historical/current versions, including genuine overlaps, remain unverified.",
+    "Native CRS EPSG:31982 is declared by live layer extent metadata; output requested in EPSG:4326. Independent native/output alignment, wire axes, datum operation and grids remain unverified; no offsets fitted or geometry changed.",
+    "Paging/transfer limits, geometry quality, area completeness, broad municipal-boundary coverage and production binding are second-pass review; no citywide completeness inferred from bounded checks.",
+    "Map terms permit reproduction with attribution, but layer-specific bulk redistribution terms and dataset currency remain unverified."
+  ],
+  "evidenceFiles": [
+    "evidence/lot-purpose.json",
+    "evidence/siggo-terms.json",
+    "evidence/source-metadata.json",
+    "evidence/viewer-config.json",
+    "evidence/web-map.json",
+    "evidence/safe-exact-response.geojson",
+    "evidence/currency-provenance.json"
+  ]
+}

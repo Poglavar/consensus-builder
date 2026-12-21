@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://buffalocity.sharepoint.com/sites/intranet-site-bcmm",
+    "reason": "403"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/PropertyViewer/Property_Viewer/MapServer?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.bcmm.gov.za/arcgis/rest/services?f=pjson",
+    "reason": "Retained municipal route did not yield a usable anonymous public parcel-service response."
+  },
+  {
+    "url": "https://gis.buffalocity.gov.za/arcgis/rest/services?f=pjson",
+    "reason": "Retained municipal route did not yield a usable anonymous public parcel-service response."
+  }
+]

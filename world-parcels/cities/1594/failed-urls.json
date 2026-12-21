@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Multiple bounded, count-only, ID-only and projected-coordinate query variants returned HTTP 400 Failed to execute query; one variant returned Pagination is not supported."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query",
+    "reason": "Bounded WGS84, projected, count-only, ID-only and attribute-only query variants returned HTTP 400 Unable to perform query operation."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/1",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/2",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/3",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows",
+    "reason": "Existing production WFS adapter qualified three Chilanga UPIDs with repeatable exact reads and unchanged usable polygons. Qualifier exited 0; 11 focused tests passed. Evidence hashes verified. CRS alignment, wider completeness, historical identity semantics and reuse terms remain follow-ups; no binding enabled."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Current anonymous safe bounded query variants returned HTTP 200 with ArcGIS JSON error code 400 Failed to execute query; the resultRecordCount variant returned Pagination is not supported."
+  },
+  {
+    "url": "https://gis.mlgzambia.com/geoserver/wfs?service=WFS&version=1.1.0&request=DescribeFeatureType&typeName=zambia%3Azambia_public_parcels",
+    "reason": "Current viewer-derived route returned a GeoServer InvalidParameterValue exception because the configured layer type was not found."
+  },
+  {
+    "url": "https://www.chilangacouncil.gov.zm/?page_id=963",
+    "reason": "Direct curl request failed local TLS certificate verification; official search content was used only for context and no TLS bypass was used."
+  },
+  {
+    "url": "https://znsdi.szi.gov.zm/srv/api/records/e6a52b47-0c0a-433b-9fd4-c1222dc3eec2",
+    "reason": "Direct curl request failed local TLS certificate verification, while the official web result was successfully read; no certificate bypass was used."
+  }
+]

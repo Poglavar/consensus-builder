@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "1629",
+      "appCityId": "kuala_lumpur",
+      "cityName": "Kuala Lumpur",
+      "qualificationCityName": "Kuala Lumpur",
+      "cityId": "wup2025:1629",
+      "countryCode": "MY",
+      "country": "Malaysia",
+      "sourceId": "my-kl-dbkl-cps-lotkadaster-jupem",
+      "appCenterLatLon": [
+        3.10136688137099,
+        101.643811960075
+      ],
+      "wupPointLatLon": [
+        3.10136688137099,
+        101.643811960075
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "73bc14653fbb1558d58018be1a3398ee01ec0747e41392a3d5c48ad0f7473308",
+        "evidenceOriginalSha256": "73bc14653fbb1558d58018be1a3398ee01ec0747e41392a3d5c48ad0f7473308",
+        "evidenceExportSha256": "73bc14653fbb1558d58018be1a3398ee01ec0747e41392a3d5c48ad0f7473308"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "b743362d060bd6b25a7bb37c20e32106c88d66321fec762376c179ad2bd54894",
+        "evidenceExportSha256": "d33e5e3d765a0b3ae5ec58f8a54b2d97d57c35a655c8fba866517a3f630c3320",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": true
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ],
+          "candidateSha256": "73bc14653fbb1558d58018be1a3398ee01ec0747e41392a3d5c48ad0f7473308",
+          "cacheSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+          "qualificationSha256": "b743362d060bd6b25a7bb37c20e32106c88d66321fec762376c179ad2bd54894"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "MY-KL-DBKL-CPS-UPI-14004405089",
+          "MY-KL-DBKL-CPS-UPI-14004401064",
+          "MY-KL-DBKL-CPS-UPI-14004401065"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "c2b18e6c233fdfb651daea9950d1e4752c14c65a21e47fbe864e2400c1cee2fd",
+        "evidenceExportSha256": "8b12a00b53206d8dfc6da44e4f0decb4650a9969ae6d3f6c7429e0a2867b462c",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32647",
+        "inputSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+        "evidenceOriginalSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+        "evidenceExportSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/alignment-report.json",
+        "independentAlignment": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/independent-alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-1629-f8b30e18949c/1629/initial-review.json"
+      },
+      "alignment": {
+        "status": "verified",
+        "report": {
+          "schemaVersion": 1,
+          "passed": true,
+          "sourceId": "my-kl-dbkl-cps-lotkadaster-jupem",
+          "cityCode": "1629",
+          "contractSha256": "cc17cc92376abd6b73b9949c7655de1a81d071ac495f07ec965db491575dc16a",
+          "evidenceSha256": "6d06263defd0f196795d4fdab74f258819c05bcc5ab08866d6003630285e2a34",
+          "metadataSha256": "b6fc7da99ead437a4d8c4aa9a407c423089b625a78d7eea7d916483a60c08940",
+          "nativeSha256": "44b4aaac9d87042ab7d48aa4d57948b925bb3cfa0fab672d5382a275c7daa0d8",
+          "cacheSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+          "nativeCrs": "EPSG:4326",
+          "nativeAxisOrder": "east-north",
+          "outputCrs": "EPSG:4326",
+          "coordinateOperation": "axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D)",
+          "operationPipeline": "proj=noop ellps=GRS80",
+          "operationAccuracyM": 0,
+          "bestOperationAvailable": true,
+          "ballparkAllowed": false,
+          "toleranceM": 0.25,
+          "maxVertexDifferenceM": 0,
+          "featureCount": 3,
+          "samples": [
+            {
+              "parcelId": "MY-KL-DBKL-CPS-UPI-14004405089",
+              "nativeVertexCount": 12,
+              "adapterVertexCount": 12,
+              "maxVertexDifferenceM": 0,
+              "maxBoundaryDifferenceM": 0
+            },
+            {
+              "parcelId": "MY-KL-DBKL-CPS-UPI-14004401064",
+              "nativeVertexCount": 7,
+              "adapterVertexCount": 7,
+              "maxVertexDifferenceM": 0,
+              "maxBoundaryDifferenceM": 0
+            },
+            {
+              "parcelId": "MY-KL-DBKL-CPS-UPI-14004401065",
+              "nativeVertexCount": 5,
+              "adapterVertexCount": 5,
+              "maxVertexDifferenceM": 0,
+              "maxBoundaryDifferenceM": 0
+            }
+          ],
+          "maxBoundaryDifferenceM": 0,
+          "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+          "operationChoiceUnresolved": false,
+          "sourceGeometryChanged": false,
+          "fittedOffsetApplied": false,
+          "sourceGeoreferencing": "unverified",
+          "limitations": [
+            "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+            "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+          ]
+        },
+        "evidenceExportSha256": "f65dc083aa79550e9ffa8173aba449c6d0a7cb49ab68d30e61f327b61cabdbb8"
+      },
+      "independentMetricAudit": {
+        "sha256": "8b12a00b53206d8dfc6da44e4f0decb4650a9969ae6d3f6c7429e0a2867b462c",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+        "metricCrs": "EPSG:32647",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "my-kl-dbkl-cps-lotkadaster-jupem",
+        "adapter": "arcgis",
+        "endpoint": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3",
+        "idField": "UPI",
+        "idFields": null,
+        "idPrefix": "MY-KL-DBKL-CPS-UPI-",
+        "metricSrid": 32647,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "single-equality",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "esri-json",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": true,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

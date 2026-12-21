@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Kirklees_Council.zip",
+    "reason": "A direct curl follow-redirect request reached the known HMLR redirect loop and stopped after 50 redirects (curl exit 47). The same official URL succeeded after the source-specific HMLR catalogue-cookie/session flow; this is recorded as a transport-path failure, not source absence."
+  }
+]

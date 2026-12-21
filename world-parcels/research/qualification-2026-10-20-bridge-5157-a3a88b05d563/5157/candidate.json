@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "5157",
+    "name": "Portland",
+    "country": "United States of America",
+    "countryCode": "US",
+    "point": [
+      -122.684292174309,
+      45.5016258135209
+    ],
+    "currency": {
+      "locale": "en-US",
+      "code": "USD"
+    }
+  },
+  "descriptor": {
+    "id": "us-or-oregonmetro-rlis-taxlots-public-row",
+    "name": "Metro RLIS public taxlots including rights-of-way",
+    "adapter": "arcgis",
+    "endpoint": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3",
+    "idField": "TLID",
+    "idType": "string",
+    "objectIdField": "FID",
+    "idPrefix": "US-OR-RLIS-",
+    "outFields": [
+      "TLID",
+      "FID"
+    ],
+    "queryFormat": "geojson",
+    "pageSize": 2000,
+    "idBatchSize": 3,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "US",
+    "stateCode": "OR",
+    "cityIds": [
+      "5157"
+    ],
+    "metricSrid": 32610,
+    "sourceCrs": "EPSG:2913",
+    "returnsWGS84": true,
+    "capabilities": {
+      "exactId": true,
+      "bbox": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Metro Regional Land Information System (RLIS)",
+    "scope": "Regional taxlots from Clackamas, Multnomah and Washington Counties, including rights-of-way. Initial Portland verification is limited to three central-city taxlots. No citywide completeness claim.",
+    "attribution": "Metro Regional Land Information System (RLIS); Clackamas, Multnomah and Washington County assessors.",
+    "licenceNote": "Official RLIS open database license URL identified; current reuse and attribution terms require second-pass confirmation.",
+    "licenseUrl": "https://rlisdiscovery.oregonmetro.gov/pages/open-database-license",
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "sampleIds": [
+    "US-OR-RLIS-1S1E09AA  -03100",
+    "US-OR-RLIS-1S1E09AA  -80008",
+    "US-OR-RLIS-1S1E09AA  -70001"
+  ],
+  "metricEpsg": 32610,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source-metadata-fetch.json"
+    ],
+    "basis": "The taxlots from Clackamas, Multnomah and Washington Counties with selected attributes that are standardized across the region, excluding ownership information.\n\nThe layer includes the rights-of-way.\n\nhttp://rlisdiscovery.oregonmetro.gov"
+  },
+  "identity": {
+    "nativeField": "TLID",
+    "namespace": "us-or-oregonmetro-rlis-taxlots-public-row",
+    "recipe": "US-OR-RLIS- prefix plus unchanged native TLID, retaining every space. ArcGIS SQL string escaping and URL encoding are transport-only.",
+    "stability": "Independent exact reads required by qualifier. No cross-version uniqueness or persistent geometry guarantee. Do not merge distinct TLIDs by ORTAXLOT or overlapping geometry."
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source-metadata-fetch.json",
+    "evidence/discovery-safe-sample.geojson",
+    "evidence/discovery-sample-provenance.json",
+    "evidence/currency-evidence.json"
+  ],
+  "followUps": [
+    "EPSG:2913 is NAD83(HARN) / Oregon North (ft); discovery packet Oregon Statewide Lambert wording was incorrect. Native extent conflicts with observed Portland coordinates; no extent-based absence inference.",
+    "WGS84 wire order is requested as longitude,latitude; native datum operation, grid availability and independent alignment are unverified. No offsets fitted or geometry altered.",
+    "No city-boundary coverage percentage. Initial exact-ID pass does not sample the 13 cells. Bounded cells in any later review cannot establish citywide completeness.",
+    "Paging/completeness, true curves, holes/multipolygons, rights-of-way and overlap semantics, currentness, long-term TLID uniqueness, binding and license require second-pass review."
+  ]
+}

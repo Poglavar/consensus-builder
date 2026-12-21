@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "5995",
+      "appCityId": "porto_alegre",
+      "cityName": "Porto Alegre",
+      "qualificationCityName": "Porto Alegre",
+      "cityId": "wup2025:5995",
+      "countryCode": "BR",
+      "country": "Brazil",
+      "sourceId": "br-infrasa-sigef-incra-parcels",
+      "appCenterLatLon": [
+        -30.0547897995897,
+        -51.1513513865416
+      ],
+      "wupPointLatLon": [
+        -30.0547897995897,
+        -51.1513513865416
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "a46f1a20b9d4e6af29a27fbe7f8453b0362aae4c04a710547b7ea5b51edd52b5",
+        "evidenceOriginalSha256": "a46f1a20b9d4e6af29a27fbe7f8453b0362aae4c04a710547b7ea5b51edd52b5",
+        "evidenceExportSha256": "a46f1a20b9d4e6af29a27fbe7f8453b0362aae4c04a710547b7ea5b51edd52b5"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "a2f4eb2306a3cf6a66770270067e822a17a05737de91237506c06b9063ce484b",
+        "evidenceExportSha256": "72aa0103eba3bb979e50b195eb4859f1c3d4cb7a102be04afe823be361d65e3b",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "a46f1a20b9d4e6af29a27fbe7f8453b0362aae4c04a710547b7ea5b51edd52b5",
+          "cacheSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+          "qualificationSha256": "a2f4eb2306a3cf6a66770270067e822a17a05737de91237506c06b9063ce484b"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "BR-INFRASA-SIGEF-042c8928-8ba6-443b-9b63-dc30f1634675",
+          "BR-INFRASA-SIGEF-bad85225-aa29-4bda-808d-906850b8ea1a",
+          "BR-INFRASA-SIGEF-5b9e04a9-6c1e-4320-83dd-f86072c1a4f4"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "6a0f812dd182a7ed003185d8ae42e83522d73ecedbf52bd27aaf779753e989d7",
+        "evidenceExportSha256": "f2ef2fd7bc106c66b561c4988153b04c19bfc8e263a32e8adcb8c4db9552c653",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32722",
+        "inputSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+        "evidenceOriginalSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+        "evidenceExportSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-5995-c9ada8d86322/5995/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "f2ef2fd7bc106c66b561c4988153b04c19bfc8e263a32e8adcb8c4db9552c653",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+        "metricCrs": "EPSG:32722",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "br-infrasa-sigef-incra-parcels",
+        "adapter": "arcgis",
+        "endpoint": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0",
+        "idField": "parcela_co",
+        "idFields": null,
+        "idPrefix": "BR-INFRASA-SIGEF-",
+        "metricSrid": 32722,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": {
+            "municipio_": 4314902,
+            "status": "CERTIFICADA"
+          },
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [
+          "INCRA georeferenced rural parcel system; this source descriptor restricts the national publication to IBGE municipality 4314902."
+        ],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

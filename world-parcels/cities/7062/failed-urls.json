@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://sichuan.tianditu.gov.cn/chengdu/public/service.aspx",
+    "reason": "Inherited failed route from queue context; current official city-link route /chengdu/ and its service API were checked instead, with no cadastral parcel layer."
+  },
+  {
+    "url": "https://www.longquanyi.gov.cn/lqyqzfmhwz_gb/c123736/bm_qgtj.shtml",
+    "reason": "Inherited failed municipal bureau route; no current anonymous parcel-vector route was exposed in the bounded local/regional search."
+  },
+  {
+    "url": "https://www.scagis.org.cn/scagisweb/Notice/Detail/GYXGC/KTN2024061200000108675633",
+    "reason": "Inherited failed regional project route; indexed project material was available through official search but describes DLG/DOM/3D/database production, not a public cadastral parcel service."
+  },
+  {
+    "url": "https://www.chengdu.gov.cn/data/oportal/search/index?Q=%E5%9C%B0%E7%B1%8D",
+    "reason": "412"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/bdcdjdtx",
+    "reason": "412"
+  },
+  {
+    "url": "https://www.cdrerc.com/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?keysearch=indexSearch&method=forwSecretSearch&resType=",
+    "reason": "502"
+  },
+  {
+    "url": "https://cdmap.cd168.cn/",
+    "reason": "HTTP 200 official map platform, but current HTML/JavaScript exposes category/place and panorama data only; no cadastral parcel layer, polygon response or safe parcel ID."
+  },
+  {
+    "url": "https://cdmap.cd168.cn/Home/GetCategory",
+    "reason": "HTTP 200 empty arrays for bounded category checks; no cadastral category or parcel geometry."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/chengdu/portal/api/public/service/list?outfields=id,name,blurb,type,createdate&pageindex=1&pagesize=100",
+    "reason": "HTTP 200 service catalogue returned 50 non-cadastral geographic-entity/map services; no 地籍/宗地/不动产 parcel layer."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/chengdu/portal/api/public/service/list?outfields=author,blurb,createdate,description,institution,key,name,range,type,url&queryParams=[{'name':'id','value':'77'}]",
+    "reason": "HTTP 200 but service 77 is a courtyard polygon (院落实体), not a cadastral parcel; URL field is 暂无."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/zhfw/config/config.json",
+    "reason": "HTTP 200 current topic configuration contains WMTS image rasters for natural-resource/land-cover themes, not parcel vectors."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/chengdu/portal/api/public/service/list"
+  }
+]

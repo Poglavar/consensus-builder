@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/22?f=pjson",
+    "reason": "Initial anonymous metadata request returned ArcGIS service error 499 Token Required; the official public token bootstrap then succeeded."
+  },
+  {
+    "url": "https://vdfile.pulse.gop.pk/",
+    "reason": "One web fetch timed out; a later bounded direct request returned HTTP 200 and exposed the current viewer configuration."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/22",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  }
+]

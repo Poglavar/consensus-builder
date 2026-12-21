@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "401"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.garutkab.go.id/berita/bupati-garut-buka-rakor-gtra-2026-dan-kenalkan-skema-baru-redistribusi-lahan",
+    "reason": "Prior queue evidence: unsuccessful route; a current official GTRA route was checked separately."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta",
+    "reason": "Prior queue evidence: unsuccessful route; not retried."
+  },
+  {
+    "url": "https://satudata.garutkab.go.id/peta/",
+    "reason": "HTTP 403 Cloudflare challenge; no public parcel endpoint recovered."
+  },
+  {
+    "url": "https://garutkab.ina-sdi.or.id/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS certificate verification failure; no unauthorized TLS exception used."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 OWS exception stated that WFS is disabled."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/rest/about/version",
+    "reason": "HTTP 401 Basic authentication."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/rest/workspaces",
+    "reason": "HTTP 401 Basic authentication."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/rest/layers.json",
+    "reason": "HTTP 401 Basic authentication."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/rest/resources",
+    "reason": "HTTP 401 Basic authentication."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wms",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 403 Cloudflare challenge; stopped without retries."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=bidang%20tanah%20Garut&rows=50",
+    "reason": "Bounded request timed out without a response."
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources"
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/ows"
+  },
+  {
+    "url": "https://sapada.bapenda.garutkab.go.id/peta-pajak"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/21"
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0"
+  },
+  {
+    "url": "http://garutkab.ina-sdi.or.id/geoserver/rest/about/version; /rest/workspaces; /rest/layers.json; /rest/resources"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000"
+  }
+]

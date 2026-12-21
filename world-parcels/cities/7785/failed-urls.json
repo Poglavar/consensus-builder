@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://services.abiastate.gov.ng/developers",
+    "reason": "403"
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/services/",
+    "reason": "403"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/services/property"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/search"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/survey"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/developers/openapi.json"
+  },
+  {
+    "url": "https://abiastate.gov.ng/wp-content/uploads/2026/02/ABIA-STATE-2026-APPROVED-ESTIMATES.pdf"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/apply/property/step/1"
+  }
+]

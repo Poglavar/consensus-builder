@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.yanji.gov.cn/",
+    "reason": "UND_ERR_CONNECT_TIMEOUT to www.yanji.gov.cn:443"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/",
+    "reason": "The page returned zero readable lines; no machine-readable metadata surfaced."
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/jlsbdcdj/gzdt/bdcsngzdt/201805/t20180508_5196494.html",
+    "reason": "Supplied prior route; not retried because current Jilin registration pages and current official evidence were checked instead."
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/zwgk/tjxx/ch/",
+    "reason": "Supplied prior route; not retried because current Jilin Natural Resources pages and current official alternatives were checked instead."
+  },
+  {
+    "url": "https://grade.scagis.org.cn/scagisweb/api/file/download/KTF202307070000000138",
+    "reason": "Supplied prior route; not retried. The current official www.scagis.org.cn award route was checked and exposed project prose only, not geometry."
+  },
+  {
+    "url": "http://www.yanji.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/web-ui/index.html",
+    "reason": "404"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/web-ui/config.js",
+    "reason": "404"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/gateway/catalog/resource/search.json?resourceType=SERVICE&searchType=PUBLIC&text=%E5%BB%B6%E5%90%89",
+    "reason": "404"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/gateway/catalog/resource/search.json?resourceType=SERVICE&searchType=PUBLIC&text=%E5%9C%B0%E7%B1%8D",
+    "reason": "404"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/gateway/catalog/resource/search.json?resourceType=DATA&searchType=PUBLIC&text=%E5%AE%97%E5%9C%B0",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Bounded DNS resolution timeout."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "Bounded DNS resolution timeout."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/iportal/gateway/catalog/resource/search.json",
+    "reason": "404"
+  }
+]

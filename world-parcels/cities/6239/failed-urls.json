@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Tunbridge_Wells_Borough_Council.zip",
+    "reason": "Initial direct anonymous request looped through same-path redirects; the same official endpoint succeeded after the ordinary anonymous catalogue/cookie bootstrap flow."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Direct curl request hit the service redirect loop; official guidance was still observed through the current first-party page/search route."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "WMS capabilities are view-only for this layer: inspire:CP.CadastralParcel has queryable=0 and exposes no safe ID+geometry response."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception says Service WFS is disabled; use the official local-authority ZIP/GML route instead."
+  },
+  {
+    "url": "https://maps.tunbridgewells.gov.uk/wa/rest/services/PlanningPolicy/SubmissionLocalPlanInteractiveMap/MapServer?f=pjson",
+    "reason": "Accessible ArcGIS planning service, but its actual layer configuration contains no cadastral parcel layer or parcel-vector endpoint."
+  },
+  {
+    "url": "https://tunbridgewells.gov.uk/planning/support-services/local-land-charges",
+    "reason": "Direct anonymous fetch returned a Cloudflare managed challenge; the page is a local land-charge search/procedure, not a parcel-vector download."
+  },
+  {
+    "url": "https://tunbridgewells.gov.uk/planning/planning-policy/local-plan-review-2026/tunbridge-wells-local-plan-open-data",
+    "reason": "Direct anonymous fetch returned a Cloudflare managed challenge; the page is local-plan policy data, not a parcel-vector source."
+  }
+]

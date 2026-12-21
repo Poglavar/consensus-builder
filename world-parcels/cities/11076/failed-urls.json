@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.jiujiang.gov.cn/xxgk/xzwgk/jcgk/zfgb_1/2019n/jjsrmzfgb2019nd8q/dzbxz_165209/202511/P020251105780598083392.pdf",
+    "reason": "Historical queue failure; not retried. The document is purpose/evidence material, not a public parcel endpoint."
+  },
+  {
+    "url": "https://jje.jiujiang.gov.cn/zwgk_194/zfxxgkzd/202311/t20231127_6304163.html",
+    "reason": "Historical queue failure; not retried. The page describes an older GIS initiative, not an identified current parcel service."
+  },
+  {
+    "url": "http://106.225.177.5:2022/geoigs/index.html",
+    "reason": "Historical queue failure; not retried. No current official evidence tied this host to an accessible cadastral parcel layer."
+  },
+  {
+    "url": "https://bdcdj.jiujiang.gov.cn/p",
+    "reason": "blocked-before-polygon-observation"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/menu/listTreeByToken.json?flag=new&regionCode=360400",
+    "reason": "Frontend HTML fallback rather than the current workorder JSON endpoint; the correctly configured /workorder route was checked instead."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/adf-gis-server/appcatalog/tree",
+    "reason": "Frontend HTML fallback rather than catalog JSON; no parcel catalog was exposed."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156360000",
+    "reason": "HTTP 418 CloudWAF; no catalogue or parcel download was available, and no bypass was attempted."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/natural/onlineMap"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/static/config.js"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/cityNode/queryByTree"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/menu/listTreeByToken.json?flag=new&regionCode=360400"
+  }
+]

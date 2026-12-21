@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.hengshui.gov.cn/",
+    "reason": "Supplied failed URL; bounded current web retrieval timed out."
+  },
+  {
+    "url": "http://zrgh.hengshui.gov.cn/",
+    "reason": "Supplied failed URL; current public retrieval was inaccessible and no alternate parcel route was exposed."
+  },
+  {
+    "url": "https://zrzyhghj.hengshui.gov.cn/",
+    "reason": "Official-looking bureau hostname; bounded web retrieval reported the URL was not accessible."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-HBDJQ/rest/data.json",
+    "reason": "HTTP 404; no data service with this cadastral-service name was published."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA/legend.json",
+    "reason": "HTTP 404; legend route is not exposed. Layer metadata was obtained from layers.json instead."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA/identify.json",
+    "reason": "HTTP 404; identify route is not exposed. The documented queryResults route was used instead."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "Bounded retrieval timed out; no national catalog response was obtained."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/home/"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/streetscape/"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/layers.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/queryResults.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-HBDATA-2/rest/data/datasources/name/HBDATA/datasets.json"
+  },
+  {
+    "url": "https://rerc.com.cn/"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-HEBEI/rest/data/datasources/name/192.168.20.1_sm_hebei/datasets.json"
+  }
+]

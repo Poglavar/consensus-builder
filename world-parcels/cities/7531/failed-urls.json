@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4642"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqngkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgeometry&province=eq.Ituri&ville=eq.Bunia&limit=1"
+  }
+]

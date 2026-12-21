@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "451",
+      "appCityId": "yerevan",
+      "cityName": "Yerevan",
+      "qualificationCityName": "Yerevan",
+      "cityId": "wup2025:451",
+      "countryCode": "AM",
+      "country": "Armenia",
+      "sourceId": "am-yerevan-municipal-cadastral-parcels",
+      "appCenterLatLon": [
+        40.180088343519,
+        44.505655051258
+      ],
+      "wupPointLatLon": [
+        40.180088343519,
+        44.505655051258
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "79db050ab9c04c313c2d1344392d040192f38a28ffac4a7e9a97b666927453bb",
+        "evidenceOriginalSha256": "79db050ab9c04c313c2d1344392d040192f38a28ffac4a7e9a97b666927453bb",
+        "evidenceExportSha256": "79db050ab9c04c313c2d1344392d040192f38a28ffac4a7e9a97b666927453bb"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "9f88cc5479080112d7eb4ae9ba2a008e5c79bba867d775d4f47d6b2e1f856762",
+        "evidenceExportSha256": "d12061a17edc1e3d8a9fb85e208d4bf74cbeef44fe8904707f67946b203975ac",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "79db050ab9c04c313c2d1344392d040192f38a28ffac4a7e9a97b666927453bb",
+          "cacheSha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+          "qualificationSha256": "9f88cc5479080112d7eb4ae9ba2a008e5c79bba867d775d4f47d6b2e1f856762"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "AM-YEREVAN-GIS-01-006-0524-0159",
+          "AM-YEREVAN-GIS-01-004-0009-0382",
+          "AM-YEREVAN-GIS-01-009-0054-0012"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "40e3bc05d458be2192c280fc0f772b8ee83539488b79987dbd2d4af72c133013",
+        "evidenceExportSha256": "8c429e1b094f5b7ee8ab72e059a8feb7f6db2a0964f5b7f0a639e6613a56d455",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32638",
+        "inputSha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+        "evidenceOriginalSha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+        "evidenceExportSha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-451-de43bf0ddd7b/451/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "8c429e1b094f5b7ee8ab72e059a8feb7f6db2a0964f5b7f0a639e6613a56d455",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "a2fd9f017dc0e8e928bb20d72f8242c622c19fb18c0f7914023095ec5a7cc390",
+        "metricCrs": "EPSG:32638",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "am-yerevan-municipal-cadastral-parcels",
+        "adapter": "arcgis",
+        "endpoint": "https://gis.yerevan.am/server/rest/services/Հողամաս_search/FeatureServer/1/query",
+        "idField": "cadastre_code",
+        "idFields": null,
+        "idPrefix": "AM-YEREVAN-GIS-",
+        "metricSrid": 32638,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

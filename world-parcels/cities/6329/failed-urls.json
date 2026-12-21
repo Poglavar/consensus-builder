@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Initial no-cookie GET returned HTTP 302 to the same path; ordinary public session/bootstrap flow was required and succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Direct current-page GET returned HTTP 302 to a Cloudflare content route; the official download index with back=true succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Direct no-cookie GET returned HTTP 302 to a Cloudflare content route; archive, WMS and catalogue evidence remained available."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Basildon_Borough_Council.zip",
+    "reason": "Initial no-cookie direct GET returned HTTP 302 to the same ZIP path and no archive; ordinary anonymous session/bootstrap retry returned HTTP 200 ZIP."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception reported ServiceUnavailable: Service WFS is disabled. This is a WFS service limitation, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://planning.basildon.gov.uk/online-applications/spatialDisplay.do?action=display&searchType=Application",
+    "reason": "First-party map is planning/application/property search, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://planning.basildon.gov.uk/online-applications-skin/help/pagehelp/mapSearchESRI.htm",
+    "reason": "First-party help documents planning, building-control, licensing and property/application records; no general cadastral parcel layer was evidenced."
+  },
+  {
+    "url": "https://www.essex.gov.uk/about-council/publication-scheme-and-transparency/lists-and-registers",
+    "reason": "County property list and Essex Land and Property Map concern council-owned/occupied assets, not the cadastral fabric."
+  },
+  {
+    "url": "https://www.arcgis.com/apps/webappviewer/index.html?id=c07c3b5ac4e44a2fabf23d685ad2a927",
+    "reason": "Essex Land and Property Map is an asset/property UI; no anonymous general cadastral parcel vector endpoint was evidenced."
+  }
+]

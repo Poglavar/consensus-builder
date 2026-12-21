@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://sotnmt.namdinh.gov.vn/vi-vn/van-ban/tai-nguyen-dat-68/bc-ket-qua-cong-tac-thong-ke-dat-dai-nam-2022-tren-dia-ban-tinh-nam-dinh/3132",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://bandovn.vn/",
+    "reason": "timeout after 15 seconds"
+  },
+  {
+    "url": "https://sotnmt.namdinh.gov.vn/vi-vn/van-ban/tai-nguyen-dat/68?page=61",
+    "reason": "Provided prior unsuccessful route; no parcel service established."
+  },
+  {
+    "url": "https://namdinh.gov.vn/portal/VanBan/2022-06/9c8df9f9213badcd1_QDi_chuc_nang_cua_VPDKDD.pdf",
+    "reason": "Provided prior unsuccessful route; no parcel service established."
+  },
+  {
+    "url": "https://dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-hanh-chinh.html?ma_thu_tuc=1.002171",
+    "reason": "Provided prior unsuccessful route; no anonymous parcel geometry established."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation",
+    "reason": "Provided prior route was unsuccessful in the earlier run; current page was reachable, but it is descriptive VNSDI prose and exposed no anonymous Nam Định parcel layer."
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://api.ekgis.vn/location/landuse?location=20.438526903149,106.173923306667",
+    "reason": "403"
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo?lat=20.438526903149&lng=106.173923306667",
+    "reason": "TLS certificate verification failed: unable to get local issuer certificate. TLS verification was not disabled."
+  },
+  {
+    "url": "https://vn2000.vn/api/thongtindiachinh?vido=20.438526903149&kinhdo=106.173923306667",
+    "reason": "Public endpoint identified by the GIS.vn first-party configuration, but the HTTPS URL was inaccessible through the current web request route; no geometry observed."
+  },
+  {
+    "url": "https://gis.vn/api/locationinfo?lat=20.438526903149&lng=106.173923306667",
+    "reason": "HTTP 404 Cannot GET /api/locationinfo; GIS.vn is the documentation/frontend host and the configured API host is vn2000.vn."
+  },
+  {
+    "url": "https://lgsp.namdinh.gov.vn/portal/Home/default.aspx",
+    "reason": "TLS certificate expired; official LGSP page was not fetched further."
+  },
+  {
+    "url": "https://sotnmt.namdinh.gov.vn/",
+    "reason": "TLS self-signed certificate in chain; official old agency root was not fetched further."
+  },
+  {
+    "url": "https://sonnmt.ninhbinh.gov.vn/",
+    "reason": "HTTP 503 with an unrunnable Cloudflare challenge; no bypass attempted."
+  },
+  {
+    "url": "https://api.ekgis.vn/location/landuse",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.vn/api/locationinfo",
+    "reason": "404"
+  },
+  {
+    "url": "https://cloud.gmap.vn/api/hasura/gql/property/parcel/get-parcel-by-lat-lon"
+  },
+  {
+    "url": "https://sonnmt.ninhbinh.gov.vn/quan-ly-dat-dai/van-phong-dang-ky-dat-dai-nam-dinh-trien-khai-ke-hoach-so-109-kh-ubnd-ngay-08-4-2026-cua-ubnd-tinh-va-tap-huan-chuyen-mon-nghiep-vu-co-so-du-lieu-dat-dai-2827.html"
+  },
+  {
+    "url": "https://sonnmt.ninhbinh.gov.vn/public/userfiles/van_ban/dat_dai/V%C4%83n_b%E1%BA%A3n_s%E1%BB%91_592_c%E1%BB%A7a_VP%C4%90KN%C4%90_v%E1%BB%81_ph%C3%A2n_c%C3%B4ng_tri%E1%BB%83n_khai_KH109.pdf"
+  }
+]

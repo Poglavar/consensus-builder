@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Web fetch encountered the publisher's redirect loop; the official download index/archive was accessible through the current cookie-aware flow."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Web fetch encountered the same publisher redirect loop; GML/CRS evidence was obtained from the current official archive and guidance search result."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous curl followed a self-redirect loop and stopped at the 50-redirect limit; the current cookie-aware official flow succeeded for the same HMLR index/archive route."
+  },
+  {
+    "url": "https://adc.dynamicmaps.co.uk/",
+    "reason": "HTTP 200 but unusable IIS default landing page; no public viewer configuration, cadastral layer or parcel geometry was exposed."
+  },
+  {
+    "url": "https://www.ashfield.gov.uk/general/maps/",
+    "reason": "HTTP 200 first-party map directory, but the documented content is local services, planning applications and the Local Plan, not a cadastral parcel-vector source."
+  },
+  {
+    "url": "https://www.ashfield.gov.uk/planning-and-building-control/local-plan/current-development-plan/",
+    "reason": "HTTP 200 planning/proposals-map route; wrong purpose for cadastral parcels."
+  },
+  {
+    "url": "https://www.ashfield.gov.uk/planning-and-building-control/land-and-environment/brownfield-land-register/",
+    "reason": "HTTP 200 brownfield/development-site register and planning map; wrong purpose for cadastral parcels."
+  },
+  {
+    "url": "https://www.nottinghamshire.gov.uk/planning-and-environment/walking-cycling-and-rights-of-way/rights-of-way/land-searches",
+    "reason": "HTTP 200 regional rights-of-way land-search procedure; no general cadastral parcel geometry."
+  },
+  {
+    "url": "https://rightsofway.nottinghamshire.gov.uk/",
+    "reason": "HTTP 200 regional rights-of-way viewer; route/path features only, not cadastral parcels."
+  }
+]

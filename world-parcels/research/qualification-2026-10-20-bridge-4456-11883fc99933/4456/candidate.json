@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4456",
+    "id": "leon",
+    "name": "León",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "point": [
+      -101.66695408078,
+      21.1241552910899
+    ],
+    "currency": {
+      "locale": "es-MX",
+      "code": "MXN"
+    }
+  },
+  "descriptor": {
+    "id": "mx-leon-implan-predios-piloto-wfs",
+    "name": "León municipal IMPLAN Predios_Piloto cadastral polygons",
+    "adapter": "wfs",
+    "endpoint": "https://plataformaleon.gob.mx/geoserver/wfs",
+    "version": "2.0.0",
+    "featureType": "implan:predios_piloto",
+    "idField": "objectid",
+    "idType": "integer",
+    "idPrefix": "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-",
+    "outFields": [
+      "objectid"
+    ],
+    "geometryField": "geom",
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 2,
+    "countryCode": "MX",
+    "sourceCrs": "EPSG:32614",
+    "metricSrid": 32614,
+    "returnsWGS84": true,
+    "cityIds": [
+      "leon"
+    ],
+    "defaultForCity": true,
+    "scope": "Small municipal cadastral pilot in northern urban León, inside the advertised extent [-101.68294455661783,21.19468340911127,-101.67849468218802,21.19936466591147]. No citywide coverage or completeness established. The unchanged WUP point is outside this pilot.",
+    "attribution": "Municipio de León / Plataforma de Información Estadística y Geográfica del Municipio de León; IMPLAN namespace. Cite the platform when reproducing information.",
+    "catalogueUrl": "https://www.plataformaleon.gob.mx/mapamunicipio.php",
+    "licence": "Explicit geometry redistribution licence unresolved; public anonymous WFS access and platform citation requirement observed. Activation requires second-pass reuse review."
+  },
+  "sampleIds": [
+    "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-250512",
+    "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-260327",
+    "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-370689"
+  ],
+  "metricEpsg": 32614,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/purpose-evidence.json",
+      "evidence/layer-capabilities.xml",
+      "evidence/layer-schema.xsd"
+    ],
+    "reason": "Municipal Catastro cartography responsibilities plus the municipal public viewer, Predios_Piloto layer, cadastral schema and unchanged parcel polygons support a bounded cadastral pilot rather than sale/development/planning overlays."
+  },
+  "inputHashes": {
+    "cityIdentitySha256": "4d5582d8c918409860558efba49b8a6fccc679198b8800d1d870b9ed36dad862",
+    "receiptCanonicalSha256": "79a2633e6c318355adec0dfbe17776c6ec84d3de112ddfb87c706613833cd898",
+    "packetSha256": "9e749b252c7f2dfbeddf55ba9f363933c20d92890d23fd47d8f019bb873fadd8",
+    "reviewSha256": "4ebc64425522dd1cb73abd99a6c37294a31f1beede1aabb42675f07d086b70a9"
+  },
+  "evidenceFiles": [
+    {
+      "file": "evidence/source-metadata.json",
+      "sha256": "3f1c596ccf1cf769df633b99d3804d1ad4c8993bc73ae0493076a2b0a1899143"
+    },
+    {
+      "file": "evidence/purpose-evidence.json",
+      "sha256": "5cee3596f3759fc96c2f4b35e653e9eb03cc7eb3dadee2f1df33bf5d7c2dc0a8"
+    },
+    {
+      "file": "evidence/layer-capabilities.xml",
+      "sha256": "59629c4aba881a834ac38824fe053f10250838d651fe9a1010b61895cc300aa1"
+    },
+    {
+      "file": "evidence/layer-schema.xsd",
+      "sha256": "c85a076148459dc681f6e2b856f3805dcd60c873da4cf2b05c7d2e5a211fbaf3"
+    },
+    {
+      "file": "evidence/exact-probe.geojson",
+      "sha256": "8a964744203284ca47f21055544bffe6070234a79f0939c4028d589aa30b1e97"
+    },
+    {
+      "file": "evidence/receipt-sample.geojson",
+      "sha256": "ab686309b44ca4de62287cf345bc56071717e3ae0d8f8a2d568ec40253a47e31"
+    },
+    {
+      "file": "evidence/currency-evidence.json",
+      "sha256": "13c9d2c5891ac69c73a3853d7e2d1fc16dc92e8568e77aa92f19ae07b3337e04"
+    },
+    {
+      "file": "evidence/follow-ups.json",
+      "sha256": "970b908dc8b887ad16659bcd692ff8e64b9da91c42ef7496594065092bc0ce5a"
+    }
+  ],
+  "qualificationScope": "parcel-availability-v1 initial pass; exact-ID checks only; bounded pilot coverage; no source activation",
+  "followUps": [
+    "Only three reviewed pilot parcels are tested. No 13-cell sample or citywide completeness claimed; area enumeration, paging, binding and explicit absence deferred.",
+    "GeoJSON CRS:84 declares longitude,latitude. Published native CRS is EPSG:32614, but native-coordinate alignment, datum realization, operation and grid evidence remain unverified.",
+    "Provider coordinates are rounded to four decimal degrees. All coordinates, duplicate vertices, polygon parts and rings remain unchanged; no repair, local reprojection, simplification, precision normalization or fitted offset.",
+    "Earlier objectid 12308 was degenerate. Wider invalid geometry, overlap and duplicate rates remain unquantified; the metric report tests only the retained three polygons.",
+    "Native objectid repeatability is tested, but long-term permanence and historic/current semantics are undocumented.",
+    "Public access and a citation instruction do not establish explicit geometry redistribution terms. Reuse review remains open before activation.",
+    "The retained contextual urban boundary was invalid at source precision. It was used only in prior bounded location review, not repaired or used as a completeness mask."
+  ]
+}

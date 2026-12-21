@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://dbcity.gov.et/land_administration",
+    "reason": "404"
+  },
+  {
+    "url": "https://thirdparty.land.et/api/",
+    "reason": "404"
+  },
+  {
+    "url": "https://dbcity.gov.et/"
+  },
+  {
+    "url": "https://www.dbuid.gov.et/"
+  },
+  {
+    "url": "https://www.dbuid.gov.et/weblink/srvstandard/F728BD3B-D1AB-41D3-80D0-26589A65DE74"
+  },
+  {
+    "url": "https://amhara.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/amhara-regional-state-administrative-boundary2"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastre&rows=100"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Debre%20Birhan&rows=100"
+  },
+  {
+    "url": "http://data.moa.gov.et/"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/"
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/"
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=39.4788916587481%2C9.62464544615894%2C39.5788916587481%2C9.72464544615894%2CEPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&maxFeatures=1",
+    "reason": "<urlopen error timed out>"
+  }
+]

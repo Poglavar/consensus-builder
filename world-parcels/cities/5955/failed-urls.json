@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://saltillo.gob.mx/de-5-dias-a-menos-de-24-horas-moderniza-saltillo-sus-avaluos-catastrales-con-e-catastro/",
+    "reason": "Prior retained attempt recorded no usable anonymous parcel endpoint; not retried as a blind repeat. The page was used only as current municipal purpose evidence in this run."
+  },
+  {
+    "url": "https://visor.saltillo.gob.mx/",
+    "reason": "Prior retained attempt recorded the viewer as unusable for polygon discovery; current live HTML/JavaScript was rechecked and the backend endpoint was then followed successfully."
+  },
+  {
+    "url": "https://saltillo.gob.mx/aprovecha-formas-de-pago-de-predial-en-linea/",
+    "reason": "Prior retained attempt did not yield public parcel geometry; it is a predial/payment route, not a verified parcel feature service."
+  },
+  {
+    "url": "https://saltillo.gob.mx/presenta-javier-diaz-la-plataforma-visor-saltillo/",
+    "reason": "Prior retained attempt yielded municipal viewer prose but no service schema or geometry; current page was used only as first-party purpose evidence."
+  },
+  {
+    "url": "https://implansaltillo.mx/perfil/",
+    "reason": "Official IMPLAN download catalogue was reachable, but its published layers did not include cadastral parcels/predios; no parcel file was downloaded."
+  }
+]

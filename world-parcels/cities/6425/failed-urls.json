@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://acl.kishoreganjsadar.kishoreganj.gov.bd/"
+  },
+  {
+    "url": "https://dlrs.gov.bd/pages/static-pages/6922e0b8933eb65569e2854b"
+  },
+  {
+    "url": "https://settlement.gov.bd/map/mapsearch"
+  },
+  {
+    "url": "https://settlement.gov.bd/js/MapSearch.js?v=yIrkacclePMWogM6Pmn4B9h1nLF0RbM3YSk70pezUfQ"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable; no server available to handle the request."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable; the viewer's configured HTTP route was also unavailable."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "HTTP 500 for level=forMauza at the exact WUP point; no parcel/mouza geometry was returned."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/divisions",
+    "reason": "TLS internal-error alert from the public API host; no response body."
+  },
+  {
+    "url": "http://api-core.dlrms.land.gov.bd/api/public/divisions",
+    "reason": "HTTP 308 redirect to HTTPS, whose TLS handshake failed in this environment."
+  },
+  {
+    "url": "https://gis.lged.gov.bd/Map",
+    "reason": "HTTP 302 login wall; the LGED portal describes road and infrastructure GIS, not cadastral parcels."
+  },
+  {
+    "url": "https://kishoreganj.gov.bd/",
+    "reason": "Official city/district portal timed out in the web fetch; no parcel service URL was exposed by the search results."
+  },
+  {
+    "url": "https://dlrs.gov.bd/pages/static-pages/6922dff4933eb65569e24ceb",
+    "reason": "Official prose page fetch returned 502; no parcel endpoint was exposed by the page result."
+  }
+]

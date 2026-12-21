@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://centralregion.gov.gh/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://home.gis.gov.gh/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://gis.berryict.com/gis/gis/ccma/propertyidentification.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://ccma.gov.gh/"
+  },
+  {
+    "url": "https://ccma.gov.gh/physical_planning_department.php"
+  },
+  {
+    "url": "https://ccma.gov.gh/mis_unit.php"
+  },
+  {
+    "url": "https://crcc.gov.gh/mmdas-constituencies/"
+  },
+  {
+    "url": "https://lgs.gov.gh/central/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/"
+  },
+  {
+    "url": "https://elis.lc.gov.gh/"
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/2025/10/17/land-act-2020-act-1036-notice-of-application-for-registration-of-deed-to-land-8/"
+  },
+  {
+    "url": "https://data.gov.gh/dataset/shapefiles-all-districts-ghana-2012-216-districts"
+  },
+  {
+    "url": "https://gis.lc.gov.gh/arcgis/rest/services?f=pjson"
+  }
+]

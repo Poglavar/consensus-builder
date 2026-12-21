@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1629",
+  "name": "Kuala Lumpur, Malaysia",
+  "point": [
+    3.10136688137099,
+    101.643811960075
+  ],
+  "bindings": [
+    {
+      "appCityId": "kuala_lumpur",
+      "runtimeConfig": {
+        "id": "kuala_lumpur",
+        "wupCityCode": "1629",
+        "label": "Kuala Lumpur, Malaysia",
+        "currency": {
+          "locale": "en-MY",
+          "code": "MYR"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            3.10136688137099,
+            101.643811960075
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            3.10136688137099,
+            101.643811960075
+          ],
+          "fallbackDataset": [
+            101.643811960075,
+            3.10136688137099
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "my-planmalaysia-iplan-lot-wp-kuala-lumpur",
+          "idPrefix": "MY-PLANMALAYSIA-IPLAN-UPI-",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "PLANMalaysia iPLAN; JUPEM cadastral lots"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "my-planmalaysia-iplan-lot-wp-kuala-lumpur",
+      "name": "PLANMalaysia iPLAN Lot WP Kuala Lumpur",
+      "adapter": "arcgis",
+      "endpoint": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_14/MapServer/0",
+      "idField": "UPI",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "idPattern": "^[0-9A-Za-z]+$",
+      "idPrefix": "MY-PLANMALAYSIA-IPLAN-UPI-",
+      "outFields": [
+        "OBJECTID",
+        "UPI"
+      ],
+      "queryFormat": "geojson",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 500,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 1,
+      "timeoutMs": 40000,
+      "countryCode": "MY",
+      "metricSrid": 32647,
+      "cityIds": [
+        "kuala_lumpur"
+      ],
+      "sourceCrs": "EPSG:4742",
+      "operator": "PLANMalaysia; cadastral lots referenced to JUPEM",
+      "catalogueUrl": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_14/MapServer/0?f=pjson",
+      "attribution": "PLANMalaysia iPLAN; JUPEM cadastral lots",
+      "licenceNote": "Anonymous public query observed. No explicit reuse or redistribution licence established; retain attribution. Terms require second-pass confirmation.",
+      "scope": "Lot WP Kuala Lumpur. Live northern inner Kuala Lumpur sample; citywide completeness, currentness and historic validity unproven.",
+      "defaultForCity": true
+    }
+  ]
+}

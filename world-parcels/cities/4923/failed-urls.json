@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/id/dataset/peta-pertanahan-berupa-kepemilikan-tanah-skala-1-5-000-di-wilayah-kota-batam",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.bpbatam.go.id/",
+    "reason": "listed in prior failed-URLs record; current indexed first-party portal evidence was used instead of repeating the prior failure"
+  },
+  {
+    "url": "https://geoportal.bpbatam.go.id/profile/",
+    "reason": "listed in prior failed-URLs record; current indexed first-party portal evidence was used instead of repeating the prior failure"
+  },
+  {
+    "url": "https://web-gis.bpbatam.go.id/arcgis/rest/services/Pertanahan/KEPEMILIKANTANAH_AR_5K/MapServer",
+    "reason": "connection timeout during current recheck"
+  },
+  {
+    "url": "https://web-gis.bpbatam.go.id/arcgis/rest/services/Pertanahan/KEPEMILIKANTANAH_AR_5K/MapServer/0?f=pjson",
+    "reason": "prior layer-schema timeout"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "401"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/umum?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?version=1.1.1&request=GetFeatureInfo&info_format=application/json&layers=umum%3APersil&CRS=EPSG%3A4326&width=1200&height=800&x=600&y=400&bbox=103.995%2C1.100%2C104.015%2C1.120&query_layers=umum%3APersil&srs=EPSG%3A4326&FEATURE_COUNT=5",
+    "reason": "400"
+  },
+  {
+    "url": "https://web-gis.bpbatam.go.id/arcgis/rest/services/Pertanahan/KEPEMILIKANTANAH_AR_5K/MapServer/0?where=1%3D1&outFields=objectid&returnGeometry=true&geometry=104.000%2C1.105%2C104.010%2C1.115&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "connection timeout; no feature response"
+  },
+  {
+    "url": "https://katalogspasial.bpbatam.go.id/sikambing/",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/umum/wms",
+    "reason": "host did not resolve"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 404 Next route returned HTML"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "official proxy returned HTTP 400 because target returned HTML"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "official proxy returned HTTP 400 because target returned HTML"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
+  }
+]

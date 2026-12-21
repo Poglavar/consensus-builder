@@ -1,0 +1,121 @@
+[
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://map.ssaa.ir/",
+    "reason": "timeout/unfinished"
+  },
+  {
+    "url": "https://t.me/s/pishvast?after=51414",
+    "reason": "Inherited failed social route; not used as parcel evidence."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs",
+    "reason": "Novel first-party host/path and concrete OGC WFS route, but no layer list or polygon was observable because HTTPS certificate validation failed and HTTP was blocked. Blocked lead only; not a candidate."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/layersf/irdv",
+    "reason": "403"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "Expired TLS certificate; no certificate exception authorized."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/",
+    "reason": "Expired TLS certificate."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Expired TLS certificate prevented WFS capabilities read."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Expired TLS certificate prevented WMS capabilities read."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/rest",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/layersf",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/layersf/DataModels",
+    "reason": "HTTP 403 Safeline block."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "Expired TLS certificate."
+  },
+  {
+    "url": "https://shahrdari.shpishva.ir/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "http://shahrdari.shpishva.ir/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "https://shpishva.ir/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "http://shpishva.ir/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "https://ztclock.ir/",
+    "reason": "Connection timeout; no first-party response."
+  },
+  {
+    "url": "http://ztclock.ir/",
+    "reason": "Connection timeout; no first-party response."
+  },
+  {
+    "url": "https://sdi.kmporg.ir/",
+    "reason": "Connection timeout; inapplicable Kurdistan provincial scope."
+  },
+  {
+    "url": "https://zanjansdi.ir/",
+    "reason": "Connection refused; inapplicable Zanjan provincial scope."
+  },
+  {
+    "url": "https://www.amar.org.ir/",
+    "reason": "TLS/connection failure; no parcel source identified."
+  },
+  {
+    "url": "https://my.ssaa.ir/portal",
+    "reason": "Connection timeout; no public vector response."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/cadastre",
+    "reason": "Connection timeout; wrong-purpose mining cadastre."
+  },
+  {
+    "url": "https://zamin.gov.ir/"
+  }
+]

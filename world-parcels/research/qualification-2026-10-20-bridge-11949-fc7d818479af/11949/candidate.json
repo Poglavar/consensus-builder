@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "11949",
+    "id": "guwahati",
+    "name": "Guwahati",
+    "country": "India",
+    "countryCode": "IN",
+    "point": [
+      91.7579305026308,
+      26.1501700092523
+    ],
+    "currency": {
+      "locale": "en-IN",
+      "code": "INR"
+    }
+  },
+  "descriptor": {
+    "id": "in-as-assam-bhunaksha-parcels",
+    "name": "Assam Government Bhunaksha parcel polygons",
+    "adapter": "assam-bhunaksha",
+    "endpoint": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/parcel_info",
+    "idPrefix": "assam-bhunaksha:",
+    "idField": "locationCode",
+    "idFields": [
+      "locationCode",
+      "TEXTPARCEL"
+    ],
+    "idType": "string",
+    "parcelNumberField": "TEXTPARCEL",
+    "outFields": [
+      "locationCode",
+      "TEXTPARCEL"
+    ],
+    "layerCode": "ASSAM_PARCEL",
+    "sourceCrs": "EPSG:32646",
+    "responseSrid": 4326,
+    "metricSrid": 32646,
+    "queryMode": "point-exact-id",
+    "capabilities": {
+      "point": true,
+      "exactId": true,
+      "bbox": false,
+      "areaEnumeration": false,
+      "pointRequiresVillage": true
+    },
+    "maxConcurrentQueries": 1,
+    "maxResponseBytes": 2097152,
+    "maxFeatures": 20,
+    "countryCode": "IN",
+    "cityIds": [
+      "guwahati"
+    ],
+    "defaultForCity": false,
+    "scope": "Bounded village/dag exact reads and explicitly village-partitioned point selection. Three Guwahati parcels observed; citywide and exact queue-point coverage unestablished.",
+    "operator": "Government of Assam, Revenue and Disaster Management Department / NIC Assam",
+    "attribution": "Government of Assam, Revenue and Disaster Management Department; NIC Assam Bhunaksha",
+    "catalogueUrl": "https://ilrms.assam.gov.in/",
+    "licenceNote": "No source-specific reuse licence established; confirm reuse and attribution before activation.",
+    "evidenceFile": "evidence/source-metadata.json",
+    "caveats": [
+      "Point reads require an explicit native villageCode; no automatic village discovery.",
+      "Empty, ambiguous, non-parcel or identity-mismatched responses fail; absence semantics remain unverified.",
+      "Full native WKT EPSG:32646 is transformed without rounding, offsets, repairs, simplification or vertex/ring changes.",
+      "Only observed numeric dag IDs and single slash subdivisions are supported; other numbering requires verified extension.",
+      "No service-wide currentness, historical overlap, partition uniqueness, coverage or rate-limit proof."
+    ]
+  },
+  "metricEpsg": 32646,
+  "sampleIds": [
+    "assam-bhunaksha:240103010120001:805",
+    "assam-bhunaksha:240103020220001:798",
+    "assam-bhunaksha:240103020920001:887"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source/ilrms-purpose.html",
+      "evidence/source/city_11949_probe_240103020920001.json"
+    ]
+  },
+  "areaEnumeration": false,
+  "cellSizeDegrees": 0.001,
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source/currency.json"
+  ],
+  "followUps": [
+    "City/village distribution, exact queue-point coverage and area enumeration are unestablished.",
+    "Long-term identity continuity, duplicate/historical semantics, invalid geometry outside the samples, source binding, native datum realization, accuracy and operation evidence, reuse terms and rate limits require second-pass review."
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/source/alignment-input.json",
+    "sha256": "8fe73e10ae872b2647269652bed35bef47d0e19fced965f5e1e77cad122e039e"
+  }
+}

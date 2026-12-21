@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "curl DNS resolution failed: Could not resolve host: geoportal.gov.sd"
+  },
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "curl DNS resolution failed: Could not resolve host: geoportal.gov.sd"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "curl DNS resolution failed: Could not resolve host: www.geoportal.gov.sd"
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "curl DNS resolution failed before an OGC response; no WFS version, type name, CRS, paging limit or layer list was observed."
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/ows?service=WMS&request=GetCapabilities",
+    "reason": "Current host was unavailable; no WMS layer list or extent was observed."
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3",
+    "reason": "Official project page is reachable and advertises WMS/WFS, but exposes no parcel layer, layer schema or polygon download itself."
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A",
+    "reason": "Official national land-registration procedure and custodian page; no anonymous parcel polygon dataset or spatial API is exposed."
+  },
+  {
+    "url": "https://ayah1122.github.io/Sudan_GIS/",
+    "reason": "Independent Sudan GIS demo provides basemap/search context and explicitly says parcel identification requires a survey-data layer to be added later; it is not a first-party cadastral parcel source."
+  },
+  {
+    "url": "https://www.ogs.gov.sd/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9/",
+    "reason": "Official Gezira State survey page was checked only as a regional-government route example; it is geographically inapplicable to Muglad/West Kordofan and exposes no Muglad parcel data."
+  },
+  {
+    "url": "https://www.ogs.gov.sd/%D9%85%D8%B5%D9%84%D8%AD%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A/",
+    "reason": "Official Gezira State land-office page is not a West Kordofan/Muglad source and contains administrative prose only, not parcel polygons for this city."
+  },
+  {
+    "url": "https://geoportal.icpac.net/layers/geonode%3Aadmin_level_0/metadata_detail",
+    "reason": "Third-party administrative-boundary layer; not a cadastral parcel dataset and not first-party Muglad parcel evidence."
+  }
+]

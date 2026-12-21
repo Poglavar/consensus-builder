@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Queue-supplied prior failed route; current research used the live DLR message, director page and settlement page instead of repeating the same unsuccessful route."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Current page loads, but it is an account/biometric/ownership-search/e-Fard PDF workflow and exposes no anonymous parcel geometry or safe public parcel ID."
+  },
+  {
+    "url": "https://swat.kp.gov.pk/",
+    "reason": "Current official district page loads, but no public cadastral viewer, parcel API or polygon download is exposed."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "Anonymous request reaches an Admin Portal login wall; no login or credentials used."
+  },
+  {
+    "url": "https://kplr.gkp.pk/Appointment/SearchLandRecord",
+    "reason": "Anonymous request reaches the same Admin Portal login wall; no login or credentials used."
+  },
+  {
+    "url": "https://slrdirkalam.com/gis_progress.php",
+    "reason": "Official GIS progress dashboard returns report images only; no public parcel geometry endpoint or polygon download."
+  },
+  {
+    "url": "https://slrdirkalam.com/googlemap.php",
+    "reason": "Official project maps are JPG image assets, not queryable parcel polygons, and the stated project scope excludes Mingora."
+  },
+  {
+    "url": "https://slrdirkalam.com/downloads.php",
+    "reason": "Official downloads are notices/handbooks/PDFs; no parcel polygon file."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "National GIS page exposes census/administrative/mauza mapping context, not a cadastral parcel polygon dataset."
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "National mapping/geospatial services page exposes service descriptions and NSDI context, not an anonymous Mingora parcel polygon endpoint."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/35"
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/"
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/settlement-of-land-record-kalam-and-dir/"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles",
+    "reason": "TLS verification failure / indexed first-party content available"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "tool fetch timeout"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/splash-screen",
+    "reason": "tool fetch timeout"
+  },
+  {
+    "url": "https://dgi.gouv.ci/",
+    "reason": "TLS verification failure / indexed first-party content available"
+  },
+  {
+    "url": "https://econsultation.dgi.gouv.ci/life_beta/accueil.jsp",
+    "reason": "tool fetch timeout / indexed login route"
+  },
+  {
+    "url": "https://idufci.gouv.ci/",
+    "reason": "tool fetch timeout / indexed access restriction"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/public"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/mentions-legales"
+  },
+  {
+    "url": "https://www.dgi.gouv.ci/assets/documents/transfert_propriete/services/DCAD_MISSIONS_ORGANISATIONS.pdf"
+  },
+  {
+    "url": "https://opf.gouv.ci/annuaire-services-cadastre"
+  },
+  {
+    "url": "https://www.mairiedebouake.ci/services"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/query-parcelle/query-parcelle/localites",
+    "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+  },
+  {
+    "url": "http://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/query-parcelle/query-parcelle/localites"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/swagger-ui/index.html"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/v3/api-docs"
+  }
+]

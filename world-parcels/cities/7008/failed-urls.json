@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://www.merida.gob.mx/gobierno/dependencia/catastro.php",
+    "reason": "Retained prior failed route from the queue evidence; not retried because the current official Geoportal route was investigated instead."
+  },
+  {
+    "url": "https://www.merida.gob.mx/geoportal/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://portalciudadano.merida.gob.mx/TramitesEnLinea/tramites",
+    "reason": "Retained prior failed route from the queue evidence; the current investigation used the official municipal landing page and map link rather than retrying the failed procedure route."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aa__31_ZTP_RAN_2020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=10&bbox=-89.80%2C20.75%2C-89.40%2C21.20%2CEPSG%3A4326&cql_filter=MUN_CVEINE%3D50",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoportal.merida.gob.mx/",
+    "reason": "HTTP 403 Forbidden on two anonymous GETs, including a normal browser User-Agent; no access-control bypass attempted."
+  },
+  {
+    "url": "https://geoportal.merida.gob.mx/api/imagenes/planos/447357",
+    "reason": "HTTP 403 Forbidden. The indexed route is a plan-image endpoint, not evidence of a public parcel polygon service."
+  },
+  {
+    "url": "https://srvshyweb.yucatan.gob.mx/cgi-bin/wspd_cgi.sh/WService%3Dwscatastro/pubconsultacatastral.r",
+    "reason": "Anonymous GET timed out after 25 seconds; no retry was made."
+  },
+  {
+    "url": "https://sgcd.insejupy.gob.mx/",
+    "reason": "Direct anonymous GET timed out after 25 seconds; official indexed content was available through the web source, but no polygon response was obtained."
+  },
+  {
+    "url": "https://sigv2.insejupy.gob.mx/SIG2/",
+    "reason": "Direct anonymous GET timed out after 20 seconds; official indexed content was available through the web source, but no polygon response was obtained."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map&service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Access Denied from the official RAN WFS endpoint."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/proxy/?url=https%3A%2F%2Fsig.ran.gob.mx%2Fcgi-bin%2Fmapserv%3Fmap%3D%2Fwms%2Fran_wfs.map%26service%3DWFS%26version%3D2.0.0%26request%3DGetCapabilities",
+    "reason": "HTTP 403 from the official SEDATU proxy: the RAN host is not in PROXY_ALLOWED_HOSTS. No proxy bypass attempted."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://merida.gob.mx/geoportal/"
+  },
+  {
+    "url": "https://insejupy.gob.mx/Catastro"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/1712/"
+  },
+  {
+    "url": "https://www.gob.mx/sedatu/prensa/crea-la-sedatu-plataforma-nacional-de-informacion-registral-y-catastral"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows"
+  }
+]

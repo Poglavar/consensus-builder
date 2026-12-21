@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://mcjhelum.lgpunjab.org.pk/map/"
+  },
+  {
+    "url": "https://mcjhelum.lgpunjab.org.pk/wp-content/uploads/Base-Map_2023-24_Jhelum-City.pdf"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  },
+  {
+    "url": "https://jhelum.punjab.gov.pk/district_administration_jhelum",
+    "reason": "Direct HTTPS request timed out after 15 seconds with no HTTP status/headers. Search-indexed official content was reviewed as land-record administration context; no parcel geometry endpoint was established."
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx"
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp",
+    "reason": "Direct HTTPS request timed out after 15 seconds with no HTTP status/headers. Search-indexed official content was still reviewed as municipal GIS-map context; no separate vector endpoint was recovered."
+  }
+]

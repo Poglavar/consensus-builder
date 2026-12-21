@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 XML exception reported: Service WFS is disabled. No access-control bypass or repeated retries were attempted."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=LR:PREDEFINED&outputFormat=application%2Fjson&bbox=290206.029,180671.407,290606.029,181071.407,urn:ogc:def:crs:EPSG::27700&count=3",
+    "reason": "HTTP 200 XML exception reported ServiceUnavailable / Service WFS is disabled; the bounded positive geometry evidence came from the official ZIP instead."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The first anonymous GET returned a self-redirect/Cloudflare challenge response; the same official page with ?back=true returned the technical guidance successfully."
+  },
+  {
+    "url": "https://maps.bridgend.gov.uk/WebMap9/JavascriptHandler.axd?seed=a7b747c5-0d33-4e85-be25-ca8466fe2ca3&param=addtionalurls",
+    "reason": "HTTP 200 text/javascript response had Content-Length 0, so the dynamic additional-layer configuration did not expose a parcel layer or endpoint."
+  },
+  {
+    "url": "https://maps.bridgend.gov.uk/WebMap9/JavascriptHandler.axd?seed=361c61e5-45cc-442c-8440-83800a9693a8",
+    "reason": "HTTP 200 text/javascript response had Content-Length 0; no parcel schema or ID-plus-geometry response was available from this dynamic viewer route."
+  },
+  {
+    "url": "https://datamap.gov.wales/catalogue/",
+    "reason": "HTTP 404; the current official catalogue route is /search/ and its /api/base/ endpoint was successfully checked."
+  }
+]

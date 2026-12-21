@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://zygh.heze.gov.cn/",
+    "reason": "Certificate expired; request was not retried with verification disabled."
+  },
+  {
+    "url": "https://www.heze.gov.cn/",
+    "reason": "TLS handshake failed with an SSL alert before a page or service configuration was returned."
+  },
+  {
+    "url": "http://hzzwfw.sd.gov.cn/hz/department/departmentHall/departmentHallInfo?id=371700GT",
+    "reason": "Anonymous connection timed out; no service page or endpoint was returned."
+  },
+  {
+    "url": "https://hzzwfw.sd.gov.cn/hz/department/departmentHall/departmentHallInfo?id=371700GT",
+    "reason": "Anonymous HTTPS connection timed out; no service page or endpoint was returned."
+  },
+  {
+    "url": "http://58.57.217.169:9088/els-service/search/1/20",
+    "reason": "Heze official-site search API route timed out; no search response or parcel endpoint was returned."
+  },
+  {
+    "url": "http://111.34.18.26:9033/HYWebUPGISCHENGGUO/login.html",
+    "reason": "Heze official homepage linked GIS/approval route timed out on anonymous connection; no public parcel geometry was returned."
+  },
+  {
+    "url": "http://111.34.21.193:8088/index.html/",
+    "reason": "Heze official homepage linked system did not return within the bounded request; no parcel geometry was established."
+  },
+  {
+    "url": "http://221.1.205.245:39901/index",
+    "reason": "Heze official homepage linked system did not return within the bounded request; no parcel geometry was established."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "National registry discovery route timed out during DNS resolution."
+  },
+  {
+    "url": "http://bdcyc.mnr.gov.cn/",
+    "reason": "HTTP national registry discovery route also timed out during DNS resolution."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=13&x=6723&y=3237",
+    "reason": "HTTP 400 with application code 308010 (parameter error or missing parameter); returned no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=13&x=6723&y=3237&shape=shape",
+    "reason": "HTTP 400 with application code 308010 (parameter error or missing parameter); returned no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wfs",
+    "reason": "HTTP 400 with application code 308010; no WFS response or geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs",
+    "reason": "HTTP 400 with application code 308010; no WFS response or geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wfs&service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 400 with application code 308010; no capabilities or geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 400 with application code 308010; no capabilities or geometry."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  }
+]

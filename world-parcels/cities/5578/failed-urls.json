@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://qaliobia.gov.eg/",
+    "reason": "502"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1505"
+  },
+  {
+    "url": "https://www.qaliobia.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/BQze1FcqlULgeygv/ArcGIS/rest/services/%D9%82%D8%B7%D8%B9_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A_view/FeatureServer"
+  }
+]

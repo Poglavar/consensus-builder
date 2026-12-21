@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://mpp.pekalongankota.go.id/portal/layanan/detail/Konsultasi-layanan-Pertanahan"
+  },
+  {
+    "url": "https://pekalongankota.go.id/berita/kantah-dukung-kebijakan-layanan-balik-nama-sertipikat-lebih-cepat-dan-pasti.html"
+  },
+  {
+    "url": "https://gis.pekalongankota.go.id/"
+  },
+  {
+    "url": "https://dpupr.pekalongankota.go.id/berita/launching-simantan.html"
+  },
+  {
+    "url": "https://simantan.pekalongankota.go.id/"
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed with NXDOMAIN; no capabilities or feature type response."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wms?service=WMS&request=GetCapabilities",
+    "reason": "The advertised hostname was NXDOMAIN. A narrow direct-IP check preserving the hostname reset the connection; no WMS response."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/geonode/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "ATLAS host/path alternative returned HTTP 403 Forbidden and did not proxy the advertised GeoServer."
+  },
+  {
+    "url": "https://atrbpnpekalongan.com/qgis2/index.html",
+    "reason": "Static viewer is wrong extent: its map is around Bangka Belitung, not Pekalongan; it is a mixed thematic/permit map rather than cadastral parcels."
+  },
+  {
+    "url": "https://atrbpnpekalongan.com/qgis2/data/Export_Output_5_0.js",
+    "reason": "Returned a large CRS84 FeatureCollection with coordinates around 105.66–106.96 E and fields such as IUP, PERIJINAN, and POLA_RUANG; no Pekalongan parcel polygons."
+  },
+  {
+    "url": "https://lokageopekalongan.com/katalog-data.html",
+    "reason": "Official-claiming regency catalog lists boundaries, hazards, roads, RDTR, and facilities, but no cadastral parcel dataset."
+  },
+  {
+    "url": "https://lokageopekalongan.com/webgis.html",
+    "reason": "WebGIS layer list contains administration, planning, hazards, infrastructure, and points; no cadastral parcel layer."
+  },
+  {
+    "url": "https://webgis.dpubinmarcipka.jatengprov.go.id/datatanah",
+    "reason": "Provincial Bina Marga data-land page is an agency/road-asset portal, not a cadastral parcel service."
+  },
+  {
+    "url": "https://simtaru.duamedia.net/",
+    "reason": "DNS resolution failed; linked as a city spatial-planning route, not established as a cadastral source."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wms"
+  }
+]

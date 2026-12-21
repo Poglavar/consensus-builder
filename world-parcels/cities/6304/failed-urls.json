@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.djy.gov.cn/",
+    "reason": "412"
+  },
+  {
+    "url": "https://cdsdjys.sczwfw.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.chengdu.gov.cn/data/oportal/index",
+    "reason": "not completed after bounded timeout"
+  },
+  {
+    "url": "https://cdsdjys.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=ee11c23c9bd44d789b57db3c827d1aaf.pdf"
+  },
+  {
+    "url": "https://www.rerc.com.cn/"
+  },
+  {
+    "url": "https://www.cgs.gov.cn/ywdt/ddyw/202504/t20250423_820380.html"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/",
+    "reason": "HTTP 412 anti-bot response; no public parcel endpoint could be inspected there."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "HTTP 502 on direct retrieval; official indexed directory description was reviewed and did not expose cadastral polygons."
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/administrativeDivision",
+    "reason": "HTTP 418 CloudWAF response; administrative-division service is not a parcel source."
+  },
+  {
+    "url": "https://www.scgis.net/services/dlgq_zztd/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "Timed out after 20 seconds. The Sichuan viewer configuration identifies this as a thematic planting-land WMTS, not a parcel feature service."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/zhfw/config/config.json"
+  },
+  {
+    "url": "https://www.scgis.net/services/dlgq_zztd/"
+  },
+  {
+    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=510181000000&deptCode=00926129-0&itemCode=511A15029005-510181000000-000-11510181MB1886878P-1-00&taskType=1"
+  },
+  {
+    "url": "https://cdmap.cd168.cn/"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/"
+  }
+]

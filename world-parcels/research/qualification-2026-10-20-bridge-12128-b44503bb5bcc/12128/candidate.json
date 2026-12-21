@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "12128",
+    "name": "Taipei",
+    "country": "China, Taiwan Province of China",
+    "countryCode": "TW",
+    "iso2": "TW",
+    "iso3": "TWN",
+    "locId": 158,
+    "point": [
+      121.463758329509,
+      25.0220284820622
+    ],
+    "currency": {
+      "locale": "zh-TW",
+      "code": "TWD"
+    }
+  },
+  "descriptor": {
+    "id": "tw-taipei-udd-tpgos-cadastral-parcels",
+    "name": "Taipei City G97_A_LNPAR_P cadastral parcel polygons",
+    "adapter": "arcgis",
+    "endpoint": "https://arcgiserv.gov.taipei/server/rest/services/GWH3857/G97_A_LNPAR_P/MapServer/0",
+    "countryCode": "TW",
+    "cityIds": [
+      "12128"
+    ],
+    "idField": "THEKEY",
+    "objectIdField": "ogr_fid",
+    "parcelNumberField": "THEKEY",
+    "idPrefix": "TW-TAIPEI-TPGOS-",
+    "idType": "string",
+    "idPattern": "^[0-9]{12}$",
+    "outFields": [
+      "THEKEY",
+      "ogr_fid"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "offset",
+    "idsQueryMode": "offset",
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 1,
+    "metricSrid": 32651,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Taipei City Government",
+    "attribution": "Taipei City Government / Information Bureau cadastral MapServer",
+    "licenceNote": "Endpoint-specific reuse terms are unconfirmed. Anonymous access is observed, and the separate section-map open-data licence is not inherited. Reuse permission remains a second-pass follow-up.",
+    "scope": "Taipei City municipal cadastral layer; three bounded native-key polygons observed in central/eastern Taipei. Immutable WUP point previously missed. New Taipei, currentness and citywide completeness are unverified.",
+    "discovery": {
+      "jurisdiction": {
+        "basis": "The first-party viewer labels this layer 臺北市地籍圖, defines MapServer_ICLND as 資訊局 地籍 MapServer, selects sublayer 0, and displays cadastral section (段名) and parcel lot (地號). The separate MapServer_ICOGC is 地段, distinguishing section boundaries from this parcel layer. First-party layer metadata is esriGeometryPolygon with THEKEY string and ogr_fid OID. Anonymous exact THEKEY reads return the retained full parcel polygons."
+      },
+      "crs": {
+        "sourceSpatialReference": "EPSG:3826 (ArcGIS WKID 102443)",
+        "serviceSpatialReference": "EPSG:3857 (ArcGIS WKID 102100)",
+        "response": "GeoJSON explicitly requested as EPSG:4326 longitude,latitude; no local transform, repair, rounding, or fitted offset."
+      }
+    },
+    "timeoutMs": 45000
+  },
+  "sampleIds": [
+    "TW-TAIPEI-TPGOS-000805490002",
+    "TW-TAIPEI-TPGOS-000805490004",
+    "TW-TAIPEI-TPGOS-065401660000"
+  ],
+  "metricEpsg": 32651,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/classification.json",
+      "evidence/first-party-fetches.json",
+      "evidence/source-metadata.json",
+      "evidence/safe-native-sample.geojson"
+    ]
+  },
+  "currencyEvidence": "evidence/first-party-fetches.json",
+  "followUps": [
+    "Native CRS/wire axes/datum operation and grid alignment proof are unverified; do not infer survey accuracy from outSR=4326.",
+    "Test spatial envelope filtering: discovery eastern key 065401660000 lies just west of its request bbox. Preserve geometry without clipping or offsets.",
+    "THEKEY sample reads are unique; all-layer uniqueness, current/historic duplicates, overlaps and coincident geometry semantics remain unknown. Existing adapter rejects conflicting same-key geometry and may collapse identical repeated rows. No historic filter is justified.",
+    "Pagination and area enumeration are supported by metadata and adapter, but remain unqualified in this initial pass. No 13-cell or citywide completeness claim.",
+    "Confirm endpoint-specific reuse terms before app admission; section-boundary licence does not apply automatically.",
+    "Municipal city binding and the immutable WUP point miss need second-pass review."
+  ]
+}

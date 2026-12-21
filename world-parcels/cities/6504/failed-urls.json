@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/",
+    "reason": "Prior failed-URL evidence supplied by the queue. Current recheck returned HTTP 200 and led to the live viewer; the historical failure is not treated as evidence of absence."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WFS",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.onemap.punjab.gov.in/",
+    "reason": "TLS certificate name mismatch on the www alias; the canonical non-www host was checked separately with normal TLS."
+  },
+  {
+    "url": "https://onemap.punjab.gov.in/map.aspx",
+    "reason": "Anonymous citizen-route request redirected to /master.aspx rather than exposing a public map/layer service. No login was attempted."
+  },
+  {
+    "url": "https://enaksha.lgpunjab.gov.in/",
+    "reason": "Anonymous GET timed out after 12 seconds; no viewer configuration or parcel response was observed."
+  },
+  {
+    "url": "https://lgpunjab.gov.in/cms/draft-cadastral-maps.php",
+    "reason": "Anonymous GET timed out after 12 seconds; the municipal draft PDF was obtained from the first-party MCL site instead."
+  },
+  {
+    "url": "https://mcludhiana.gov.in/Home",
+    "reason": "This route returned the site's error page; the official root and the direct draft-map PDF were reachable."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/41",
+    "reason": "Direct curl failed TLS issuer verification in this environment; indexed official page evidence was available through the web search result, but no parcel geometry was expected from this status page."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://sxd.zjbdcdjjy.cn/app-ui/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "418"
+  },
+  {
+    "url": "http://sxd.zjbdcdjjy.cn/app-ui/",
+    "reason": "HTTP 301 to the HTTPS application followed by HTTP 403 WAF block; not a distinct source."
+  },
+  {
+    "url": "http://58.217.53.110/epoint-web-zwdt?appid=5925df8e-8f20-4e65-9491-2de1d3d50097",
+    "reason": "Official selector target timed out on anonymous connection; no parcel geometry."
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/KMap/rest/services/DanYang/DYJJ/MapServer?f=pjson",
+    "reason": "Viewer-configured ArcGIS service root timed out before metadata. Public serviceconfig classifies DYJJ as a boundary-cache service, not parcels."
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/KMap/rest/services/DanYang/DanYangMap/MapServer?f=pjson",
+    "reason": "Viewer-configured map service timed out before metadata; no parcel layer or polygon response."
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/Token/RemoteTokenServerWithoutPwd?gispwd=GisToken1",
+    "reason": "Viewer-configured token endpoint timed out; no token was obtained or reused."
+  },
+  {
+    "url": "http://36.156.30.86:6080/dy3d/index.html",
+    "reason": "Official Danyang 3D viewer URL embedded in current viewer JavaScript timed out before HTML/configuration; no bypass."
+  },
+  {
+    "url": "http://36.156.30.86:6080/dyzrzy/index.html",
+    "reason": "Official Danyang natural-resources 3D viewer URL embedded in current viewer JavaScript timed out before HTML/configuration; no bypass."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/danyang/",
+    "reason": "The viewer shell was reachable, but it exposed no parcel polygon endpoint; retained as an unsuccessful parcel-source route, not as proof of absent cadastre."
+  }
+]

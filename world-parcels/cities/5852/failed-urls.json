@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/",
+    "reason": "Prior failed URL supplied by the queue; not retried because current official Davao GIS/OCPDC and City Assessor charter routes were checked instead."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/regions",
+    "reason": "500"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/11/provinces",
+    "reason": "401"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/11/lot-search/count",
+    "reason": "401"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/11/lot-search?ipp=1&page=1",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/cadastral-map-of-davao-city/"
+  },
+  {
+    "url": "https://region11.mgb.gov.ph/geohazard-maps/"
+  },
+  {
+    "url": "https://map.davaocity.gov.ph/base/"
+  },
+  {
+    "url": "https://www.foi.gov.ph/en/agencies/denrlmb/?page=6"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/11/lot-search"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  }
+]

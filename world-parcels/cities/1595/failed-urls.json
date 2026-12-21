@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewCity.aspx?ID=14"
+  },
+  {
+    "url": "https://services.nuca.gov.eg/ar/ViewZone.aspx?ID=274"
+  },
+  {
+    "url": "https://services.nuca.gov.eg/Images/DataImages/Sadat/8/sadatzone/dzc_output.xml"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/benya.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx"
+  },
+  {
+    "url": "https://www.monofeya.gov.eg/"
+  },
+  {
+    "url": "http://www.monofeya.gov.eg/"
+  },
+  {
+    "url": "http://www.monofeya.gov.eg/Site%20map/Pages/sitemap.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=Sadat&num=100&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%A7%D8%AA&num=100&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0/query?where=1%3D1&geometry=30.5176457452113%2C30.366884142965%2C30.5576457452113%2C30.386884142965&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2Cglobalid&returnGeometry=true&outSR=4326&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC/MapServer/1/query?where=1%3D1&geometry=30.5176457452113%2C30.366884142965%2C30.5576457452113%2C30.386884142965&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/GISAssetsManagement/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://gis.coloradosprings.gov/Html5Viewer/?viewer=springsview",
+    "reason": "timeout/unusable from this worker"
+  },
+  {
+    "url": "https://gis.coloradosprings.gov/arcgis/rest/services/GeneralUse/LandRecords/MapServer",
+    "reason": "First-party City Land Records service URL was obtained from the current ArcGIS item but direct metadata access timed out; web fetch also reported it inaccessible."
+  },
+  {
+    "url": "https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Parcels/FeatureServer/0",
+    "reason": "Official county HubPublic parcel layer metadata was indexed and positive in purpose/extent, but direct connection from this worker timed out; no live geometry query could be completed."
+  },
+  {
+    "url": "https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Parcels/FeatureServer/0/query",
+    "reason": "Anonymous POST query to the official county service timed out; no geometry response was retained."
+  },
+  {
+    "url": "https://services6.arcgis.com/BdgJMGQ8tO6sUTY0/ArcGIS/rest/services/PLSD_GIS/FeatureServer/43",
+    "reason": "Layer responded, but its native extent is north of Colorado Springs and exact/2 km/5 km city probes returned zero; wrong extent for this city."
+  },
+  {
+    "url": "https://services6.arcgis.com/BdgJMGQ8tO6sUTY0/ArcGIS/rest/services/PLSD_GIS/FeatureServer/63",
+    "reason": "Layer responded, but its native extent is north of Colorado Springs; it was not a useful city source."
+  },
+  {
+    "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/EPC-Parcel-Data-20261020.zip",
+    "reason": "Official Assessor page links this ZIP as tabular parcel data; the fetcher reported unsupported application/zip and the official file layout contains assessor attributes but no parcel geometry."
+  },
+  {
+    "url": "https://geo-wc1.spatialest.com/geoserver/wfs",
+    "reason": "One WFS query using sortBy=PARCEL+A was rejected by GeoServer because the reader could not sort the requested property; the no-sort WFS request succeeded and is the selected route."
+  }
+]

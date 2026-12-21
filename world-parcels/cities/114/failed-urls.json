@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:current_tp_spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=29.6423006847,-4.8934275615,29.6623006847,-4.8734275615,EPSG:4326&propertyName=id,uid,geom&startIndex=5&count=3",
+    "reason": "400"
+  },
+  {
+    "url": "https://kigomaujijimc.go.tz/",
+    "reason": "Saved prior direct request was unsuccessful; indexed official municipal subpages were later reachable but no anonymous parcel-vector service was exposed."
+  },
+  {
+    "url": "https://www.kigoma.go.tz/kigoma",
+    "reason": "Saved prior route was unsuccessful; regional indexed material confirmed surveying activity but no public parcel-vector endpoint."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/",
+    "reason": "Saved prior attempt was unsuccessful; current anonymous retry of the viewer root and main.js succeeded."
+  },
+  {
+    "url": "https://www.lands.go.tz/news/e-ardhi-yafanya-kazi-viwanja-4-851-vyapandishwa-na-kuhidihinishwa-tabora-na-kigoma",
+    "reason": "Saved prior www.lands.go.tz TLS hostname-verification failure; current indexed Ministry evidence was available and the official e-Ardhi/WFS endpoint was independently reached."
+  },
+  {
+    "url": "https://www.lands.go.tz/services",
+    "reason": "No usable parcel polygon endpoint was recovered from this Ministry services route; the live e-Ardhi viewer was the actionable alternative."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "The official e-Ardhi viewer labels the candidate layer “TP Drawing” and shows “Adjacent Survey” separately. The candidate is a planning layer, not a confirmed cadastral or registry parcel source. The saved qualifier exited 2 for that classification; its other eight gates passed on 16 features in 14 bounded cells. The WFS adapter now supports sortBy=id paging, and the focused node tests and 78 WFS regression tests passed. No citywide completeness is claimed."
+  },
+  {
+    "url": "https://lands.go.tz/news/e-ardhi-yafanya-kazi-viwanja-4-851-vyapandishwa-na-kuhidihinishwa-tabora-na-kigoma",
+    "reason": "TLS hostname verification failure"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=29.6423006847059,-4.89342756153032,29.6623006847059,-4.87342756153032,EPSG:4326&propertyName=id,uid&count=3",
+    "reason": "Saved prior generic spatial_units route had no usable response; the current qualified_spatial_units layer provided the positive parcel evidence."
+  }
+]

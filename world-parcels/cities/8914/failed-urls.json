@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://zrzy.guizhou.gov.cn/wzgb/ztzl/rdzt/wwbdcdjtjy_1/bdcdjzcfg/202410/P020241015550915516227.pdf",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is a policy/document route, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is a national registration-information site, not an observed parcel-vector endpoint."
+  },
+  {
+    "url": "https://zrzy.guizhou.gov.cn/wzgb/zwgk/zdlyxxgk/tjsj/202511/P020251119342232763673.pdf",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is a statistical report, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://zwfw.guizhou.gov.cn/bsznindex.do?otheritemcode=115224000096507045352201503000001&orgcode=009650704&areacode=520500",
+    "reason": "558"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/imgService/rest/services?f=pjson",
+    "reason": "503"
+  },
+  {
+    "url": "https://zrzyj.bijie.gov.cn/",
+    "reason": "DNS resolution failed for a guessed municipal-bureau host; the official bureau is hosted under www.bijie.gov.cn and was checked there."
+  },
+  {
+    "url": "https://zrzy.bijie.gov.cn/",
+    "reason": "DNS resolution failed for a guessed municipal-bureau host; no parcel service was observed."
+  },
+  {
+    "url": "https://zrzyghj.bijie.gov.cn/",
+    "reason": "DNS resolution failed for a guessed municipal-bureau host; no parcel service was observed."
+  },
+  {
+    "url": "https://bijie.tianditu.gov.cn/",
+    "reason": "DNS resolution failed for a guessed city-node host. The current provincial viewer was used instead; no city-node parcel endpoint was exposed."
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/config/thematic_production.json"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/gzsxzqh/MapServer"
+  }
+]

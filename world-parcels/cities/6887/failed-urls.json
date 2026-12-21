@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://mys.sczwfw.gov.cn/art/2019/9/4/art_16244_39688.html",
+    "reason": "Inherited queue failure retained as evidence; current search/portal material confirms a registration-information procedure, but the page is not a public parcel-vector endpoint."
+  },
+  {
+    "url": "https://mysjkq.sczwfw.gov.cn/attach/0/bc40c81ccef84b3a8ffe604fe5fa6661.pdf",
+    "reason": "Inherited queue failure; no public parcel service or geometry was established from the route."
+  },
+  {
+    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=510700000000&deptCode=11510600008413045D&itemCode=511A0161600000-510700000000-000-008413045-1-00&taskType=1",
+    "reason": "Inherited queue failure; registration procedure route, not an anonymous parcel geometry service."
+  },
+  {
+    "url": "https://www.mianyang.gov.cn/",
+    "reason": "Bounded HTTPS GET failed DNS resolution; the supplied failure is not treated as evidence that Mianyang lacks a cadastre."
+  },
+  {
+    "url": "https://zrzyj.mianyang.gov.cn/",
+    "reason": "Guessed municipal natural-resources hostname failed DNS resolution; the current official Sichuan/TianDiTu city node was checked instead."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=2377",
+    "reason": "Official linked provincial catalogue route returned HTTP 502 in a bounded request before a dataset record could be inspected."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "Official catalogue alternative returned HTTP 418/502 WAF or gateway responses; no parcel record or service configuration was exposed."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "Official national成果目录 root returned HTTP 418 WAF interception; no catalogue record was exposed and no bypass was attempted."
+  },
+  {
+    "url": "https://www.scgis.net/services/my_dlg",
+    "reason": "Current Mianyang catalog identifies this as vector electronic-map tile service; bounded HTTPS GET timed out before metadata or geometry, and its declared purpose is not cadastral."
+  },
+  {
+    "url": "https://www.scgis.net/services/my_dom",
+    "reason": "Current Mianyang catalog identifies this as imagery tile service; bounded HTTPS GET timed out before metadata or geometry."
+  },
+  {
+    "url": "https://www.scgis.net/services/my_domdlg",
+    "reason": "Current Mianyang catalog identifies this as annotation tile service; bounded HTTPS GET timed out before metadata or geometry."
+  },
+  {
+    "url": "https://www.scgis.net/services/my_namesearch",
+    "reason": "Current Mianyang catalog identifies this as place-name search, not parcel data; bounded HTTPS GET did not return a usable response."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/mianyang/zhfw/index.html",
+    "reason": "Mianyang thematic-service guess returned an empty/404 response; the working natural-resources thematic route was inspected separately and contains no cadastral layer."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/mianyang/",
+    "reason": "New route, but rejected because it is a portal/base-map node with no parcel layer."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/mianyang/portal/api/public/service/list"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/myzrzy/config/config.json"
+  }
+]

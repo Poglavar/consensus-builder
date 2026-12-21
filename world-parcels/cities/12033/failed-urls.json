@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://eram.mizoram.gov.in/",
+    "reason": "HTTP 200 landing page, but it exposed applications and a citizen land-record route rather than an anonymous parcel geometry service."
+  },
+  {
+    "url": "https://eram.mizoram.gov.in/citizen/land-records",
+    "reason": "Redirected to the citizen login page; no anonymous parcel polygons and no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://landrevenue.mizoram.gov.in/",
+    "reason": "HTTP 403 from the official site during this probe; available indexed material was procedural/survey evidence, not a public polygon service."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/State/15",
+    "reason": "Discovery identified a general Mizoram Bharat Maps portal; direct TLS request failed on a self-signed certificate chain and the indexed description lists base/reference layers, not cadastral parcel polygons. TLS verification was not disabled."
+  },
+  {
+    "url": "https://property.amcmizoram.com/",
+    "reason": "HTTP 200 municipal PTMS page requires a UPIN and exposes property-tax lookup only; no parcel geometry endpoint was present in the public page."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortalAPI/api/Map/GetArcGISToken",
+    "reason": "The initial GET request returned HTTP 405 Method Not Allowed (Allow: POST); the documented/current app route was then retried once with the ordinary anonymous POST method and succeeded."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4647/rest/services/Naksha_46/Naksha_mz_15_46/FeatureServer/0?f=pjson",
+    "reason": "Unauthenticated layer metadata request returned ArcGIS HTTP 499 Token Required; the public portal token route was used, with no bypass."
+  }
+]

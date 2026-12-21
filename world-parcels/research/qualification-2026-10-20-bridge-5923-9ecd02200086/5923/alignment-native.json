@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ru-tatarstan-karta-cadastre-2011:geometry-sha256:1699c3a1577598de142b6ce1d1176c537f251d7927e5fbfeb79116789e286300~1700053",
+      "properties": {
+        "parcelId": "ru-tatarstan-karta-cadastre-2011:geometry-sha256:1699c3a1577598de142b6ce1d1176c537f251d7927e5fbfeb79116789e286300~1700053",
+        "sourceId": "ru-tatarstan-karta-cadastre-2011",
+        "sourceParcelId": "1699c3a1577598de142b6ce1d1176c537f251d7927e5fbfeb79116789e286300"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "crs": {
+          "type": "name",
+          "properties": {
+            "name": "spatialreferencing.org:900913"
+          }
+        },
+        "coordinates": [
+          [
+            [
+              [
+                5471379.737942769,
+                7514735.092841302
+              ],
+              [
+                5471336.824369484,
+                7514546.513950501
+              ],
+              [
+                5471243.556044223,
+                7514533.428531556
+              ],
+              [
+                5471161.735450028,
+                7514652.671692651
+              ],
+              [
+                5471379.737942769,
+                7514735.092841302
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

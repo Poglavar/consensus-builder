@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://www.rosreestr.gov.ru/",
+    "reason": "Supplied prior failed URL; not retried in this attempt."
+  },
+  {
+    "url": "https://kemerovo.ru/",
+    "reason": "Supplied prior failed URL; not retried in this attempt."
+  },
+  {
+    "url": "https://isogd42.ru/",
+    "reason": "Official regional portal request timed out after 20 seconds; no parcel-vector response was observed."
+  },
+  {
+    "url": "https://ris.kemobl.ru/gis",
+    "reason": "Official regional GIS route timed out after 20 seconds; no parcel-vector response was observed."
+  },
+  {
+    "url": "https://digital42.ru/deyatelnost/informatsionnye-sistemy-i-servisy/index.php",
+    "reason": "Official regional information-systems page returned HTTP 403; no parcel-vector service was exposed."
+  },
+  {
+    "url": "https://mgis42.ru/ogd",
+    "reason": "HTTP 200 municipal OGD page was usable for custody/context, but no anonymous cadastral parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://gic42.ru/",
+    "reason": "HTTP 200 municipal Geoinformation Center page was usable for custody/context, but no parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://kk.reestr54.ru/kemerovo/",
+    "reason": "Initial POST returned HTTP 403 because the required same-origin Referer header was omitted; corrected request with page cookie/token and Referer succeeded."
+  }
+]

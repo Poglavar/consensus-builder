@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://geoportalmorelia.gob.mx/map.207a77f9d0f4739f.js",
+    "reason": "Webpack chunk-name guess returned the HTML shell rather than JavaScript; runtime configuration identified the working 560.207a77f9d0f4739f.js asset. This was an asset-route miss, not evidence of absent cadastre."
+  }
+]

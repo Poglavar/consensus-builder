@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Saved/prior web retrieval evidence reported a redirect loop on the base route; the current download index with ?back=true and the authority ZIP route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Rotherham_Metropolitan_Borough_Council.zip",
+    "reason": "The first direct anonymous GET returned HTTP 302 to the identical ZIP path with no archive bytes. The same official route with ?back=true returned a signed object and HTTP 200 archive bytes."
+  },
+  {
+    "url": "https://maps.rotherham.gov.uk/webmapping/en-gb/PublicMap/Rotherham",
+    "reason": "Anonymous viewer fetch returned HTTP 429 Too Many Requests; no retries beyond the bounded request and no bypass were attempted. The council's official feature-list page remained accessible."
+  }
+]

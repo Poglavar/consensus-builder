@@ -1,0 +1,547 @@
+{
+ "currentVersion": 10.61,
+ "id": 0,
+ "name": "DBZD",
+ "type": "Feature Layer",
+ "description": "地表宗地",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 4527,
+  "latestWkid": 4527
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      255,
+      0,
+      0,
+      255
+     ],
+     "width": 1
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": 115.62918119461155,
+  "ymin": 28.359512709532193,
+  "xmax": 116.97535653712714,
+  "ymax": 28.981603755041245,
+  "spatialReference": {
+   "wkid": 4490,
+   "latestWkid": 4490
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "YSDM",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "BSM",
+   "type": "esriFieldTypeInteger",
+   "alias": "标识码",
+   "domain": null
+  },
+  {
+   "name": "YSDM",
+   "type": "esriFieldTypeString",
+   "alias": "要素代码",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "BDCDYH",
+   "type": "esriFieldTypeString",
+   "alias": "不动产单元号",
+   "length": 28,
+   "domain": null
+  },
+  {
+   "name": "ZDDM",
+   "type": "esriFieldTypeString",
+   "alias": "宗地代码",
+   "length": 19,
+   "domain": null
+  },
+  {
+   "name": "ZDTZM",
+   "type": "esriFieldTypeString",
+   "alias": "宗地特征码",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "ZL",
+   "type": "esriFieldTypeString",
+   "alias": "坐落",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "MJDW",
+   "type": "esriFieldTypeString",
+   "alias": "面积单位",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "ZDMJ",
+   "type": "esriFieldTypeDouble",
+   "alias": "宗地面积",
+   "domain": null
+  },
+  {
+   "name": "YT",
+   "type": "esriFieldTypeString",
+   "alias": "用途",
+   "length": 30,
+   "domain": null
+  },
+  {
+   "name": "DJ",
+   "type": "esriFieldTypeString",
+   "alias": "宗地等级",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "JG",
+   "type": "esriFieldTypeDouble",
+   "alias": "价格",
+   "domain": null
+  },
+  {
+   "name": "QLLX",
+   "type": "esriFieldTypeString",
+   "alias": "权利类型",
+   "length": 32,
+   "domain": null
+  },
+  {
+   "name": "QLXZ",
+   "type": "esriFieldTypeString",
+   "alias": "权利性质",
+   "length": 32,
+   "domain": null
+  },
+  {
+   "name": "QLSDFS",
+   "type": "esriFieldTypeString",
+   "alias": "权利设定方式",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "RJL",
+   "type": "esriFieldTypeDouble",
+   "alias": "容积率",
+   "domain": null
+  },
+  {
+   "name": "JZMD",
+   "type": "esriFieldTypeDouble",
+   "alias": "建筑密度",
+   "domain": null
+  },
+  {
+   "name": "JZXG",
+   "type": "esriFieldTypeDouble",
+   "alias": "建筑限高",
+   "domain": null
+  },
+  {
+   "name": "ZDSZD",
+   "type": "esriFieldTypeString",
+   "alias": "四至东",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "ZDSZN",
+   "type": "esriFieldTypeString",
+   "alias": "四至南",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "ZDSZX",
+   "type": "esriFieldTypeString",
+   "alias": "四至西",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "ZDSZB",
+   "type": "esriFieldTypeString",
+   "alias": "四至北",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "TFH",
+   "type": "esriFieldTypeString",
+   "alias": "图幅号",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "DJH",
+   "type": "esriFieldTypeString",
+   "alias": "地籍号",
+   "length": 19,
+   "domain": null
+  },
+  {
+   "name": "QLRMC",
+   "type": "esriFieldTypeString",
+   "alias": "权利人名称",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "JZMJ",
+   "type": "esriFieldTypeDouble",
+   "alias": "建筑面积",
+   "domain": null
+  },
+  {
+   "name": "JZWZDMJ",
+   "type": "esriFieldTypeDouble",
+   "alias": "建筑物宗地面积",
+   "domain": null
+  },
+  {
+   "name": "ZT",
+   "type": "esriFieldTypeInteger",
+   "alias": "状态",
+   "domain": null
+  },
+  {
+   "name": "BHYY",
+   "type": "esriFieldTypeString",
+   "alias": "变化原因",
+   "length": 254,
+   "domain": null
+  },
+  {
+   "name": "BHNR",
+   "type": "esriFieldTypeString",
+   "alias": "变化内容",
+   "length": 254,
+   "domain": null
+  },
+  {
+   "name": "DJSJ",
+   "type": "esriFieldTypeDate",
+   "alias": "登记时间",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "DBR",
+   "type": "esriFieldTypeString",
+   "alias": "登簿人",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FJ",
+   "type": "esriFieldTypeString",
+   "alias": "附记",
+   "length": 254,
+   "domain": null
+  },
+  {
+   "name": "TSTYBM",
+   "type": "esriFieldTypeString",
+   "alias": "图属统一编码",
+   "length": 36,
+   "domain": null
+  },
+  {
+   "name": "XZQDM",
+   "type": "esriFieldTypeString",
+   "alias": "行政区代码",
+   "length": 12,
+   "domain": null
+  },
+  {
+   "name": "SJZDTYBM",
+   "type": "esriFieldTypeString",
+   "alias": "上级宗地代码",
+   "length": 19,
+   "domain": null
+  },
+  {
+   "name": "FZMJ",
+   "type": "esriFieldTypeDouble",
+   "alias": "发证面积",
+   "domain": null
+  },
+  {
+   "name": "YBZDDM",
+   "type": "esriFieldTypeString",
+   "alias": "预编宗地代码",
+   "length": 36,
+   "domain": null
+  },
+  {
+   "name": "JZLB",
+   "type": "esriFieldTypeString",
+   "alias": "建筑类别",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SYQX",
+   "type": "esriFieldTypeString",
+   "alias": "使用期限",
+   "length": 36,
+   "domain": null
+  },
+  {
+   "name": "QSRQ",
+   "type": "esriFieldTypeDate",
+   "alias": "起始日期",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "ZZRQ",
+   "type": "esriFieldTypeDate",
+   "alias": "终止日期",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "BGJZXX",
+   "type": "esriFieldTypeString",
+   "alias": "变更禁止信息",
+   "length": 128,
+   "domain": null
+  },
+  {
+   "name": "BGTSXX",
+   "type": "esriFieldTypeString",
+   "alias": "变更提示信息",
+   "length": 128,
+   "domain": null
+  },
+  {
+   "name": "DAH",
+   "type": "esriFieldTypeString",
+   "alias": "档案号",
+   "length": 36,
+   "domain": null
+  },
+  {
+   "name": "RKXH",
+   "type": "esriFieldTypeInteger",
+   "alias": "入库序号",
+   "domain": null
+  },
+  {
+   "name": "RKR",
+   "type": "esriFieldTypeString",
+   "alias": "入库人",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "RKSJ",
+   "type": "esriFieldTypeDate",
+   "alias": "入库时间",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "YTMC",
+   "type": "esriFieldTypeString",
+   "alias": "用途名称",
+   "length": 254,
+   "domain": null
+  },
+  {
+   "name": "ZDT",
+   "type": "esriFieldTypeString",
+   "alias": "宗地图",
+   "length": 254,
+   "domain": null
+  },
+  {
+   "name": "BZ",
+   "type": "esriFieldTypeString",
+   "alias": "备注",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "SRCTABLE",
+   "type": "esriFieldTypeString",
+   "alias": "SRCTABLE",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FROM_ID",
+   "type": "esriFieldTypeDouble",
+   "alias": "FROM_ID",
+   "domain": null
+  },
+  {
+   "name": "TO_ID",
+   "type": "esriFieldTypeDouble",
+   "alias": "TO_ID",
+   "domain": null
+  },
+  {
+   "name": "PROJECTID",
+   "type": "esriFieldTypeDouble",
+   "alias": "PROJECTID",
+   "domain": null
+  },
+  {
+   "name": "SHAPE",
+   "type": "esriFieldTypeGeometry",
+   "alias": "SHAPE",
+   "domain": null
+  },
+  {
+   "name": "TXZT",
+   "type": "esriFieldTypeString",
+   "alias": "图形状态",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "DJZT",
+   "type": "esriFieldTypeString",
+   "alias": "登记状态",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "YWH",
+   "type": "esriFieldTypeString",
+   "alias": "业务号",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "YDYHFL",
+   "type": "esriFieldTypeString",
+   "alias": "用地用海分类",
+   "length": 6,
+   "domain": null
+  },
+  {
+   "name": "FWSL",
+   "type": "esriFieldTypeString",
+   "alias": "FWSL",
+   "length": 6,
+   "domain": null
+  },
+  {
+   "name": "GXSJ",
+   "type": "esriFieldTypeDate",
+   "alias": "GXSJ",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "SHAPE.AREA",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.AREA",
+   "domain": null
+  },
+  {
+   "name": "SHAPE.LEN",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.LEN",
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SHAPE",
+  "type": "esriFieldTypeGeometry",
+  "alias": "SHAPE"
+ },
+ "indexes": [
+  {
+   "name": "R33373_SDE_ROWID_UK",
+   "fields": "OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "A871_IX1",
+   "fields": "SHAPE",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": false,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 1000,
+ "supportsStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, AMF, geoJSON",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsHavingClause": true,
+  "supportsCountDistinct": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsPagination": true,
+  "supportsTrueCurve": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true
+ },
+ "supportsDatumTransformation": true,
+ "dateFieldsTimeReference": null,
+ "supportsCoordinatesQuantization": true
+}

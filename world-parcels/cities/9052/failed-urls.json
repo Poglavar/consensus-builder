@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://map.beijing.gov.cn/place?placeId=66a8a146e4a9ed67df286028",
+    "reason": "inherited failure; indexed page available"
+  },
+  {
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156110000",
+    "reason": "418"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/resource/getResourceCategoryCount",
+    "reason": "HTTP 200 but API returned code 0, 查询服务分类失败 and no category data."
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/resource/getCount",
+    "reason": "HTTP 200 but decoded resource count was 0."
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/resource/getResources",
+    "reason": "HTTP 200 but subtypes 0 through 10 returned 没有要查询的数据; no parcel service metadata or geometry was exposed."
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/specSubject/querySpecialSubjects",
+    "reason": "HTTP 200 with no special-subject data; no parcel layer was exposed."
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/zrzy/"
+  },
+  {
+    "url": "https://data.beijing.gov.cn/zyml/ajg/sgtj/b9fdb3b131bf4f8b9785e124cfa24496.htm"
+  },
+  {
+    "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202004/t20200408_1798073.html"
+  },
+  {
+    "url": "https://english.beijing.gov.cn/government/policytoolkittwo/INV_Policy_Text/202411/t20241127_3951281.html"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/index.html"
+  }
+]

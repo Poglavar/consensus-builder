@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://momah.gov.sa/ar/branches/tabuk-province-municipality",
+    "reason": "Prior queue route; unsuccessful historical attempt retained as context, not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://momah.gov.sa/sites/default/files/2023-05/land-and-property-affairs-work-2021.pdf",
+    "reason": "Prior queue route; unsuccessful historical attempt retained as context, not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt",
+    "reason": "Prior queue route; unsuccessful historical attempt retained as context, not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://rega.gov.sa/rega-services/platforms/geospatial-real-estate-portal/",
+    "reason": "Direct bounded curl returned HTTP 503; web discovery still provided official purpose evidence, but no REGA endpoint was used."
+  },
+  {
+    "url": "https://tabukm.gov.sa/",
+    "reason": "Connection failed during bounded HTTPS request; no public viewer/configuration obtained."
+  },
+  {
+    "url": "https://www.tabukm.gov.sa/",
+    "reason": "Connection failed during bounded HTTPS request; no public viewer/configuration obtained."
+  },
+  {
+    "url": "https://www.geoportal.sa/portal/sharing/rest/content/items/c3b7cc00898344d99c5c1781c5f68e9a/data?f=pjson",
+    "reason": "HTTP 200 with an empty response body; item metadata, not polygon data, was available at the separate item endpoint."
+  },
+  {
+    "url": "https://www.geoportal.sa/portal/sharing/servers/c3b7cc00898344d99c5c1781c5f68e9a/rest/services/NDM/LandParcel/FeatureServer?f=pjson",
+    "reason": "HTTP 403 without the official viewer Referer; not bypassed."
+  },
+  {
+    "url": "https://www.geoportal.sa/portal/sharing/servers/c3b7cc00898344d99c5c1781c5f68e9a/rest/services/NDM/LandParcel/FeatureServer/0?f=pjson",
+    "reason": "HTTP 403 without the official viewer Referer; the viewer-compatible request succeeded and was used."
+  },
+  {
+    "url": "https://www.geoportal.sa/portal/sharing/servers/c3b7cc00898344d99c5c1781c5f68e9a/rest/services/NDM/LandParcel/FeatureServer/0/query",
+    "reason": "HTTP 403 for the initial no-Referer envelope query; the same ordinary GET with the current viewer Referer returned HTTP 200 GeoJSON."
+  }
+]

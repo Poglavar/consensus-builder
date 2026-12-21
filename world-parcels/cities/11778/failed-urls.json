@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.jiashan.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.jiashan.gov.cn/module/download/downfile.jsp?classid=0&filename=064b5d51f97146cc8091c30c183a0216.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.jiashan.gov.cn/module/download/downfile.jsp?classid=0&filename=81cd17807394459fb7300042bf4c512a.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.jiashan.gov.cn/art/2024/4/22/art_1229603343_5292570.html",
+    "reason": "Prior retained unsuccessful route supplied by the queue; indexed content is a detailed-planning public notice, not a cadastral parcel service."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "420"
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "420"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "404"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/atlas-vtile/index.html",
+    "reason": "420"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=7",
+    "reason": "418"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search",
+    "reason": "Anonymous request returned JSON code 401 / 未授权; no regional division extent or parcel layer metadata."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "Anonymous catalog query returned JSON failure 未携带授权参数，非法访问！; no parcel resource metadata."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/node/tree/using.do",
+    "reason": "Anonymous catalog-tree query returned JSON failure 未携带授权参数，非法访问！; no parcel layer metadata."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/data/query/region/tree.do",
+    "reason": "Anonymous region-tree query returned JSON failure 未携带授权参数，非法访问！; no Jiashan extent."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/classify/tree.do",
+    "reason": "Anonymous resource-classification query returned JSON failure 未携带授权参数，非法访问！; no cadastral layer metadata."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Bounded request timed out during DNS/connection; no national parcel route obtained."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/rescenter/index.html"
+  }
+]

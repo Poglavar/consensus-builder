@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.temuco.cl/download/plano-interactivo-de-predios-y-direcciones-de-la-comuna-de-temuco/",
+    "reason": "Historical queue-supplied failure; not retried because the current municipal ArcGIS owner catalog supplied the replacement Predios service."
+  },
+  {
+    "url": "https://ide.temuco.cl/public/rest/services/ESTUDIOS/Geolocalizador_Predios_202411041143_202504011222/GeocodeServer?f=pjson",
+    "reason": "Historical queue-supplied failed route; it is a geocoder rather than an anonymous parcel-polygon layer and was not retried."
+  },
+  {
+    "url": "https://transparencia.temuco.cl/a_estructura/Organigrama/FacultadesFunciones.htm",
+    "reason": "Historical queue-supplied failure; organizational prose is not a parcel service and was not retried."
+  },
+  {
+    "url": "https://ide.temuco.cl/public/rest/services",
+    "reason": "Historical queue-supplied failure. The same current root route was rechecked with f=pjson and returned HTTP 200, so it is recorded here only as historical evidence, not as a current failure."
+  },
+  {
+    "url": "https://ide.temuco.cl/public/rest/services/CATASTRO?f=pjson",
+    "reason": "HTTP 200 with ArcGIS service error 499 Token Required; no anonymous parcel layer could be enumerated from this folder route."
+  },
+  {
+    "url": "https://services5.arcgis.com/eRZzgPfrzSdIBqJq/arcgis/rest/services/Predios/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error 400 because the service has layer 2, not layer 0; the corrected layer 2 endpoint returned usable polygons."
+  }
+]

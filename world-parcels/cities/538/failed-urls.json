@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.otc.nat.tn/geoportail",
+    "reason": "Official page reached, but no public parcel polygon endpoint, viewer, download, or schema was exposed; the page describes the cadastral system/database as in progress."
+  },
+  {
+    "url": "https://www.otc.nat.tn/products",
+    "reason": "Official cadastral plan/parcel procedures are order/payment services, not public machine-readable polygon data."
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSite/Arabe/SrvEnLigne.php",
+    "reason": "Official land-registry service route, but no anonymous parcel polygon response or public geometry layer."
+  },
+  {
+    "url": "https://www.commune-gafsa.gov.tn/",
+    "reason": "HTTPS connection failed; no municipal GIS/cadastre route could be inspected."
+  },
+  {
+    "url": "http://www.commune-gafsa.gov.tn/",
+    "reason": "HTTP 302 returned an empty Location/body and no usable municipal route."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/public/PAUs_public/MapServer?f=pjson",
+    "reason": "Current official ArcGIS service is urban-planning data only; no cadastral parcel layer is present."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/public/PAUs_public/MapServer/66?f=pjson",
+    "reason": "Returned a polygon Lotissement planning layer, which is explicitly excluded as not cadastral parcels."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/public/PAUs_public/MapServer/0/query?where=1%3D1&geometry=8.79183241564142%2C34.4182787140242&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=*&f=geojson",
+    "reason": "Returned an ArcGIS HTML error page for the invalid/nonexistent layer route, not a parcel response."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/fr/dataset/tn-decoupage-administratif-de-la-tunisie",
+    "reason": "Administrative boundaries only; wrong source type for cadastral parcels."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=cadastre&rows=100",
+    "reason": "TLS certificate verification failed locally; no TLS bypass was authorized or attempted."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=parcelles&rows=100",
+    "reason": "TLS certificate verification failed locally; no TLS bypass was authorized or attempted."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=Gafsa&rows=100",
+    "reason": "TLS certificate verification failed locally; no TLS bypass was authorized or attempted."
+  },
+  {
+    "url": "https://www.otc.nat.tn/sitemap"
+  },
+  {
+    "url": "https://www.otc.nat.tn/district"
+  },
+  {
+    "url": "https://services.gov.tn/affaires-foncieres/"
+  },
+  {
+    "url": "https://geopau.gov.tn/planscan.html"
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/public?f=pjson"
+  },
+  {
+    "url": "https://opendata.interieur.gov.tn/fr/catalog/coordonnees-des-chefs-lieux-des-gouvernorats-de-la-republique-tunisienne"
+  },
+  {
+    "url": "https://opendata.interieur.gov.tn/fr/catalog/annuaire-des-municipalites"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://mpwr.gov.so/services/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?bbox=44.5020277792416%2C1.61076193149796%2C44.5420277792416%2C1.65076193149796",
+    "reason": "HTTP 200 but the parcel endpoint ignored the bounded Buulo Mareer bbox and returned the same seven Mogadishu features; no city-window parcel result."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?bbox=44.5220277792416%2C1.63076193149796%2C44.5220277792416%2C1.63076193149796",
+    "reason": "HTTP 200 but the parcel endpoint ignored the exact WUP-point bbox and returned the same seven Mogadishu features; not a valid city probe."
+  },
+  {
+    "url": "https://lowershabelle.so/map",
+    "reason": "HTTP 200 app shell, but anonymous access exposed no parcel geometry and the public site states the mapping/property system is for authorized officers."
+  },
+  {
+    "url": "https://mopw.sw.so/wp-content/uploads/2024/04/Urban-Land-Law-English_FINAL-Approved.pdf"
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/"
+  }
+]

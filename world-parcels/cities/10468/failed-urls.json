@@ -1,0 +1,20 @@
+[
+  {
+    "url": "http://60.172.200.224:9293/hbdj/"
+  },
+  {
+    "url": "https://zrghj.huaibei.gov.cn/gzdt/jndt/57377631.html"
+  },
+  {
+    "url": "https://zrzyt.ah.gov.cn/",
+    "reason": "Bounded provincial discovery request returned HTTP 403; no parcel service was exposed. This did not affect the separately reachable municipal source."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Bounded national discovery request timed out before a page or service configuration was returned."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "Bounded national TianDiTu discovery request returned HTTP 418; the local viewer's TianDiTu basemap references were not treated as parcel geometry."
+  }
+]

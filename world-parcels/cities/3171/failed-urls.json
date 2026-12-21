@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://a.dgdn.dz/tipaza.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.wilaya-tipaza.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://an-cadastre.dz/",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://a.dgdn.dz/%3C?php+echo++%24adresse+%3B+%3F%3E/WathikaCad.php=",
+    "reason": "timeout/cache-miss"
+  },
+  {
+    "url": "https://news.radioalgerie.dz/ar/node/56816"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://a.dgdn.dz/Document_cad.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://a.dgdn.dz/<php echo $adresse ; ?>/WathikaCad.php=",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout"
+  }
+]

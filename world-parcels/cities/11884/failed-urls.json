@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://dlxxbs.zjzwfw.gov.cn/ReportServer/rest/external/catalog/tree",
+    "reason": "blocked-before-layer-identification"
+  },
+  {
+    "url": "https://cgfw.zjasm.net/surveymetadataapis/api/DXZFv2/GetMetaDataList",
+    "reason": "blocked-before-product-confirmation"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list.do",
+    "reason": "blocked-before-resource-confirmation"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404; the current portal configuration advertises this path, but the route is unavailable."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/index.html",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/index.do",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer3d/map/index.do",
+    "reason": "HTTP 404; not a usable parcel viewer route."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 from the public web endpoint; no parcel service was exposed."
+  },
+  {
+    "url": "https://cgfw.zjasm.net/surveymetadataapis/api/DXZFv2/GetSubCityByAreaCode?areacode=330784",
+    "reason": "HTTP 401; official survey-product metadata route requires an authorization token."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/mapserver/serverInfo/zjvmap.json"
+  }
+]

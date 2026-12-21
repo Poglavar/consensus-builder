@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://zrzyj.hd.gov.cn/",
+    "reason": "Prior queue evidence marks this Handan natural-resources route unsuccessful; it was not retried because the supplied failed-URL record had no cause-fixing change. This is not evidence that Handan lacks cadastre."
+  },
+  {
+    "url": "https://finance.sina.cn/2023-09-26/detail-imznztsf4906829.d.html",
+    "reason": "Prior queue evidence marks this relay URL unsuccessful; current search used an indexed equivalent only for service-purpose evidence and did not treat it as a first-party parcel endpoint."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区/queryResults.json",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.hbzwfw.gov.cn/bdchlw/",
+    "reason": "TLS certificate subject did not match the requested host under default verification"
+  },
+  {
+    "url": "http://www.hbzwfw.gov.cn/bdchlw/",
+    "reason": "connection timeout after 20 seconds"
+  },
+  {
+    "url": "https://hbzwfw.gov.cn/bdchlw/",
+    "reason": "TLS certificate subject did not match the requested host under default verification"
+  },
+  {
+    "url": "https://www.bdcdjzx.com/index",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区"
+  }
+]

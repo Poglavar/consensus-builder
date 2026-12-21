@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "4715",
+      "appCityId": "torreon",
+      "cityName": "Torreón",
+      "qualificationCityName": "Torreón",
+      "cityId": "wup2025:4715",
+      "countryCode": "MX",
+      "country": "Mexico",
+      "sourceId": "mx-torreon-predios-2019",
+      "appCenterLatLon": [
+        25.5481572916593,
+        -103.439943151329
+      ],
+      "wupPointLatLon": [
+        25.5481572916593,
+        -103.439943151329
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "5888d19c4b13caea3ea83fde1bbef1c578c66c932b6acdafb49d751e52ef4aac",
+        "evidenceOriginalSha256": "5888d19c4b13caea3ea83fde1bbef1c578c66c932b6acdafb49d751e52ef4aac",
+        "evidenceExportSha256": "5888d19c4b13caea3ea83fde1bbef1c578c66c932b6acdafb49d751e52ef4aac"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "74e221d9407c9164699c1e354e8239b955a2744f361c210558444349029cbabc",
+        "evidenceExportSha256": "44d8e5bb09be3bf57f3dfb678220220662185cc43906032f488d397fa95b04ec",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "5888d19c4b13caea3ea83fde1bbef1c578c66c932b6acdafb49d751e52ef4aac",
+          "cacheSha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+          "qualificationSha256": "74e221d9407c9164699c1e354e8239b955a2744f361c210558444349029cbabc"
+        },
+        "featureCount": 5,
+        "sampleIds": [
+          "MEX-PREDIOS_TORREON-OID-2768",
+          "MEX-PREDIOS_TORREON-OID-2769",
+          "MEX-PREDIOS_TORREON-OID-125597",
+          "MEX-PREDIOS_TORREON-OID-18391",
+          "MEX-PREDIOS_TORREON-OID-2770"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "a9b831dc031ed40dda7b8e842e2fe3567407fb4f8609a0132760146388e55f97",
+        "evidenceExportSha256": "4caacc690da61f27e59425231a8505d5bb1742703344b79e740259a66aad2860",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32613",
+        "inputSha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+        "featureCount": 5,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+        "evidenceOriginalSha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+        "evidenceExportSha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+        "featureCount": 5
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-4715-bc05e0214790/4715/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "4caacc690da61f27e59425231a8505d5bb1742703344b79e740259a66aad2860",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "ea6bb799d4c43a852ef6edad6c301a2e920278b5f56ceb041728b198ddd42c89",
+        "metricCrs": "EPSG:32613",
+        "featureCount": 5,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "mx-torreon-predios-2019",
+        "adapter": "arcgis",
+        "endpoint": "https://services9.arcgis.com/fp5f46XvVGKIUi0R/arcgis/rest/services/PREDIOS_TORREON/FeatureServer",
+        "idField": "OBJECTID",
+        "idFields": null,
+        "idPrefix": "MEX-PREDIOS_TORREON-OID-",
+        "metricSrid": 32613,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

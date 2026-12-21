@@ -1,0 +1,108 @@
+[
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "connect timeout after 8 seconds"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/",
+    "reason": "connect timeout after 8 seconds"
+  },
+  {
+    "url": "https://ppk.rosreestr.ru/",
+    "reason": "connect timeout after 8 seconds"
+  },
+  {
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "Prior queue failure recorded without a detailed reason."
+  },
+  {
+    "url": "https://portal-gisogd.pnzreg.ru/agate_nikolmr/map",
+    "reason": "Prior queue failure: no usable public parcel response recorded."
+  },
+  {
+    "url": "https://penza-gorod.ru/line_of_activity/town-planning/urban-planning/kompleksnye-kadastrovye-raboty/2025-god/",
+    "reason": "Official linked page returned HTTP 403. The accessible notice proves project coverage and procedure, but no downloadable parcel feature file was observed."
+  },
+  {
+    "url": "https://portal-gisogd.pnzreg.ru/",
+    "reason": "TLS certificate verification failed; HTTP redirected to HTTPS."
+  },
+  {
+    "url": "http://portal-gisogd.pnzreg.ru/",
+    "reason": "HTTP 301 to HTTPS; redirected public portal then failed TLS verification."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS verification failed with self-signed certificate."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 text OK only; no WFS capabilities or parcel layer."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v4/36048/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Connection timeout after 8 seconds."
+  },
+  {
+    "url": "http://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=58%3A29%3A0000000%3A1",
+    "reason": "Connection timeout after 8 seconds."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=58%3A29%3A1007002%3A61",
+    "reason": "HTTP 200 text OK only; no JSON or geometry."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/geoserver",
+    "reason": "HTTP 200 text OK only; no service document or geometry."
+  },
+  {
+    "url": "https://konturzu.ru/object/58:29:1007002:61/",
+    "reason": "HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://konturzu.ru/catalog/58:29:1007002:61/",
+    "reason": "HTTP 301 to the object card; the redirected card returned HTTP 404."
+  },
+  {
+    "url": "https://konturzu.ru/catalog/58%3A29/",
+    "reason": "HTTP 404 for the encoded city-district catalog route."
+  },
+  {
+    "url": "https://konturzu.ru/catalog/58:29/",
+    "reason": "HTTP 503 with Retry-After: 10; no catalog geometry was returned."
+  },
+  {
+    "url": "https://konturzu.ru/object/58:29:3017001:902/",
+    "reason": "HTTP 503 twice, honoring Retry-After: 10; no parcel geometry."
+  },
+  {
+    "url": "https://nspdm.su/map/4WanKuCm4WHVgOb4nqFetN",
+    "reason": "Connection timeout after 8 seconds."
+  },
+  {
+    "url": "https://pkk.reestr54.ru/penza/",
+    "reason": "HTTP 200 landing page but no first-party parcel dataset or machine-readable geometry."
+  },
+  {
+    "url": "https://portal-gisogd.pnzreg.ru/doc/usages/GISOGD.portal/help.index.html",
+    "reason": "Web fetch returned an internal error; indexed documentation was available, but no service geometry was exposed."
+  },
+  {
+    "url": "https://penza-gov.ru/doc/129634"
+  },
+  {
+    "url": "https://gd.penza-gorod.ru/zhitelyam/o-nachale-vypolneniya-kompleksnykh-kadastrovykh-rabot/"
+  },
+  {
+    "url": "https://gko58.ru/"
+  },
+  {
+    "url": "https://nspd.gov.ru/map"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2"
+  },
+  {
+    "url": "https://konturzu.ru/object/{cadastral-number}/"
+  }
+]

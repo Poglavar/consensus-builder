@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "Inherited queue-supplied failed route; not retried because no corrected public parcel endpoint or cause fix was found."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "502"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://cadastre.ir/",
+    "reason": "DNS resolution failed; no HTTP response or public parcel service was available."
+  },
+  {
+    "url": "https://ztclock.ir/",
+    "reason": "HTTPS request timed out after 20 seconds; no service endpoint or polygon was observed."
+  }
+]

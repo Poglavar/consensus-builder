@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks?neighborhood_id=9",
+    "reason": "404"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "404"
+  },
+  {
+    "url": "http://gadarifstate.gov.sd/",
+    "reason": "DNS resolution failure"
+  }
+]

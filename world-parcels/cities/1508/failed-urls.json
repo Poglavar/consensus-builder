@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.kahamatc.go.tz/land-and-natural-resources",
+    "reason": "TLS_ERROR"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://www.shinyanga.go.tz/index.php/kahama-district",
+    "reason": "Direct regional-government fetch timed out during DNS resolution; indexed official regional material was still available for administrative context, and no regional parcel-vector endpoint was exposed."
+  }
+]

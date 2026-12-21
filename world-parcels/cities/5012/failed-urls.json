@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://gis.rostov-gorod.ru/map/index"
+  },
+  {
+    "url": "https://gis.rostov-gorod.ru/help/index/view/33",
+    "reason": "Retained prior failed-URL record; current web search retrieved the help content, which documents the old Rosreestr service rather than a new parcel endpoint."
+  },
+  {
+    "url": "https://rosreestr.ru/wps/portal/cc_ib_opendata",
+    "reason": "Retained prior failed-URL record; not retried because it is the known/retired provider route and the current city configuration points to it."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms",
+    "reason": "new-but-blocked"
+  },
+  {
+    "url": "https://www.gis.rostov-gorod.ru/map/index",
+    "reason": "DNS resolution timeout; the canonical non-www host was separately reachable and succeeded."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "Anonymous HTTPS connection timed out; IPv4 and HTTP/1.1 retry also timed out."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Anonymous HTTPS connection timed out; no current map configuration was returned."
+  },
+  {
+    "url": "https://geo-don.ru/map",
+    "reason": "The server returned an incomplete 15,905-byte HTML stream and then stalled; no polygon API or client resource could be observed."
+  },
+  {
+    "url": "https://doc.fkad.su/map/61%7C160000000000",
+    "reason": "DNS resolution timed out; third-party wrapper was not usable."
+  },
+  {
+    "url": "https://map.geo-don.ru/"
+  },
+  {
+    "url": "https://rostov-gov.ru/doc/80515"
+  }
+]

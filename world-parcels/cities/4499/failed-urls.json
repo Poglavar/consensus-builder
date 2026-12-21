@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Wakefield_Metropolitan_District_Council.zip",
+    "reason": "Direct GET self-redirect loop; the configured relay path succeeded."
+  },
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "One request without Origin returned 403; the configured Origin-assisted request succeeded."
+  },
+  {
+    "url": "https://map.wakefield.gov.uk/connect/analyst/mobile/",
+    "reason": "Viewer host failed to connect from this environment."
+  },
+  {
+    "url": "https://datamillnorth.org/publisher/wakefield-metropolitan-district-council",
+    "reason": "Resolved to generic search rather than a Wakefield parcel dataset."
+  },
+  {
+    "url": "https://apps.westyorks-ca.gov.uk/arcgis/rest/services/Hosted/Residential_Postcodes/FeatureServer/0",
+    "reason": "Current anonymous metadata request returned 403; service is address points, not parcels."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Redirect-loop fetch failure; separate official guidance/licence evidence was available."
+  }
+]

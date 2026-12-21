@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://www.cangzhou.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://zr.cangzhou.gov.cn/",
+    "reason": "Current bounded anonymous GET timed out after an 8-second connection timeout."
+  },
+  {
+    "url": "https://zr.cangzhou.gov.cn/",
+    "reason": "Current bounded anonymous GET timed out after an 8-second connection timeout."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national catalogue returned HTTP 418; no retry beyond the bounded transient-failure policy."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb2/rest/maps/CZ_IDT_BD/queryResults.json",
+    "reason": "The official Cangzhou custom layer returned HTTP 404 resource-not-found; layer metadata also declares queryable=false."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍区/queryResults.json",
+    "reason": "The bounded anonymous point-query POST returned HTTP 400 queryParameters empty; no polygon response. The service is a cadastral-district layer, not an actionable parcel source."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍区"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb2/rest/maps/CZ_IDT_BD"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb3/rest/maps/河北地籍子区"
+  }
+]

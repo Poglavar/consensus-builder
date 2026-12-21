@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.usgs.gov/core-science-systems/ngp/tnm-corps/authoritative-source-parcel-viewer",
+    "reason": "403"
+  },
+  {
+    "url": "https://orlando-open-data-orl.hub.arcgis.com/api/search/v1/collections/dataset/items?limit=100&q=parcel",
+    "reason": "HTTP 200 but no parcel polygon dataset; returned five unrelated Orlando datasets."
+  },
+  {
+    "url": "https://ocgis-datahub-ocfl.hub.arcgis.com/api/search/v1/collections/dataset/items?limit=100&q=parcel",
+    "reason": "HTTP 200 but no independent parcel polygon dataset; returned county service/subdivision/address/planning layers."
+  },
+  {
+    "url": "https://services9.arcgis.com/Coh0NSz67sSPGxui/ArcGIS/rest/services/OBT_Master_Planned_Area_Parcels_March2025/FeatureServer/0/query",
+    "reason": "Exact-point and bounded-window requests returned zero features. This is a point/window miss and not evidence of absent cadastre; the layer is also an OCPA-derived planning-area derivative."
+  },
+  {
+    "url": "https://gis.ecfrpc.org/arcgis/rest/services/Basemap/MapServer/7/query",
+    "reason": "Exact-point request returned zero features; the later bounded-window request returned one Polygon. The exact-point miss was not interpreted as absence."
+  },
+  {
+    "url": "https://services8.arcgis.com/joda3ARQ9znLf0hf/arcgis/rest/services/Orlando/FeatureServer/0",
+    "reason": "Reachable polygon layer is an imagery footprint, not cadastral parcels."
+  },
+  {
+    "url": "https://vgispublic.ocpafl.org/server/rest/services/Webmap/PARCEL/MapServer/4"
+  },
+  {
+    "url": "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0"
+  },
+  {
+    "url": "https://gis.ecfrpc.org/arcgis/rest/services/Basemap/MapServer/7"
+  },
+  {
+    "url": "https://services9.arcgis.com/Coh0NSz67sSPGxui/ArcGIS/rest/services/OBT_Master_Planned_Area_Parcels_March2025/FeatureServer/0"
+  },
+  {
+    "url": "https://gis.fdacs.gov/mapping/rest/services/GIO_Parcels_for_OAWP_Optimized/FeatureServer"
+  },
+  {
+    "url": "https://ocpaweb.ocpafl.org/search"
+  },
+  {
+    "url": "https://www.orangefl.org/GIS.html"
+  },
+  {
+    "url": "https://www.orlando.gov/Our-Government/Records-and-Documents/Property-Information"
+  }
+]

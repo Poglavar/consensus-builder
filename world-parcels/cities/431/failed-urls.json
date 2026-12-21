@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://beta.nbs.gov.ss/Data_Portal/",
+    "reason": "DNS resolution timed out; no response."
+  },
+  {
+    "url": "https://nbs.gov.ss/portals/south-sudan-info/",
+    "reason": "Official NBS-linked portal route returned HTTP 404."
+  },
+  {
+    "url": "https://southsudan.opendataforafrica.org/",
+    "reason": "Anonymous request returned HTTP 403; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.mojca.gov.ss/wp-content/uploads/2023/03/Land-Act-2009.pdf",
+    "reason": "TLS certificate expired; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.southsudanmaps.org/Wau.html",
+    "reason": "Historical static-map route was unstable and timed out on direct recheck; no vector/API route observed."
+  },
+  {
+    "url": "https://mlhud.gov.ss/",
+    "reason": "Likely national land-ministry domain failed DNS resolution."
+  },
+  {
+    "url": "https://www.wbgs.gov.ss/",
+    "reason": "Western Bahr el Ghazal state portal candidate failed DNS resolution."
+  },
+  {
+    "url": "https://www.waucitycouncil.gov.ss/",
+    "reason": "Wau city-council portal candidate failed DNS resolution."
+  },
+  {
+    "url": "https://services2.arcgis.com/gmEC1e2ecZnyynki/arcgis/rest/services/Wau_PoC_blocks/FeatureServer/0",
+    "reason": "Service succeeded but is a Zone/Block/Name PoC block layer, not cadastral parcels; excluded as wrong purpose."
+  },
+  {
+    "url": "https://geoportal.icpac.net/layers/geonode%3Assd_adm2/metadata_detail",
+    "reason": "Service metadata identifies South Sudan administrative level 2 boundaries, not cadastral parcels; excluded as wrong dataset."
+  },
+  {
+    "url": "https://www.resourcedata.org/dataset/rgi-south-sudan-mining-cadastre/resource/d834b504-1583-4e55-bfaa-c282ae9e7ae0/proxy",
+    "reason": "Mining-license cadastre, not land parcels; excluded as wrong purpose."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%22Wau%22%20%22South%20Sudan%22%20(parcel%20OR%20cadastral%20OR%20cadastre)&f=json&num=100&start=1",
+    "reason": "Successful public-content search returned total=0; no Wau cadastral parcel service found."
+  },
+  {
+    "url": "https://docs.southsudanngoforum.org/sites/default/files/2023-07/Acted_HLP%20Assessment%20in%20Juba%20peri-IDP%20Site%20area_%20July%202023%20(1).pdf"
+  },
+  {
+    "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099060926153018673"
+  },
+  {
+    "url": "https://mofaic.gov.ss/wp-content/uploads/2023/03/Land-Act-2009.pdf"
+  },
+  {
+    "url": "https://services2.arcgis.com/gmEC1e2ecZnyynki/arcgis/rest/services/Wau_PoC_blocks/FeatureServer/0/query"
+  },
+  {
+    "url": "https://www.ssnbss.org/home/geographical-information-system/"
+  },
+  {
+    "url": "https://nbs.gov.ss/resources/Data_Portal.php"
+  },
+  {
+    "url": "https://www.worldbank.org/en/news/press-release/2026/06/09/harnessing-urban-growth-for-recovery-new-world-bank-report-charts-pathways-for-resilient-and-inclusive-cities-in-south-sudan"
+  },
+  {
+    "url": "https://services2.arcgis.com/gmEC1e2ecZnyynki/arcgis/rest/services/Wau_PoC_blocks/FeatureServer"
+  }
+]

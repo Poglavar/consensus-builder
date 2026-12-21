@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "61",
+      "appCityId": "turin",
+      "cityName": "Turin",
+      "qualificationCityName": "Turin",
+      "cityId": "wup2025:61",
+      "countryCode": "IT",
+      "country": "Italy",
+      "sourceId": "it-comune-torino-catasto-urbano",
+      "appCenterLatLon": [
+        45.0659758665918,
+        7.64679680623837
+      ],
+      "wupPointLatLon": [
+        45.0659758665918,
+        7.64679680623837
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "01b09f103632d61c48a325757ad86ba595c51bb0c2e4463ac0a68217d1a1547b",
+        "evidenceOriginalSha256": "01b09f103632d61c48a325757ad86ba595c51bb0c2e4463ac0a68217d1a1547b",
+        "evidenceExportSha256": "01b09f103632d61c48a325757ad86ba595c51bb0c2e4463ac0a68217d1a1547b"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "f653112b178ba8d367a0e8111c2cce165287ba1697c9e9db932ba107289ac833",
+        "evidenceExportSha256": "7e0ce3af017058715597ed5e04e973ea12f29e37feed67793453718c0cd44ccf",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": true
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ],
+          "candidateSha256": "01b09f103632d61c48a325757ad86ba595c51bb0c2e4463ac0a68217d1a1547b",
+          "cacheSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+          "qualificationSha256": "f653112b178ba8d367a0e8111c2cce165287ba1697c9e9db932ba107289ac833"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+          "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+          "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "1e8e32bc7155af27988e1a94f18a1df94347bb75f646b653a5c87d5f44f47f5f",
+        "evidenceExportSha256": "c14cad936dcba057fc09d2bd47b11de66bcd5aafb3f153d5f690316d0dca2aed",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32632",
+        "inputSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+        "evidenceOriginalSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+        "evidenceExportSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/alignment-report.json",
+        "independentAlignment": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/independent-alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-61-dc22d32b4cb9/61/initial-review.json"
+      },
+      "alignment": {
+        "status": "verified",
+        "report": {
+          "schemaVersion": 1,
+          "passed": true,
+          "sourceId": "it-comune-torino-catasto-urbano",
+          "cityCode": "61",
+          "contractSha256": "f2ec50045eed139a10f84220e22015fc84a1b367b2f47258ad2e2731ae14c527",
+          "evidenceSha256": "5d8f467e678b846a307154b392cbf1db53f27690d05ca7d0e52764bb5ed0655d",
+          "metadataSha256": "135e6fb766a726289b7f763f6e5a26c13bb86fed7e05e6ada496d9e1b2971698",
+          "nativeSha256": "dcc4a0c23f29d1005acaff2b9cce7dcae077c5a3a27cead4fd4799e8f63304d6",
+          "cacheSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+          "nativeCrs": "EPSG:3003",
+          "nativeAxisOrder": "east-north",
+          "outputCrs": "EPSG:4326",
+          "coordinateOperation": "Inverse of Italy zone 1 + Monte Mario to WGS 84 (4) + axis order change (2D)",
+          "operationPipeline": "proj=pipeline step inv proj=tmerc lat_0=0 lon_0=9 k=0.9996 x_0=1500000 y_0=0 ellps=intl step proj=push v_3 step proj=cart ellps=intl step proj=helmert x=-104.1 y=-49.1 z=-9.9 rx=0.971 ry=-2.917 rz=0.714 s=-11.68 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "operationAccuracyM": 4,
+          "bestOperationAvailable": true,
+          "ballparkAllowed": false,
+          "toleranceM": 0.25,
+          "maxVertexDifferenceM": 2.478200626621141e-9,
+          "featureCount": 3,
+          "samples": [
+            {
+              "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+              "nativeVertexCount": 6,
+              "adapterVertexCount": 6,
+              "maxVertexDifferenceM": 2.125393604158202e-9,
+              "maxBoundaryDifferenceM": 2.4767461036187267e-9
+            },
+            {
+              "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+              "nativeVertexCount": 26,
+              "adapterVertexCount": 26,
+              "maxVertexDifferenceM": 2.478200626621141e-9,
+              "maxBoundaryDifferenceM": 2.791823473778365e-9
+            },
+            {
+              "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687",
+              "nativeVertexCount": 5,
+              "adapterVertexCount": 5,
+              "maxVertexDifferenceM": 2.1391666442119674e-9,
+              "maxBoundaryDifferenceM": 1.8516500941389081e-9
+            }
+          ],
+          "maxBoundaryDifferenceM": 2.791823473778365e-9,
+          "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+          "operationChoiceUnresolved": false,
+          "sourceGeometryChanged": false,
+          "fittedOffsetApplied": false,
+          "sourceGeoreferencing": "unverified",
+          "limitations": [
+            "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+            "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+          ]
+        },
+        "evidenceExportSha256": "faca70f47b342ce3aae8b80a1826f44e2c313457b18f9c3cead0a092a53eef2a"
+      },
+      "independentMetricAudit": {
+        "sha256": "c14cad936dcba057fc09d2bd47b11de66bcd5aafb3f153d5f690316d0dca2aed",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+        "metricCrs": "EPSG:32632",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "it-comune-torino-catasto-urbano",
+        "adapter": "shapefile-snapshot",
+        "endpoint": "http://geoportale.comune.torino.it/sec/zip/catasto_urbano.zip",
+        "idField": "CIT_PART",
+        "idFields": [
+          "CIT_PART"
+        ],
+        "idPrefix": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|",
+        "metricSrid": 32632,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

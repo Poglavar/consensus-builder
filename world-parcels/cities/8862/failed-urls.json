@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services"
+  },
+  {
+    "url": "https://mahabhumi.gov.in/Mahabhumilink/MainDashboard/MainDashboard"
+  },
+  {
+    "url": "https://jalgaon.gov.in/en/document/tahsil-office-chalisgaon/"
+  },
+  {
+    "url": "https://jalgaon.gov.in/en/revenue-branch/"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/13/5802/3620.pbf",
+    "reason": "The public snapshot is currently intermittently unavailable: the first qualifier observed HTTP 200 once but failed to complete its reads; the second qualifier received HTTP 504 for both fresh exact-ID reads. An independent normal-TLS GET and a bounded Range GET both received HTTP 504 from the source server (Cloudflare). The actual Chalisgaon app also failed its live polygon read with HTTP 504. Repeatable exact reads, parcel rendering and selection therefore cannot currently be demonstrated. This"
+  }
+]

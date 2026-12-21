@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://quyhoach.hue.gov.vn/tong-hop-quy-hoach",
+    "reason": "Promising official viewer route, but blocked by current HTTP 503 before its cadastral service endpoint could be identified."
+  },
+  {
+    "url": "https://gishue.thuathienhue.gov.vn/server/rest/services",
+    "reason": "Older first-party catalog lead, but current DNS resolution failed; not treated as a source."
+  },
+  {
+    "url": "https://gissonganh.hue.gov.vn/geditor.aspx?mapid=22870",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://mapplatform.tthue.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.hue.gov.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gissonganh.hue.gov.vn/",
+    "reason": "Official Huế GISHue viewer host timed out after a bounded anonymous request; no configuration or parcel geometry response."
+  },
+  {
+    "url": "https://tuongtac.hue.gov.vn/phan-anh/hoi-ve-thong-tin-quy-hoach-dat-dai-tren-hue-s-a197227.html"
+  },
+  {
+    "url": "https://tthc.hue.gov.vn/Content/Thutuc/chitiet.aspx?iThuTuc=24622"
+  },
+  {
+    "url": "https://gishue.hue.gov.vn/portal/sharing/rest/portals/info"
+  },
+  {
+    "url": "https://gishue.hue.gov.vn/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://gishue.hue.gov.vn/server/rest/services/Hosted/coCauPhanLo_update/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://dttm.hue.gov.vn/tin-tuc-tong-hop-chuyen-doi-so/thua-thien-hue-ra-mat-dich-vu-tra-cuu-thong-tin-quy-hoach-dat-dai.html"
+  },
+  {
+    "url": "https://tracuucr.vbdlis.vn/"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/"
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/"
+  },
+  {
+    "url": "https://gishue.hue.gov.vn/server/rest/services/Hosted/coCauPhanLo_update/FeatureServer/0"
+  }
+]

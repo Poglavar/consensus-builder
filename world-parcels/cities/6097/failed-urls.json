@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://dilla-town.gov.et/projects/land",
+    "reason": "404"
+  },
+  {
+    "url": "https://southethiopiarspo.gov.et/overview/",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/session",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/admin-unit/search?q=Dilla&levels=WOREDA&limit=10",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/status/aggregated",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/replication-status",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrlais.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://nsis.moa.gov.et/"
+  },
+  {
+    "url": "https://dilla-town.gov.et/locale/en"
+  },
+  {
+    "url": "https://dilla-town.gov.et/locale/am"
+  },
+  {
+    "url": "https://southethiopiaportal.gov.et/"
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer"
+  },
+  {
+    "url": "https://ssgi.gov.et/edas-for-three-cities/"
+  }
+]

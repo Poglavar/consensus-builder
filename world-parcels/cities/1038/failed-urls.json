@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://www.wilaya-sidibelabbes.dz/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://www.elakkar.com/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/"
+  },
+  {
+    "url": "https://a.dgdn.dz/sidibelabbes.html"
+  },
+  {
+    "url": "https://a.dgdn.dz/sidi-bel-abbes.html"
+  },
+  {
+    "url": "https://a.dgdn.dz/sidi_bel_abbes.html"
+  },
+  {
+    "url": "https://a.dgdn.dz/wilaya.html"
+  },
+  {
+    "url": "https://news.radioalgerie.dz/fr/node/56828"
+  },
+  {
+    "url": "https://www.apn.dz/documents/JOD/9_legislature/jod_9leg_275.pdf"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout"
+  }
+]

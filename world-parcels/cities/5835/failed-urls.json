@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.lmis.ekitistate.gov.ng/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/docs",
+    "reason": "404"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/openapi.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/swagger.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/archives/30844"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/archives/30832"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/executive-council/mdas/ministry-of-housing-and-urban-development"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/wp-content/uploads/saber/CoOProcedure.pdf"
+  }
+]

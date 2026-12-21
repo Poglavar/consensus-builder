@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://sigmun.mpiochih.gob.mx/webserver/rest/services/CATASTRO/gestion_catastral_publico/MapServer/1",
+    "reason": "Provided failed route; no usable response. It was not treated as proof that Chihuahua lacks a cadastre."
+  },
+  {
+    "url": "https://geoportal.mpiochih.gob.mx/sigmun/apps/webappviewer/index.html?id=abab1eab03774ce18c3610b842f11264",
+    "reason": "Official municipal viewer URL timed out from the request environment; browser/web fetch also reported timeout. No access control was bypassed."
+  },
+  {
+    "url": "https://geoportal.mpiochih.gob.mx/arcgis/rest/services",
+    "reason": "Official geoportal host did not accept the HTTPS connection from this environment."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/abab1eab03774ce18c3610b842f11264/data?f=pjson",
+    "reason": "The SIGMUN item was not present or accessible on public ArcGIS Online; the official municipal geoportal URL remained the authoritative route."
+  },
+  {
+    "url": "http://idecatastroestatal.chihuahua.gob.mx:8080/geoserver/GDB08019/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404. The public SIGECH guest configuration did not list Chihuahua and the GDB08019 workspace was unavailable; this is a route/coverage failure, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://idecatastroestatal.chihuahua.gob.mx/",
+    "reason": "HTTPS route timed out/unavailable, while the official HTTP IDECH landing page was reachable and exposed the SIGECH configuration."
+  },
+  {
+    "url": "https://implanchihuahua.org/",
+    "reason": "The official IMPLAN site was indexed as the local discovery route but direct TLS verification failed in this environment and the web fetch timed out. The current official Geo IMPLAN Experience on idecuu.mpiochih.gob.mx was used instead; no TLS verification was disabled."
+  },
+  {
+    "url": "https://www.implanchihuahua.gob.mx/",
+    "reason": "Legacy IMPLAN host returned a gateway failure; the current official IMPLAN domain and Geo IMPLAN item were checked separately."
+  },
+  {
+    "url": "https://idecuu.mpiochih.gob.mx/implan/portal/sharing/rest/content/items/cd1420d3cbef4892881c5a9484a7363b/data?f=pjson",
+    "reason": "Wrong ArcGIS Web Adaptor route returned an application error saying no server machines could be accessed; the working /implan/sharing/rest route exposed the public item data."
+  },
+  {
+    "url": "http://idecatastroestatal.chihuahua.gob.mx:8080/geoserver/GDB08011/wfs?service=WFS&request=GetCapabilities",
+    "reason": "The service responded successfully but its live feature extent and guest selector identify Camargo, not Chihuahua; wrong geographic scope for city 4142, so it is not a candidate for this city."
+  }
+]

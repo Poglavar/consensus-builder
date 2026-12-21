@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure; curl exit 6"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cparcel_type&ville=ilike.*Mbandaka*&order=id.asc&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cparcel_type&ville=ilike.*Mbandaka*&order=id.asc&offset=50&limit=50"
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "city": {
+    "code": "330",
+    "name": "Perth",
+    "country": "Australia",
+    "countryCode": "AU",
+    "iso3": "AUS",
+    "point": [
+      115.856116711566,
+      -31.9309765692238
+    ],
+    "currency": {
+      "locale": "en-AU",
+      "code": "AUD"
+    }
+  },
+  "descriptor": {
+    "id": "au-wa-landgate-slip-cadastre-no-attributes",
+    "name": "Landgate SLIP public Cadastre (No Attributes) (LGATE-001)",
+    "adapter": "arcgis",
+    "endpoint": "https://services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Property_and_Planning_WFS/MapServer/47",
+    "idField": "objectid",
+    "objectIdField": "objectid",
+    "idType": "integer",
+    "idPrefix": "AU-WA-LGATE-001-OBJECTID-",
+    "outFields": [
+      "objectid"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "countryCode": "AU",
+    "metricSrid": 32750,
+    "nativeCrs": "EPSG:7844",
+    "cityIds": [
+      "330"
+    ],
+    "defaultForCity": false,
+    "scope": "Western Australia simplified cadastral layer; initial qualification tests only three unchanged provider polygons in a bounded Perth urban window. No citywide completeness or legal-title claim. Distinct native OIDs and overlapping source geometry are preserved.",
+    "attribution": "Western Australian Land Information Authority (Landgate), SLIP Cadastre (No Attributes) LGATE-001.",
+    "licenceUrl": "https://www0.landgate.wa.gov.au/__data/assets/pdf_file/0009/19890/SLIP-Transaction-Personal-Use-Licence.pdf",
+    "licenceNote": "Metadata identifies Personal Use / Other (Non-Commercial) terms unless otherwise authorised. Review intended redistribution and attribution before activation.",
+    "catalogueUrl": "https://catalogue.data.wa.gov.au/dataset/cadastre-polygon",
+    "capabilities": {
+      "areaEnumeration": true
+    }
+  },
+  "sampleIds": [
+    "AU-WA-LGATE-001-OBJECTID-107508",
+    "AU-WA-LGATE-001-OBJECTID-673889",
+    "AU-WA-LGATE-001-OBJECTID-933165"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/classification.json"
+    ]
+  },
+  "metricEpsg": "EPSG:32750",
+  "cellSizeDegrees": 0.001,
+  "evidenceFiles": [
+    "evidence/discovery-sample.geojson",
+    "evidence/preflight-exact.geojson",
+    "evidence/preflight-result.json",
+    "evidence/source-metadata.json",
+    "evidence/classification.json",
+    "evidence/currency-evidence.json"
+  ],
+  "followUps": [
+    "Independent native EPSG:7844 to WGS84 alignment, datum operation and grids are unverified; provider outSR=4326 is used without fitted offsets.",
+    "Long-term OID stability and reuse after source updates are unverified.",
+    "Source simplifies geometry; duplicate geometry and overlap semantics, view-scale behaviour, topology, distributed coverage and complete area enumeration need second-pass review.",
+    "Resolve Personal Use / non-commercial conditions for intended app redistribution and retain Landgate attribution before activation.",
+    "The exact WUP-point retained discovery response is ID-only; packet zero-ID summary is superseded by the accepted receipt. No exact-point absence or citywide completeness is inferred."
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution timeout after 8 seconds"
+  },
+  {
+    "url": "http://khbuilding.gov.sd/",
+    "reason": "DNS resolution timeout after 8 seconds"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states",
+    "reason": "500"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities",
+    "reason": "500"
+  },
+  {
+    "url": "https://api.sp.nctr.sd/slr/api/states",
+    "reason": "404"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/إدارة-تسجيلات-الاراضي"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://sudan.gov.sd/رئيس-الوزراء-يتفقد-سير-العمل-بمكتب-أراضي-الخرطوم/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=10&start=1&q=%22Khartoum%22%20(parcel%20OR%20cadastral%20OR%20cadastre)%20type:%22Feature%20Service%22"
+  },
+  {
+    "url": "https://www.linkedin.com/company/وزارة-التخطيط-العمراني-الإدارة-العامة-للمباني-ولاية-الخرطوم-جمهورية-السودان"
+  },
+  {
+    "url": "https://www.google.com/search?q=Sudan+Khartoum+cadastral+parcels+official+GIS+WFS+land+registry+spatial+portal"
+  },
+  {
+    "url": "https://www.google.com/search?q=%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85+%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86+%D8%A7%D9%84%D8%B3%D8%AC%D9%84+%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A+%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A+%D8%A8%D9%88%D8%A7%D8%A8%D8%A9+%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A9+WFS"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/wms?service=WMS&request=GetCapabilities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://kot-banjarmasin.atrbpn.go.id/",
+    "reason": "Prior queue evidence marks this route unsuccessful; not retried without a changed official route."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/landing",
+    "reason": "Prior queue evidence marks this help route unsuccessful; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/katalog_data",
+    "reason": "Prior queue evidence marks this catalog-help route unsuccessful; not retried."
+  },
+  {
+    "url": "https://sigap.banjarmasinkota.go.id/",
+    "reason": "Prior queue evidence marks this older municipal SIGAP route unsuccessful; the current SIGAP v2 route is a login wall, not a public parcel service."
+  },
+  {
+    "url": "https://geoportal.kalselprov.go.id/WebPortal/DataGeospasialJIGN.jsp/",
+    "reason": "HTTP 403 Cloudflare challenge; no capabilities or geometry."
+  },
+  {
+    "url": "https://geoservice.kalselprov.go.id/GeoAPI/",
+    "reason": "HTTP 403 Cloudflare challenge; no API documentation response."
+  },
+  {
+    "url": "https://geoservice.kalselprov.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare challenge; no WFS schema or geometry."
+  },
+  {
+    "url": "http://geoservice.kalselprov.go.id:8080/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Redirected to HTTPS and then blocked by the same Cloudflare challenge; not an alternate service."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Anonymous request timed out after 20 seconds; no retry beyond bounded timeout."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden from BigIP."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden from BigIP."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden from BigIP."
+  },
+  {
+    "url": "https://gis-gaspol.banjarmasinkota.go.id/eksekutif",
+    "reason": "Current municipal SIGAP v2 route presents a login wall and is an asset dashboard, not an anonymous parcel polygon service."
+  },
+  {
+    "url": "https://tdb.banjarmasinkota.go.id/",
+    "reason": "Route did not expose a Banjarmasin parcel service; response resolved to an unrelated/unusable sitemap-style page."
+  },
+  {
+    "url": "https://geoportal.banjarmasinkota.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://services8.arcgis.com/mpSDBlkEzjS62WgX/ArcGIS/rest/services/PersilMap_WFL1/FeatureServer/0"
+  },
+  {
+    "url": "https://services8.arcgis.com/mpSDBlkEzjS62WgX/ArcGIS/rest/services/2023_SEI_ALALAK_BANJARMASIN_V2019_20230906/FeatureServer"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000"
+  },
+  {
+    "url": "https://services8.arcgis.com/mpSDBlkEzjS62WgX/ArcGIS/rest/services/PersilMap_WFL1/FeatureServer/0/query"
+  }
+]

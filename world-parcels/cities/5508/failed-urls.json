@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://galsup.gov.ye/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://yrsgisc.gov.ye/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://yemenportal.unhabitat.org/layers/",
+    "reason": "Accessible but exposes satellite damage/urban layers, not cadastral parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/تعز_عدن/FeatureServer/0",
+    "reason": "Polyline layer, not parcel polygons; user-published item, no first-party cadastral purpose."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/عدن_الصحى/FeatureServer/0",
+    "reason": "Polyline layer outside the WUP point, not parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/عدن_الفرشة/FeatureServer/0",
+    "reason": "Polyline layer outside the WUP point, not parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/الكروكي_WFL1/FeatureServer/0",
+    "reason": "Point/elevation layer outside Aden, not parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/القطع/FeatureServer/0",
+    "reason": "Polygon addressing/plot layer outside Yemen, user-published, and not first-party Aden cadastral data."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/طلبات_رخص_الكشف/FeatureServer/0",
+    "reason": "Polygon permit-request layer, not cadastral parcels; no Aden coverage in bounded probes."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/القطع/FeatureServer/0/query",
+    "reason": "Aden-centre and wider bounded queries each returned zero IDs."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/طلبات_رخص_الكشف/FeatureServer/0/query",
+    "reason": "Aden-centre and wider bounded queries each returned zero IDs."
+  }
+]

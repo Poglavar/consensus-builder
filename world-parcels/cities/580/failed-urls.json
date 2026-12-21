@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Kigali_Parcels/FeatureServer/11",
+    "reason": "official_partial_geometry_held"
+  },
+  {
+    "url": "https://geodata.rw/server/rest/services/LAIS/Kigali/FeatureServer/0",
+    "reason": "provider_route_unavailable"
+  },
+  {
+    "url": "https://masterplan.kigalicity.gov.rw/portal/sharing/rest/content/items/f05242312716490a2467c9062f6442d?f=pjson",
+    "reason": "HTTP 400 item does not exist or is inaccessible; this was an initial mistyped item ID. The corrected item URL with ID f052423127164906a2467c9062f6442d returned HTTP 200."
+  }
+]

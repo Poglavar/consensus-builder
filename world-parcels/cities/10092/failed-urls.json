@@ -1,0 +1,68 @@
+[
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/",
+    "reason": "Connection timed out after 20 seconds; no catalog response."
+  },
+  {
+    "url": "https://bzdt.shandongmap.cn/standard-map",
+    "reason": "Current HTTPS route timed out; no viewer configuration or parcel service was obtained."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=12&x=3381&y=1621&shape=shape",
+    "reason": "HTTP 400, JSON code 308010 parameter error at the exact WUP-point tile; excluded layer is cadastral district, not parcel."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 400, JSON code 308010 parameter error; no WFS capabilities."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wmts&request=gettile&tilematrixset=sd4490&format=image/png&tilematrix=12&tilerow=1621&tilecol=3381",
+    "reason": "HTTP 400, JSON code 308010 parameter error; no tile response."
+  },
+  {
+    "url": "http://zwfw.sd.gov.cn/JIS/front/login.do",
+    "reason": "Direct request timed out; first-party instructions also require authenticated access."
+  },
+  {
+    "url": "https://zwfw.sd.gov.cn/JIS/front/login.do",
+    "reason": "Direct HTTPS request timed out; no anonymous service response."
+  },
+  {
+    "url": "http://www.shandong.gov.cn/col/col94091/",
+    "reason": "Direct request timed out while following the documented provincial one-stop entry."
+  },
+  {
+    "url": "https://www.shandong.gov.cn/col/col94091/",
+    "reason": "Direct HTTPS request timed out; no public parcel endpoint."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failed from this environment; no national registry-display response."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF interception; no public cadastral parcel service response."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "DNS resolution failed from this environment; no national geodata response."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceCataList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getColumnList"
+  }
+]

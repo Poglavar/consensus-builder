@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://meru.go.ke/county-maps/"
+  },
+  {
+    "url": "https://gis.meru.go.ke/portal/apps/opsdashboard/index.html",
+    "reason": "TLS/protocol failure"
+  },
+  {
+    "url": "https://ardhi.meru.go.ke/"
+  },
+  {
+    "url": "https://lims.meru.go.ke/"
+  },
+  {
+    "url": "https://lands.go.ke/land-registries/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/"
+  },
+  {
+    "url": "https://meru.go.ke/assets/file/9548118c-consultancy-services-for-digital-top.pdf"
+  },
+  {
+    "url": "https://meru.go.ke/assets/file/20180418_cgm_rfp_008_2017_2018_request_for_proposal_to_design_develop_and_deploy_gis_lab.pdf"
+  },
+  {
+    "url": "http://gis.meru.go.ke/portal/apps/opsdashboard/index.html",
+    "reason": "404"
+  },
+  {
+    "url": "http://gis.meru.go.ke/arcgis/rest/services?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "http://gis.meru.go.ke/server/rest/services?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.meru.go.ke/portal/",
+    "reason": "TLS/protocol failure"
+  },
+  {
+    "url": "http://gis.meru.go.ke/arcgis/rest/info?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "http://gis.meru.go.ke/portal/sharing/rest?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.meru.go.ke/portal/sharing/rest/content/items/1cc7a64d983644bc9604e38846866e60?f=json",
+    "reason": "TLS/protocol failure"
+  },
+  {
+    "url": "https://gis.meru.go.ke/portal/sharing/rest/content/items/1cc7a64d983644bc9604e38846866e60/data?f=json",
+    "reason": "TLS/protocol failure"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/",
+    "reason": "404"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/acl/api/v1/resources/public-resources?filter=&page=1&search=",
+    "reason": "403"
+  }
+]

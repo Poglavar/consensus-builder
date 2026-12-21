@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://ptg.perak.gov.my/portal/en/web/ipoh/perkhidmatan-atas-talian",
+    "reason": "Inherited failed URL from queue evidence; not retried because it did not identify a concrete public parcel-vector service."
+  },
+  {
+    "url": "https://gis.mbi.gov.my/",
+    "reason": "Inherited failed URL; current official search result confirms the MBI GIS page exists, but no parcel API was recovered and the route was not retried or bypassed."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PERAK_SDE/MapServer/79/query",
+    "reason": "timeout after two bounded attempts"
+  },
+  {
+    "url": "https://www.perakgis.my/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PERAK_SDE/MapServer?f=pjson",
+    "reason": "Initial default TLS verification failed because the host did not provide the required intermediate. The request was then repeated with the existing official GlobalSign intermediate certificate only for this host, with certificate and hostname verification still enabled."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PERAK_SDE/MapServer/79?f=pjson",
+    "reason": "Response included a masked invalid numeric layer-extent value (xmax 397376.***********), so that extent could not be parsed or used for completeness. Other schema and capability fields were readable and retained as raw scratch evidence."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PERAK_SDE/MapServer/79/query?where=1%3D1&geometry=%7B%22xmin%22%3A101.09%2C%22ymin%22%3A4.63%2C%22xmax%22%3A101.1%2C%22ymax%22%3A4.64%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true&f=json",
+    "reason": "Two bounded attempts timed out during SSL connection; retries stopped as required. No count or geometry was observed."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PERAK_SDE/MapServer/79/query?bbox=101.09,4.63,101.1,4.64",
+    "reason": "Two bounded requests timed out; retries stopped."
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://api.vworld.kr/req/data?service=data&request=GetFeature&data=LP_PA_CBND_BUBUN&geomFilter=BOX(129.0585,35.1595,129.0595,35.1605)&size=3&format=json",
+    "reason": "prior recorded unsuccessful route; not retried because VWorld is a known provider and the route is not new"
+  },
+  {
+    "url": "https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=23",
+    "reason": "prior recorded unsuccessful route; not retried because VWorld is a known provider and the route is not new"
+  },
+  {
+    "url": "https://apis.data.go.kr/1611000/nsdi/IndvdLandPriceService/wms/getIndvdLandPriceWMS",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.busan.go.kr/",
+    "reason": "401"
+  },
+  {
+    "url": "https://data.busan.go.kr/",
+    "reason": "prior recorded unsuccessful route; the specific catalogue detail page was separately reachable"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/arcgis/rest/services/uis/cm/MapServer?f=pjson",
+    "reason": "500"
+  },
+  {
+    "url": "http://lifemap.busan.go.kr/arcgis/rest/services/uis/cm/MapServer?f=pjson",
+    "reason": "500"
+  },
+  {
+    "url": "https://dev.uis.busan.go.kr/arcgis/rest/services/uis/cm/MapServer?f=pjson",
+    "reason": "DNS resolution failed"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/",
+    "reason": "timeout during official page retrieval; no parcel geometry endpoint observed"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/arcgis/rest/services/uis/cm/MapServer/10/query",
+    "reason": "500"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/arcgis/rest/services/uis/cm/MapServer/10"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/li/index.do"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/js/bsuis/bsuis-config.js"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/js/bsuis/bsuis-config-layers.js"
+  },
+  {
+    "url": "https://lifemap.busan.go.kr/js/bsuis/bsuis-config-tables.js"
+  },
+  {
+    "url": "https://www.data.go.kr/data/15123899/openapi.do"
+  },
+  {
+    "url": "https://data.busan.go.kr/bdip/dataMap/dataMapDetail.do?idenF=15123899"
+  }
+]

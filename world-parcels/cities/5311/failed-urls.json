@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failed after two bounded retries: Could not resolve host: cadastre.gouv.cd"
+  },
+  {
+    "url": "http://provincelomami.com/"
+  },
+  {
+    "url": "https://bic.cd/cadastral-map"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  }
+]

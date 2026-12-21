@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://nalanda.nic.in/en/service/land-records/",
+    "reason": "Supplied historical failed route; current indexed official page was reviewed as land-record procedure context, not as a parcel-vector endpoint."
+  },
+  {
+    "url": "https://nalanda.nic.in/en/map-of-district/",
+    "reason": "Supplied historical failed route; no current parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://dlrs.bihar.gov.in/services.html",
+    "reason": "Supplied historical failed route; current official BhuNaksha and Revenue/Land Reforms pages were used instead."
+  },
+  {
+    "url": "https://biharbhumi.bihar.gov.in/Biharbhumi/",
+    "reason": "Supplied historical failed route; current official BiharBhumi search result was reviewed, but it did not expose anonymous parcel geometry."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/{z}/{x}/{y}.pbf",
+    "reason": "Held: sampling, completeness, binding (6 parcels, 53 requests) {\"densityProbe\":{\"errorType\":\"Error\",\"code\":\"parcel-source-unavailable\",\"httpStatus\":502},\"sampling\":{\"errorType\":\"Error\",\"code\":\"parcel-source-unavailable\",\"httpStatus\":502},\"binding\":{\"errorType\":\"Error\",\"code\":\"parcel-source-unavailable\",\"httpStatus\":502}}"
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer?f=pjson",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://gisserver.bih.nic.in/arcgis/rest/services?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://bhunaksha.bihar.gov.in/index.jsp",
+    "reason": "Bounded anonymous GET ended with connection reset before HTML/configuration was returned."
+  },
+  {
+    "url": "https://bhunaksha.bihar.gov.in/10/indexmain.jsp",
+    "reason": "Bounded anonymous GET ended with connection reset before viewer configuration was returned."
+  },
+  {
+    "url": "https://bhunaksha.bihar.gov.in/rest/Levels/count",
+    "reason": "Bounded anonymous POST with state=10 ended with connection reset before a response."
+  },
+  {
+    "url": "http://bhunaksha.bihar.gov.in/index.jsp",
+    "reason": "Bounded HTTP request timed out after 25 seconds with no response."
+  },
+  {
+    "url": "http://gisserver.bih.nic.in/arcgis/rest/services?f=pjson",
+    "reason": "Bounded anonymous HTTP request timed out after 20 seconds with no service directory."
+  },
+  {
+    "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/bihar/Matribhoomi_BH_Cadastrals.pmtiles"
+  },
+  {
+    "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/bihar/NBSS_Bihar_Cadastrals.pmtiles"
+  }
+]

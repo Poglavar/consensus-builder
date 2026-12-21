@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://ohafia.abiastate.gov.ng/",
+    "reason": "HTTP 403 with Cloudflare managed challenge; local site could not be inspected for a viewer or parcel service."
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/services/",
+    "reason": "HTTP 403 with Cloudflare managed challenge; official Ministry service page unavailable to anonymous GET."
+  },
+  {
+    "url": "https://asdads.abiastate.gov.ng/",
+    "reason": "HTTP 403 with Cloudflare managed challenge; agricultural/asset portal configuration unavailable."
+  },
+  {
+    "url": "https://adds.abiastate.gov.ng/",
+    "reason": "HTTP 403 with Cloudflare managed challenge; indexed page describes agricultural farms and state assets, not cadastral parcels, and no geometry response was available."
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/services/property",
+    "reason": "HTTP 200 official land-service page, but it exposes application/procedure information only; no parcel-vector endpoint, layer, or geometry download."
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/search",
+    "reason": "HTTP 200 title-search page; registry search requires ABSSIN and a stated purpose and returns a report, with no anonymous parcel geometry or map service."
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/survey",
+    "reason": "HTTP 200 survey-plan registration page; requires a licensed surveyor and PDF/computation/document uploads, and publishes no parcel polygon endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 official national cadastral department page; mandate/functions only, with no public parcel layer or geometry response."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "HTTP 200 official service catalogue; cadastral plans and survey requests are described, but no downloadable parcel polygons or anonymous query service is exposed."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities, but the 26 current feature types are energy/infrastructure/admin themes and contain no cadastral, parcel, plot, property, or land-holding layer."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Abia%20parcel",
+    "reason": "HTTP 200 ArcGIS Online catalog search returned zero results for Abia parcel."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Ohafia%20parcel",
+    "reason": "HTTP 200 ArcGIS Online catalog search returned zero results for Ohafia parcel."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Abia%20cadastral",
+    "reason": "HTTP 200 ArcGIS Online catalog search returned zero results for Abia cadastral."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Nigeria%20cadastral",
+    "reason": "HTTP 200 ArcGIS Online catalog search returned only unrelated user-owned estate/web-map items; no authoritative Abia/Ohafia parcel service."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Abia%20land%20survey",
+    "reason": "HTTP 200 ArcGIS Online catalog search returned zero results for Abia land survey."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  }
+]

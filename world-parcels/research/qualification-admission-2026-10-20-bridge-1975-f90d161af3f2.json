@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "1975",
+      "appCityId": "ha_noi_hanoi",
+      "cityName": "Hà Nội (Hanoi)",
+      "qualificationCityName": "Hà Nội (Hanoi)",
+      "cityId": "wup2025:1975",
+      "countryCode": "VN",
+      "country": "Vietnam",
+      "sourceId": "vn-hanoi-arcgis-thua-dat-hien-trang",
+      "appCenterLatLon": [
+        21.0098618850427,
+        105.83552531084
+      ],
+      "wupPointLatLon": [
+        21.0098618850427,
+        105.83552531084
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "bf77f98eebcfaf65b74ff5364bd9fd1a602c2221c8fa325a50d99b56e1c4e891",
+        "evidenceOriginalSha256": "bf77f98eebcfaf65b74ff5364bd9fd1a602c2221c8fa325a50d99b56e1c4e891",
+        "evidenceExportSha256": "bf77f98eebcfaf65b74ff5364bd9fd1a602c2221c8fa325a50d99b56e1c4e891"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "4d03b1d234341a236cd604f66a22e856872387d4d18406d9125b6b42480ba8a9",
+        "evidenceExportSha256": "57ff8c8a57786df2a86a0e208ad4cb2736dfb7ee0fd723afa4df2891c8a419e2",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "bf77f98eebcfaf65b74ff5364bd9fd1a602c2221c8fa325a50d99b56e1c4e891",
+          "cacheSha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+          "qualificationSha256": "4d03b1d234341a236cd604f66a22e856872387d4d18406d9125b6b42480ba8a9"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "VN-HANOI-THUADAT-1662e915-083b-4844-b97d-0c3baaa41810",
+          "VN-HANOI-THUADAT-8050095c-7447-4cc7-bf1e-602c7e33fc2d",
+          "VN-HANOI-THUADAT-ad0f55a1-a77b-44d1-adb3-75f11c5c1b44"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "7c7099dbdd2d7a914215421f7d534879272ccc8a35e937dff858a180bebca09c",
+        "evidenceExportSha256": "126138e0f691d0c3c077a2a843606989be71e699333b3a4d7df95c43d11c5d47",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32648",
+        "inputSha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+        "evidenceOriginalSha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+        "evidenceExportSha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-1975-f90d161af3f2/1975/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "126138e0f691d0c3c077a2a843606989be71e699333b3a4d7df95c43d11c5d47",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "f86dae7ab01ff672475563b10af0bbbfe0f736e13ace353c9107844237e823af",
+        "metricCrs": "EPSG:32648",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "vn-hanoi-arcgis-thua-dat-hien-trang",
+        "adapter": "arcgis",
+        "endpoint": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0",
+        "idField": "GlobalID",
+        "idFields": null,
+        "idPrefix": "VN-HANOI-THUADAT-",
+        "metricSrid": 32648,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

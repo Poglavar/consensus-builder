@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.haimen.gov.cn/hmsgtj/jgzn/jgzn.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://map.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.haimen.gov.cn/hmsrmzf/dwzsk/content/58b1527b-2766-4159-95a1-fd83ec962511.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.haimen.gov.cn/hmsgtj/zcwj/zcwj.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.haimen.gov.cn/hmsgtj/jhzj/content/62ae5074-5455-47ea-9542-891af7b0b86c.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=21",
+    "reason": "502"
+  },
+  {
+    "url": "https://bdc.nantong.cn:8091/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "timeout; repeated once within bounded timeout"
+  },
+  {
+    "url": "https://bdc.nantong.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://bdc.nantong.cn:8091/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.nantong.gov.cn/ntsrmzf/ntxw/content/a96ace6c-05b3-4971-bbc5-c98c1ce22739.html",
+    "reason": "Official Nantong map announcement returned ACL HTTP 403 directly; indexed content was still used as discovery evidence."
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/bdcindex.html"
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/json.js"
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/index.js"
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "7221",
+  "cityName": "Sylhet",
+  "sourceId": "bd-map-land-sylhet-municipality-sa-plots",
+  "candidateSha256": "1fd247fe2d782cbb7a8714d8e82cfe744bc2806b3986b6feed298d7ae1a938c0",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 4
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "80cde378c8e548129a81342fed18d0d91595a68e3376cef7c2d2c278cdfe2e73",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32646",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "80cde378c8e548129a81342fed18d0d91595a68e3376cef7c2d2c278cdfe2e73",
+  "featureCount": 3,
+  "sampleIds": [
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7601",
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7602",
+    "BD-MAP-LAND-SYL_SYL_SYS_091_015_SA:7660"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 8,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "map.land.gov.bd",
+      "method": "GET",
+      "startedAt": "2026-10-20T21:46:29.599Z",
+      "queryHash": "d4401d4bf4dab3cc46f3b961679a914824869813c5ac7bab38a568230ac04aa4",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 1043
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:30.856Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 367
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:31.249Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 947
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:32.197Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 358
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "map.land.gov.bd",
+      "method": "GET",
+      "startedAt": "2026-10-20T21:46:32.573Z",
+      "queryHash": "d4401d4bf4dab3cc46f3b961679a914824869813c5ac7bab38a568230ac04aa4",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 236
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:33.013Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 330
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:33.359Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 308
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "map.land.gov.bd",
+      "method": "POST",
+      "startedAt": "2026-10-20T21:46:33.675Z",
+      "queryHash": "eaf5046835803bc81bf1cfe721d43f63718895786ec4e83f565b6a3f90d7f623",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 342
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

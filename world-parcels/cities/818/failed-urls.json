@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/BE-RMCA-EARTHS-031475",
+    "reason": "TLS validation failure"
+  }
+]

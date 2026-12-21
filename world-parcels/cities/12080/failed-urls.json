@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://www.ezhejiang.gov.cn/wenzhou/2024-03/29/c_653171.htm",
+    "reason": "Prior failed route supplied by the queue; not retried during this attempt."
+  },
+  {
+    "url": "https://zjlg.gov.cn/",
+    "reason": "Prior failed local-government route supplied by the queue; not retried during this attempt."
+  },
+  {
+    "url": "https://zjlg.gov.cn/col/col1229004536/index.html",
+    "reason": "Prior failed local-government route supplied by the queue; not retried during this attempt."
+  },
+  {
+    "url": "https://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202609/t20260919_27361591.htm",
+    "reason": "Prior failed procurement route supplied by the queue; not retried during this attempt."
+  },
+  {
+    "url": "https://www.zjlg.gov.cn/module/download/downfile.jsp?classid=0&filename=c926461f463f4fa3bc8ae847e1fc97d8.pdf",
+    "reason": "Official Longgang PDF request timed out; no parcel service or polygon could be extracted."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/wenzhou/",
+    "reason": "HTTP 403 on directory/root route; specific official viewer and catalog pages were accessible."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/wenzhou/catalog.html/",
+    "reason": "HTTP 420; the working first-party Wenzhou viewer host is tdt.wzmap.gov.cn."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data.json",
+    "reason": "HTTP 403 on anonymous service metadata GET."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data/datasources.json",
+    "reason": "HTTP 403 on anonymous service metadata GET."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data/datasources/dm/datasets.json",
+    "reason": "HTTP 403 on anonymous service metadata GET."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data/datasources/dm/datasets/a_XZ.json",
+    "reason": "HTTP 403 on anonymous dataset metadata GET; the documented featureResults JSON POST route was separately accessible."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data",
+    "reason": "Anonymous SuperMap REST request without the viewer's JSON route/serialization returned an access or request error; no parcel response."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/data-tdt_zt/rest/data/featureResults",
+    "reason": "Anonymous request without the viewer's .json route/serialization returned an access or request error; no parcel response."
+  },
+  {
+    "url": "https://data.wenzhou.gov.cn/jdop_front/channal/datapubliclist.do",
+    "reason": "Longgang catalog POST returned HTTP 200 with generic HTML 500 系统出现异常; repeated bounded variants did not yield dataset rows."
+  },
+  {
+    "url": "https://data.wenzhou.gov.cn/data/upload/images/data_catalog.xls",
+    "reason": "HTTP 404; no catalog spreadsheet download at the attempted official path."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/wenzhou/tdtmap.html/"
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/pubApi/wzmap/v2023/maplist"
+  }
+]

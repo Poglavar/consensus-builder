@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://dslr.kerala.gov.in/en/sub-offices-2/",
+    "reason": "Prior failed URL supplied by the queue; current web index exposes the Kottayam office listing, but it is not a parcel data endpoint and was not retried as a polygon source."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/homenew.html",
+    "reason": "TLS certificate expired; viewer could not be fetched with default verification."
+  },
+  {
+    "url": "http://emaps.kerala.gov.in/bhunaksha/kl/homenew.html",
+    "reason": "HTTP 307 redirect to the TLS-blocked HTTPS viewer; no geometry returned."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://erekha.kerala.gov.in/",
+    "reason": "TLS verification failed because of a self-signed certificate in the chain."
+  },
+  {
+    "url": "https://www.erekha.kerala.gov.in/",
+    "reason": "TLS verification failed because of a self-signed certificate in the chain."
+  },
+  {
+    "url": "http://erekha.kerala.gov.in/oldsurvey.php",
+    "reason": "HTTP 301 redirect to the known Ente Bhoomi portal; no new polygon service."
+  },
+  {
+    "url": "http://erekha.kerala.gov.in/newsurvey.php",
+    "reason": "HTTP 301 redirect to the known Ente Bhoomi portal; no new polygon service."
+  },
+  {
+    "url": "http://erekha.kerala.gov.in/districtsearch.php",
+    "reason": "HTTP 301 redirect to the known Ente Bhoomi portal; no new polygon service."
+  },
+  {
+    "url": "http://erekha.kerala.gov.in/application.php",
+    "reason": "HTTP 301 redirect to the known Ente Bhoomi portal; no new polygon service."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Official response says Service WFS is disabled."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms?service=WMS&version=1.1.1&request=GetMap&layers=cadastral:cadastral_india&styles=&srs=EPSG:4326&bbox=76.5406787561,9.5164900129,76.5506787561,9.5264900129&width=256&height=256&format=image/png",
+    "reason": "WMS returned a ServiceException due to a style/data mismatch; no polygon response."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms"
+  },
+  {
+    "url": "https://entebhoomi.kerala.gov.in/web/ilms/map"
+  },
+  {
+    "url": "https://bhuvan-app1.nrsc.gov.in/state/get/layers.php?q=KL"
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://emapa.me/",
+    "reason": "403"
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Connection timed out after 8 seconds; no capabilities response."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs",
+    "reason": "Base WFS endpoint connection timed out during a current route check."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS%26version=1.1.0%26request=GetCapabilities",
+    "reason": "Encoded-query route check timed out; no response body."
+  },
+  {
+    "url": "http://wis.gov.me/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP fallback connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=uzv%3Aparcele_v&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=18.953%2C42.773%2C18.957%2C42.776%2CEPSG%3A4326&count=3&propertyName=geom%2Cid%2Cko%2Cbr_parcele%2Cnaziv_ko%2Cnaziv_po",
+    "reason": "Bounded Nikšić parcel request timed out before a feature response."
+  },
+  {
+    "url": "https://geoportal.uzn.me/apollo/ogc/wms/parcele_i_objkti_utm?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "TLS certificate validation failed; certificate verification was not disabled."
+  },
+  {
+    "url": "https://geoportal.co.me/Geoportal01/"
+  },
+  {
+    "url": "https://wis.gov.me/geoportal"
+  },
+  {
+    "url": "https://geoportal.co.me/geoportal/geoportal.html"
+  },
+  {
+    "url": "https://webmap.uzn.me/geoportal01/Full.aspx"
+  }
+]

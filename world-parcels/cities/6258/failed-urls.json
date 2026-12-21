@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://deltastate.gov.ng/sabzz1/",
+    "reason": "HTTP 200 official land-services page, but no parcel vector endpoint, viewer or download was exposed."
+  },
+  {
+    "url": "https://deltastate.gov.ng/process-for-obtaining-c-of-o/",
+    "reason": "HTTP 200 state registry procedure only; no parcel geometry or public map/API."
+  },
+  {
+    "url": "https://ministryofurbanrenewal.deltastate.gov.ng/",
+    "reason": "HTTP 200 current MDA page/configuration, but no public parcel service was exposed."
+  },
+  {
+    "url": "https://deltastategov.com.ng/portfolio-item/ministry-of-lands-and-survey/",
+    "reason": "HTTP 403 Cloudflare challenge; no page or parcel service could be inspected. No access control was bypassed."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&page_size=100",
+    "reason": "HTTP 200 catalog response with 27 non-cadastral datasets and no parcel/cadastre/land layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities, but no parcel/cadastre/land feature type was present."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "HTTP 200 national survey authority homepage; service links did not expose an anonymous city parcel layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 cadastral department description without a public vector endpoint or download."
+  },
+  {
+    "url": "https://osgof.gov.ng/cartography-geography-information-systems-gis/",
+    "reason": "HTTP 200 GIS department page without a public parcel API, viewer configuration or download."
+  }
+]

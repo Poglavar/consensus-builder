@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_metadata",
+    "reason": "404"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_glimpse",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_data",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_file",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prise:cadastre_domaines_etat&outputFormat=application/json&count=1",
+    "reason": "400"
+  }
+]

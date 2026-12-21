@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://mun.rak.ae/home/open-data/rules-regulations/geographic-information-system/",
+    "reason": "Retained prior attempt failed; not relied on for source discovery."
+  },
+  {
+    "url": "https://maps.rak.ae/Addressing/Map",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://www.rakmediaoffice.ae/en/media-center/press-releases/ras-al-khaimah-is-the-first-city-in-the-middle-east-to-implement-parcel-fabric-technology-for-managing-spatial-data/",
+    "reason": "Retained prior direct-fetch failure; current indexed official result was used only as first-party purpose evidence, not as a polygon endpoint."
+  },
+  {
+    "url": "https://maps.rak.ae/Addressing/static/media/manual_Ar.da0dac72.pdf",
+    "reason": "Retained prior attempt failed; the manual is documentation, not a parcel polygon source."
+  },
+  {
+    "url": "https://gis.rak.ae/server/rest/services/RakLocator/ParcelLocator/GeocodeServer?f=pjson",
+    "reason": "Retained prior attempt failed and is a geocoder, not the parcel polygon layer; the current app configuration exposed MapServer layer 4."
+  },
+  {
+    "url": "https://gis.rak.ae/server/rest/services/RakLocatorMap/AddressBaseMapEnglish/MapServer?f=pjson",
+    "reason": "Retained prior attempt failed and is an address basemap, not the parcel polygon layer."
+  },
+  {
+    "url": "https://stgnsdi.fgic.gov.ae/publishing/rest/services/LandParcels/Land_Parcels/2?f=pjson",
+    "reason": "Invalid URL; the service requires the MapServer segment."
+  },
+  {
+    "url": "https://stgnsdi.fgic.gov.ae/publishing/rest/services/LandParcels/Land_Parcels/MapServer/2/query",
+    "reason": "Valid federal parcel layer, but the RAK center and 0.5-degree RAK-wide windows returned zero features; no RAK polygon source established."
+  },
+  {
+    "url": "https://gis.rak.ae/Portal/sharing/rest/portals/self?f=pjson",
+    "reason": "Timed out after 20 seconds; the portal is not needed for the public Addressing proxy route."
+  },
+  {
+    "url": "https://gis.rak.ae/server/rest/services?f=pjson",
+    "reason": "Timed out after 20 seconds; the configured official proxy route remained usable."
+  },
+  {
+    "url": "https://maps.rak.ae/Dotnet/proxy.ashx?https://gis.rak.ae/server/rest/services/RakLocatorMap/RakLocatorMap/MapServer/4/query",
+    "reason": "A POST form-style request returned ArcGIS REST HTML/login output; the same official proxy with correctly separated GET query parameters returned JSON metadata and parcel responses."
+  },
+  {
+    "url": "https://maps.rak.ae/Dotnet/proxy.ashx?https://gis.rak.ae/server/rest/services/RakLocatorMap/RakLocatorMap/MapServer/4/query?where=1%3D1%26geometry=55.9504795103617%2C25.7641398774474%2C55.9704795103617%2C25.7841398774474%26f=geojson",
+    "reason": "ArcGIS returned HTTP-200 JSON error code 400 for this proxy GeoJSON request; pjson JSON geometry was usable and retained after conversion without simplification."
+  }
+]

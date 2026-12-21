@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://ipus.snu.ac.kr/wp-content/uploads/2024/02/2023-%ED%86%B5%EC%9D%BC%ED%8F%89%ED%99%94%EA%B8%B0%EB%B0%98%EA%B5%AC%EC%B6%95%EC%82%AC%EC%97%85-%EA%B1%B4%EC%84%A4%ED%99%98%EA%B2%BD%EC%A2%85%ED%95%A9%EC%97%B0%EA%B5%AC%EC%86%8C%EA%B6%8C%EC%98%81%EC%83%81.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://map.ngii.go.kr/",
+    "reason": "HTTP 400 HTML Request Blocked from anonymous GET; no retry beyond the bounded single request."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do?x=1",
+    "reason": "HTTP 400 HTML Request Blocked; query variant of the same canonical map endpoint, not a new source."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do/",
+    "reason": "HTTP 400 HTML Request Blocked; trailing-slash variant of the same canonical map endpoint, not a new source."
+  },
+  {
+    "url": "https://map.ngii.go.kr/mn/mainPage.do",
+    "reason": "HTTP 400 HTML Request Blocked; alternate current map entry could not be inspected."
+  },
+  {
+    "url": "https://map.ngii.go.kr/mn/login.do",
+    "reason": "HTTP 400 HTML Request Blocked; no credentials used and no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.data.go.kr/data/15123899/openapi.do"
+  },
+  {
+    "url": "https://www.data.go.kr/data/15057570/openapi.do"
+  },
+  {
+    "url": "https://map.ngii.go.kr/nw/common/login/publicInformation.do"
+  }
+]

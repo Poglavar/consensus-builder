@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "648",
+      "appCityId": "cochabamba",
+      "cityName": "Cochabamba",
+      "qualificationCityName": "Cochabamba",
+      "cityId": "wup2025:648",
+      "countryCode": "BO",
+      "country": "Bolivia",
+      "sourceId": "bo-inra-geoserver-sinacar-tierras-clasificacion",
+      "appCenterLatLon": [
+        -17.4013891412774,
+        -66.1739561318593
+      ],
+      "wupPointLatLon": [
+        -17.4013891412774,
+        -66.1739561318593
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d9a37816eda19f86fb600bf5f8992e74afb39f7e49e92aeccc8403fbf14fb415",
+        "evidenceOriginalSha256": "d9a37816eda19f86fb600bf5f8992e74afb39f7e49e92aeccc8403fbf14fb415",
+        "evidenceExportSha256": "d9a37816eda19f86fb600bf5f8992e74afb39f7e49e92aeccc8403fbf14fb415"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "30989f43eeeac2263b0392c9252613d7f6f794b7cb7b2dfb4bb9e1ae546afd93",
+        "evidenceExportSha256": "3197a299cd76a21889be787a28a9a43d9370d11b4254b2b8b4de428a51fb3b53",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "d9a37816eda19f86fb600bf5f8992e74afb39f7e49e92aeccc8403fbf14fb415",
+          "cacheSha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+          "qualificationSha256": "30989f43eeeac2263b0392c9252613d7f6f794b7cb7b2dfb4bb9e1ae546afd93"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "bo-inra-sinacar-tierras_clasificacion:1686184",
+          "bo-inra-sinacar-tierras_clasificacion:1686806",
+          "bo-inra-sinacar-tierras_clasificacion:1694517"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "53df6befab734cf73195f4c0d6e5fd14ebb4dec6e3b515eeba5d6dfe67c066f9",
+        "evidenceExportSha256": "074bbbaf7893d4fd2468e57b8b9da6c9c91c3246f2f08c3169596a277f713ba4",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32719",
+        "inputSha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+        "evidenceOriginalSha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+        "evidenceExportSha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-648-26c832971c84/648/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "074bbbaf7893d4fd2468e57b8b9da6c9c91c3246f2f08c3169596a277f713ba4",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "2520d225b2094f8734866e9e08eadffeb115d81f32b2d7f90e5d53903331082c",
+        "metricCrs": "EPSG:32719",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "bo-inra-geoserver-sinacar-tierras-clasificacion",
+        "adapter": "wfs",
+        "endpoint": "https://geoserver.inra.gob.bo/geoserver/sinacar/ows",
+        "idField": "id",
+        "idFields": null,
+        "idPrefix": "bo-inra-sinacar-tierras_clasificacion:",
+        "metricSrid": 32719,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "sinacar:tierras_clasificacion",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [
+          "INRA first-party rural cadastral maintenance and national agrarian administrative geodatabase; viewer uses tierras_clasificacion."
+        ],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

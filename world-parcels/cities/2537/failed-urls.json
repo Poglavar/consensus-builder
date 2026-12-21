@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.blackpool.gov.uk/Residents/Planning-environment-and-community/Planning/Planning-applications/View-planning-applications.aspx",
+    "reason": "Prior queue attempt recorded this planning page as unsuccessful; it was not used as parcel evidence."
+  },
+  {
+    "url": "https://blackpool.maps.arcgis.com/home/index.html",
+    "reason": "Prior queue attempt recorded the Blackpool ArcGIS home UI as unsuccessful; no parcel layer was inferred from the unusable UI."
+  },
+  {
+    "url": "https://www.blackpool.gov.uk/Residents/Planning-environment-and-community/Land-charges/Local-authority-local-land-charge-searches.aspx",
+    "reason": "Prior queue attempt recorded this route as unsuccessful; the current local-land-charges page was checked separately and is a charges/search procedure, not general parcel geometry."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download?back=true",
+    "reason": "Prior queue attempt recorded this index route as unsuccessful; the current refresh returned HTTP 200 and listed Blackpool Borough Council."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Blackpool_Borough_Council.zip",
+    "reason": "The first fresh no-session request returned HTTP 302 to the same path with no archive bytes; ordinary session-cookie setup followed by the signed redirect then succeeded at the same endpoint."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled."
+  }
+]

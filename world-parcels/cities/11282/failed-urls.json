@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.zhanjiang.gov.cn/attachment/0/243/243382/2000761.pdf",
+    "reason": "Known failed route supplied in queue context; unrelated Zhanjiang document, not retried for Ma'anshan."
+  },
+  {
+    "url": "https://zrzyhgh.mas.gov.cn/",
+    "reason": "no_http_response_timeout"
+  },
+  {
+    "url": "https://www.mas.gov.cn/",
+    "reason": "Supplied city route did not produce a usable parcel-source response."
+  },
+  {
+    "url": "https://zrzyhgh.mas.gov.cn/xwzx/tzgg/2006455431.html",
+    "reason": "no_http_response_timeout"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/",
+    "reason": "Initial stateless/default request returned HTTP 418 WAF; later ordinary browser-like public request returned HTTP 200."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/index.html",
+    "reason": "Initial stateless/default request returned HTTP 418 WAF; later ordinary browser-like public request returned HTTP 200."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/mapConfig/getAllMapConfig",
+    "reason": "GET returned the portal's error HTML; current viewer JavaScript did not establish this as a GET endpoint."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/mapModule/getAllMapModules",
+    "reason": "Wrong path returned the portal's error HTML; the current root path /mapModule/getAllMapModules was then used successfully."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156340000",
+    "reason": "HTTP 418 CloudWAF block; no public catalog contents were available for parcel verification."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/apiConfig.json"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/admin/mapBaseScenario/queryMapBaseScenarioPageList"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/admin/mapServices/queryMapServicesListByScenario"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/mapModule/getAllMapModules"
+  }
+]

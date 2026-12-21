@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://www.yuxi.gov.cn/yxszfxxgk/jggk1885/20260119/972550.html",
+    "reason": "Prior failed parcel-source route supplied in the queue; not retried because no new cause or advertised geometry endpoint was found."
+  },
+  {
+    "url": "https://www.yuxi.gov.cn/yxszfxxgk/xxgkmlznbb1897/20260106/1403956.html",
+    "reason": "Prior failed parcel-source route supplied in the queue; not retried because no new cause or advertised geometry endpoint was found."
+  },
+  {
+    "url": "https://data.yuxi.gov.cn/",
+    "reason": "DNS resolution failed during the current HTTPS check (curl exit 6); no public data portal, schema or parcel response."
+  },
+  {
+    "url": "https://ynsyzt.cn/",
+    "reason": "HTTPS connection timed out after the bounded 20-second request; no viewer or service response and no access-control bypass attempted."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156530000",
+    "reason": "Official catalog request returned HTTP 418 from Server CW/WAF; catalog content was unavailable and no bypass was attempted."
+  },
+  {
+    "url": "https://yunnan.tianditu.gov.cn/onlineMap",
+    "reason": "The route returned an HTTP 301 redirect to an HTTP URL; the TLS-only check stopped at the downgrade. The canonical HTTPS slash route was checked separately."
+  },
+  {
+    "url": "https://yunnan.tianditu.gov.cn/onlineMap/"
+  }
+]

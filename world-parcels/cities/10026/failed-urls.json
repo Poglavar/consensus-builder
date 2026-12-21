@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202204/t20220421_4091526.shtml",
+    "reason": "Inherited queue failure retained as historical evidence; current municipal and Hubei routes were checked instead. The article is purpose evidence, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://gtj.jingzhou.gov.cn/",
+    "reason": "HTTPS request timed out; the official HTTP route redirected to the current municipal site and was successfully inspected."
+  },
+  {
+    "url": "https://zrzyj.jingzhou.gov.cn/",
+    "reason": "HTTPS request timed out; the official HTTP route returned the current municipal HTML site."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/jingzhou",
+    "reason": "Current official Hubei TianDiTu Jingzhou node timed out before viewer configuration or a parcel layer could be inspected."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Current official Hubei TianDiTu root timed out before service metadata could be inspected."
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/web/bszn/bmsy.html?department=11421000MB1982325W",
+    "reason": "Official Hubei service route timed out before the service shell, viewer JavaScript, or parcel API could be exposed."
+  },
+  {
+    "url": "http://zwfw.hubei.gov.cn/s/index.html",
+    "reason": "HTTP route redirected to HTTPS, which timed out; no service shell or parcel API was obtained."
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/index.html",
+    "reason": "Official Hubei online-service index timed out before any map or parcel response."
+  },
+  {
+    "url": "http://61.136.221.99:8081/app/Login.html?t=1711437510831",
+    "reason": "Official municipal banner link timed out. The linked banner identifies this as the Jingzhou survey-design supervision system, not a cadastral parcel source."
+  },
+  {
+    "url": "http://61.136.221.99:9000/vuezsdt/",
+    "reason": "Municipal site-linked service host timed out; no parcel content was exposed."
+  },
+  {
+    "url": "http://61.136.221.38:9000/vuezsdt/",
+    "reason": "Municipal site-linked public-service route timed out; no parcel content was exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national catalog route returned HTTP 502; no Jingzhou parcel layer or service metadata."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "National Ministry of Natural Resources host did not resolve within the bounded request; no parcel source was obtained."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "National Real Estate Registration Center host did not resolve within the bounded request; no parcel source was obtained."
+  },
+  {
+    "url": "http://gtj.jingzhou.gov.cn/"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/bdcdjjyzx/"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/bdcdjjyzx/bszn/"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/bdcdjjyzx/bszn/202412/t20241209_975589.shtml"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/zttp/202411/W020241101412808291282.jpg"
+  },
+  {
+    "url": "http://zrzyj.jingzhou.gov.cn/bdcdjjyzx/bszn/202412/W020241209731217288968.png"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/202202/t20220210_3995111.shtml"
+  },
+  {
+    "url": "http://zwfw.hubei.gov.cn/s/web/bszn/bmsy.html?department=11421000MB1982325W"
+  }
+]

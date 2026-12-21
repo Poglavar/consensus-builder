@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://igf.dlrev.org/LRE/login2.php?app=dlplan",
+    "reason": "promising_but_anonymous_access_blocked"
+  },
+  {
+    "url": "https://gis.lc.gov.gh/arcgis/rest/services?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://data.gov.gh/format/arcgis",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/ashanti-region/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/contact-us/csau/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/"
+  },
+  {
+    "url": "https://elis.lc.gov.gh/"
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/"
+  },
+  {
+    "url": "http://oma.gov.gh/"
+  },
+  {
+    "url": "https://oma.gov.gh/2026/06/22/obuasi-miunicipal-assembly-to-roll-out-comprehensive-business-property-data-collection-exercise/"
+  },
+  {
+    "url": "https://luspa.gov.gh/"
+  },
+  {
+    "url": "https://luspa.gov.gh/ashanti-regional-office/"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/index.php"
+  },
+  {
+    "url": "https://igf.dlrev.org/"
+  },
+  {
+    "url": "https://igf.dlrev.org/portal/index.php"
+  },
+  {
+    "url": "https://igf.dlrev.org/portal/search_new.php"
+  }
+]

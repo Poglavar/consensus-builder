@@ -1,0 +1,24 @@
+[
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://new.nsdi.gov.bd/datacatalog/"
+  },
+  {
+    "url": "https://geoportal.nsdi.gov.bd/iportal/"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "503"
+  }
+]

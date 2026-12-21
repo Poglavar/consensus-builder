@@ -1,0 +1,87 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/main.js"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=taspro:current_tp_spatial_units"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=taspro:qualified_spatial_units"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.684,-7.781,35.704,-7.761,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.64,-7.82,35.68,-7.77,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.71,-7.80,35.75,-7.75,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.68,-7.74,35.73,-7.70,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=region%3D%27Iringa%27&propertyName=id,uid,active,deleted,parcel_id,parcel_no,block_number,region,council,ward,locality,srid,geom&maxFeatures=200&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A32737&cql_filter=region%3D%27Iringa%27&propertyName=id,uid,active,deleted,region,council,srid,geom&maxFeatures=3&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=region%3D%27Iringa%27&propertyName=id,uid,active,deleted,region,council,srid,geom&maxFeatures=3&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:current_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=region%3D%27Iringa%27&propertyName=id,uid,active,deleted,region,council,srid,geom&maxFeatures=3&startIndex=3&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.684,-7.781,35.704,-7.761,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=region_name%3D%27Iringa%27&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=council%3D%27Iringa%20Municipal%20Council%27&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.684,-7.781,35.704,-7.761,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=35.684,-7.781,35.704,-7.761,EPSG:4326&maxFeatures=10&sortBy=id"
+  },
+  {
+    "url": "https://iringa.go.tz/index.php"
+  },
+  {
+    "url": "https://www.iringamc.go.tz/"
+  },
+  {
+    "url": "https://lands.go.tz/services/land-administration"
+  },
+  {
+    "url": "https://iringamc.go.tz/storage/app/uploads/public/598/193/4ec/5981934ec647f223854425.pdf"
+  },
+  {
+    "url": "https://www.iringamc.go.tz/uchaguzi"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/register"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/login"
+  },
+  {
+    "url": "https://www.lands.go.tz/uploads/press_releases/sw1758881398-26%209%202025%20TAARIFA%20KWA%20UMMA%20MFUMO%20WA%20e-Ardhi-2.pdf"
+  },
+  {
+    "url": "https://www.iringa.go.tz/storage/app/media/uploaded-files/Mafaniko%20ya%20serikali%20ya%20awamu%20ya%20tano%20mkoa%20wa%20Iringa.pdf"
+  }
+]

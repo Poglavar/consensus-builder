@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "652",
+    "name": "Montevideo",
+    "country": "Uruguay",
+    "countryCode": "UY",
+    "id": "montevideo",
+    "point": [
+      -56.1700665584851,
+      -34.8665939930456
+    ],
+    "currency": {
+      "locale": "es-UY",
+      "code": "UYU"
+    }
+  },
+  "descriptor": {
+    "id": "uy-snig-catastro-rural-urbano",
+    "name": "Uruguay SNIG Catastro Rural y Urbano",
+    "adapter": "arcgis",
+    "endpoint": "https://web.snig.gub.uy/arcgisserver/rest/services/Uruguay/SNIG_Catastro/MapServer/1/query",
+    "idField": "Codigo",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[A-Za-z0-9]{1,15}$",
+    "idPrefix": "UY-SNIG-",
+    "outFields": [
+      "OBJECTID",
+      "Codigo"
+    ],
+    "parcelNumberField": "Codigo",
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "UY",
+    "metricSrid": 32721,
+    "sourceCrs": "EPSG:32721",
+    "cityIds": [
+      "montevideo"
+    ],
+    "maxConcurrentQueries": 1,
+    "operator": "Sistema Nacional de Información Ganadera (SNIG), Uruguay",
+    "attribution": "SNIG / Uruguay — Catastro Rural y Urbano",
+    "licenceNote": "Public anonymous parcel query; SNIG copyrightText and licenseInfo are empty. Reuse terms require second-pass review; the separate municipal SHP licence is not applied to SNIG.",
+    "scope": "National cadastral layer; retained polygon evidence is a bounded Montevideo sample. Citywide completeness and currentness are unverified.",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "evidenceFile": "evidence/source-purpose.json"
+  },
+  "sampleIds": [
+    "UY-SNIG-VAA0189263",
+    "UY-SNIG-VAA0105215",
+    "UY-SNIG-VAA0105193"
+  ],
+  "metricEpsg": 32721,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/source-iteminfo.json"
+    ]
+  },
+  "currencyEvidence": {
+    "file": "evidence/country-currency.json",
+    "sha256": "b5acac3d77c8918c707cc00c70666807f6b0076cfd48f721ec53b1158c5b79ce"
+  },
+  "discoveryEvidence": {
+    "file": "evidence/discovery-safe-sample.geojson",
+    "sha256": "9e8083e8b4b3e3357371d454bcbe54f09aecc9f05a4a959bcd281bde7a735bc4"
+  },
+  "inputBinding": {
+    "receiptCanonicalSha256": "2248cee8f2362f145a1543bc23db41822a5860b172b382a2355794d699cad237",
+    "cityIdentitySha256": "ece8fa84bd065e647b634e3ba2f2da76fcad45d702260c5dc4fbacbe2fd89106",
+    "packetSha256": "4212b79401513196a5822e7c92d1a5e730f3c2b2714a092b67f7df17cde13fee"
+  },
+  "qualificationNotes": [
+    "Initial parcel-availability-v1 pass only; detailed projection, geometry, completeness, binding and reuse checks remain second-pass follow-ups.",
+    "No 13-cell or citywide completeness claim. Native layer CRS is declared EPSG:32721, response is requested WGS84 longitude,latitude; native wire-axis, datum/operation/grid alignment are unproved.",
+    "No alignmentEvidence is supplied because no independent unchanged-native alignment check has been performed."
+  ]
+}

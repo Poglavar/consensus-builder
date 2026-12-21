@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2178",
+      "appCityId": "kyiv_kiev",
+      "cityName": "Kyiv (Kiev)",
+      "qualificationCityName": "Kyiv (Kiev)",
+      "cityId": "wup2025:2178",
+      "countryCode": "UA",
+      "country": "Ukraine",
+      "sourceId": "ua-kyiv-city-land-cadastre-kop2000-layer5",
+      "appCenterLatLon": [
+        50.4475673941471,
+        30.5204203597163
+      ],
+      "wupPointLatLon": [
+        50.4475673941471,
+        30.5204203597163
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "0fed2930a23cfd8856fcece50923d377e23ba31ed613fee8c1aeee9cdaa4e1e8",
+        "evidenceOriginalSha256": "0fed2930a23cfd8856fcece50923d377e23ba31ed613fee8c1aeee9cdaa4e1e8",
+        "evidenceExportSha256": "0fed2930a23cfd8856fcece50923d377e23ba31ed613fee8c1aeee9cdaa4e1e8"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "85f6a3b1d25cc050681f397c8e8988cb7173b36bde2c0b39c20fbda39cd51986",
+        "evidenceExportSha256": "c05c34b5b93c050a4242170f6725c4e6d9361974c612385f458f5fc9b92d0062",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "0fed2930a23cfd8856fcece50923d377e23ba31ed613fee8c1aeee9cdaa4e1e8",
+          "cacheSha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+          "qualificationSha256": "85f6a3b1d25cc050681f397c8e8988cb7173b36bde2c0b39c20fbda39cd51986"
+        },
+        "featureCount": 4,
+        "sampleIds": [
+          "UA-KYIV-CAD-8000000000:66:074:0020",
+          "UA-KYIV-CAD-8000000000:66:012:0012",
+          "UA-KYIV-CAD-8000000000:66:077:0026",
+          "UA-KYIV-CAD-8000000000:66:012:0004"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "5011287f111e6464508a799e550a063eb9c79acb39ba775952840604e9faecd5",
+        "evidenceExportSha256": "7fea453493a0fd8b6b374ca879fc361e44130af12e3c5e23aba49b11fa73a216",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32636",
+        "inputSha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+        "featureCount": 4,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+        "evidenceOriginalSha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+        "evidenceExportSha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+        "featureCount": 4
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-2178-5c4d336c77c7/2178/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "7fea453493a0fd8b6b374ca879fc361e44130af12e3c5e23aba49b11fa73a216",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "c7eba38fb74b8c39bea05ce4f2f513c3be3f551b86b8e0c7dd1be16d6ad8edee",
+        "metricCrs": "EPSG:32636",
+        "featureCount": 4,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ua-kyiv-city-land-cadastre-kop2000-layer5",
+        "adapter": "arcgis",
+        "endpoint": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5",
+        "idField": "cadnum",
+        "idFields": null,
+        "idPrefix": "UA-KYIV-CAD-",
+        "metricSrid": 32636,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "offset",
+          "idsQueryMode": "offset",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

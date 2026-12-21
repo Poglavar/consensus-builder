@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful route; current official page was used only for national-purpose context and the known TKGM provider was excluded from new-source probing."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/samsun-bm/bagli-mudurlukler/samsun-kadastro-mudurlugu",
+    "reason": "Supplied prior unsuccessful route; regional custodian context was not treated as a new polygon source."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati",
+    "reason": "Supplied prior unsuccessful route; national organizational prose does not provide a new parcel-vector endpoint."
+  },
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/36.3162698732391/41.2942278241548",
+    "reason": "Supplied prior unsuccessful TKGM/MEGSIS route; the host and source are known and were excluded from new-source probing."
+  },
+  {
+    "url": "https://harita.samsun.bel.tr/",
+    "reason": "Official-looking Samsun map hostname failed DNS resolution; no alternative access control was attempted. The working İlkadım municipal viewer was found separately."
+  },
+  {
+    "url": "https://samsun.bel.tr/duyurular",
+    "reason": "Official municipal page returned HTTP 500 during this run; no parcel service was inferred from the failed page."
+  },
+  {
+    "url": "https://services7.arcgis.com/MmPKZjQgVIehtfvS/ArcGIS/rest/services/PARSEL/FeatureServer?f=pjson",
+    "reason": "General ArcGIS directory listed PARSEL, but the service metadata request returned ArcGIS code 499 Token Required; no anonymous geometry or first-party Samsun authority was established."
+  },
+  {
+    "url": "https://services7.arcgis.com/MmPKZjQgVIehtfvS/ArcGIS/rest/services/Samsun/FeatureServer?f=pjson",
+    "reason": "General ArcGIS directory listed Samsun, but the service metadata request returned ArcGIS code 499 Token Required; no anonymous geometry or first-party Samsun authority was established."
+  },
+  {
+    "url": "https://services7.arcgis.com/MmPKZjQgVIehtfvS/sharing/rest/search?q=Samsun&f=pjson",
+    "reason": "ArcGIS sharing URL on the services host returned Invalid URL; this did not establish a public item or parcel layer."
+  }
+]

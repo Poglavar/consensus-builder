@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://yz.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=11321000014407127R3000715001007&iddept_yw_inf=11321000014407127R300071500100701&ql_kind=07&webId=7"
+  },
+  {
+    "url": "https://yz.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=11321000014407127R3000715001006&iddept_yw_inf=11321000014407127R300071500100601&ql_kind=07&webId=7"
+  },
+  {
+    "url": "https://yz.jszwfw.gov.cn/"
+  },
+  {
+    "url": "https://jsdzzh.sunbt.ltd:6445/dzqypg/yangzhou",
+    "reason": "Reachable application is geological-hazard regional evaluation, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/YZJJ20260331/MapServer",
+    "reason": "Reachable but all feature layers are administrative boundary polylines named bouln; no parcel polygon layer."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/yz/MapServer/2/query",
+    "reason": "Bounded positive result is the administrative YZJJ polygon NAME=扬州市, not a parcel; no safe parcel ID."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/yz/MapServer/3",
+    "reason": "Administrative xzqh polygon layer, not parcels."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/yz/MapServer/4",
+    "reason": "Administrative YZQXNEW district/county polygon layer, not parcels."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/yzjj2025/MapServer/0",
+    "reason": "Administrative boundary line layer, not parcels."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/yzjjNEW/MapServer/0",
+    "reason": "Administrative boundary line layer in an imagery-context service, not parcels."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services/YZSKDSJPTSL/MapServer",
+    "reason": "Road, water, vegetation, and bridge base layers; no parcel layer."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/hlw-web/sso/redirect/page/yz",
+    "reason": "HTTP 302 redirects anonymous access to the Yangzhou unified-login route before any parcel service response."
+  },
+  {
+    "url": "https://yzs.jszwfw.gov.cn:9086/epoint-web-zwdt/yzzwdt/denglu/denglu?appid=04681b9b-f48a-45ee-9713-e47ed4cc2007",
+    "reason": "Redirect chain ends at the official unified identity-login page; no credentials or protected query used."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF block; no national Yangzhou parcel endpoint exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "HTTP 502 Bad Gateway; no national Yangzhou parcel endpoint exposed."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/yz/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yangzhou/arcgis/rest/services"
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/bdcindex.html"
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/json.js"
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://bdb.shandong.gov.cn/art/2024/11/1/art_79182_10331068.html"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/"
+  },
+  {
+    "url": "https://ywtb.dnr.shandong.gov.cn:8085/",
+    "reason": "HTTPS request failed with TLS wrong-version error; the HTTP variant served a Zhejiang application shell and was not a parcel source."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/mapAPI.html",
+    "reason": "Direct web fetch timed out; the current portal root was reachable and its JavaScript/API configuration was inspected instead."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "HTTP 500 with generic operation-failed response."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getResourceCataList",
+    "reason": "HTTP 404; the current configured route is the non-noLogin path."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getResourceLayerList",
+    "reason": "HTTP 404; the current configured route is the non-noLogin path."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=12&x=3381&y=1621&shape=shape",
+    "reason": "Exact WUP-point tile request returned HTTP 400 code 308010, parameter error."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "WFS capability request returned HTTP 400 code 308010, parameter error."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "WFS capability request with the catalog type parameter returned HTTP 400 code 308010, parameter error."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceCataList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getColumnList"
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/"
+  }
+]

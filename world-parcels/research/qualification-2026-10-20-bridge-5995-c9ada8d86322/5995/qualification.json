@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "5995",
+  "cityName": "Porto Alegre",
+  "sourceId": "br-infrasa-sigef-incra-parcels",
+  "candidateSha256": "a46f1a20b9d4e6af29a27fbe7f8453b0362aae4c04a710547b7ea5b51edd52b5",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 7
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32722",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "fe2ac14b13943cc89b2acf18fbf9dac5eb61fc9c7293dbc4a8efb113428c5846",
+  "featureCount": 3,
+  "sampleIds": [
+    "BR-INFRASA-SIGEF-042c8928-8ba6-443b-9b63-dc30f1634675",
+    "BR-INFRASA-SIGEF-bad85225-aa29-4bda-808d-906850b8ea1a",
+    "BR-INFRASA-SIGEF-5b9e04a9-6c1e-4320-83dd-f86072c1a4f4"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:30.466Z",
+      "queryHash": "4b2aaf845a86294563f4a5abb7753390b7a46267fcecea27b5efd39f235e83d2",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 4514
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:34.988Z",
+      "queryHash": "4b2aaf845a86294563f4a5abb7753390b7a46267fcecea27b5efd39f235e83d2",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 978
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:35.968Z",
+      "queryHash": "7c79cd9c5b01c1956dd2d892ee9ecd78ca63fc121173c90f048d9af6bdbc0826",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 241
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:36.213Z",
+      "queryHash": "4b2aaf845a86294563f4a5abb7753390b7a46267fcecea27b5efd39f235e83d2",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 937
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:37.151Z",
+      "queryHash": "4b2aaf845a86294563f4a5abb7753390b7a46267fcecea27b5efd39f235e83d2",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 890
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geo.infrasa.gov.br",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:10:38.042Z",
+      "queryHash": "aaf39b8bcf3f4ff63048786cb8cb85eabb73d451ff87fb3f55e8eebd7f6dbb00",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 222
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

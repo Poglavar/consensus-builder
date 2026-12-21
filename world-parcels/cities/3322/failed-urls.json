@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.city.oita.oita.jp/o162/chiseki/chiseki.html",
+    "reason": "Supplied prior failure; current indexed page was available and used as registry-purpose evidence, so the old failure was not treated as absence."
+  },
+  {
+    "url": "https://www2.wagmap.jp/oitacity/Portal",
+    "reason": "Supplied prior failure; current portal returned HTTP 200, but its current configuration exposed no cadastral parcel layer."
+  },
+  {
+    "url": "https://front.geospatial.jp/moj-chizu-xml-readme/",
+    "reason": "Supplied prior failure; current page returned and documented the already-known geospatial.jp route, which was excluded from new-source candidacy."
+  },
+  {
+    "url": "https://houmukyoku.moj.go.jp/oita/content/001408798.pdf",
+    "reason": "Supplied prior unsuccessful route; not retried because current official MOJ/Digital Agency and NARO documentation provided the relevant source-purpose evidence."
+  },
+  {
+    "url": "https://www2.wagmap.jp/oitacity/oitacity/PositionSelect?mid=4",
+    "reason": "HTTP 404 from the incorrect base-path variant discovered while following the portal configuration; the corrected /oitacity/PositionSelect?mid=4 route returned a planning-map agreement page, not a parcel layer."
+  },
+  {
+    "url": "https://oh3lab.jp/oh3/chibanzu/44201/map/",
+    "reason": "HTTP 404; OH3's current Oita map link resolves to the application URL instead."
+  },
+  {
+    "url": "https://kenzkenz.net/fgb/Chibanzu_2024_with_id.fgb",
+    "reason": "HTTP 404 from the current OH3 JavaScript-referenced citywide chibanzu FlatGeobuf path; no geometry was obtained from this route."
+  },
+  {
+    "url": "https://kenzkenz.net/fgb/2024/44.fgb",
+    "reason": "HTTP 404 from the current OH3 JavaScript-referenced prefecture fallback path; no geometry was obtained from this route."
+  },
+  {
+    "url": "https://habs.rad.naro.go.jp/spatial_data/amxpoly47/amxpoly_2022_44.html",
+    "reason": "HTTP 503 when opening the Oita viewer page; the underlying FlatGeobuf file remained anonymously range-readable and was used instead."
+  }
+]

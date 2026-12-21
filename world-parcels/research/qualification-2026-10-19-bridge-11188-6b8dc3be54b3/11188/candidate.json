@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "11188",
+    "name": "Nanchang",
+    "country": "China",
+    "countryCode": "CN",
+    "point": [
+      115.894478387942,
+      28.6799235185289
+    ],
+    "currency": {
+      "locale": "zh-CN",
+      "code": "CNY"
+    }
+  },
+  "descriptor": {
+    "id": "cn-nanchang-ncsbdc-dbzd",
+    "name": "Nanchang Real Estate Registration Center DBZD cadastral parcels",
+    "adapter": "arcgis",
+    "endpoint": "https://www.ncsbdc.com/arcgis/rest/services/GCSNCBDCKJK/GCSNCBDCKJK_DBZD/MapServer/0",
+    "idField": "ZDDM",
+    "idType": "string",
+    "idPattern": "^[0-9]{12}[A-Z]{2}[0-9]{5}$",
+    "objectIdField": "OBJECTID",
+    "parcelNumberField": "ZDDM",
+    "idPrefix": "CN-NANCHANG-DBZD-",
+    "outFields": [
+      "OBJECTID",
+      "ZDDM"
+    ],
+    "queryFormat": "esri-json",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "maxConcurrentQueries": 1,
+    "countryCode": "CN",
+    "cityIds": [
+      "11188"
+    ],
+    "metricSrid": 32650,
+    "sourceCrs": "EPSG:4527",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true
+    },
+    "scope": "Bounded central Nanchang parcel samples only; service envelope and count probes do not establish municipal completeness.",
+    "operator": "Nanchang Real Estate Registration Center / Nanchang Municipal Natural Resources and Planning Bureau",
+    "attribution": "Nanchang Municipal Natural Resources and Planning Bureau / Nanchang Real Estate Registration Center; ncsbdc.com cadastral map service.",
+    "licenceNote": "Public anonymous cadastral queries verified. Separate automated reuse terms and rate limits remain unverified.",
+    "evidenceFile": "evidence/source-purpose.json"
+  },
+  "sampleIds": [
+    "CN-NANCHANG-DBZD-360102001001GB00006",
+    "CN-NANCHANG-DBZD-360102001001GB00008",
+    "CN-NANCHANG-DBZD-360102001001GB00009"
+  ],
+  "metricEpsg": 32650,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/viewer-config.js"
+    ]
+  },
+  "followUps": [
+    "Storage CRS is EPSG:4527 (sourceSpatialReference), map extent/viewer CRS is EPSG:4490, production query output is EPSG:4326. Provider datum operation, grid availability and survey alignment remain unverified. No fitted offset or local coordinate correction.",
+    "ZT/DJZT/GXSJ currentness, native identity update semantics and historical duplicates remain unverified; no status fields requested.",
+    "Municipal coverage, completeness, forced paging, wider geometry validity and binding are second-pass checks; no 13-cell or citywide claim.",
+    "Automated reuse terms, attribution requirements and service rate limits remain unverified."
+  ],
+  "evidenceFiles": [
+    "evidence/source-purpose.json",
+    "evidence/source-metadata.json",
+    "evidence/source-metadata-request.json",
+    "evidence/viewer-config.js",
+    "evidence/viewer-config-request.json",
+    "evidence/exact-probe.json",
+    "evidence/exact-probe-request.json",
+    "evidence/native-probe.json",
+    "evidence/native-probe-request.json",
+    "evidence/native-samples.json",
+    "evidence/currency-evidence.json",
+    "evidence/alignment-input.json",
+    "evidence/storage-probe.json",
+    "evidence/storage-probe-request.json",
+    "evidence/storage-samples.json"
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "46399e72d5b372172330c2a20e1f09949e3693aa6cd8e1cddb9f8a982736ac0d"
+  }
+}

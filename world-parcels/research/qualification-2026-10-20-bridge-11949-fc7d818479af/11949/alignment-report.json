@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "sourceId": "in-as-assam-bhunaksha-parcels",
+  "cityCode": "11949",
+  "contractSha256": "890a5146f096f718d50bd4c8259e0cc6d33b99b845efc02f298367d8b20ba6ef",
+  "evidenceSha256": "901d9df0bfab5077521015079fda17a4481639e7024a7b02b506c6313592cd32",
+  "metadataSha256": "8bd5a2e709265e94dfb876d95dc907bf8224dc1209368146c1528955a479724b",
+  "nativeSha256": "ce765f8f4237921b8b31a7f634e0b23903c9014ff54f8f557570f1ec98de5cd3",
+  "cacheSha256": "3fc9b2a475a5d0c75e3ed8dfeca997a2de98929395589216d5f7b199ee7dc8f6",
+  "nativeCrs": "EPSG:32646",
+  "nativeAxisOrder": "east-north",
+  "outputCrs": "EPSG:4326",
+  "coordinateOperation": "Inverse of UTM zone 46N + axis order change (2D)",
+  "operationPipeline": "proj=pipeline step inv proj=utm zone=46 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+  "operationAccuracyM": 0.0,
+  "bestOperationAvailable": true,
+  "ballparkAllowed": false,
+  "toleranceM": 0.25,
+  "maxVertexDifferenceM": 3.0323680660148918e-09,
+  "featureCount": 3,
+  "samples": [
+    {
+      "parcelId": "assam-bhunaksha:240103010120001:805",
+      "nativeVertexCount": 42,
+      "adapterVertexCount": 42,
+      "maxVertexDifferenceM": 3.0323680660148918e-09,
+      "maxBoundaryDifferenceM": 4.640800260932449e-09
+    },
+    {
+      "parcelId": "assam-bhunaksha:240103020220001:798",
+      "nativeVertexCount": 17,
+      "adapterVertexCount": 17,
+      "maxVertexDifferenceM": 2.8627289016710175e-09,
+      "maxBoundaryDifferenceM": 3.7215016216302917e-09
+    },
+    {
+      "parcelId": "assam-bhunaksha:240103020920001:887",
+      "nativeVertexCount": 51,
+      "adapterVertexCount": 51,
+      "maxVertexDifferenceM": 1.7722179214083128e-09,
+      "maxBoundaryDifferenceM": 2.6744108907032397e-09
+    }
+  ],
+  "maxBoundaryDifferenceM": 4.640800260932449e-09,
+  "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+  "operationChoiceUnresolved": false,
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified",
+  "limitations": [
+    "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+    "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+  ]
+}

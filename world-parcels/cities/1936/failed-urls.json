@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://igca.gov.ao/index.php",
+    "reason": "Prior saved attempt failed; current recheck returned HTTP 200, so this is historical failure evidence only."
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao/",
+    "reason": "Prior saved attempt failed; current recheck returned HTTP 200, but the page is a registration workflow rather than a public parcel-vector endpoint."
+  },
+  {
+    "url": "https://frontoffice.minfin.gov.ao/frontoffice/cadastrar-patrimonio?operation=01&patrimonyTypeV3=03",
+    "reason": "Prior saved attempt failed; current recheck returned HTTP 200, but the page exposed a form/map workflow rather than a safe public parcel-vector endpoint."
+  },
+  {
+    "url": "https://portaldocontribuinte.minfin.gov.ao/guia-rapido-imposto-predial",
+    "reason": "Current TLS verification failed: unable to get local issuer certificate; no certificate exception was used. Prior evidence also recorded an unsuccessful attempt."
+  },
+  {
+    "url": "https://minjusdh.gov.ao/web/noticias/lancamento-da-janela-unica-de-concessao-de-direitos-fundiarios"
+  },
+  {
+    "url": "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nda2/~edisp/minfin4406406.pdf"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/CuanzaSul_AGT_Oficial_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://www.governo.gov.ao/provincia/cuanza-sul",
+    "reason": "Current TLS verification failed because the certificate subject did not match www.governo.gov.ao; the no-www official URL succeeded, and no TLS bypass was used."
+  }
+]

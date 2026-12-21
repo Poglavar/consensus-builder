@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://patiala.nic.in/service/punjab-land-records/",
+    "reason": "Provided prior failed route; not retried because the current District Patiala service page was used instead."
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx",
+    "reason": "Provided prior failed route; current route was rechecked and loaded, but only HTML village selectors/no vector polygon were observed."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/48",
+    "reason": "Provided prior failed route; current route was rechecked and loaded as a status table, with no geometry."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 500; the custom state WMS did not provide standard capabilities."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no public GeoServer WFS route."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no public WFS route."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WFS?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no public WFS route."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?SERVICE=WMS&REQUEST=GetFeatureInfo&INFO_FORMAT=application%2Fjson",
+    "reason": "HTTP 200 but content type image/png and no JSON/geometry; feature-info request is not an actionable vector response."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?LAYERS=VILLAGE_MAP&FORMAT=image/png",
+    "reason": "HTTP 200 raster image only; no source polygon geometry."
+  },
+  {
+    "url": "https://lgpunjab.gov.in/cms/draft-cadastral-maps.php",
+    "reason": "Anonymous HTTPS request timed out after the bounded 25-second timeout; no service or polygon response was observed."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS"
+  }
+]

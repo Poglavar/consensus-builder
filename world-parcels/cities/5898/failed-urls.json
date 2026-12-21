@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "The retained prior route was known to self-redirect without the catalogue/session bootstrap; the current official catalogue route with ?back=true was used successfully."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Guildford_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical archive path; the ordinary anonymous catalogue-session flow then returned a signed redirect and HTTP 200 ZIP."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled. This blocks the WFS route only; the official authority GML download is usable."
+  },
+  {
+    "url": "https://maps.guildford.gov.uk/jscon/atMapSettingsJS.aspx",
+    "reason": "HTTP 404 while following the viewer's debug include path; the live viewer exposes the working configuration at the root /atMapSettingsJS.aspx endpoint."
+  },
+  {
+    "url": "https://maps.guildford.gov.uk/js/atMapSettingsJS.aspx",
+    "reason": "HTTP 404 while checking the viewer's alternate include path; the root configuration endpoint succeeded."
+  },
+  {
+    "url": "https://maps.guildford.gov.uk/atSoloMap_planning.html",
+    "reason": "HTTP 200 viewer, but its current configuration exposed planning, boundary, environmental, application and property-asset layers rather than an accessible general cadastral parcel vector layer."
+  },
+  {
+    "url": "https://sccmaps.surreycc.gov.uk/webmaps/rest/services/Surrey_Interactive_Map?f=pjson",
+    "reason": "HTTP 200 ArcGIS service catalogue, but the enumerated Surrey services did not include a cadastral parcel layer; this is a regional-source exclusion, not evidence that cadastre is absent."
+  }
+]

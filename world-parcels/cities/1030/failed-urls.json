@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://irn.justica.gov.pt/Contactos-do-Registo/-Registo-Predial-de-Porto"
+  },
+  {
+    "url": "https://www.dgterritorio.gov.pt/atividades/cadastro"
+  },
+  {
+    "url": "https://www.cm-porto.pt/cartas-historicas-interativas-do-porto/cartas-historicas-interativas-do-porto"
+  },
+  {
+    "url": "https://www.cm-porto.pt/patrimonio/mipweb-sicadporto-sistema-de-inventario-dos-imoveis-municipais"
+  },
+  {
+    "url": "https://snicws.dgterritorio.gov.pt/geoserver/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/",
+    "reason": "HTTP 500; body says Serviço indisponível."
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/arcgis/apps/sites/",
+    "reason": "HTTP 500; GeoPorto viewer unavailable."
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/arcgis/sharing/rest/content/items/dc30038a15164beda6e6c24418365419?f=json",
+    "reason": "HTTP 500; ArcGIS item metadata unavailable."
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/arcgis/sharing/rest/content/items/dc30038a15164beda6e6c24418365419/data?f=json",
+    "reason": "HTTP 500; ArcGIS app data unavailable."
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 500; ArcGIS REST service directory unavailable."
+  },
+  {
+    "url": "https://mapaspt.dgterritorio.gov.pt/app/site/config",
+    "reason": "HTTP 200 returned the SPA shell rather than a configuration payload; no parcel endpoint was exposed by this route."
+  },
+  {
+    "url": "https://ogcapi.dgterritorio.gov.pt/collections/cadastro/items"
+  },
+  {
+    "url": "https://portalgeo.cm-porto.pt/arcgis/rest/services"
+  },
+  {
+    "url": "https://ogcapi.dgterritorio.gov.pt/collections/municipios/items?f=json&bbox=-8.601,41.185,-8.597,41.188&limit=10"
+  },
+  {
+    "url": "https://ogcapi.dgterritorio.gov.pt/collections/municipios/items/1312?f=json"
+  },
+  {
+    "url": "https://geo.bupi.gov.pt/gisbupi/services/opendata/RGG_DadosGovPT/MapServer/WFSServer"
+  }
+]

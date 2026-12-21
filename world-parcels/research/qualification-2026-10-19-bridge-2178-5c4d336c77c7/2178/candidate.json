@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "2178",
+    "name": "Kyiv (Kiev)",
+    "country": "Ukraine",
+    "countryCode": "UA",
+    "point": [
+      30.5204203597163,
+      50.4475673941471
+    ],
+    "currency": {
+      "locale": "uk-UA",
+      "code": "UAH"
+    }
+  },
+  "descriptor": {
+    "id": "ua-kyiv-city-land-cadastre-kop2000-layer5",
+    "name": "Kyiv city land cadastre (Земельний кадастр, КОП2000 layer 5)",
+    "adapter": "arcgis",
+    "endpoint": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/kop/%D0%9A%D0%9E%D0%9F2000/FeatureServer/5",
+    "idField": "cadnum",
+    "idType": "string",
+    "idPattern": "^[0-9]{10}:[0-9]{2}:[0-9]{3}:[0-9]{4}$",
+    "objectIdField": "objectid",
+    "parcelNumberField": "cadnum",
+    "idPrefix": "UA-KYIV-CAD-",
+    "outFields": [
+      "objectid",
+      "cadnum"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "offset",
+    "idsQueryMode": "offset",
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 25000,
+    "maxConcurrentQueries": 1,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "countryCode": "UA",
+    "cityIds": [
+      "2178"
+    ],
+    "metricSrid": 32636,
+    "scope": "Municipal land-cadastre layer. Positive parcel coverage verified only in one eastern/left-bank Kyiv bbox; citywide completeness, currentness and binding are not established.",
+    "operator": "Kyiv City State Administration / Department of Land Resources; Kyiv city GIS / IAS Mayno",
+    "attribution": "Kyiv city GIS / Department of Land Resources · Земельний кадастр (КОП2000 layer 5).",
+    "licenceNote": "Anonymous public reads verified. Layer copyrightText is empty; reuse licence/terms require second-pass confirmation before activation.",
+    "catalogueUrl": "https://data.kyivcity.gov.ua/organization/dep-zem-resources",
+    "evidenceFile": "evidence/source-purpose.json"
+  },
+  "metricEpsg": "EPSG:32636",
+  "sampleIds": [
+    "UA-KYIV-CAD-8000000000:66:074:0020",
+    "UA-KYIV-CAD-8000000000:66:012:0012",
+    "UA-KYIV-CAD-8000000000:66:077:0026",
+    "UA-KYIV-CAD-8000000000:66:012:0004"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source-metadata-node-request.json",
+      "evidence/publisher-purpose-node-request.json",
+      "evidence/source-purpose.json"
+    ]
+  },
+  "currencyEvidence": [
+    "evidence/currency-request.json",
+    "evidence/locale-request.json"
+  ],
+  "followUps": [
+    "Native CRS is custom Ukraine_2000_LCS-80 WKT (saved in source-metadata.json); no native EPSG mapping or datum-to-WGS84 operation/grid proof was established. Wire requests use inSR/outSR=4326, longitude/latitude. No offsets fitted or coordinates modified.",
+    "Metric EPSG:32636 is used only to inspect returned WGS84 geometry; it does not prove native datum alignment or survey accuracy.",
+    "Currentness, historical version semantics and cadastral number continuity remain unverified. Exact duplicate ID/geometry rows are suppressed; conflicting geometries must fail rather than be merged or labelled historic.",
+    "Positive coverage is one east/left-bank Kyiv bbox [30.59,50.47,30.61,50.50]. Exact WUP point and earlier central/southwest non-hits are not evidence of citywide absence. No citywide completeness or municipal boundary inferred from layer extent.",
+    "Page-size-one completeness, broader geometry/overlap checks, explicit absence, source binding and repeated 13-cell sampling are second-pass work, not established by initial qualification.",
+    "Layer copyrightText is empty; attribution is known but public reuse licence/terms and intended inventory scope remain unresolved before activation."
+  ],
+  "inputBinding": {
+    "cityIdentitySha256": "b85a2ba24511feb83be9d972bc89ea01dce2c7ebb58e304d05cc7b768ba71216",
+    "receiptCanonicalSha256": "ad1bed5b4fb2d7448f9be5fc731c54ca0c86fddc757d0a16942a35fb845852d6",
+    "packetSha256": "c1ff10c7ad6ab5772a6fca2d41478578fdf5265e074a00f39c69c405d69a3347"
+  }
+}

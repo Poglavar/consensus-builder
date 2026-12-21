@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://data.go.th/dataset/mapland-parcel",
+    "reason": "DNS resolution failed in direct request; official indexed catalog was inspected"
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/",
+    "reason": "Supplied prior attempt was unsuccessful. The current Department of Lands page still links this official viewer, but no anonymous polygon API was established and the route was not retried."
+  },
+  {
+    "url": "https://p-gis.treasury.go.th/arcgis/rest/services/TD_ASSET/TD_Former_Staff_ViewData/MapServer/4?f=pjson",
+    "reason": "Current bounded requests timed out after 25 seconds and 45 seconds; no response body was obtained. This is an access/service availability blocker, not evidence that cadastre is absent."
+  },
+  {
+    "url": "https://p-gis.treasury.go.th/arcgis/rest/services/TD_ASSET/TD_Former_Staff_ViewData/MapServer/4",
+    "reason": "Supplied prior failed route and known-source candidate; excluded and not retried under the immutable new-source-only policy."
+  },
+  {
+    "url": "https://bmagis.bangkok.go.th/portal/home",
+    "reason": "Direct anonymous request failed with connection reset; the official BMA portal was still evidenced through indexed pages and the reachable cpudgiportal ArcGIS Portal."
+  },
+  {
+    "url": "https://cityplangis.bangkok.go.th/cpdPortal/",
+    "reason": "Direct anonymous request failed with connection reset; indexed official guidance and the reachable BMA ArcGIS Portal supplied the parcel evidence."
+  },
+  {
+    "url": "https://data.bangkok.go.th/th/api/3/action/package_search?q=%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%94%E0%B8%B4%E0%B8%99&rows=100",
+    "reason": "Direct request failed with connection reset; no parcel dataset was inferred from this failure."
+  },
+  {
+    "url": "https://cpudgiportal.bangkok.go.th/portal/sharing/rest/content/items/c0b4a52758e6479489abbc3dc89b14fd/data?f=pjson",
+    "reason": "HTTP 200 with an empty body for the companion item-data route; service and layer metadata were available from the public FeatureServer."
+  }
+]

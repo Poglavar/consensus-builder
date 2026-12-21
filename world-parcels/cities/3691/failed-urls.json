@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://lipa.gov.ph/institutional-development/",
+    "reason": "Prior failed-route evidence was rechecked successfully, but the page exposes only request-based Assessor/tax-map procedures and no public parcel endpoint."
+  },
+  {
+    "url": "https://lipa.gov.ph/maps/",
+    "reason": "Prior failed-route evidence was rechecked successfully, but the page contains static thematic images and no parcel polygons/service."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 HTML error page from ArcGIS Web Adaptor: Could not access any server machines."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0/query",
+    "reason": "Lipa attribute and bounded-bbox queries returned the same ArcGIS Web Adaptor server-machine error; no JSON geometry."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/MapServer/0/query",
+    "reason": "Alternate official query route returned the same ArcGIS Web Adaptor server-machine error."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/MapServer/2/query",
+    "reason": "Official assessed-parcels query returned the same ArcGIS Web Adaptor server-machine error."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2"
+  }
+]

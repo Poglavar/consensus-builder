@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.xihaian.gov.cn/ztzl/zcwd/bm/qzrzyj/202306/t20230630_7266777.shtml",
+    "reason": "Inherited queue failure; this attempt's web search found the same official page but direct fetch timed out once. The page content was available through search indexing and was not treated as absent."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?service=WFS&request=GetCapabilities&version=1.0.0&tk=7eb93a0aa23e344bb537e03027ed269d",
+    "reason": "403"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?type=wfs&service=wfs&request=getfeature&tk=7eb93a0aa23e344bb537e03027ed269d&version=1.0.0&srsname=EPSG%3A4490&typeName=wsqd_zd%3ADLk_FJlbUUYKWhyvHFZTmM&outputFormat=application%2Fjson&CQL_FILTER=INTERSECTS%28shape%2CPOINT%28120.202829533761+35.962887528099%29%29",
+    "reason": "403"
+  },
+  {
+    "url": "https://djtcx.qdfd.com.cn/",
+    "reason": "HTTP 422 from DBAppWAF; the official portal's current link uses port 6451, which returned the viewer successfully."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn:8091/arcgis/rest/services/DJ/sd_qdzd/MapServer/0?f=pjson",
+    "reason": "Connection timed out after 10 seconds; WFS JSON evidence was independently positive."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd",
+    "reason": "Bulk scratch deleted; refresh only the bounded proof needed for qualification."
+  }
+]

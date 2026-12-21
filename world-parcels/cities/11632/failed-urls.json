@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://bdcdjs.suzhou.gov.cn:3443/api/webapp/my/real-estate/reg/district",
+    "reason": "401"
+  },
+  {
+    "url": "https://bdcdjs.suzhou.gov.cn:3443/api/webapp/my/real-estate/qsxx",
+    "reason": "401"
+  },
+  {
+    "url": "https://bdcdjs.suzhou.gov.cn:3443/api/webapp/house/proofs/djbzm",
+    "reason": "401"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://www.ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://map.tehran.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://api.tehran.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://data.tehran.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://gis.tehran.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/"
+  }
+]

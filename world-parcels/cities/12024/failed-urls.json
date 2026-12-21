@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://zrzyj.quanzhou.gov.cn/",
+    "reason": "Prior queue URL remained unsuccessful; current municipal bureau hostname zyghj.quanzhou.gov.cn was used instead. This is not evidence that Quanzhou lacks a registry."
+  },
+  {
+    "url": "https://www.quanzhou.gov.cn/",
+    "reason": "Prior queue URL was unsuccessful; the canonical quanzhou.gov.cn hostname was used instead."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/qzquanzhou/home/index.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/qzquanzhou/portal/index.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://app.fjmap.net/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.tdt.fj.cn/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/qzquanzhou/",
+    "reason": "Conventional Quanzhou hash route timed out; no viewer or service endpoint exposed."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/qzquanzhou/home/",
+    "reason": "Conventional Quanzhou home route timed out; no viewer or service endpoint exposed."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/qzjinjiang/home/index.html",
+    "reason": "Neighboring official Jinjiang node route timed out; it was not treated as Quanzhou-city coverage."
+  },
+  {
+    "url": "http://app.fjmap.net/",
+    "reason": "HTTP catalog root timed out; no parcel record or download was obtained."
+  },
+  {
+    "url": "https://bzdt.fjmap.net/",
+    "reason": "Official standard-map host timed out; it was not parcel evidence."
+  },
+  {
+    "url": "http://www.tdt.fj.cn/",
+    "reason": "Official Fujian government-network alias did not resolve over HTTP."
+  },
+  {
+    "url": "https://220.160.52.211/",
+    "reason": "Direct-IP HTTPS diagnostic timed out; no TLS verification bypass was used."
+  },
+  {
+    "url": "http://220.160.52.211/",
+    "reason": "Direct-IP HTTP diagnostic timed out."
+  },
+  {
+    "url": "http://220.160.52.211/fjmap/index.aspx",
+    "reason": "Historical official government-network path at the resolved IP timed out."
+  }
+]

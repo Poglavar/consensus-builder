@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://web.cusco.gob.pe/",
+    "reason": "Prior queue context recorded this municipal root as unsuccessful; current home was reachable and linked Visor Catastral, but no vector endpoint was obtained."
+  },
+  {
+    "url": "https://catastroweb.cusco.gob.pe/",
+    "reason": "Prior queue context recorded the municipal Visor Catastral host as unsuccessful; not retried."
+  },
+  {
+    "url": "https://puccu.cusco.gob.pe/modulo-visor-catastral/",
+    "reason": "Prior queue context recorded the base route as unsuccessful; current /admin/dashboard/ rendered UI but no public vector endpoint."
+  },
+  {
+    "url": "https://centrohistorico.cusco.gob.pe/inmuebles_urbanos/",
+    "reason": "Prior queue context recorded this historic-centre route as unsuccessful; not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/WGS84_Catastro_Rural/MapServer/0",
+    "reason": "New national route, but metadata timed out; blocked secondary lead only."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/OCAPAS_MIDAGRI/MapServer/8/query?f=geojson&where=1%3D1&geometry=-71.9549113931789%2C-13.5289629692674&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CUNICAT%2CDEPAR%2CPROVI%2CDISTR&returnGeometry=true",
+    "reason": "Timed out after 30 seconds; bounded retry with geometry suppressed returned zero exact-point features."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/WGS84_Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "Official national metadata route timed out after 30 seconds; no schema or geometry response."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/servicios_ogc/Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "Alternate official MIDAGRI metadata route also timed out; repeated failures stopped."
+  }
+]

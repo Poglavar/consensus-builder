@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://dugs.tomsk.gov.ru/news/front/view?id=116753",
+    "reason": "403"
+  },
+  {
+    "url": "https://rcro.tomsk.gov.ru/adm",
+    "reason": "403"
+  },
+  {
+    "url": "https://pmr.tomsk.ru/pages/rosreestr",
+    "reason": "Prior recorded unsuccessful route; current search result was context only and did not expose parcel vectors."
+  },
+  {
+    "url": "https://admin.tomsk.ru/",
+    "reason": "HTTP 403; no parcel-vector service observed."
+  },
+  {
+    "url": "https://ds.tomsk.gov.ru/",
+    "reason": "Timed out after bounded 20-second request; no parcel-vector response observed."
+  },
+  {
+    "url": "https://kk.reestr54.ru/tomsk/",
+    "reason": "Initial coordinate POST returned HTTP 403 because the request omitted the page-issued X-CSRFToken header; corrected same-origin request with the page cookie and token succeeded."
+  }
+]

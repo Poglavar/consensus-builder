@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://anhui.tianditu.gov.cn/tdt/index.html",
+    "reason": "HTTP 404; the current portal is at the root/index.html and /emap/index.html."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/admin/mapFront/queryDefaultScenario",
+    "reason": "HTTP 404; the current viewer route is under /emap/."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/home/admin/mapFront/queryDefaultScenario",
+    "reason": "HTTP 404; no /home route in the current viewer configuration."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/mapConfig/getAllMapConfig",
+    "reason": "HTTP 404; the current public route is /mapConfig/getAllMapConfig, outside /emap/."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/config",
+    "reason": "HTTP 404 viewer asset route."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/config.json",
+    "reason": "HTTP 404 viewer asset route."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/config/application",
+    "reason": "HTTP 404 viewer asset route."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/config/application3d",
+    "reason": "HTTP 404 viewer asset route."
+  },
+  {
+    "url": "http://sz.ahzwfw.gov.cn/bsdt/deptWindow/dept.do?deptCode=34130010050000000000",
+    "reason": "Timed out after 25 seconds; the official municipal page links this service window, but it did not yield a current parcel endpoint."
+  }
+]

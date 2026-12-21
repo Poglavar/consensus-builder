@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://zrzy.luan.gov.cn/ztzl/ztzl/bdcdj/tsxd/5043400.html"
+  },
+  {
+    "url": "https://zrzy.luan.gov.cn/ztzl/ztzl/yhyshj/flfg/5298731.html"
+  },
+  {
+    "url": "https://www.luan.gov.cn/hdjl/dwzsk/10659999.html"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/luan/",
+    "reason": "418"
+  },
+  {
+    "url": "http://www.la0564.net/computer.html",
+    "reason": "Connection timed out after 20 seconds; no viewer response or parcel geometry."
+  },
+  {
+    "url": "https://www.la0564.net/computer.html",
+    "reason": "HTTPS connection timed out after 5 seconds; no viewer response or parcel geometry."
+  },
+  {
+    "url": "http://112.26.81.9:8082/",
+    "reason": "Anonymous GET timed out after 15 seconds; no service metadata or parcel geometry."
+  },
+  {
+    "url": "http://anhui.tianditu.gov.cn/luan/",
+    "reason": "Redirected to HTTPS, which returned HTTP 418 CloudWAF interception; no parcel geometry."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/luan/index.html",
+    "reason": "Viewer page was inaccessible through the current web fetch route; no configuration or parcel geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D6%2526storeId%253D695%2526storeName%253D%2525E5%2585%25AD%2525E5%2585%25B0%2525E5%25B8%2582%2525E8%2587%25AA%2525E7%2584%25B6%2525E8%25B5%2584%2525E6%25BA%2590%2525E5%2592%2525CE8%2527%2584%2525E5%2588%2525B2%2525E5%25AE%258F%2525E5%2587%2580%2525E5%25B1%2580&method=forw",
+    "reason": "Gateway/WAF failure; catalog entry could not be read and no parcel service URL was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D6%2526storeId%253D695%2526storeName%253D%2525E5%2585%25AD%2525E5%2585%25B0%2525E5%25B8%2582%2525E8%2587%25AA%2525E7%2584%25B6%2525E8%25B5%2584%2525E6%2590%2590%2525E5%2592%2525CE8%2527%2584%2525E5%2588%2525B2%2525E5%25AE%258F%2525E5%2587%2580%2525E5%25B1%2580&method=forw",
+    "reason": "Gateway/WAF failure; no parcel catalog response."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D6%2526storeId%253D695%2526storeName%253D%2525E5%2585%25AD%2525E5%2585%25B0%2525E5%25B8%2582%2525E8%2587%25AA%2525E7%2584%25B6%2525E8%25B5%2584%2525E6%259C%2590%2525E5%2592%2525CE8%2527%2584%2525E5%2588%2525B2%2525E5%25AE%258F%2525E5%2587%2580%2525E5%25B1%2580&method=forw"
+  }
+]

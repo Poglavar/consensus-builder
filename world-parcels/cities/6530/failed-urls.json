@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "HTTP 200 institutional page; no viewer/API configuration or parcel layer was exposed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "HTTP 200 official digital-map sales/request procedure; no anonymous download, WFS, ArcGIS layer, or parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx",
+    "reason": "HTTP 200 page lists national PDF map products, not parcel polygons."
+  },
+  {
+    "url": "https://www.esa.gov.eg/egyptmap.aspx",
+    "reason": "HTTP 200 page is a governorate/map-directory page; no cadastral parcel service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/Egyptian%20National%20Cadaster%20Information%20Systems.pdf",
+    "reason": "Official documentation describes national cadastre/NSDI concepts but is not an accessible parcel dataset or service endpoint."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/arcgis/home",
+    "reason": "Connection timed out after bounded retries; no service metadata or parcel response."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/portal/home",
+    "reason": "Connection timed out after bounded retries; no service metadata or parcel response."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=cadastre",
+    "reason": "Public ArcGIS catalog returned total=0."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=cadastral",
+    "reason": "Public ArcGIS catalog returned total=0."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=parcel",
+    "reason": "Public ArcGIS catalog returned no cadastral parcel item; the only result was an unrelated image-interpretation application."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer",
+    "reason": "Current service contains Building, CITY, CENTER, and STATE layers only; no parcel/cadastral layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/GISAssetsManagement/FeatureServer",
+    "reason": "Current service exposes MAP_TOUR assets, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/content/items/b1b40833b7fd44e1bbbfeec8aead994f/data?f=pjson",
+    "reason": "Land-named web map resolves to building, city, center, and governorate asset layers and an extent outside Al Saff."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "ArcGIS response code 499 Token Required; also a water-resources service folder, not an evidenced cadastral parcel source."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NRIPS?f=pjson",
+    "reason": "ArcGIS response code 499 Token Required; no anonymous parcel schema available."
+  },
+  {
+    "url": "https://www.psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Official service-procedure page for requesting a survey statement; it requires selecting an area and exposes no parcel geometry/API."
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/",
+    "reason": "Official state-land regularization application landing page; no cadastral parcel polygon dataset and application workflow is not an anonymous parcel feed."
+  },
+  {
+    "url": "https://www.giza.gov.eg/",
+    "reason": "Local governorate site checked for a city registry/map route; no public cadastral polygon service found."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/2/query?f=json&where=1%3D1&geometry=31.3038728096979%2C29.5814570221519&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CNAME%2CGOV%2CLOC_CODE%2CLOC_ID%2CGOV_ID%2CCenterCODE&returnGeometry=true&outSR=4326"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://data.semarangkota.go.id/",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.semarangkota.go.id/public/",
+    "reason": "HTTP 404 after redirect; no parcel service."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/portal-web/api/3/action/package_search",
+    "reason": "Returned the portal HTML rather than a catalog API response; wrong route."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search",
+    "reason": "Timed out; no parcel response."
+  },
+  {
+    "url": "https://dki-siap.atrbpn.go.id/server/rest/services/persil_bhumi_pemegang_hak_/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error 499 Token Required; anonymous access blocked."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/ows?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failed for the remote host referenced by an ATLAS resource; no service response."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/25"
+  },
+  {
+    "url": "https://geoportal.semarangkota.go.id/geoserver/palapa/wfs"
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/peta/apis/search/catalog"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources"
+  },
+  {
+    "url": "https://dki-siap.atrbpn.go.id/server/rest/services/persil_bhumi_pemegang_hak_/MapServer"
+  }
+]

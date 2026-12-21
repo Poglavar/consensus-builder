@@ -1,0 +1,46 @@
+[
+  {
+    "url": "http://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "connection_failed_no_http_status"
+  },
+  {
+    "url": "http://edogis.net:8383/",
+    "reason": "connection_failed_no_http_status"
+  },
+  {
+    "url": "http://edogis.net:8383/GISMap/",
+    "reason": "connection_failed_no_http_status"
+  },
+  {
+    "url": "http://edogis.net:8383/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "connection_failed_no_http_status"
+  },
+  {
+    "url": "https://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "connection_failed_no_http_status"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "timeout_via_direct_request; discovery_page_available"
+  },
+  {
+    "url": "http://www.edogis.org/about-us/"
+  },
+  {
+    "url": "http://www.edogis.org/map-viewer/"
+  },
+  {
+    "url": "https://edostate.gov.ng/how-edo-raised-n3bn-in-less-than-three-years-through-ease-in-registration-enhanced-land-mgt-edogis/"
+  },
+  {
+    "url": "https://edostate.gov.ng/edo-govt-set-to-end-land-grabbing/"
+  },
+  {
+    "url": "https://www.edogis.org/",
+    "reason": "official indexed result; direct curl TLS internal error"
+  },
+  {
+    "url": "https://edostate.gov.ng/ease-of-doing-business-processes-in-edo-state/",
+    "reason": "403"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/jjbdcdj/bdccxzf/202504/t20250407_5604960.shtml",
+    "reason": "Supplied prior failure; recheck succeeded for official prose only, with no parcel geometry endpoint."
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/jjbdcdj/bdckpzs/202507/t20250711_5719549.shtml",
+    "reason": "Supplied prior failure; not repeated because it is an article route, not a parcel service endpoint."
+  },
+  {
+    "url": "https://news.cjn.cn/hbpd_19912/sy_19931/202506/t5155793.htm",
+    "reason": "Supplied prior failure; article confirms online registration instructions but is not a parcel service endpoint."
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/web/yslb/bdcdj/bdcdj.html",
+    "reason": "Official provincial real-estate-registration route timed out before returning a response; no login or credential attempt."
+  },
+  {
+    "url": "http://zwfw.hubei.gov.cn/s/web/yslb/bdcdj/bdcdj.html",
+    "reason": "HTTP variant of the same official route timed out; not a distinct source."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Official provincial geospatial portal timed out; no parcel layer response."
+  },
+  {
+    "url": "https://www.hubei.tianditu.gov.cn/",
+    "reason": "Official-document hostname variant did not resolve; no parcel service response."
+  },
+  {
+    "url": "https://gtzy.shiyan.gov.cn/sgtzyj/sfgwgkml/bdcdj_12120_1/202610/",
+    "reason": "Municipal notice-directory year path returned 403; this is an access failure, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "418"
+  },
+  {
+    "url": "https://gtzy.shiyan.gov.cn/"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/dataopen/"
+  }
+]

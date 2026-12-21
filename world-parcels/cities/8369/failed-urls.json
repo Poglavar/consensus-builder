@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer?f=pjson",
+    "reason": "ArcGIS error 499 Token Required."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer/0?f=pjson",
+    "reason": "ArcGIS error 499 Token Required."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer/0/query?where=1%3D1&geometry=8.22767635553463%2C12.2218590625105%2C8.24767635553463%2C12.2418590625105&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Bounded WUP-centered query returned ArcGIS error 499 Token Required; no parcel features."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer?f=pjson",
+    "reason": "Anonymous service metadata request timed out after 30 seconds; one bounded retry timed out after 45 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer/0?f=pjson",
+    "reason": "Anonymous layer metadata request timed out after 20 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&resultRecordCount=1&f=geojson",
+    "reason": "Anonymous query request timed out after 25 seconds with no response."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer?f=pjson",
+    "reason": "Anonymous service metadata request timed out after 30 seconds; retry with empty token parameter also timed out after 20 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer/0?f=pjson",
+    "reason": "Anonymous layer metadata request timed out after 20 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/MapServer?f=pjson",
+    "reason": "Anonymous map-service metadata request timed out after 20 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Beacon/FeatureServer?f=pjson",
+    "reason": "Anonymous service metadata request timed out after 20 seconds."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/PF_Image_Aug/FeatureServer?f=pjson",
+    "reason": "ArcGIS error 499 Token Required; image/parcel-fabric companion service was not used as parcel geometry."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/58ec282e17474c639808be237aa76fad/data?f=pjson",
+    "reason": "Feature-service item data route returned an empty body; no geometry or schema."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/js/arcgisonline/config.js",
+    "reason": "Wrong relative configuration path returned 404; corrected viewer path was inspected instead."
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer/0/query"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/9638259495da4ac495bb8cddbb4501d1/data?f=pjson"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.kangis.gov.ng/maps.html"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/home/"
+  },
+  {
+    "url": "https://kangis.ng/"
+  },
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/about"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer/0"
+  }
+]

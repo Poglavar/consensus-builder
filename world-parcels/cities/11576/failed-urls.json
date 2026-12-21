@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://www.zjg.gov.cn/zjg/zffw_zxxx/202406/1be57f218f8849eaa0ae3e79c34d1985.shtml",
+    "reason": "Prior retained evidence recorded an unsuccessful attempt; current retry returned HTTP 200 and the official cadastral-service article."
+  },
+  {
+    "url": "https://www.zjg.gov.cn/zjgszwz/nsjgktdhrmgdgmtdtkkqdttf/202412/42a3131aef3448b4a2411df31c3a230e.shtml",
+    "reason": "Prior retained evidence recorded an unsuccessful attempt; not re-requested because the current 2024 official instructions and viewer route were sufficient."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/",
+    "reason": "Prior retained evidence recorded an unsuccessful root request; the current city viewer path /zhangjiagang/ was reachable and used instead."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services?f=pjson",
+    "reason": "HTTP 400 application/problem+json: tag1 field required; no service catalog response."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgjj/MapServer?f=pjson",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgsldt/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgsldtall/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgslzj/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjg2025/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgyxzj/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/ZJGTDT/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/kzgh/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/fwst/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/ylst/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgjtsl/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgslalldt_dark/MapServer?f=pjson",
+    "reason": "HTTP 302 to provider login; anonymous metadata blocked."
+  },
+  {
+    "url": "https://zwfw.zjgzhcs.com:8443/epoint-web-zwdt/zjgzwdt/pages/zjgqjd/index.html",
+    "reason": "Anonymous HTTPS request timed out after 25 seconds; no access-control bypass attempted."
+  },
+  {
+    "url": "https://omc.zjgzhcs.com/",
+    "reason": "DNS resolution failed from this environment."
+  },
+  {
+    "url": "http://omc.zjgzhcs.com/",
+    "reason": "DNS resolution failed from this environment."
+  },
+  {
+    "url": "https://szzjg.jszwfw.gov.cn/jszwfw/publicservice/itemlist/gg_index.do?webId=31",
+    "reason": "HTTP 404; no public-service page at the linked route."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156320582",
+    "reason": "HTTP 418 WAF response; catalog content unavailable anonymously from this environment."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 WAF response; national portal content unavailable anonymously from this environment."
+  },
+  {
+    "url": "https://data.suzhou.gov.cn/dii/catalog/cms/open/getResourcePage",
+    "reason": "HTTP 200 transport response but application code 1000/system exception for anonymous catalog search; no resource result."
+  },
+  {
+    "url": "https://data.suzhou.gov.cn/dii/catalog/cms/open/getTypeCountList",
+    "reason": "Not a usable parcel catalog response; anonymous request returned application code 1000/system exception."
+  },
+  {
+    "url": "https://www.zjg.gov.cn/zjg/zffw_zxxx/202410/83a955deb0fc467c80e0ba65c0e57737.shtml"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/zhangjiagang/"
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/Token/RemoteTokenServerWithoutPwd?configKey=GisToken2"
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/zjgjj/MapServer"
+  }
+]

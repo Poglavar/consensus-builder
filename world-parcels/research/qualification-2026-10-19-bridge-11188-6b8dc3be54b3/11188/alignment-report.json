@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "passed": false,
+  "reason": "best published coordinate operation requires an unavailable grid or has no non-ballpark transform",
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified"
+}

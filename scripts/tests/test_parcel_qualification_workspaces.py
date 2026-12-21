@@ -4,9 +4,11 @@ import hashlib
 import importlib.util
 import json
 import shutil
+import ssl
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -18,8 +20,8 @@ assert spec.loader
 spec.loader.exec_module(workspaces)
 
 
-def run_git(root: Path, *args: str) -> str:
-    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True)
+def run_git(root: Path, *args: str, check: bool = True) -> str:
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=check)
     return result.stdout.strip()
 
 
@@ -31,16 +33,19 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         run_git(self.parent, "init", "-b", "main")
         run_git(self.parent, "config", "user.email", "workspace-tests@example.test")
         run_git(self.parent, "config", "user.name", "Workspace Test")
-        (self.parent / ".gitignore").write_text(".env\n**/.env\nbackend/node_modules/\ntmp/\n")
+        (self.parent / ".gitignore").write_text(".env\n**/.env\nbackend/node_modules/\nnode_modules/\n__pycache__/\ntmp/\n")
         (self.parent / "scripts/lib").mkdir(parents=True)
         for rel in ("scripts/run-parcel-adapter-build.py", "scripts/lib/parcel_source_stage.py",
-                    "scripts/lib/parcel_discovery_outcomes.py"):
+                    "scripts/lib/parcel_discovery_outcomes.py", "scripts/lib/parcel_qualification_policy.py"):
             dst = self.parent / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(REPO / rel, dst)
+        shutil.copy2(REPO / "scripts/lib/parcel-qualification-policy.json",
+                     self.parent / "scripts/lib/parcel-qualification-policy.json")
         (self.parent / "backend/parcels").mkdir(parents=True)
         (self.parent / "backend/parcels/adapter.js").write_text("export const baseline = true;\n")
-        (self.parent / "backend/parcels/source-catalog.json").write_text('{"sources":[]}\n')
+        (self.parent / "frontend/data/source-catalog.json").parent.mkdir(parents=True, exist_ok=True)
+        (self.parent / "frontend/data/source-catalog.json").write_text('{"sources":[]}\n')
         (self.parent / "backend/test").mkdir(parents=True)
         (self.parent / "backend/test/base.test.cjs").write_text("// tracked test\n")
         (self.parent / "backend/node_modules").mkdir(parents=True)
@@ -79,9 +84,93 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def prepare(self, slot=1):
+    def prepare(self, slot=1, base_revision=None):
         return workspaces.prepare_workspace(self.parent, self.state_dir, slot,
-                                            self.city, self.receipt, self.packet)
+                                            self.city, self.receipt, self.packet,
+                                            base_revision=base_revision)
+
+    def test_ownership_is_persisted_before_git_creates_the_worktree(self):
+        original = workspaces._git
+        checked = []
+
+        def git(root, *args, **kwargs):
+            if args[:2] == ("worktree", "add"):
+                metadata = json.loads((self.state_dir / "qualification-workspaces/slot-1.json").read_text())
+                self.assertEqual(metadata["status"], "preparing")
+                self.assertEqual(metadata["cityCode"], self.city["cityCode"])
+                checked.append(metadata["runId"])
+            return original(root, *args, **kwargs)
+
+        with patch.object(workspaces, "_git", side_effect=git):
+            workspace = self.prepare()
+        self.assertEqual(checked, [workspace["runId"]])
+        self.assertEqual(json.loads(workspace["metadataPath"].read_text())["status"], "prepared")
+
+    def interrupted_copy(self):
+        def interrupt(parent, child, *args):
+            (child / ".env").write_text("PRIVATE_FIXTURE=preserve\n")
+            (child / "backend/parcels/adapter.js").write_text("partial preparation fixture\n")
+            raise KeyboardInterrupt("pause during input copying")
+
+        with patch.object(workspaces, "_copy_inputs", side_effect=interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.prepare()
+        path = self.state_dir / "qualification-workspaces/slot-1.json"
+        return path, json.loads(path.read_text())
+
+    def test_interrupted_preparation_is_preserved_and_slot_can_continue(self):
+        path, before = self.interrupted_copy()
+        workspace = self.prepare()
+        self.assertNotEqual(workspace["runId"], before["runId"])
+        recovery = path.with_name(f"interrupted-{before['runId']}.json")
+        saved = json.loads(recovery.read_text())
+        preserved = Path(saved["root"])
+        self.assertEqual((preserved / ".env").read_text(), "PRIVATE_FIXTURE=preserve\n")
+        self.assertEqual((preserved / "backend/parcels/adapter.js").read_text(), "partial preparation fixture\n")
+        self.assertEqual(run_git(preserved, "branch", "--show-current"), saved["branch"])
+        self.assertEqual((workspace["root"] / "backend/parcels/adapter.js").read_text(),
+                         (self.parent / "backend/parcels/adapter.js").read_text())
+
+    def test_recovery_can_resume_after_move_before_branch_rename(self):
+        path, before = self.interrupted_copy()
+        child = Path(before["root"])
+        preserved = child.with_name(f"{child.name}-interrupted-{before['runId']}")
+        run_git(self.parent, "worktree", "move", str(child), str(preserved))
+        workspace = self.prepare()
+        self.assertTrue(workspace["root"].is_dir())
+        self.assertEqual((preserved / ".env").read_text(), "PRIVATE_FIXTURE=preserve\n")
+        self.assertEqual(json.loads(path.read_text())["status"], "prepared")
+
+    def test_interrupted_finished_slot_reuse_is_also_recoverable(self):
+        workspace = self.prepare()
+        workspaces.finish_workspace(workspace)
+        with patch.object(workspaces, "_apply_parent_overlay", side_effect=KeyboardInterrupt("pause during reuse")):
+            with self.assertRaises(KeyboardInterrupt):
+                self.prepare()
+        self.assertEqual(json.loads(workspace["metadataPath"].read_text())["status"], "preparing")
+        resumed = self.prepare()
+        self.assertEqual(json.loads(resumed["metadataPath"].read_text())["status"], "prepared")
+
+    def test_published_new_runtime_helpers_reach_the_isolated_city_worker(self):
+        relative = "scripts/lib/city-integration-helper.py"
+        helper = self.parent / relative
+        helper.write_text("# published runtime helper\n")
+        (self.parent / "scripts/private-note.py").write_text("# unrelated untracked file\n")
+        applied = self.parent / "tmp/parcel-shared-runtime/applied.json"
+        applied.parent.mkdir(parents=True)
+        applied.write_text(json.dumps({"files": {relative: {"sha256": "fixture"}}}))
+        workspace = self.prepare()
+        self.assertEqual((workspace["root"] / relative).read_text(), helper.read_text())
+        self.assertFalse((workspace["root"] / "scripts/private-note.py").exists())
+
+    def test_admission_roster_is_copied_as_an_immutable_owned_input(self):
+        relative = "tmp/overnight-cities-2026-10-09/WUP2025-DB-DEGURBA-Cities-Population-Surface-Data.csv.gz"
+        roster = self.parent / relative
+        roster.parent.mkdir(parents=True)
+        roster.write_bytes(b"public population roster")
+        workspace = self.prepare()
+        self.assertEqual((workspace["root"] / relative).read_bytes(), roster.read_bytes())
+        self.assertEqual(workspace["parentInputHashes"]["integrationInputs"][relative], hashlib.sha256(roster.read_bytes()).hexdigest())
 
     def test_two_slots_are_distinct_and_inputs_are_copied_and_remapped(self):
         city_mtime = self.city_path.stat().st_mtime_ns
@@ -124,7 +213,7 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(link.resolve(), (self.parent / "backend/node_modules").resolve())
 
-    def test_reuse_archives_owned_changes_and_preserves_ignored_state(self):
+    def test_reuse_resets_collected_changes_without_permanent_archive(self):
         workspace = self.prepare()
         child = workspace["root"]
         (child / "backend/parcels/adapter.js").write_text("export const worker = true;\n")
@@ -144,13 +233,60 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         self.assertEqual((child / "tmp/parcel-qualification-jobs" / workspace["runId"] / "worker.log").read_text(),
                          "private log\n")
         self.assertEqual((child / ".env").read_text(), "PRIVATE=keep\n")
-        history = self.state_dir / "qualification-workspaces/history" / workspace["runId"]
-        manifest = json.loads((history / "manifest.json").read_text())
-        rows = {row["path"]: row for row in manifest["entries"]}
-        self.assertEqual(rows["backend/parcels/adapter.js"]["kind"], "file")
-        self.assertEqual(rows["backend/test/base.test.cjs"]["kind"], "deleted")
-        self.assertEqual(rows["backend/test/generated.test.cjs"]["kind"], "file")
+        self.assertFalse((self.state_dir / "qualification-workspaces/history").exists())
+        self.assertFalse((self.state_dir / "qualification-workspaces/input-history").exists())
         self.assertTrue(next_workspace["stateDir"].is_dir())
+
+    def test_reuse_refreshes_latest_canonical_snapshot_without_archiving_failed_edits(self):
+        workspace = self.prepare()
+        child = workspace["root"]
+        worker_change = child / "backend/parcels/adapter.js"
+        worker_change.write_text("export const failedAttempt = true;\n")
+        workspaces.finish_workspace(workspace)
+
+        canonical = self.parent / "backend/parcels/adapter.js"
+        canonical.write_text("export const latestShared = true;\n")
+        run_git(self.parent, "add", "backend/parcels/adapter.js")
+        run_git(self.parent, "commit", "-m", "new canonical adapter")
+
+        next_workspace = self.prepare()
+        self.assertEqual(worker_change.read_text(), "export const latestShared = true;\n")
+        self.assertEqual(run_git(child, "rev-parse", "HEAD"), run_git(self.parent, "rev-parse", "HEAD"))
+        self.assertFalse((self.state_dir / "qualification-workspaces/history").exists())
+        self.assertTrue(next_workspace["stateDir"].is_dir())
+
+    def test_divergent_selected_base_preserves_parent_head_and_is_not_rearchived(self):
+        old_head = run_git(self.parent, "rev-parse", "HEAD")
+        big = self.parent / "frontend/runtime-bundle.js"
+        big.parent.mkdir(parents=True, exist_ok=True)
+        payload = "export const runtime = 'canonical';\n" * 2000
+        big.write_text(payload)
+        run_git(self.parent, "add", "frontend/runtime-bundle.js")
+        run_git(self.parent, "commit", "-m", "canonical runtime ahead")
+        canonical = run_git(self.parent, "rev-parse", "HEAD")
+        run_git(self.parent, "tag", "canonical-runtime", canonical)
+        run_git(self.parent, "reset", "--hard", old_head)
+        (self.parent / "parent-only.txt").write_text("parent branch\n")
+        run_git(self.parent, "add", "parent-only.txt")
+        run_git(self.parent, "commit", "-m", "divergent parent commit")
+        parent_head = run_git(self.parent, "rev-parse", "HEAD")
+        self.assertNotEqual(run_git(self.parent, "merge-base", canonical, parent_head), parent_head)
+        big.parent.mkdir(exist_ok=True)
+        big.write_text(payload)
+
+        tracked, untracked = workspaces._parent_overlay_paths(self.parent, canonical)
+        self.assertNotIn("frontend/runtime-bundle.js", tracked)
+        self.assertNotIn("frontend/runtime-bundle.js", untracked)
+        workspace = self.prepare(base_revision=canonical)
+        child = workspace["root"]
+        self.assertEqual(run_git(self.parent, "rev-parse", "HEAD"), parent_head)
+        self.assertEqual(run_git(child, "rev-parse", "HEAD"), canonical)
+        self.assertEqual((child / "frontend/runtime-bundle.js").read_text(), payload)
+        workspaces.finish_workspace(workspace)
+
+        self.prepare(base_revision=canonical)
+        self.assertFalse((self.state_dir / "qualification-workspaces/history").exists())
+        self.assertEqual(run_git(self.parent, "rev-parse", "HEAD"), parent_head)
 
     def test_unexpected_post_finish_drift_refuses_reuse_without_overwriting_it(self):
         workspace = self.prepare()
@@ -198,7 +334,7 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         packet["review"] = {"sampleFiles": []}
         return packet, city_path, review_path
 
-    def test_reuse_tracks_ignored_input_ownership_across_different_packet_and_archives_old_bytes(self):
+    def test_reuse_tracks_ignored_input_ownership_without_archiving_old_bytes(self):
         first_packet, first_city_path, _ = self._ignored_packet("first")
         first = workspaces.prepare_workspace(self.parent, self.state_dir, 1,
                                              self.city, self.receipt, first_packet)
@@ -225,15 +361,9 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         self.assertNotEqual(restored.read_bytes(), first_city_bytes)
         self.assertNotEqual(restored.stat().st_mtime_ns, first_city_mtime)
 
-        history = self.state_dir / "qualification-workspaces/input-history" / third["runId"]
-        manifest = json.loads((history / "manifest.json").read_text())
-        rows = {row["path"]: row for row in manifest["entries"]}
-        row = rows[str(first_city_path.relative_to(self.parent))]
-        self.assertEqual(row["kind"], "file")
-        self.assertEqual((history / row["storedPath"]).read_bytes(), first_city_bytes)
-        self.assertEqual(row["sha256"], hashlib.sha256(first_city_bytes).hexdigest())
+        self.assertFalse((self.state_dir / "qualification-workspaces/input-history").exists())
 
-    def test_unknown_ignored_input_collision_refuses_before_reset_archive_or_metadata_change(self):
+    def test_unknown_ignored_input_collision_refuses_before_reset_or_metadata_change(self):
         first_packet, _, _ = self._ignored_packet("first")
         first = workspaces.prepare_workspace(self.parent, self.state_dir, 1,
                                              self.city, self.receipt, first_packet)
@@ -255,7 +385,7 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
                                          {**self.city, "cityCode": "7777"}, self.receipt, packet)
         self.assertEqual(tracked.read_text(), "worker edits survive collision\n")
         self.assertEqual(metadata_path.read_bytes(), metadata_before)
-        self.assertFalse((self.state_dir / "qualification-workspaces/history" / first["runId"]).exists())
+        self.assertFalse((self.state_dir / "qualification-workspaces/history").exists())
         foreign_path.rename(child / "tmp/retained-foreign.json")
         resumed = workspaces.prepare_workspace(self.parent, self.state_dir, 1,
                                                self.city, self.receipt, packet)
@@ -296,33 +426,130 @@ class ParcelQualificationWorkspaceTests(unittest.TestCase):
         self.assertTrue(symlink.is_symlink())
         self.assertEqual(first["metadataPath"].read_bytes(), metadata_before)
 
-    def test_existing_verified_reuse_archive_is_idempotent(self):
+    def test_discard_removes_collected_worktree_branch_and_metadata(self):
         workspace = self.prepare()
         child = workspace["root"]
+        (self.parent / "node_modules").mkdir()
+        (self.parent / "node_modules/package.json").write_text('{"name":"root-deps"}\n')
+        (child / "node_modules").symlink_to(self.parent / "node_modules", target_is_directory=True)
+        cache = child / "scripts/__pycache__/generated.cpython-314.pyc"
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(b"generated bytecode")
         changed = child / "backend/parcels/adapter.js"
-        changed.write_text("archive once\n")
+        changed.write_text("imported qualification result\n")
+        # Model the parent's result import before discarding the isolated checkout.
+        (self.parent / "backend/parcels/adapter.js").write_text(changed.read_text())
         workspaces.finish_workspace(workspace)
-        manifest = workspaces._archive_changes(child, self.state_dir, workspace["runId"])
-        history = self.state_dir / "qualification-workspaces/history" / workspace["runId"]
-        self.assertEqual(json.loads((history / "manifest.json").read_text()), manifest)
-        next_workspace = self.prepare()
-        self.assertEqual((next_workspace["root"] / "backend/parcels/adapter.js").read_text(),
-                         "export const baseline = true;\n")
-        row = next(row for row in manifest["entries"] if row["path"] == "backend/parcels/adapter.js")
-        self.assertEqual((history / row["storedPath"]).read_text(), "archive once\n")
+        persisted = dict(workspace)
+        persisted.pop("branch")  # The authoritative branch identity is also in finish metadata.
+        workspaces.discard_workspace(persisted)
+        self.assertFalse(child.exists())
+        self.assertFalse(workspace["metadataPath"].exists())
+        self.assertEqual((self.parent / "backend/parcels/adapter.js").read_text(),
+                         "imported qualification result\n")
+        self.assertEqual(run_git(self.parent, "show-ref", "--verify",
+                                 f"refs/heads/{workspace['branch']}", check=False), "")
 
-    def test_corrupt_existing_reuse_archive_refuses(self):
-        workspace = self.prepare()
-        child = workspace["root"]
-        changed = child / "backend/parcels/adapter.js"
-        changed.write_text("archive corruption\n")
+    def test_discard_accepts_dependencies_owned_by_a_runner_worktree(self):
+        job = self.parent.parent / "job-runner"
+        run_git(self.parent, "worktree", "add", "-b", "job-runner", str(job))
+        dependencies = self.parent / "backend/node_modules"
+        dependencies.mkdir(parents=True, exist_ok=True)
+        (job / "backend/node_modules").symlink_to(dependencies, target_is_directory=True)
+        packet = {**self.packet, "cityPath": str(job / self.city_path.relative_to(self.parent)),
+                  "reviewPath": str(job / self.review_path.relative_to(self.parent))}
+        city = json.loads(json.dumps(self.city).replace(str(self.parent), str(job)))
+        packet = json.loads(json.dumps(packet).replace(str(self.parent), str(job)))
+        workspace = workspaces.prepare_workspace(job, job / "tmp/state", 1,
+                                                  city, self.receipt, packet)
+        cache = workspace["root"] / "node_modules/.vite/vitest" / ("a" * 40) / "results.json"
+        cache.parent.mkdir(parents=True)
+        cache.write_text('{}')
         workspaces.finish_workspace(workspace)
-        history = workspaces._archive_changes(child, self.state_dir, workspace["runId"])
-        file_entry = next(entry for entry in history["entries"] if entry["kind"] == "file")
-        (self.state_dir / "qualification-workspaces/history" / workspace["runId"] /
-         file_entry["storedPath"]).write_bytes(b"tampered\n")
-        with self.assertRaisesRegex((IOError, RuntimeError), "archive|backup|history"):
-            self.prepare()
+        workspaces.discard_workspace(workspace)
+        self.assertFalse(workspace["root"].exists())
+        self.assertTrue((job / "backend/node_modules").is_symlink())
+
+    def test_discard_accepts_only_a_real_public_certificate_in_owned_scratch(self):
+        workspace = self.prepare()
+        certificate = workspace["root"] / "tmp/evidence/public-ca.pem"
+        certificate.parent.mkdir(parents=True)
+        der = ssl.create_default_context().get_ca_certs(binary_form=True)[0]
+        certificate.write_text(ssl.DER_cert_to_PEM_cert(der))
+        workspaces.finish_workspace(workspace)
+        workspaces.discard_workspace(workspace)
+        self.assertFalse(workspace["root"].exists())
+
+    def test_certificate_file_with_key_material_or_invalid_der_is_retained(self):
+        workspace = self.prepare()
+        certificate = workspace["root"] / "tmp/evidence/public-ca.pem"
+        certificate.parent.mkdir(parents=True)
+        der = ssl.create_default_context().get_ca_certs(binary_form=True)[0]
+        public = ssl.DER_cert_to_PEM_cert(der)
+        workspaces.finish_workspace(workspace)
+        for text in (public + "-----BEGIN PRIVATE KEY-----\nfixture\n-----END PRIVATE KEY-----\n",
+                     "-----BEGIN CERTIFICATE-----\nZmFrZQ==\n-----END CERTIFICATE-----\n"):
+            certificate.write_text(text)
+            with self.assertRaisesRegex(RuntimeError, "unexpected ignored private path"):
+                workspaces.discard_workspace(workspace)
+            self.assertEqual(certificate.read_text(), text)
+
+    def test_public_certificate_cleanup_refuses_symlink_parents(self):
+        workspace = self.prepare()
+        outside = self.parent.parent / "outside-certificates"
+        outside.mkdir()
+        der = ssl.create_default_context().get_ca_certs(binary_form=True)[0]
+        (outside / "public.pem").write_text(ssl.DER_cert_to_PEM_cert(der))
+        link = workspace["root"] / "tmp/certificates"
+        link.parent.mkdir(exist_ok=True)
+        link.symlink_to(outside, target_is_directory=True)
+        self.assertFalse(workspaces._public_certificate(workspace["root"], "tmp/certificates/public.pem"))
+
+    def test_retained_private_workspace_releases_slot_without_losing_ignored_data(self):
+        workspace = self.prepare()
+        private = workspace["root"] / ".env"
+        private.write_text("FIXTURE_ONLY=preserve\n")
+        workspaces.finish_workspace(workspace)
+        retained = workspaces.retain_workspace(workspace, "cleanup refused private data")
+        self.assertEqual((Path(retained["root"]) / ".env").read_text(), "FIXTURE_ONLY=preserve\n")
+        self.assertFalse(workspace["metadataPath"].exists())
+        fresh = self.prepare()
+        self.assertNotEqual(fresh["runId"], retained["runId"])
+        self.assertFalse((fresh["root"] / ".env").exists())
+        self.assertTrue(Path(retained["root"]).exists())
+
+    def test_retention_refuses_to_move_a_live_workers_workspace(self):
+        workspace = self.prepare()
+        state = workspace["stateDir"] / "state.json"
+        state.write_text(json.dumps({"activeProcesses": [{"pid": 123}]}))
+        with patch.object(workspaces.os, "kill", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "still alive"):
+                workspaces.retain_workspace(workspace, "worker finalization failed")
+        self.assertTrue(workspace["root"].is_dir())
+        self.assertTrue(workspace["metadataPath"].is_file())
+
+    def test_discard_refuses_unowned_ignored_env_file(self):
+        workspace = self.prepare()
+        workspaces.finish_workspace(workspace)
+        ignored = workspace["root"] / ".env"
+        ignored.write_text("SECRET=keep\n")
+        with self.assertRaisesRegex(RuntimeError, "unexpected ignored private path"):
+            workspaces.discard_workspace(workspace)
+        self.assertTrue(workspace["root"].is_dir())
+        self.assertEqual(ignored.read_text(), "SECRET=keep\n")
+        self.assertTrue(workspace["metadataPath"].is_file())
+
+    def test_discard_refuses_identity_or_snapshot_drift(self):
+        workspace = self.prepare()
+        workspaces.finish_workspace(workspace)
+        wrong_identity = dict(workspace, runId="different-run")
+        with self.assertRaisesRegex(RuntimeError, "discard identity mismatch"):
+            workspaces.discard_workspace(wrong_identity)
+        self.assertTrue(workspace["root"].is_dir())
+        workspace["root"].joinpath("backend/parcels/adapter.js").write_text("drift\n")
+        with self.assertRaisesRegex(RuntimeError, "changed after finish"):
+            workspaces.discard_workspace(workspace)
+        self.assertTrue(workspace["metadataPath"].is_file())
 
 
 if __name__ == "__main__":

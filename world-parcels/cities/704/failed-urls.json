@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://minsk.gov.by/",
+    "reason": "Direct HTTPS request returned HTTP 503 Service Unavailable; no municipal parcel service could be inspected."
+  },
+  {
+    "url": "https://minsk-region.gov.by/",
+    "reason": "TLS certificate verification failed; no certificate exception was authorized or used. No parcel endpoint was inspected."
+  },
+  {
+    "url": "https://gismap.by/",
+    "reason": "Official national geospatial page links this alternative portal, but anonymous HTTPS returned HTTP 403 Forbidden. No public service metadata or parcel geometry was inspected."
+  },
+  {
+    "url": "https://gismap.by/next/?opendata",
+    "reason": "Official open-data route returned HTTP 403 Forbidden. Access controls were not bypassed."
+  },
+  {
+    "url": "https://map.nca.by/api/layer/available",
+    "reason": "401"
+  },
+  {
+    "url": "https://mga.by/",
+    "reason": "Web retrieval timed out/returned a fetch error; no parcel endpoint was inspected."
+  }
+]

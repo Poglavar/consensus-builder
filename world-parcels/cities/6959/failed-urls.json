@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Current retry returned HTTP 200 official prose listing Mansehra Phase-II coverage, but no public parcel geometry, layer or download was exposed."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/",
+    "reason": "HTTP 200 SDC directory/procedure page; no anonymous parcel geometry endpoint."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/wp-content/uploads/2020/08/Establishment-of-SDCs.pdf",
+    "reason": "HTTP 200 project PDF records SDC progress but contains no machine-readable parcel polygons."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "Redirected to the account login wall; no anonymous geometry route and no credentials used."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Identity/PDF land-record workflow; no public parcel polygons and no unsafe identity fields requested."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "Official SDLR site is scoped to merged districts and exposes only an administrative tehsil-status map, not Mansehra cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6c7e1f092a61442dbcbae15d0dac3284/data?f=json",
+    "reason": "HTTP 200 administrative District_Map feature collection; wrong purpose and no Mansehra parcel layer."
+  },
+  {
+    "url": "https://www.agrigis.kp.gov.pk/",
+    "reason": "HTTP 200 agriculture intervention GIS hub; no cadastral parcel source."
+  },
+  {
+    "url": "https://www.pndkp.gov.pk/gis-hub/",
+    "reason": "HTTP 403 VPN/security restriction on ordinary GET; search-visible page is general GIS hub material, not an established parcel source. No access-control bypass attempted."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "HTTP 200 census/admin GIS and scanned Mauza/revenue context; no accessible Mansehra parcel polygons."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "HTTP 200 national mapping/cadastral context; no public Mansehra parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "DNS resolution failed after bounded attempts; no TLS bypass or repeated retry used."
+  },
+  {
+    "url": "https://patwarsahulat.com/",
+    "reason": "HTTP 200 user-entered record-preparation tool; no first-party provider parcel dataset or bounded Mansehra polygon response."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6c7e1f092a61442dbcbae15d0dac3284/data"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/2"
+  },
+  {
+    "url": "https://mansehra.kp.gov.pk/"
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/build/assets/Welcome-BZeEP2J4.js"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6c7e1f092a61442dbcbae15d0dac3284?f=json"
+  }
+]

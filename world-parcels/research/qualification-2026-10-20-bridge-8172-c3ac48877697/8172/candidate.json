@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "8172",
+    "name": "Baltimore",
+    "point": [
+      -76.6248975263197,
+      39.3242171668751
+    ],
+    "country": "United States of America",
+    "countryCode": "US",
+    "currency": {
+      "locale": "en-US",
+      "code": "USD"
+    }
+  },
+  "descriptor": {
+    "id": "us-md-baltimore-city-realproperty-ob",
+    "name": "Baltimore City EGIS CityView Real Property Information",
+    "adapter": "arcgis",
+    "endpoint": "https://geodata.baltimorecity.gov/egis/rest/services/CityView/Realproperty_OB/FeatureServer/0",
+    "idField": "BLOCKLOT",
+    "idType": "string",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "US-MD-BALTIMORE-REALPROPERTY-OB-",
+    "parcelNumberField": "BLOCKLOT",
+    "outFields": [
+      "OBJECTID",
+      "BLOCKLOT"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "US",
+    "metricSrid": 32618,
+    "cityIds": [
+      "8172"
+    ],
+    "operator": "Baltimore City EGIS / City of Baltimore",
+    "attribution": "Baltimore City EGIS / City of Baltimore \u2014 Real Property Information",
+    "licenceNote": "Anonymous public queries observed. No explicit reuse licence or permission established in service/layer metadata; confirm terms and attribution in second-pass review.",
+    "catalogueUrl": "https://geodata.baltimorecity.gov/egis/rest/services/CityView/Realproperty_OB/FeatureServer",
+    "scope": "Baltimore City municipal real-property publication. Initial checks cover three discovered parcel IDs in central, west and east bounded observations only; no citywide, county or metropolitan completeness established.",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "evidenceFile": "evidence/classification.json"
+  },
+  "sampleIds": [
+    "US-MD-BALTIMORE-REALPROPERTY-OB-3559 001",
+    "US-MD-BALTIMORE-REALPROPERTY-OB-2318 001",
+    "US-MD-BALTIMORE-REALPROPERTY-OB-6429 011"
+  ],
+  "metricEpsg": 32618,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/classification.json",
+      "evidence/source-service.json",
+      "evidence/source-layer.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/input-audit.json",
+    "evidence/metadata-requests.json",
+    "evidence/currency-evidence.json",
+    "evidence/discovery-sample.geojson",
+    "evidence/discovery-central.geojson",
+    "evidence/discovery-west.geojson",
+    "evidence/discovery-east.geojson"
+  ],
+  "followUps": [
+    "Native CRS declared as wkid 102685/latestWkid 2248; server requests outSR=4326. Independent native-to-WGS84 operation, datum/grid and axis proof deferred; no fitted offset or geometry modification.",
+    "Three native IDs are checked independently twice. BLOCKLOT uniqueness across the whole layer and release-to-release stability remain unproven; OBJECTID is transport only.",
+    "No 13-cell sampling or wider enumeration is performed in this initial pass. Municipal boundaries, edge coverage, gaps/overlaps, ROW treatment, transfer limits and paging need second-pass review.",
+    "Layer metadata reports isDataVersioned=false, isDataArchived=false and supportsQueryWithHistoricMoment=false; service hasVersionedData=true. Reconcile current/historic and release semantics in second pass.",
+    "Source binding and explicit absence testing deferred. Candidate cityIds are proposed isolated descriptor configuration, not an enabled runtime binding.",
+    "No explicit licence established; confirm reuse and attribution notices before integration."
+  ],
+  "receiptBinding": {
+    "receiptCanonicalSha256": "6f70bf2e26f8a8ddf845a05f17a74b9d9aa59bf076598e985724fe1984ddf1e9",
+    "cityIdentitySha256": "842e13b4d0f6e17e25e588f41ee2287e42f747f5fc8220dfa4ff2cffd8d16dcd",
+    "sourceId": "us-md-baltimore-city-realproperty-ob",
+    "endpoint": "https://geodata.baltimorecity.gov/egis/rest/services/CityView/Realproperty_OB/FeatureServer/0",
+    "cityCode": "8172",
+    "name": "Baltimore",
+    "point": [
+      -76.6248975263197,
+      39.3242171668751
+    ]
+  },
+  "qualificationScope": "Initial parcel-availability-v1: parcel classification, repeatable exact native-ID reads and usable unchanged polygons. No citywide completeness claim."
+}

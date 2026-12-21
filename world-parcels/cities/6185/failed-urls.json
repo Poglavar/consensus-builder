@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://urbangametheory.xyz/data/hmlr/af29bc44f39eefffff610c64df4d14dfe40f64df4d14dfe40f64ef94ec9ca4e7e7b0c353af2263/scopes/187.8ae8a49d0d5dc0388c5bf55933604532e760d5b2bd820a0f0933129c659ba4a8.json",
+    "reason": "Mistyped static-scope URL returned HTTP 404; the exact current manifest URL was then requested and returned HTTP 200. This was a routing-evidence failure, not a parcel-source failure."
+  }
+]

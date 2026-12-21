@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://kahramanmaras.bel.tr/kent-bilgi-sistemi",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful national route; known TKGM provider excluded from new-source probing."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati",
+    "reason": "Supplied prior unsuccessful custodian route; current search context confirmed the regional custodian, but the known national service was not repackaged."
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/gaziantep-bm/bagli-mudurlukler/kahramanmaras-kadastro-mudurlugu",
+    "reason": "Supplied prior unsuccessful page; current official organization page was used for custodian context instead."
+  },
+  {
+    "url": "https://kahramanmaras.bel.tr/node/760",
+    "reason": "Supplied prior unsuccessful page; search result exposed the municipal Kent Rehberi context, while the current viewer configuration supplied the actionable endpoint."
+  },
+  {
+    "url": "https://keos.onikisubat.bel.tr/imardurumu/",
+    "reason": "Official Onikişubat municipal e-İmar link timed out after a bounded anonymous HTTPS request; no access-control bypass attempted."
+  },
+  {
+    "url": "https://eimar.onikisubat.bel.tr/",
+    "reason": "Official Onikişubat municipal İmar Yönetim Sistemi link timed out after a bounded anonymous HTTPS request; no access-control bypass attempted."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/kent_rehberi/config.json",
+    "reason": "Current viewer root-relative config guess returned HTTP 404; the page's actual current configuration at /cdn/4/config.json was then followed."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/0/query?geometry=36.9113462378488%2C37.5814279721906&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=globalid%2Cobjectid%2Cparselno%2Cadano%2Cilceadi%2Cmahalleadi&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with ArcGIS error 400: requested operation/capability not supported by this service; identify was used as the observed geometry-producing alternative."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/0/query?geometry=36.9113462378488%2C37.5814279721906&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=globalid%2Cobjectid%2Cparselno%2Cadano%2Cilceadi%2Cmahalleadi&returnGeometry=true&outSR=4326&f=json",
+    "reason": "HTTP 200 with ArcGIS error 400: requested operation/capability not supported by this service."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/0/query?geometry=36.9108%2C37.5809%2C36.9119%2C37.5820&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=globalid%2Cobjectid%2Cparselno%2Cadano%2Cilceadi%2Cmahalleadi&returnGeometry=true&outSR=4326&f=json",
+    "reason": "HTTP 200 with ArcGIS error 400: requested operation/capability not supported by this service."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "reason": "HTTP 200 with ArcGIS error 400: requested operation/capability not supported by this service; no count inferred."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/0/query",
+    "reason": "Anonymous POST with where/outFields/returnGeometry/returnCountOnly also returned HTTP 200 with ArcGIS error 400; no access-control bypass attempted."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/identify?geometry=36.9500%2C37.5900&geometryType=esriGeometryPoint&sr=4326&layers=all%3A&layerDefs=0%3A&tolerance=2&mapExtent=36.9494%2C37.5894%2C36.9506%2C37.5906&imageDisplay=800%2C600%2C96&returnGeometry=true&geometryPrecision=6&f=pjson",
+    "reason": "HTTP 200 with zero results in a bounded east window; this is a map-window miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://kentrehberi.kahramanmaras.bel.tr/server/rest/services/Megsis_Parsel/MapServer/identify?geometry=36.9250%2C37.5700&geometryType=esriGeometryPoint&sr=4326&layers=all%3A&layerDefs=0%3A&tolerance=2&mapExtent=36.9244%2C37.5694%2C36.9256%2C37.5706&imageDisplay=800%2C600%2C96&returnGeometry=true&geometryPrecision=6&f=pjson",
+    "reason": "HTTP 200 with zero results in a bounded south window; this is a map-window miss, not evidence of citywide absence."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/ArcGIS/rest/services/ArcGisOnline_David_WFL1/FeatureServer/2/query?where=1%3D1%26geometry=-76.82%2C17.99%2C-76.77%2C18.04%26geometryType=esriGeometryEnvelope%26inSR=4326%26outFields=OBJECTID%2CPID%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "Initial request encoded geometry into the where parameter and returned zero features; this was a request-construction failure, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/ArcGIS/rest/services/ArcGisOnline_David_WFL1/FeatureServer/2/query?where=1%3D1&geometry=-76.82%2C17.99%2C-76.77%2C18.04&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID%2CPID%2CMAP_NUM%2CGRID_NUM%2CENCL_NUM%2CPARCEL_STA%2CVERSION_NU%2CPARISH%2CLOT_NUM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Corrected bounded query returned zero features; the layer extent is approximately longitude -76.626 to -76.554 and does not cover the frozen Kingston point/window."
+  },
+  {
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/ArcGIS/rest/services/ArcGisOnline_David_WFL1/FeatureServer/2/query?where=1%3D1&geometry=-76.80%2C18.03%2C-76.77%2C18.07&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID%2CPID%2CMAP_NUM%2CGRID_NUM%2CENCL_NUM%2CPARCEL_STA%2CVERSION_NU%2CPARISH%2CLOT_NUM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Corrected northern bounded query returned zero features; wrong extent for this city."
+  },
+  {
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/ArcGIS/rest/services/ArcGisOnline_David_WFL1/FeatureServer/2/query?where=1%3D1&geometry=-76.78%2C17.98%2C-76.74%2C18.01&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID%2CPID%2CMAP_NUM%2CGRID_NUM%2CENCL_NUM%2CPARCEL_STA%2CVERSION_NU%2CPARISH%2CLOT_NUM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Corrected eastern bounded query returned zero features; wrong extent for this city."
+  },
+  {
+    "url": "https://data.gov.jm/dataset/parcel-data",
+    "reason": "Web retrieval returned HTTP 502 in this run. Indexed metadata still identifies a St Andrew CSV subset, but no polygon endpoint was used."
+  },
+  {
+    "url": "https://geospatial.nla.gov.jm/nlagis/rest/services/eLandjamaicaSept2024/MapServer/16",
+    "reason": "The immutable September 2024 endpoint cannot supply required live exact-ID reads from this worker: fresh qualifier requests fail before HTTP with EHOSTUNREACH/connection timeout and return zero usable polygons. The reachable current first-party viewer points to gisportal.nla.gov.jm/ElandjamaicaAug162024, a different publication with OBJECTID/OBJECT_1 rather than OBJECTID_1/OBJECTID. Its REST server explicitly reports the September publication name not found. Rebinding to that distinct service wo"
+  }
+]

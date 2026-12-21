@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://zrgh.chengde.gov.cn/online/index"
+  },
+  {
+    "url": "https://www.webmap.cn/tempStore.do?method=siteView&storeId=93",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://zrgh.chengde.gov.cn/online/public/search/certificate",
+    "reason": "HTTP 302 to the official platform login; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/queryResults.json?returnContent=true",
+    "reason": "An initial form-encoded POST was malformed and returned HTTP 400 queryMode missing; corrected JSON POST returned only subdistrict REGION polygons, not parcels."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb2/rest/maps/CZ_IDT_BD/layers.json",
+    "reason": "HTTP 200 metadata, but the layer is CUSTOM/non-queryable and its bbox is south of Chengde; no parcel geometry."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb2/rest/maps/CZ_IDT_BD.json",
+    "reason": "HTTP 200 metadata, but the map is non-queryable/custom and its bbox is south of Chengde; no parcel geometry."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-SGS/wfs100?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 200 with an empty body; no WFS capabilities or parcel feature type."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-SGS2/wfs100?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 200 with an empty body; no WFS capabilities or parcel feature type."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA"
+  }
+]

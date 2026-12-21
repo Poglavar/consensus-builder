@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://zrzy.baoji.gov.cn/zzzb/bmwj/202111/t20211101_870217.html",
+    "reason": "Official notice confirms cadastral-map attachment viewing but provides no public parcel polygon endpoint."
+  },
+  {
+    "url": "https://zrzy.baoji.gov.cn/zzzb/czzj/202509/P020250928317948719400.pdf",
+    "reason": "Official performance PDF confirms the visualization service but is prose/report evidence, not a polygon service."
+  },
+  {
+    "url": "https://zrzy.baoji.gov.cn/col1374/col1375/",
+    "reason": "Official download page exposes app/WeChat access only; no parcel geometry route."
+  },
+  {
+    "url": "https://zrzy.baoji.gov.cn/col1368/col1369/202606/t20260610_1276650.html",
+    "reason": "Official article confirms the feature exists in the WeChat service account but gives no anonymous polygon endpoint."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/",
+    "reason": "HTTP 200 default Nginx welcome page; no application or parcel service."
+  },
+  {
+    "url": "https://www.bjsbdc.com.cn/",
+    "reason": "HTTP 200 default Nginx welcome page; no application or parcel service."
+  },
+  {
+    "url": "https://bjsbdc.com.cn/",
+    "reason": "HTTP 400 default Nginx response."
+  },
+  {
+    "url": "http://www.bjsbdc.com.cn/",
+    "reason": "HTTP 200 default Nginx welcome page; no application or parcel service."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/estateplat-register/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/estateplat-register/page/v2.1/login",
+    "reason": "HTTP 404; current app login shell is under /ii/."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/web/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/api/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/ii-ui/swagger-ui.html",
+    "reason": "HTTP 404; no public API documentation."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/ii-ui/v3/api-docs",
+    "reason": "HTTP 404; no public API documentation."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/ii-ui/doc.html",
+    "reason": "HTTP 404; no public API documentation."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/ii-ui/actuator/health",
+    "reason": "HTTP 404; no public service health/documentation route."
+  },
+  {
+    "url": "https://zwfwzx.baoji.gov.cn/chencangqu/open/service/specialService",
+    "reason": "Direct curl TLS negotiation failed with OpenSSL bad ecpoint; indexed official content was available through web retrieval."
+  },
+  {
+    "url": "https://yth.bjsbdc.com.cn/ii-ui"
+  }
+]

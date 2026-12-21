@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://gismytho.vbgis.vn/ban-do-tra-cuu-thong-tin-quy-hoach",
+    "reason": "Direct HTTPS connection timed out after a bounded 10-second connect timeout; search-indexed first-party content was retained as registry evidence only."
+  },
+  {
+    "url": "https://tiengiang.gov.vn/van-ban/-/vanbanconfig/TXBVj3DpVeEO/Detail_Document_Config/31215685",
+    "reason": "Queue-supplied prior unsuccessful document route; not retried and not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://giskhdt.tiengiang.gov.vn/bando",
+    "reason": "Queue-supplied prior unsuccessful route; not retried and not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://tiengianglis.vbgis.vn/ban-do",
+    "reason": "blocked-before-polygon-observation"
+  },
+  {
+    "url": "http://gismytho.vbgis.vn/ban-do-tra-cuu-thong-tin-quy-hoach",
+    "reason": "Direct HTTP connection timed out after a bounded 8-second connect timeout."
+  },
+  {
+    "url": "https://gismytho.vbgis.vn/",
+    "reason": "Direct HTTPS connection timed out after a bounded 8-second connect timeout."
+  },
+  {
+    "url": "https://tiengianglis.vbgis.vn/arcgis/rest/services",
+    "reason": "Web fetch reported the proposed route inaccessible; no current service directory response was obtained."
+  },
+  {
+    "url": "https://tigis.vbgis.vn/arcgis/rest/services?f=pjson",
+    "reason": "Direct HTTPS request timed out after a bounded 10-second connect timeout; indexed service-directory evidence was available through search."
+  },
+  {
+    "url": "https://tigis.vbgis.vn/arcgis/rest/services/MyTho/ThuyLoi/FeatureServer?f=pjson",
+    "reason": "Direct HTTPS request timed out after a bounded 10-second connect timeout; indexed metadata showed wrong-purpose irrigation layers."
+  },
+  {
+    "url": "https://gis.tiengiang.gov.vn/arcgis/rest/services",
+    "reason": "Direct request encountered DNS resolution timeout; indexed directory evidence was available through search."
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo?lat=10.4202791727906&lng=106.367538224808",
+    "reason": "TLS certificate verification failed; no certificate exception was authorized and no request was made with verification disabled."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/dia-chinh/features",
+    "reason": "HTTP 401 Chưa đăng nhập on anonymous POST; no login or bypass attempted."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/14/13032/7715.mvt",
+    "reason": "HTTP 401 Chưa đăng nhập for the exact WUP point-centered z14 tile."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/12/3258/1928.mvt",
+    "reason": "HTTP 401 Chưa đăng nhập for the exact WUP point-centered z12 tile."
+  },
+  {
+    "url": "https://tigis.vbgis.vn/arcgis/rest/services/MyTho/ThuyLoi/FeatureServer"
+  },
+  {
+    "url": "https://web.archive.org/web/20221002011043id_/https://tiengianglis.vbgis.vn/ban-do"
+  },
+  {
+    "url": "https://tigis.vbgis.vn/arcgis/rest/services"
+  },
+  {
+    "url": "https://gis.tiengiang.gov.vn/arcgis/rest/services/NenTienGiang/Nen/MapServer"
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/config"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/"
+  },
+  {
+    "url": "https://gis.vn/api"
+  }
+]

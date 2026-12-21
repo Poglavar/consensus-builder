@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "cn-huainan-mapshine-cadastral-parcels",
+  "endpoint": "https://mapshine.cn/hnbdc/Zongdi/SpatialQuery",
+  "firstPartyEvidence": [
+    {
+      "file": "evidence/notice.html",
+      "sha256": "96341face1da45282dd07f8a53717a88e2c2741f3f058d39738d98a774d3cc37",
+      "url": "https://mapshine.cn/hnbdc/Zongdi/Notice"
+    },
+    {
+      "file": "evidence/zongdi_map.js",
+      "sha256": "012c39f4dedffbcb8505bc0a3a95a51a643cdaa912339a6358f54d707e703602",
+      "url": "https://mapshine.cn/hnbdc/scripts/zongdi_map.js"
+    },
+    {
+      "file": "evidence/viewer.html",
+      "sha256": "394cb084d273c2f19fc29b1f5970170a997c66b196566744d5b345f2226fcfe8",
+      "url": "https://mapshine.cn/hnbdc/zongdi/Index"
+    }
+  ],
+  "parcelPurpose": "Notice section II describes parcels with real-estate registration and cadastral districts/subdistricts for unregistered land. GetZongdiLayer calls Zongdi/SpatialQuery and parses geom with WktToPolygon(shape, 4326). Viewer footer names the municipal natural-resources bureau. This is cadastral registry mapping, not sales listings, development proposals, or planning zoning.",
+  "scope": "Notice section I: Huainan city jurisdiction. Only the reviewed bounded locator for parcel 2814 is qualified.",
+  "declaredViewerCrs": "EPSG:4326",
+  "observedWireAxes": "longitude latitude",
+  "nativeStorageCrs": null,
+  "nativeCrsEvidence": "Viewer output spatial-reference declaration alone does not prove the underlying storage CRS/datum or a geodetic operation.",
+  "precision": "Notice section II explicitly says displayed data is precision-reduced for confidentiality; method and accuracy are unpublished.",
+  "queryReuseTerms": {
+    "eligibleApplicants": "Rights holders and interested parties considering purchase, lease, mortgage, litigation or arbitration.",
+    "singlePropertyPerApplication": true,
+    "queryRecordsRetained": true,
+    "authoritativeRegisterPrevails": true,
+    "explicitOpenReuseLicenceFound": false,
+    "deepEnumerationPerformed": false
+  },
+  "safeFieldPolicy": "Request only a geometry predicate; parse and retain id and geom only. No attribute-box, address, owner, tax/account or person queries. Unsolicited attributes discarded, never saved.",
+  "transferLimit": "No paging, total-count, transfer-limit or completeness contract verified. Bounds responses are incomplete by contract; missing IDs do not establish absence.",
+  "historicCurrentValidity": "No evidenced validity fields or filters. No historic/current filtering inferred."
+}

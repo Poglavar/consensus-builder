@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://zwfw.hubei.gov.cn/webview/yslb/bdcdj/bdcdj.html",
+    "reason": "Rechecked the previously failed official route because current first-party reports still point to it. HTTPS curl timed out and web fetch timed out; the HTTP variant returned a 301 to HTTPS and then timed out. No anonymous parcel request or response was available."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Direct curl timed out after 20 seconds and the web fetch timed out; no current portal JavaScript, catalog, or service configuration was obtained."
+  },
+  {
+    "url": "https://zrzy.yichang.gov.cn/",
+    "reason": "Web fetch returned HTTP 407 Proxy Authentication Required. Search indexing supplied authority evidence, but no current viewer configuration or parcel endpoint was obtained."
+  },
+  {
+    "url": "https://data.yichang.gov.cn/kf/home/",
+    "reason": "Direct curl and web fetch timed out. Search-indexed catalog material exposed land-transfer and other tabular datasets, not parcel polygons."
+  },
+  {
+    "url": "https://data.yichang.gov.cn/kf/open/table/detail/1000608",
+    "reason": "Web fetch timed out; indexed metadata identifies an open land-transfer table from the natural-resources bureau with parcel-number/area attributes but no cadastral polygon geometry."
+  }
+]

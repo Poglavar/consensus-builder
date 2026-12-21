@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://www.saratovmer.ru/administraciya/committees/96/"
+  },
+  {
+    "url": "https://map.saratovcorporation.ru/",
+    "reason": "502"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer?f=pjson",
+    "reason": "Connection timeout after 20 seconds; legacy PPK endpoint not retried."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Connection timeout; current viewer JavaScript/configuration unavailable."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=64%3A32",
+    "reason": "Connection timeout during an anonymous parcel-search probe."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=64%3A48%3A040425%3A1490",
+    "reason": "Connection timeout during an exact Saratov cadastral-number probe."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS verification failed because the server certificate was self-signed; certificate verification was not disabled."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query",
+    "reason": "Correctly encoded Saratov EPSG:3857 bounded query timed out; no count or feature was returned."
+  },
+  {
+    "url": "https://geo.mcrssar.ru/",
+    "reason": "Connection timeout; no regional GIS configuration could be inspected."
+  },
+  {
+    "url": "https://investsaratov.ru/map/?object-id=9567",
+    "reason": "Official investment-map link was a text-fetcher cache miss; no polygon payload was observed."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18"
+  }
+]

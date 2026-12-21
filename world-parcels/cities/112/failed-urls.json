@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Rubavu_Parcels/FeatureServer/0?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Rubavu_Parcels/FeatureServer/24/query",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Rubavu_Parcels/FeatureServer/24/query?f=geojson&where=1%3D1&outFields=objectid%2Cupi&returnGeometry=true&outSR=4326&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&geometry=29.2892956900186%2C-1.6920227940991&resultRecordCount=10",
+    "reason": "One first retry attempt timed out at 30 seconds; the bounded retry at 60 seconds returned one polygon at the exact WUP point."
+  }
+]

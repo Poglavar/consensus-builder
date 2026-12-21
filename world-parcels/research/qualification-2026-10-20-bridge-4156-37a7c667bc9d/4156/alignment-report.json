@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "sourceId": "it-cmrc-g3w-catasto-2025",
+  "cityCode": "4156",
+  "contractSha256": "068f9675936872012ae842e380825e385972f3cc8a5628ae2540dd0f60e91495",
+  "evidenceSha256": "4e085e6e6fa31ddf5e05cff369018e5e2a84bf308e5b9466f177ff4a0cd835a8",
+  "metadataSha256": "2f592a4e9ea1dc2d3663633c6c7e0252aeba730b4d332a252d1efbc1c1ba3482",
+  "nativeSha256": "df80ce7aa53bd96acf4b6206cee9755d08429c7e7205d50501c3def0e5e3fee5",
+  "cacheSha256": "a3827ea063c79ad50bbc4b7c904a2b08ff9890c18853f33bbd84b35d2df14f13",
+  "nativeCrs": "EPSG:25833",
+  "nativeAxisOrder": "east-north",
+  "outputCrs": "EPSG:4326",
+  "coordinateOperation": "Inverse of UTM zone 33N + ETRS89 to WGS 84 (1) + axis order change (2D)",
+  "operationPipeline": "proj=pipeline step inv proj=utm zone=33 ellps=GRS80 step proj=unitconvert xy_in=rad xy_out=deg",
+  "operationAccuracyM": 1.0,
+  "bestOperationAvailable": true,
+  "ballparkAllowed": false,
+  "toleranceM": 0.25,
+  "maxVertexDifferenceM": 2.6700451314147654e-09,
+  "featureCount": 5,
+  "samples": [
+    {
+      "parcelId": "IT-CMRC-2025-14396494",
+      "nativeVertexCount": 9,
+      "adapterVertexCount": 9,
+      "maxVertexDifferenceM": 1.8159102351260335e-09,
+      "maxBoundaryDifferenceM": 1.7485724934469973e-09
+    },
+    {
+      "parcelId": "IT-CMRC-2025-14396495",
+      "nativeVertexCount": 9,
+      "adapterVertexCount": 9,
+      "maxVertexDifferenceM": 1.8159102351260335e-09,
+      "maxBoundaryDifferenceM": 2.2976455347199794e-09
+    },
+    {
+      "parcelId": "IT-CMRC-2025-14168365",
+      "nativeVertexCount": 5,
+      "adapterVertexCount": 5,
+      "maxVertexDifferenceM": 2.191256518138438e-09,
+      "maxBoundaryDifferenceM": 1.5737675674519582e-09
+    },
+    {
+      "parcelId": "IT-CMRC-2025-13932103",
+      "nativeVertexCount": 7,
+      "adapterVertexCount": 7,
+      "maxVertexDifferenceM": 2.6700451314147654e-09,
+      "maxBoundaryDifferenceM": 2.1144839338998206e-09
+    },
+    {
+      "parcelId": "IT-CMRC-2025-13841549",
+      "nativeVertexCount": 9,
+      "adapterVertexCount": 9,
+      "maxVertexDifferenceM": 1.635745589079488e-09,
+      "maxBoundaryDifferenceM": 1.7737721052273571e-09
+    }
+  ],
+  "maxBoundaryDifferenceM": 2.2976455347199794e-09,
+  "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+  "operationChoiceUnresolved": false,
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified",
+  "limitations": [
+    "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+    "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+  ]
+}

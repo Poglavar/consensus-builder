@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://gis.pai.gov.kw/arcgis/rest/services/Basemap/Public_PAI_Kuwait/MapServer?f=pjson",
+    "reason": "Retained prior attempt: HTTP 403 Incapsula/WAF block. Not retried because it is a known failed route."
+  },
+  {
+    "url": "https://gis.pai.gov.kw/arcgis/rest/services/Basemap/Public_PAI_Kuwait/MapServer/1/query?where=1%3D1&geometry=47.9994,29.2828,48.0004,29.2838&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "Retained prior attempt: HTTP 403 Incapsula/WAF block; no parcel records. Not retried."
+  },
+  {
+    "url": "https://kuwaitportal.paci.gov.kw/arcgisportal/rest/services/?f=json",
+    "reason": "Retained prior attempt: connection reset by peer. Not retried."
+  },
+  {
+    "url": "https://gis.pai.gov.kw/arcgis/rest/services/Basemap/Public_PAI_Kuwait/MapServer/1?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.pai.gov.kw/arcgis/rest/services?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://exgisapps.paci.gov.kw/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gismaps.baladia.gov.kw/arcgis/rest/services/KM/KM_Dynamic_All_Parcels/MapServer?f=pjson",
+    "reason": "Known-source endpoint, not eligible for novelty; fresh root request reset by peer before metadata."
+  },
+  {
+    "url": "https://baladia.gov.kw/sites/ar/Pages/eservices.aspx",
+    "reason": "Direct curl request returned an HTTP Request Rejected page; first-party indexed page was still readable through web discovery and established the cadastral-plan service listing."
+  },
+  {
+    "url": "https://kmapi.baladia.gov.kw/",
+    "reason": "Novel official cadastral-plan host: HTTPS connection timed out after the bounded connect timeout."
+  },
+  {
+    "url": "http://kmapi.baladia.gov.kw/",
+    "reason": "Alternative HTTP route to the same host timed out after the bounded connect timeout."
+  },
+  {
+    "url": "https://gismaps.baladia.gov.kw/arcgis/rest/services/KM/KM_Dynamic_All_Parcels/MapServer/1"
+  },
+  {
+    "url": "https://services.paci.gov.kw/?lang=ar&serviceType=1"
+  },
+  {
+    "url": "https://services.paci.gov.kw/parcel"
+  },
+  {
+    "url": "https://www.mof.gov.kw/GIS/GIS.aspx"
+  },
+  {
+    "url": "https://kuwait-geohub.org/geohub/gis-maps"
+  },
+  {
+    "url": "https://kmapi.baladia.gov.kw/geoinfoapp/"
+  }
+]

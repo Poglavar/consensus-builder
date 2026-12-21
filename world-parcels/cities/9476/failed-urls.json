@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/contact.html"
+  },
+  {
+    "url": "https://anyang.zfcg.henan.gov.cn/anyang/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/js/map.js",
+    "reason": "Timed out after 30 seconds with no response; the map HTML itself was retrieved, but the script could not be inspected from this route."
+  },
+  {
+    "url": "http://henan.tianditu.gov.cn/anyang/js/map.js",
+    "reason": "Timed out with no response; HTTP was only a troubleshooting route and is not treated as a new source."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/services.htm",
+    "reason": "Timed out with no response; no service-layer page was obtained."
+  },
+  {
+    "url": "https://tdyxypt.dnr.henan.gov.cn/",
+    "reason": "Connection failed before an HTTP response."
+  },
+  {
+    "url": "http://zrzyghj.anyang.gov.cn/sitesources/aygtj/page_pc/",
+    "reason": "HTTP 404 Not Found."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcie"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/static/config.js"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/anyang/map.htm"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/serviceResources"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike"
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta",
+    "reason": "Prior queue evidence listed the route as unsuccessful; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum",
+    "reason": "Prior queue evidence listed the route as unsuccessful; not retried."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden; stopped without repeated retries after the corresponding WMS denial."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden; service capabilities and layer names were unavailable."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/geoserver/palapa/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden on the catalog-advertised Palapa workspace path; no layer names or parcel schema were available."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/datasets",
+    "reason": "HTTP 404 during public API route discovery; the current viewer instead uses the public record catalog route."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/catalog",
+    "reason": "HTTP 404 during public API route discovery; no parcel source was exposed."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/data-publikasi",
+    "reason": "HTTP 403 `No token provided`; not retried or authenticated."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/data-publikasi/igt/",
+    "reason": "HTTP 403 `No token provided`; not retried or authenticated."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/data-publikasi/indonesia",
+    "reason": "HTTP 403 `No token provided`; not retried or authenticated."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/data-publikasi/lokasi",
+    "reason": "HTTP 403 `No token provided`; not retried or authenticated."
+  },
+  {
+    "url": "https://si-petarungv2.malangkota.go.id/",
+    "reason": "Official Bappeda link returned HTTP 502 from the web fetch; the Bappeda documentation was readable and described planning/zoning rather than parcel delivery."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "The remote GeoServer hostname advertised in ATLAS resource metadata failed DNS resolution. No access-control bypass or alternate TLS behavior was attempted."
+  },
+  {
+    "url": "https://kamasuta.malangkab.go.id/data-nilai-public?id=9787",
+    "reason": "TLS certificate verification failed. No narrow certificate exception was authorized, and the linked dataset is Kabupaten Malang rather than Kota Malang."
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/peta-bidang-tanah-di-kabupaten-malang",
+    "reason": "HTTP 200 metadata page, but it is a Kabupaten Malang dataset and its linked Kamasuta resource is not the target Kota Malang jurisdiction; not used as a city parcel source."
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/geoserver/palapa/wfs"
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/geoserver/wms"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources"
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wfs"
+  },
+  {
+    "url": "https://sipd-ri.kemendagri.go.id/ewalidata/serv/sdi/dssd_detail"
+  },
+  {
+    "url": "https://kamasuta.malangkab.go.id/data-nilai-public"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000"
+  },
+  {
+    "url": "https://sipd-ri.kemendagri.go.id/ewalidata/serv/sdi/dssd_detail?id=560a4b6229372659618bcb759c718b60"
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/main/"
+  },
+  {
+    "url": "https://geoportal.malangkota.go.id/api/record/publik/katalog?page=0&size=500"
+  },
+  {
+    "url": "https://bappeda.malangkota.go.id/web/program-si-petarung/"
+  },
+  {
+    "url": "https://kot-malang.atrbpn.go.id/"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/"
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/peta-bidang-tanah4"
+  }
+]

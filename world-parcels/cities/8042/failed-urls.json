@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required on the token-free service metadata request. The official public-token bootstrap was then followed; no access control was bypassed."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required on the token-free Gujranwala layer metadata request. The same official layer returned metadata after the viewer's anonymous public token was used; token values are omitted."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8/query?where=1%3D1&geometry=74.1720231236%2C32.1497101035%2C74.1920231236%2C32.1697101035&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=10&f=geojson",
+    "reason": "HTTP 200 ArcGIS error code 400: pagination request required an orderBy field or OID facilitation. The retry was corrected with orderByFields=OBJECTID and returned 10 Polygon features; the token query parameter is intentionally redacted."
+  },
+  {
+    "url": "https://gujranwala.punjab.gov.pk/",
+    "reason": "Bounded direct HTTPS request timed out; search/index evidence was reviewed, but no local parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services?f=pjson",
+    "reason": "Bounded direct HTTPS request failed DNS resolution. This is a search-discovered alternate hostname for the already-known PULSE provider family and was not used as a candidate."
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Gujranwal?f=pjson",
+    "reason": "Bounded direct HTTPS request failed DNS resolution. This is a search-discovered alternate hostname for the already-known PULSE provider family and was not used as a candidate."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8"
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Gujranwal"
+  }
+]

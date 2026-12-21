@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://uslugi.admtyumen.ru/",
+    "reason": "Prior queue failure; not retried in this attempt."
+  },
+  {
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "Prior queue failure; not retried in this attempt."
+  },
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Prior queue failure; not retried in this attempt."
+  },
+  {
+    "url": "https://tyumen.itpgrad.ru/",
+    "reason": "Indexed official viewer root; direct curl failed certificate-chain verification and the web fetch timed out. A different current official regional portal route at gradportal.72to.ru was used instead."
+  },
+  {
+    "url": "https://imoks2gisogd-gisogd.72to.ru/api/v1/portalsettings",
+    "reason": "HTTP 404; this absolute host is an auxiliary IMOKS host in the viewer bundle, not the same-origin portal API."
+  },
+  {
+    "url": "https://imoks2gisogd-gisogd.72to.ru/api/mapconfig/tumengo",
+    "reason": "HTTP 404; wrong auxiliary-host route."
+  },
+  {
+    "url": "https://imoks2gisogd-gisogd.72to.ru/api/tumengo/services",
+    "reason": "HTTP 404; wrong auxiliary-host route."
+  },
+  {
+    "url": "https://gradportal.72to.ru/api/mapconfig/tumengo",
+    "reason": "HTTP 500; wrong project schema. Current configuration uses agate_tumengo."
+  },
+  {
+    "url": "https://gradportal.72to.ru/api/tumengo/services",
+    "reason": "HTTP 404; wrong project API route."
+  },
+  {
+    "url": "https://gradportal.72to.ru/api/v1/spatialsearch/agate_tumengo/docs/57.1582188823795/65.5523109613655",
+    "reason": "HTTP 200 empty result from an intentionally tested latitude/longitude order; viewer code shows this endpoint expects projected x/y. Not evidence of absent parcels."
+  },
+  {
+    "url": "https://gradportal.72to.ru/api/v1/spatialsearch/agate_tumengo/docs/65.5523109613655/57.1582188823795",
+    "reason": "HTTP 200 returned planning/document features but no parcel feature; this is the document-under-cursor search route, not the parcel WFS. Not evidence of absent parcels."
+  },
+  {
+    "url": "https://gradportal.72to.ru/map/tiles/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=agate_tumengo%3Aagate_tumengo_geo_gkn_parcel_exist_123738a2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=65.54%2C57.15%2C65.57%2C57.17%2CEPSG%3A4326&maxFeatures=20&startIndex=20",
+    "reason": "HTTP 200 XML ServiceException because the view has no primary key for natural-order paging; adding sortBy=key succeeded."
+  },
+  {
+    "url": "https://gradportal.72to.ru/map/tiles/wfs"
+  }
+]

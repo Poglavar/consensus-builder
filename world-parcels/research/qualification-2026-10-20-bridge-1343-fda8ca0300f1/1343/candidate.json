@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1343",
+    "name": "Tegucigalpa",
+    "country": "Honduras",
+    "countryCode": "HN",
+    "iso2": "HN",
+    "iso3": "HND",
+    "point": [
+      -87.2032094498152,
+      14.0814534237647
+    ],
+    "currency": {
+      "locale": "es-HN",
+      "code": "HNL"
+    }
+  },
+  "source": {
+    "sourceId": "hn-amdc-simet-geonode-cadastral-parcels-2025",
+    "endpoint": "https://mapas.simet.amdc.hn/geoserver/ows"
+  },
+  "descriptor": {
+    "id": "hn-amdc-simet-geonode-cadastral-parcels-2025",
+    "name": "AMDC / DOT cadastral parcel boundaries — sector 11 (2025)",
+    "adapter": "wfs",
+    "endpoint": "https://mapas.simet.amdc.hn/geoserver/ows",
+    "version": "1.0.0",
+    "featureType": "geonode:lindero_de_predio_11_2025",
+    "geometryField": "geometry",
+    "idField": "ogc_fid",
+    "idType": "integer",
+    "idPrefix": "HN-AMDC-S11-2025-",
+    "outFields": [
+      "ogc_fid"
+    ],
+    "requestProperties": true,
+    "pageSize": 100,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 2,
+    "idBatchSize": 80,
+    "maxConcurrentQueries": 1,
+    "countryCode": "HN",
+    "metricSrid": 32616,
+    "sourceCrs": "EPSG:32616",
+    "cityIds": [
+      "1343"
+    ],
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Alcaldía Municipal del Distrito Central / Dirección de Ordenamiento Territorial y Obras Civiles (DOT)",
+    "attribution": "Alcaldía Municipal del Distrito Central (AMDC) / DOT, lindero_de_predio_11_2025.",
+    "catalogueUrl": "https://mapas.simet.amdc.hn/api/v2/resources/929",
+    "licenceNote": "Catalogue licence identifier is not_specified; programmatic access is anonymous, reuse terms remain unresolved.",
+    "scope": "One explicitly selected 2025 cadastral sector layer in Distrito Central near Tegucigalpa’s unchanged queue point. Only three bounded sample parcels are initially qualified; no citywide or all-sector completeness or currentness claim.",
+    "evidenceFile": "evidence/source-metadata.json",
+    "identityNote": "Native integer ogc_fid row identity, namespaced by sector 11 and 2025 layer. Does not use clave_cat; sentinel keys cannot merge distinct parcels. Continuity across layer republication and cross-sector identity are unverified."
+  },
+  "metricEpsg": 32616,
+  "sampleIds": [
+    "HN-AMDC-S11-2025-1",
+    "HN-AMDC-S11-2025-2",
+    "HN-AMDC-S11-2025-3"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/authority.json",
+      "evidence/source-metadata.json",
+      "evidence/bounded-probe.request-response.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/authority.json",
+    "evidence/source-metadata.json",
+    "evidence/bounded-probe.geojson",
+    "evidence/bounded-probe.request-response.json",
+    "evidence/currency-metadata.json",
+    "evidence/follow-ups.json"
+  ],
+  "inputBinding": {
+    "cityIdentitySha256": "5eada55c2517fa9c360bd305e12d8d5c5cedfee3a6c59c99bb0b9da093067a44",
+    "receiptCanonicalSha256": "851f04a0bbc70672c155f3a3582bdeed67b2c22480d94de7a8bf90f3bbfdcb91",
+    "packetSha256": "ab1008856dd967d6158f8e0cdb2487e3d73cac1c520127a00efcbe320bf74798"
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "bbox": [
+      -87.205,
+      14.0795,
+      -87.201,
+      14.0835
+    ],
+    "distributedAcrossCity": false,
+    "citywideCompleteness": false,
+    "qualificationMode": "parcel-availability-v1 initial pass; no deep review"
+  }
+}

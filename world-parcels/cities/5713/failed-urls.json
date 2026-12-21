@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/rest/layers.json",
+    "reason": "401"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "404"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/",
+    "reason": "Direct curl timed out after 20 seconds during this attempt; web search/open showed the portal but no usable parcel service response."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/",
+    "reason": "Official GeoServer route timed out after 12 seconds; no capabilities or layer schema obtained."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404 with body Forbidden."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/proxy/http://10.20.20.142:80/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "Official viewer-derived proxy route redirected to a normalized path that returned HTTP 404; no capabilities response."
+  },
+  {
+    "url": "https://disada.lebakkab.go.id/api/3/action/package_search?q=tanah&rows=100",
+    "reason": "DNS resolution failed locally; the public catalog page was separately readable through search and showed no geometry format."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=Lebak&rows=100",
+    "reason": "Timed out after 20 seconds with no response; indexed Lebak result was a no-resource landslide-hazard dataset, not cadastre."
+  },
+  {
+    "url": "https://lebakkab.ina-sdi.or.id/",
+    "reason": "Former local geoportal reference was inaccessible through the public fetch route; no service endpoint or parcel layer could be verified."
+  },
+  {
+    "url": "https://kab-lebak.atrbpn.go.id/siaran%20pers/kegiatan-pembuatan-peta-znt-di-provinsi-banten"
+  },
+  {
+    "url": "https://disada.lebakkab.go.id/dataset"
+  },
+  {
+    "url": "https://gistaru.bantenprov.go.id/map?gm=1"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta"
+  }
+]

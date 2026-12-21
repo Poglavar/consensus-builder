@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.hautuele.cd/composition/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://provincehautuele.cd/contact.html"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://zimcadastre.co.zw/",
+    "reason": "Connection failed; current official www HTTP host was used instead."
+  },
+  {
+    "url": "https://www.zimcadastre.co.zw/",
+    "reason": "DNS/connection timeout."
+  },
+  {
+    "url": "http://zimcadastre.co.zw/",
+    "reason": "Timed out without bytes."
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/property-online/",
+    "reason": "Redirected to admin login; no credentials used."
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/map/maps-online/",
+    "reason": "Redirected to admin login; no credentials used."
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/map-payment/2664/cadastral/",
+    "reason": "Redirected to payment flow; no payment or download attempted."
+  },
+  {
+    "url": "https://stagging.zimgeoportal.org.zw/datasets/",
+    "reason": "HTTP 403 Cloudflare managed challenge; no bypass attempted."
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/",
+    "reason": "HTTP 403 Cloudflare managed challenge; no bypass attempted."
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/?q=kwekwe",
+    "reason": "HTTP 403 Cloudflare managed challenge; no bypass attempted."
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/marondera-property-cadastral-stands-layer/",
+    "reason": "HTTP 403 Cloudflare managed challenge; no bypass attempted; listing is Marondera, not Kwekwe."
+  },
+  {
+    "url": "https://stateland.pfms.gov.zw/",
+    "reason": "TLS certificate verification failed; no certificate exception authorized."
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/"
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/map/generalSearch/"
+  },
+  {
+    "url": "https://kwekwecity.org.zw/docs-category/councils-documents/"
+  },
+  {
+    "url": "https://kwekwecity.org.zw/docs/land-availability-map/"
+  },
+  {
+    "url": "https://kwekwecity.org.zw/wp-content/uploads/2025/10/ADOPTED-KWEKWE-CITY-MASTER-PLAN-REPORT-OF-STUDY.pdf"
+  },
+  {
+    "url": "https://www.agric.gov.zw/?page_id=7971"
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/static/assets-emaps/js/map-interaction.js"
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/static/assets-emaps/js/details-modal.js"
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw/static/assets-emaps/js/search_functionality.js"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/getting-started/"
+  },
+  {
+    "url": "https://kwekwecity.org.zw/wp-content/uploads/2025/07/LAND-AVAILABILITY-MAP.pdf"
+  },
+  {
+    "url": "https://www.veritaszim.net/sites/veritas_d/files/2022-23-Boundary-and-descriptions.pdf"
+  },
+  {
+    "url": "https://www.veritaszim.net/sites/veritas_d/files/2022-23-Local-Authority-delimitation-maps.pdf"
+  },
+  {
+    "url": "https://osm2cdr.ru/map/town/kwekwe-252622793/"
+  },
+  {
+    "url": "https://cad-atlas.com/city/kwekwe-zimbabwe/site-plan/"
+  },
+  {
+    "url": "http://www.zimcadastre.co.zw:8080/geoserver/ecadastre/wms"
+  }
+]

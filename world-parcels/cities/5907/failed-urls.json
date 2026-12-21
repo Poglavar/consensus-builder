@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx/TermsAndConditions.aspx"
+  },
+  {
+    "url": "https://jalandhar.nic.in/administrative-setup/"
+  },
+  {
+    "url": "https://jalandharmc.org/"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx",
+    "reason": "Official route responded, but the bounded Jalandhar-1/Aladinpur map postback returned only an embedded raster image; no parcel polygons, IDs, CRS or vector endpoint were exposed."
+  },
+  {
+    "url": "https://mcjalandhar.in/wp-content/uploads/2020/11/Draft_Cadastral_Format-Jalandhar.pdf",
+    "reason": "Official one-page draft cartographic PDF; no parcel feature records or stable parcel identities."
+  },
+  {
+    "url": "https://onemap.punjab.gov.in/",
+    "reason": "Public landing page and Citizen postback led to the login/master page; no anonymous parcel service was exposed."
+  },
+  {
+    "url": "https://www.onemap.punjab.gov.in/",
+    "reason": "TLS certificate hostname mismatch; verification was not disabled and the www variant was not retried."
+  },
+  {
+    "url": "https://enaksha.lgpunjab.gov.in/",
+    "reason": "Bounded GET timed out after 25 seconds; no repeated retries or access-control bypass."
+  },
+  {
+    "url": "https://lgpunjab.gov.in/cms/draft-cadastral-maps.php",
+    "reason": "Bounded GET timed out after 20 seconds; no response to inspect for an alternate download route."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://anambrastate.gov.ng/ease-of-doing-business/land-property/",
+    "reason": "403"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/home",
+    "reason": "403"
+  },
+  {
+    "url": "https://smart.anambrastate.gov.ng/services/anamgis",
+    "reason": "403"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "timeout after 20 seconds"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www2.toluca.gob.mx/",
+    "reason": "Prior direct municipal homepage request was unsuccessful; current search discovery still identified official Toluca/SIGTol pages."
+  },
+  {
+    "url": "https://sigtol.gob.mx/",
+    "reason": "Prior direct SIGTol request was unsuccessful/unavailable during the bounded anonymous run; search discovery identified the official portal but no parcel API was verified."
+  },
+  {
+    "url": "https://www2.toluca.gob.mx/wp-content/uploads/2023/06/tol-pdf-MP_TM-2023.pdf",
+    "reason": "Prior document route was unsuccessful; it was not treated as a parcel polygon source."
+  },
+  {
+    "url": "https://www2.toluca.gob.mx/transparenciatoluca/",
+    "reason": "Prior direct municipal transparency route was unsuccessful; official search results still evidenced Catastro procedures."
+  },
+  {
+    "url": "http://187.174.218.139/mdm-client/",
+    "reason": "Connection refused/unavailable during bounded anonymous request."
+  },
+  {
+    "url": "https://acvisor.edomex.gob.mx/AtlasCibernetico/portal/visorAtlas.do",
+    "reason": "Timed out during bounded anonymous request."
+  },
+  {
+    "url": "https://sigem.edomex.gob.mx/",
+    "reason": "Timed out during bounded anonymous request."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Timed out without response body; identified layer GetFeature succeeded."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Current bounded anonymous request timed out after 25 seconds with no response body; no access-control bypass was attempted."
+  }
+]

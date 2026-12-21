@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://t.me/s/rosreestr_news/2517",
+    "reason": "Supplied historical failed URL; not retried because it is a news/social route rather than a current parcel-vector service."
+  },
+  {
+    "url": "https://uzio-ufa.ru/index.php",
+    "reason": "Supplied historical failed municipal route; no current parcel-vector endpoint was obtained from it."
+  },
+  {
+    "url": "https://uzio-ufa.ru/funktsii-upravleniya/53-uslugi-upravleniya/573-utverzhdenie-skhem-raspolozheniya-zemelnykh-uchastkov-na-kadastrovom-plane-ili-kadastrovoj-karte-sootvetstvuyushchej-territorii-v-gorodskom-okruge-gorod-ufa-respubliki-bashkortostan",
+    "reason": "Supplied historical municipal procedure URL; it establishes a cadastral-plan procedure but did not expose an anonymous parcel-vector endpoint in this run."
+  },
+  {
+    "url": "https://gorodufa.ru/about/info/news/27082026-izveshchenie-o-provedenii-zasedaniya-soglasitelnoy-komissii/",
+    "reason": "Supplied historical municipal notice URL; no parcel-vector service was obtained from it."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Supplied historical national viewer failure; not retried. A current viewer-backed API route was checked separately and timed out."
+  },
+  {
+    "url": "https://btirb.ru/fond/",
+    "reason": "403"
+  },
+  {
+    "url": "https://gisogd.bashkortostan.ru/",
+    "reason": "Connection timed out after 20 seconds; no public viewer/API configuration was obtained."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query",
+    "reason": "Two bounded Ufa parcel queries timed out after 20 seconds and 30 seconds; no polygon response or safe sample ID was obtained."
+  },
+  {
+    "url": "https://kk.reestr54.ru/respublika-bashkortostan/",
+    "reason": "The exact WUP point and a Ufa center point returned HTTP 200 JSON saying the object was not found or the Rosreestr service was unavailable; a separate safe cadastral-number probe returned 'cadastral number does not exist'."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?query=02%3A55%3A030760%3A582&thematicSearchId=4",
+    "reason": "Current public viewer-backed REST search request timed out after 20 seconds; no polygon or ID response was obtained."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
+  }
+]

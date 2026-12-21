@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://filipeia.joaopessoa.pb.gov.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.joaopessoa.pb.gov.br/wp-content/uploads/2026/04/seplan-carta-de-servicos-2026.pdf",
+    "reason": "Retained prior evidence records this official service-document URL as unsuccessful; it was not retried because it is not a discovered polygon endpoint."
+  },
+  {
+    "url": "https://www.joaopessoa.pb.gov.br/projeto/filipeia-atlas-municipal-da-cidade-de-joao-pessoa/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geo.joaopessoa.br.gov.br/digeoc/htlms/",
+    "reason": "Current curl probe failed with DNS resolution error (curl exit 6); official 2020 municipal notice still documents this historical viewer route. No HTTP/query variant was retried."
+  },
+  {
+    "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0/query?where=municipio_%3D2507507%26returnCountOnly=true%26f=pjson",
+    "reason": "Malformed first national count request encoded ampersands inside the where parameter; HTTP 200 returned the ArcGIS HTML syntax-error form, not JSON. Corrected parameter separation returned count=28. This was a researcher request-construction error, not a provider access failure."
+  },
+  {
+    "url": "https://filipeia.joaopessoa.pb.gov.br/sigweb/",
+    "reason": "Current direct curl probe returned HTTP 403 from the site's Incapsula access layer; no viewer JavaScript/configuration could be fetched from this worker."
+  },
+  {
+    "url": "https://filipeia.joaopessoa.pb.gov.br/files/donwload/Lotes.zip",
+    "reason": "The official page exposes this concrete municipal Lotes Shapefile route, but current direct download returned HTTP 403. Web retrieval could identify the link but could not provide a local polygon response."
+  },
+  {
+    "url": "https://filipeia.joaopessoa.pb.gov.br/files/donwload/Lotes.csv",
+    "reason": "Official CSV alternative tried; current direct download returned HTTP 403."
+  },
+  {
+    "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0/query?f=pjson",
+    "reason": "Initial metadata request was sent to the query subresource without valid query parameters and returned an ArcGIS JSON error; the corrected layer metadata URL and query parameters succeeded. This was a request-construction error, not provider unavailability."
+  },
+  {
+    "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0"
+  },
+  {
+    "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0/query"
+  }
+]

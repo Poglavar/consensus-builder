@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.asggzyjy.cn/tdjy/016001/20260108/54313a36-cc13-439c-ba88-48e0112696ad.html",
+    "reason": "Retained from the supplied failed-urls.json and not retried; it is a public transaction route, not evidence that Haicheng lacks cadastral data."
+  },
+  {
+    "url": "https://www.haicheng.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://spj.anshan.gov.cn/zdpyc/20190710/b59b3e33-e940-474b-9e59-33d6f2451cf6.html",
+    "reason": "timeout_direct; official indexed page available"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/anshan",
+    "reason": "TLS verification failure and web timeout"
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/anshan",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.rerc.com.cn/",
+    "reason": "DNS failure direct; official indexed page available"
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://files.anshan.gov.cn/files/ueditor/HCS/jsp/upload/file/20250616/1750033519523002434.pdf",
+    "reason": "Official Haicheng planning PDF route timed out; the indexed document is planning/context material, not parcel geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=17",
+    "reason": "Direct national catalog request returned WAF HTTP 418; no Haicheng cadastral record was obtained."
+  },
+  {
+    "url": "https://z.mnr.gov.cn/",
+    "reason": "Direct request returned 502; this is a national land-acquisition information route, not evidence of absent cadastre."
+  }
+]

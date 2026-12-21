@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.semfaz.saoluis.ma.gov.br/consulta_nova_inscricao_imob",
+    "reason": "Direct bounded curl attempt timed out/returned no usable response; web search exposed an owner-facing inscription lookup, not parcel geometry."
+  },
+  {
+    "url": "https://www.saoluis.ma.gov.br/portal/carta-servicos/46/",
+    "reason": "Direct bounded curl returned HTTP 403; official page describes cadastral registration procedure and georeferenced memorials, not a public parcel service."
+  },
+  {
+    "url": "https://www.saoluis.ma.gov.br/territorio/",
+    "reason": "Direct bounded curl returned HTTP 403; official page exposes thematic territory PDFs/maps, not parcel polygons."
+  },
+  {
+    "url": "https://www.saoluis.ma.gov.br/mapas/",
+    "reason": "Direct bounded curl returned HTTP 403; no public parcel endpoint was exposed."
+  },
+  {
+    "url": "https://stm.semfaz.saoluis.ma.gov.br/portalPrefeitura/jsp/mapa/mapa.jsf",
+    "reason": "Direct bounded curl timed out; the indexed page is a tax-system site map and did not expose parcel geometry."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://sicarf.iterma.ma.gov.br/geoserver/sicarf/wms",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://sicarf.iterma.ma.gov.br/geoserver/sicarf/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 502 Bad Gateway from nginx; no layer capabilities or geometry."
+  },
+  {
+    "url": "https://sicarf.iterma.ma.gov.br/geoserver/sicarf/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 502 Bad Gateway from nginx; no feature schema or geometry."
+  },
+  {
+    "url": "https://sicarf.iterma.ma.gov.br/geoserver/rest/workspaces/sicarf/layers.json",
+    "reason": "HTTP 502 Bad Gateway from nginx; REST layer listing unavailable."
+  },
+  {
+    "url": "https://sicarf.iterma.ma.gov.br/geoserver/sicarf/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 502 Bad Gateway from nginx; repeated 5xx routes stopped."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=SAO%20LUIS&uf=MA&page=0&size=3",
+    "reason": "Connection timeout after 8 seconds before HTTP response; official catalog documents access-token/IP onboarding, but no credentials or login were used."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?tema=imoveiscertificados_privado_ma&service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Connection timeout after 8 seconds; no capabilities."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?tema=imoveiscertificados_privado_ma&service=WFS&version=1.1.0&request=GetFeature&typename=imoveiscertificados_privado_ma&maxfeatures=1&outputformat=geojson",
+    "reason": "Connection timeout after 8 seconds; no feature response."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?lista=temaswfs",
+    "reason": "Connection timeout after 8 seconds; no current layer list."
+  },
+  {
+    "url": "http://acervofundiario.incra.gov.br/i3geo/ogc.php?tema=imoveiscertificados_privado_ma&service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP fallback also timed out; TLS verification was not disabled and no certificate exception was used."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10?f=pjson",
+    "reason": "Direct metadata request returned HTTP 403 Forbidden; no anonymous layer schema was available from this route."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10/query?f=geojson&where=1%3D1&geometry=-44.30%2C-2.62%2C-44.20%2C-2.50&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cparcela_co&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "Bounded web probe was not accessible; no positive geometry was retained from this known/alternative route."
+  }
+]

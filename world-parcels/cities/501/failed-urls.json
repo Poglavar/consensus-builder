@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://sancristobal.vensat.io:8443/health",
+    "reason": "404"
+  },
+  {
+    "url": "https://sancristobal.vensat.io:8443/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://sancristobal.vensat.io/login",
+    "reason": "HTTP 200 login wall only; protected cadastral/property routes require authentication, so no parcel geometry or safe ID was available anonymously."
+  },
+  {
+    "url": "https://geoportal.tachira.gob.ve/",
+    "reason": "HTTPS connection failed; the portal was reachable only over HTTP. HTTP access was used for the public viewer and WMS inspection."
+  },
+  {
+    "url": "http://geoportal.tachira.gob.ve/cgi-bin/mapserv?map=/var/www/GeoPortal/tachira/tachira.map&service=WMS&request=GetCapabilities&version=1.1.1",
+    "reason": "HTTP 200 metadata response, but the service exposes no cadastral parcel layer; only boundaries, roads, hydrography, settlements, works and thematic/planning layers were listed."
+  },
+  {
+    "url": "http://geoportal.tachira.gob.ve/cgi-bin/mapserv?map=/var/www/GeoPortal/tachira/tachira.map&service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 200 OGC exception: WFS server not enabled; no feature types or parcel polygons returned."
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?service=WMS&request=GetCapabilities&version=1.1.1",
+    "reason": "DNS resolution failure for the national IGVSB public WMS host; no parcel response could be inspected. Indexed layer inventory is non-parcel."
+  },
+  {
+    "url": "https://sancristobal.vensat.io:8443/",
+    "reason": "Anonymous login page is reachable, but protected cadastral/property routes redirect unauthenticated users to /login; the supplied API /health and /api routes are 404."
+  },
+  {
+    "url": "http://geoportal.tachira.gob.ve/cgi-bin/mapserv"
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv"
+  },
+  {
+    "url": "https://alcaldiasancristobal.gob.ve/"
+  },
+  {
+    "url": "https://alcaldiasancristobal.gob.ve/empresa/ordenanza/083.pdf"
+  },
+  {
+    "url": "https://sancristobal.vensat.io/src/main.tsx"
+  },
+  {
+    "url": "https://sancristobal.vensat.io/src/app/router/ProtectedRoute.tsx"
+  },
+  {
+    "url": "http://geoportal.tachira.gob.ve/"
+  },
+  {
+    "url": "http://geoportal.tachira.gob.ve/js/func_map.js"
+  }
+]

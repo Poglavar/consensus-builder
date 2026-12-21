@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PAHANG_SDE/MapServer/70?f=pjson",
+    "reason": "Direct TLS verification failed because the server did not provide a locally trusted issuer; no TLS bypass was used."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/PAHANG_SDE/MapServer/70",
+    "reason": "Anonymous web fetch was inaccessible/ timed out after the official search result identified the Lot Kadaster layer; not used as the candidate."
+  },
+  {
+    "url": "https://gismaps.jupem.gov.my/arcgis/services/MyGeoServe_NDCDB/NDCDB_Pahang/MapServer/WmsServer?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "Current iPLAN viewer JavaScript identifies this official JUPEM WMS route, but one bounded anonymous GetCapabilities request timed out after 30 seconds; stopped without retries beyond the bounded transient retry policy."
+  }
+]

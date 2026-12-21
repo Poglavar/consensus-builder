@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202609/t20260917_27347987.htm",
+    "reason": "Reachable official procurement page, but it is a project/equipment procurement notice and does not expose an anonymous parcel geometry service or download."
+  },
+  {
+    "url": "https://zrgh.zjk.gov.cn/",
+    "reason": "TLS certificate hostname mismatch; HTTPS was not bypassed. The official HTTP site was inspected instead, but it exposed no parcel service."
+  },
+  {
+    "url": "https://zrgh.zjk.gov.cn/index.html",
+    "reason": "Same official municipal host certificate mismatch; no TLS exception was authorized."
+  },
+  {
+    "url": "https://zrgh.zjk.gov.cn/wzdt/webmap.html",
+    "reason": "No usable HTTPS parcel map route; municipal viewer discovery was completed through the reachable official HTTP route."
+  },
+  {
+    "url": "https://zjk.hbzwfw.gov.cn/",
+    "reason": "Official service portal reachable, but no anonymous cadastral-parcel polygon layer or service endpoint was exposed."
+  },
+  {
+    "url": "https://zrzy.hebei.gov.cn/",
+    "reason": "Provincial Natural Resources host timed out during bounded anonymous request; no repeated retries were made."
+  },
+  {
+    "url": "http://zrzy.hebei.gov.cn/",
+    "reason": "Provincial Natural Resources HTTP host also timed out during bounded anonymous request; no repeated retries were made."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/zhangjiakou/",
+    "reason": "Official provincial host returned 404; the current platform route is /home/ and its cadastral subsystem is /streetscape/#/map/housing."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "Official provincial host returned 404; current service discovery is through the SuperMap iServer route exposed by the viewer configuration."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb3/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA.json",
+    "reason": "The WMTS-related service has no 河北地籍区 map; official response was 404. The corresponding 河北地籍子区 metadata is a cached map route, still not individual parcels."
+  },
+  {
+    "url": "http://zrgh.zjk.gov.cn/zrzymap/index.html",
+    "reason": "Reachable official viewer, but current JavaScript exposes image/land-use map catalog items and no parcel polygon API."
+  },
+  {
+    "url": "https://www.zjk.gov.cn/tseach/searchKeywords",
+    "reason": "Official local search API returned cadastral/registration prose and notices only for the tested terms; no parcel geometry response or service endpoint was exposed."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/streetscape/",
+    "reason": "Reachable official cadastral viewer, but its current public data layer is 地籍区/地籍子区, not individual 宗地 parcels."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA",
+    "reason": "Reachable official map metadata, but the layer is 河北地籍区 and returns REGION district polygons, not parcels."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA",
+    "reason": "Reachable official map metadata and positive geometry queries, but the layer is 河北地籍子区 and returns REGION subdistrict polygons, not parcels."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  }
+]

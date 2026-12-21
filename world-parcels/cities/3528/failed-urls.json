@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://portal.dol.go.th/api/nsldata/search-by-point?lat=7.00808972990678&lng=100.473261275137",
+    "reason": "404"
+  },
+  {
+    "url": "https://portal.dol.go.th/landspublic/",
+    "reason": "Inherited failure; not retried."
+  },
+  {
+    "url": "https://portal.dol.go.th/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Inherited failure; not retried."
+  },
+  {
+    "url": "https://www.dol.go.th/songkhla/contact/",
+    "reason": "Inherited failure; not retried."
+  },
+  {
+    "url": "https://www.dol.go.th/songkhla/home/",
+    "reason": "Inherited failure; not retried."
+  },
+  {
+    "url": "https://www.dol.go.th/media/716929789247754240/migration/2025/10/uzcU4HVeNxt86n3ykWoKd09s.PDF",
+    "reason": "Inherited failure; not retried."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/",
+    "reason": "Genuinely new first-party DOL parcel-viewer route, but blocked before a feature response by repeated connection timeouts."
+  },
+  {
+    "url": "http://landsmaps.dol.go.th/",
+    "reason": "Anonymous HTTP GET timed out after 5 seconds."
+  },
+  {
+    "url": "https://www.landsmaps.dol.go.th/",
+    "reason": "DNS resolution timed out."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/LandsMaps/",
+    "reason": "Anonymous HTTPS GET timed out after 5 seconds; same host/path family and not a new source."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/public/",
+    "reason": "Anonymous HTTPS GET timed out after 5 seconds; same host/path family and not a new source."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/api/",
+    "reason": "Anonymous HTTPS GET timed out after 5 seconds; same host/path family and not a new source."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/robots.txt",
+    "reason": "Anonymous HTTPS GET timed out; no service metadata obtained."
+  },
+  {
+    "url": "https://api.data.go.th/",
+    "reason": "Anonymous HTTPS GET returned HTTP 403; documented API requires an issued token."
+  },
+  {
+    "url": "https://data.go.th/dataset/mapland-parcel",
+    "reason": "Direct local HTTPS GET returned HTTP 403 Cloudflare; indexed metadata was retained, no polygon response obtained."
+  },
+  {
+    "url": "https://data.go.th/dataset/mapland-parcel?is_fullscreen=1",
+    "reason": "Direct local HTTPS GET returned HTTP 403 Cloudflare; indexed metadata was retained, no polygon response obtained."
+  },
+  {
+    "url": "https://www.dol.go.th/it/ask-question/faqs-1770607600/"
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/LDD_PLM_WM/FeatureServer"
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/LDD_PLM_WM/FeatureServer/0"
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/LDD_PLM_WM/FeatureServer/1"
+  },
+  {
+    "url": "https://www.hatyaicity.go.th/content/map"
+  },
+  {
+    "url": "https://www.hatyaicity.go.th/content/cate/259"
+  }
+]

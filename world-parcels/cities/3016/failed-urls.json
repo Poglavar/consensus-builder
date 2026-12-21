@@ -1,0 +1,76 @@
+[
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Redirected to HTTPS, then TLS verification failed because the endpoint presented a self-signed certificate; no exception was authorized."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed because the endpoint presented a self-signed certificate."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "The www host returned an empty HTTP response."
+  },
+  {
+    "url": "https://data.moa.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "The endpoint was inaccessible to the web tool and direct TLS verification could not be completed."
+  },
+  {
+    "url": "https://data.moa.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3A_4191_368_epsg4326&outputFormat=application%2Fjson&bbox=36.722%2C7.602%2C36.725%2C7.605%2CEPSG%3A4326",
+    "reason": "The bounded Seka WFS request was inaccessible before a response body; no count or geometry was observed."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Direct request timed out; no anonymous parcel service route was obtained."
+  },
+  {
+    "url": "https://bishoftu.land.et/",
+    "reason": "Direct request timed out; this city-specific route is outside Seka and no parcel response was obtained."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/api/layers/",
+    "reason": "TLS verification failed because the endpoint presented a self-signed certificate."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "The www WFS route returned an empty HTTP response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "TLS verification failed because the data hub API endpoint presented an untrusted certificate."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services/Ethiopia_Portal/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required; this mining-rights service was not an eligible land-parcel source and no token was requested or bypassed."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromialand.et/"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  },
+  {
+    "url": "https://hetriil.moe.gov.et/industries/1173"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  },
+  {
+    "url": "https://services7.arcgis.com/1Cyg6S9yGgIqdFPO/arcgis/rest/services/Ethiopia_map_WFL1/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  }
+]

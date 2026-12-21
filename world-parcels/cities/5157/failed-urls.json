@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer?f=pjson",
+    "reason": "Direct HTTPS request timed out after 20 seconds with two bounded retries; official search metadata still identified the service."
+  },
+  {
+    "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0?f=pjson",
+    "reason": "Viewer-tool request was inaccessible; no credentials, CAPTCHA bypass, or TLS disablement was used."
+  },
+  {
+    "url": "http://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer",
+    "reason": "Plain HTTP HEAD request timed out after 10 seconds."
+  },
+  {
+    "url": "https://portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer",
+    "reason": "Non-www HTTPS HEAD request timed out after 10 seconds."
+  },
+  {
+    "url": "https://services1.arcgis.com/mGbDfjleLhk48K7A/ArcGIS/rest/services/Taxlots/FeatureServer/2?f=pjson",
+    "reason": "Viewer-tool retrieval was inaccessible; the alternate official RLIS public layer on services2.arcgis.com was live and used instead."
+  },
+  {
+    "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3/query",
+    "reason": "One exact-point GeoJSON transport attempt exited with a 20-second curl timeout after writing a valid one-feature Polygon response; the saved artifact parsed successfully and was retained in scratch evidence."
+  },
+  {
+    "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3/query?where=1%3D1&geometry=-122.684292174309%2C45.5016258135209&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=TLID%2CFID%2CCOUNTY%2CJURIS_CITY%2CORTAXLOT&returnGeometry=true&outSR=4326&resultRecordCount=10&f=geojson",
+    "reason": "This run's direct point request timed out after 25 seconds with no response bytes; no access control was bypassed."
+  },
+  {
+    "url": "https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/TaxlotsDisplay/MapServer/25/query?where=1%3D1&geometry=-122.687%2C45.499%2C-122.681%2C45.504&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CORMapNum%2CORTaxlot%2CMapTaxlot%2CCounty&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Official Multnomah County taxlot map sublayer returned JSON error 400: requested operation is not supported."
+  },
+  {
+    "url": "https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/TaxlotsDisplay/MapServer/25/query?where=1%3D1&geometry=-122.687%2C45.499%2C-122.681%2C45.504&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CORTaxlot%2CMapTaxlot%2CCounty&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "Same official ODF map sublayer returned JSON error 400: requested operation is not supported; map export presence does not establish an adapter-usable polygon query."
+  },
+  {
+    "url": "https://www3.multco.us/arcgispublic/rest/services/DART/Taxlots_WebMerc/MapServer?f=pjson",
+    "reason": "Direct HTTPS metadata request timed out; web metadata reported the service stopped/not found in the configured cluster."
+  },
+  {
+    "url": "https://www3.multco.us/gisagspublic/rest/services/DART/Taxlots_Orion_Public/MapServer?f=pjson",
+    "reason": "Direct worker request timed out; public service metadata was independently read through the web catalog but no geometry from this route was used."
+  },
+  {
+    "url": "https://www3.multco.us/gisagspublic/rest/services/DART/Taxlots_Orion_Public/MapServer/0/query?where=1%3D1&geometry=-122.684292174309%2C45.5016258135209&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAPTAXLOT&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Anonymous query route was inaccessible to the web fetcher and direct worker connection timed out; no positive geometry was claimed from it."
+  },
+  {
+    "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/32/query?where=1%3D1&geometry=-122.716%2C45.518&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CCAMP_ID%2CRNO%2CStateID%2CPropertyID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Portland Parks Taxlots layer metadata was reachable, but the anonymous geometry query was inaccessible to the web fetcher and direct worker connection timed out."
+  },
+  {
+    "url": "https://camin.portlandoregon.gov/od/rest/services/COP_OpenData_Environment/MapServer/32?f=pjson",
+    "reason": "Alternate City metadata host timed out."
+  },
+  {
+    "url": "https://beta.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/32?f=pjson",
+    "reason": "Alternate City metadata host timed out."
+  },
+  {
+    "url": "https://portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/32?f=pjson",
+    "reason": "Non-www alternate City metadata host timed out."
+  },
+  {
+    "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/32/query",
+    "reason": "timeout/inaccessible"
+  },
+  {
+    "url": "https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/TaxlotsDisplay/MapServer/25/query",
+    "reason": "400"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://sit.comune.napoli.it/server/rest/services/Hosted/NCTparticelle/FeatureServer/10?f=pjson",
+    "reason": "Official municipal layer metadata request stopped at TLS verification: curl exit 60, unable to get local issuer certificate. OpenSSL also showed the presented wildcard certificate expired 2026-06-28 and the chain omitted its issuer. TLS verification was not disabled."
+  },
+  {
+    "url": "https://sit.comune.napoli.it/server/rest/services/Hosted/NCTparticelle/FeatureServer/10/query?f=geojson&where=1%3D1&geometry=14.3089780021572%2C40.8619832120959%2C14.3109780021572%2C40.8639832120959&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=fid%2Csezione%2Cfoglio%2Cparticella%2Clivello%2Callegato%2Csviluppo&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "Exact WUP-centered bounded parcel query stopped at the same TLS verification failure before any response, feature count, ID or geometry could be observed. No retry was made."
+  },
+  {
+    "url": "https://sit.cittametropolitana.na.it/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Official metropolitan WFS capabilities route failed local TLS verification; no capabilities or parcel feature type was observed."
+  },
+  {
+    "url": "http://sit.cittametropolitana.na.it/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "The non-TLS fallback timed out after 20 seconds without a response. No retry was made."
+  },
+  {
+    "url": "https://sit.comune.napoli.it/portal/sharing/rest/portals/self",
+    "reason": "Municipal portal configuration discovery returned a 502 from the external fetch path; the service-directory layer metadata was instead established from the official indexed REST page."
+  },
+  {
+    "url": "https://sit.comune.napoli.it/portal/rest/services",
+    "reason": "Direct municipal portal REST discovery request failed local TLS verification before response; no insecure retry."
+  },
+  {
+    "url": "https://sit.comune.napoli.it/server/rest/services",
+    "reason": "Direct municipal server REST directory request failed local TLS verification in the local client; official indexed directory evidence was available separately."
+  },
+  {
+    "url": "https://sit.cittametropolitana.na.it/miniEditor.v1.3/?u=master",
+    "reason": "Official metropolitan interactive map route failed local TLS verification in the local client and timed out through the external fetch path; no current service configuration was extracted."
+  },
+  {
+    "url": "https://sit.cittametropolitana.na.it/page.php?id=4",
+    "reason": "Official metropolitan SIT page timed out through the external fetch path; public indexed portal evidence was still available."
+  },
+  {
+    "url": "http://sit.cittametropolitana.na.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Alternative metropolitan WFS path timed out without a response; no retry after the same provider-host failure."
+  },
+  {
+    "url": "https://wfs.cartografia.agenziaentrate.gov.it/inspire/wfs/owfs01.php"
+  },
+  {
+    "url": "https://sitmappe.comune.bologna.it/arcgis/rest/services/CATASTO/CATASTO/MapServer/0"
+  },
+  {
+    "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/4"
+  },
+  {
+    "url": "https://sit.comune.napoli.it/server/rest/services/Hosted/NCTparticelle/FeatureServer/10/query"
+  },
+  {
+    "url": "https://sit.regione.campania.it/servizi_wms"
+  },
+  {
+    "url": "https://geomaps.regione.campania.it/server/rest/services/Hosted"
+  },
+  {
+    "url": "https://sit.cittametropolitana.na.it/"
+  },
+  {
+    "url": "https://sit.comune.napoli.it/server/rest/services/Hosted/NCTparticelle/FeatureServer/10"
+  }
+]

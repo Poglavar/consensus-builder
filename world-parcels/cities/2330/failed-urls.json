@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://hq-gis-01.ds.local/image/rest/services/NMBM_PublicWebmap/MapServer/2?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Exact WUP point probe returned zero features. This is a centre-point miss only; the same endpoint returned 27,824 Motherwell-labeled features and three polygons in a bounded window."
+  }
+]

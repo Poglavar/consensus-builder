@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/1/query?where=1%3D1&geometry=-68.832%2C-32.908%2C-68.823%2C-32.900&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cpar_nomenclatura&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 ArcGIS requested operation is not supported on the MapServer layer; FeatureServer sibling used instead."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/1/query?where=1%3D1&geometry=2515700%2C6359850%2C2516600%2C6360400&geometryType=esriGeometryEnvelope&inSR=0&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cpar_nomenclatura&returnGeometry=true&resultRecordCount=3&f=pjson",
+    "reason": "HTTP 400 ArcGIS requested operation is not supported on the MapServer layer."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/1/query?where=1%3D1&outFields=objectid%2Cpar_nomenclatura&returnGeometry=false&f=pjson",
+    "reason": "HTTP 400 ArcGIS requested operation is not supported on the MapServer layer."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/identify?f=pjson&geometry=%7B%22x%22%3A2516135%2C%22y%22%3A6359900%7D&geometryType=esriGeometryPoint&sr=0&layers=all%3A1&mapExtent=2515700%2C6359850%2C2516600%2C6360400&imageDisplay=900%2C550%2C96&returnGeometry=true",
+    "reason": "HTTP 400 ArcGIS requested operation is not supported; MapServer is visualization-only for this route."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/1/query?where=1%3D1&outFields=objectid%2Cpar_nomenclatura&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson",
+    "reason": "First attempt timed out during DNS resolution; one bounded retry succeeded."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/1/query?where=par_nomenclatura%20IN%20(%27010111004500000200003%27%2C%27010111002000002700010%27%2C%27010112001500001400007%27)%26outFields=objectid%2Cpar_nomenclatura%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "Malformed encoded parameter separators returned the REST HTML form; corrected exact-id request succeeded twice."
+  },
+  {
+    "url": "https://ckan.ciudaddemendoza.gob.ar/api/3/action/package_show?id=parcelario-catastral",
+    "reason": "First attempt timed out during DNS resolution; retry succeeded and showed the resource is points/KMZ, not parcel polygons."
+  },
+  {
+    "url": "https://geoportalciudadano.ciudaddemendoza.gob.ar/geoservicios.html",
+    "reason": "First attempt timed out during DNS resolution; retry succeeded and exposed the official Catastro WMS URL."
+  },
+  {
+    "url": "https://www.mendoza.gov.ar/idem/parcelas-catastrales/",
+    "reason": "Direct page fetch returned 403 in the research fetcher; search indexing still exposed the official page, and the distinct IDEMendoza REST service was queried directly."
+  },
+  {
+    "url": "https://ide.mendoza.gov.ar/server/rest/services/Hosted/parcelas_sr_v2_1/FeatureServer/0/query?where=1%3D1&geometry=-68.840%2C-32.900%2C-68.830%2C-32.890&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=fid%2Cnc&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP succeeded but returned zero features in the Mendoza-city window; route excluded from candidate scope."
+  },
+  {
+    "url": "https://ide.mendoza.gov.ar/server/rest/services/Hosted/parcelas_sr_v2_1/FeatureServer/0/query?where=1%3D1&geometry=-69.0%2C-33.1%2C-68.7%2C-32.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=fid%2Cnc&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP succeeded but returned zero features in the broader Mendoza-area window; no city coverage established."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/1/query",
+    "reason": "MapServer query operation returned HTTP 400 unsupported; FeatureServer sibling works."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/MapServer/identify",
+    "reason": "MapServer identify returned HTTP 400 unsupported."
+  },
+  {
+    "url": "https://ckan.ciudaddemendoza.gov.ar/api/3/action/package_show?id=parcelario-catastral",
+    "reason": "First request timed out at DNS; retry succeeded and identified a points/KMZ resource, not polygons."
+  },
+  {
+    "url": "https://ide.mendoza.gov.ar/server/rest/services/Hosted/parcelas_sr_v2_1/FeatureServer/0/query",
+    "reason": "Two bounded city-area requests returned zero features; no city coverage established."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/1?f=pjson",
+    "reason": "First current metadata attempt failed during DNS resolution; bounded retry succeeded."
+  },
+  {
+    "url": "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/1/query?where=1%3D1&geometry=2515700%2C6359850%2C2516600%2C6360400&geometryType=esriGeometryEnvelope&inSR=0&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cpar_nomenclatura&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 with zero features in this bounded window; map-window miss only, not evidence of citywide absence."
+  }
+]

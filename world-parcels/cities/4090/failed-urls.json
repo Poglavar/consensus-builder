@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://www.bogra.gov.bd/en/site/dcoffice_section/CRKB-%E0%A6%B0%E0%A7%87%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%B0%E0%A7%81%E0%A6%AE-%E0%A6%B6%E0%A6%BE%E0%A6%96%E0%A6%BE",
+    "reason": "Prior failed URL supplied in the queue; not retried because the prior search already established the local procedure and no vector endpoint was advertised."
+  },
+  {
+    "url": "https://settlement.gov.bd/",
+    "reason": "Prior failed URL supplied in the queue; known DLRS provider/source excluded from new-source probing."
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "Prior failed URL supplied in the queue; rechecked this run with a fresh session and current viewer configuration, so the prior failure was not treated as current absence."
+  },
+  {
+    "url": "https://dlrs.gov.bd/site/page/359236ae-4c8a-49e0-b2ab-1e9b13994908/Digital-BRS-%28Search-Map/-Khatian%29",
+    "reason": "Prior failed URL supplied in the queue; page is agency prose/iframe documentation and the known settlement provider was not repackaged as new."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/pages/static-pages/6922dcc6933eb65569e11fd2",
+    "reason": "Prior failed URL supplied in the queue; page is agency documentation and no anonymous parcel-polygon endpoint was advertised."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Initial POST without the session-bound CSRF cookie returned HTTP 419. A fresh anonymous GET followed by the same POST with the current token succeeded; this was a request/session failure, not a coverage result."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 503: no server available; no WFS schema or polygon response."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 503 from the exact HTTP-configured host; no WFS schema or polygon response."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 503; no WMS capabilities response."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 503 from the exact HTTP-configured WMS route; no layer extent or polygon-capable response."
+  },
+  {
+    "url": "https://zso.bogra.gov.bd/pages/static-pages/697f6dcf35ce18e1c06b1931",
+    "reason": "TLS certificate verification failed; no certificate exception was authorized, so the page was not fetched by curl. Its official purpose was independently visible in search results."
+  },
+  {
+    "url": "https://landzoning.portal.gov.bd/",
+    "reason": "TLS certificate verification failed with a self-signed certificate; no certificate exception was authorized."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wms"
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/RAJSHAHI/Bogura/"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
+  },
+  {
+    "url": "https://bangladesh.gov.bd/sites/default/files/files/bangladesh.gov.bd/policy/c0ed21d0_93c8_4500_9b43_9acc580d6034/4.%20Integration%20standard%20of%20LISF%20%283%29%20%282%29.pdf"
+  }
+]

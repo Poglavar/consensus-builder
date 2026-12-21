@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://xzgtzy.gov.cn/",
+    "reason": "DNS resolution failed; old municipal portal was not accessible."
+  },
+  {
+    "url": "http://58.213.154.120:81/xz/",
+    "reason": "Connection timed out after 10 seconds; official bureau-linked route."
+  },
+  {
+    "url": "http://223.113.54.84:8089/xzzwdt/xzzwdt/xzqjd/index.html",
+    "reason": "Connection timed out after 10 seconds; official bureau-linked government-service route."
+  },
+  {
+    "url": "https://zwxz.xzbdc.com/",
+    "reason": "Connection timed out after 10 seconds; online-registration workflow host, no credentials used."
+  },
+  {
+    "url": "http://zwxz.xzbdc.com/",
+    "reason": "Connection timed out after 10 seconds; same online-registration workflow host, no credentials used."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  }
+]

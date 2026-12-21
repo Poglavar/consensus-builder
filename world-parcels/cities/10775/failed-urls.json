@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://bhunaksha.cg.nic.in/assets/misc/config.js",
+    "reason": "Initial bounded curl attempt timed out after retries with no bytes; the same first-party URL later succeeded, so this was transient access failure rather than provider absence."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/rest/Levels/ListsAfterLevel?state=22&level=2&codes=55&hasmap=true",
+    "reason": "HTTP 200 with an empty array for the attempted REST hierarchy route; the current viewer's ScalarDatahandler route was then followed and returned Korba tehsil/RI/village options."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/WMS?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&QUERY_LAYERS=PLOT_LIST&LAYERS=PLOT_LIST&INFO_FORMAT=application/json&SRS=EPSG:0&BBOX=-3920.3069,305.2747,1784.4283,6124.5203&WIDTH=800&HEIGHT=800&X=400&Y=400&state=22&gis_code=550101.058&plot_id=LkyKPj-9SXeGEHGe9breKg",
+    "reason": "HTTP 200 but Content-Type image/png; the custom WMS ignored the requested JSON feature-info format and exposed no vector geometry."
+  },
+  {
+    "url": "https://www.korbamunicipal.in/"
+  },
+  {
+    "url": "https://korba.gov.in/en/service/bhuiyan-and-bhu-naksha/"
+  },
+  {
+    "url": "https://revenue.cg.nic.in/"
+  },
+  {
+    "url": "https://services.india.gov.in/service/detail/%E0%A4%9B%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A5%80%E0%A4%B8%E0%A4%97%E0%A4%A2%E0%A4%BC-%E0%A4%95%E0%A5%87-%E0%A4%9C%E0%A4%AE%E0%A5%80%E0%A4%A8-%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%95%E0%A5%80-%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/index.js"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/ScalarDatahandler"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/rest/MapInfo/getVVVVExtentGeoref"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/rest/MapInfo/getPlotAtXY"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/WMS"
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/georef_gmaps.js"
+  }
+]

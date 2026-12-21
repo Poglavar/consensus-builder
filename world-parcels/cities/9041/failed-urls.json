@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://belagavicitycorp.org/WebSiteBGM/ApplicationProcedures.aspx",
+    "reason": "Supplied historical failed URL; no usable parcel service was evidenced."
+  },
+  {
+    "url": "https://belagavi.nic.in/en/service/land-records/",
+    "reason": "Supplied historical failed URL; the official procedure was evidenced but no polygon endpoint was exposed."
+  },
+  {
+    "url": "https://belagavi.nic.in/service/%E0%B2%AD%E0%B3%82%E0%B2%AE%E0%B2%BF-%E0%B2%AA%E0%B2%B9%E0%B2%A3%E0%B2%BF%E0%B2%AA%E0%B2%A4%E0%B3%8D%E0%B2%B0%E0%B2%BF%E0%B2%95%E0%B3%86/",
+    "reason": "Supplied historical Kannada failed URL; no usable parcel service was evidenced."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/karnataka/kgismaps/{z}/{x}/{y}.pbf",
+    "reason": "Held: binding (5 parcels, 52 requests) {\"binding\":{\"errorType\":\"HttpError\",\"httpStatus\":400}}"
+  },
+  {
+    "url": "https://belagavicitycorp.org/WebSiteBGM/PropertySearch1.aspx",
+    "reason": "HTTP 403; no parcel geometry or schema."
+  },
+  {
+    "url": "https://kgis.ksrsac.in/kgis/gisviewer.aspx",
+    "reason": "Timeout after 20 seconds; no parcel geometry."
+  },
+  {
+    "url": "https://kgis.ksrsac.in/kgis/downloads.aspx",
+    "reason": "Timeout after 30 seconds; no downloadable parcel polygon."
+  },
+  {
+    "url": "https://landrecords.karnataka.gov.in/",
+    "reason": "Timeout after 20 seconds; no polygon response."
+  },
+  {
+    "url": "https://www.nakshauat.dolr.gov.in/NakshaUat/index.html",
+    "reason": "TLS certificate name mismatch for the www host; canonical no-www UAT host was separately reachable, but it is marked test/dummy data."
+  },
+  {
+    "url": "https://nakshauat.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ka_29_43/FeatureServer/0",
+    "reason": "HTTP 404 on the UAT layer route."
+  },
+  {
+    "url": "https://nakshauat.dolr.gov.in/NakshauatPortalAPI/api/Map/GetArcGISToken",
+    "reason": "HTTP 500 on the UAT token GET route; the production public POST route was used instead."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/server/rest/services/dolr_urbansurvey/Naksha_Plots/MapServer",
+    "reason": "HTTP 404 for the legacy configured production route; the current state-specific FeatureServer was inspected instead."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ka_29_43/FeatureServer/0/query",
+    "reason": "All production count and bounded GeoJSON queries returned zero features; no positive parcel polygon was available for retention."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortalAPI/api/MastersMenu/GetPublicULBList",
+    "reason": "HTTP 200 but status=false and Data not Found for Karnataka stateID 29; no public ULB/parcel coverage list."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortal/cms_new_theme"
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortalAPI/api/Map/GetArcGISToken"
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ka_29_43/FeatureServer/"
+  },
+  {
+    "url": "https://nakshauat.dolr.gov.in/NakshaUat/index.html"
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ka_29_43/FeatureServer/0"
+  }
+]

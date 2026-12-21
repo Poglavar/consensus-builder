@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.volbti.ru/publichnaya-kadastrovaya-karta/",
+    "reason": "Supplied historical failed URL; not retried because no current first-party parcel API route was exposed."
+  },
+  {
+    "url": "https://uizo.voronezh-city.ru/"
+  },
+  {
+    "url": "https://uga.voronezh-city.ru/documents/pravila-zemlepolzovaniya-i-zastroyki-territorii-gorodskogo-okruga-gorod-voronezh/"
+  },
+  {
+    "url": "https://uga.voronezh-city.ru/images/img/uga/PPT/2026_47.pdf",
+    "reason": "Supplied planning PDF route; not a parcel-vector service and not retried as a source candidate."
+  },
+  {
+    "url": "https://t.me/s/rosreestr_news/2517",
+    "reason": "Supplied social/news route; not a parcel-vector service and not retried."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Supplied historical failed national viewer route; retained without retry per the supplied failure record."
+  },
+  {
+    "url": "https://map.govvrn.ru/arcgis/rest/services?f=pjson",
+    "reason": "Connection refused after public DNS resolution; no service metadata or geometry response."
+  },
+  {
+    "url": "http://map.govvrn.ru:8080/arcgis/rest/services?f=pjson",
+    "reason": "Historical public ArcGIS route refused connection."
+  },
+  {
+    "url": "https://gisgeo36.govvrn.ru/",
+    "reason": "Current regional geoportal refused connection."
+  },
+  {
+    "url": "https://gisgeo36.govvrn.ru/arcgis/rest/services?f=pjson",
+    "reason": "Current regional ArcGIS route refused connection."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer?f=pjson",
+    "reason": "Metadata request timed out; no response body."
+  },
+  {
+    "url": "https://maps.rosreestr.ru/arcgis/rest/services/Cadastre/CadastreSelected/MapServer?f=pjson",
+    "reason": "Historical national ArcGIS route timed out/no response."
+  },
+  {
+    "url": "https://mizovo.ru/about/coordinates/coordinate.xls"
+  },
+  {
+    "url": "https://uizo.voronezh-city.ru/land/"
+  },
+  {
+    "url": "https://uga.voronezh-city.ru/services/vydacha-gradostroitelnogo-plana-zemelnogo-uchastka/"
+  }
+]

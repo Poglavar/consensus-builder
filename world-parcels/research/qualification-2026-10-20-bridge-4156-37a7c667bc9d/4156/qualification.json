@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "4156",
+  "cityName": "Roma (Rome)",
+  "sourceId": "it-cmrc-g3w-catasto-2025",
+  "candidateSha256": "a3df0ac61671c5594f086a98ca553fa395b0a54bf04dabe400d45a5e8175e5ae",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 5,
+      "returnedCount": 5
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 5
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "a3827ea063c79ad50bbc4b7c904a2b08ff9890c18853f33bbd84b35d2df14f13",
+      "featureCount": 5,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32633",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "it-cmrc-g3w-catasto-2025",
+      "cityCode": "4156",
+      "contractSha256": "068f9675936872012ae842e380825e385972f3cc8a5628ae2540dd0f60e91495",
+      "evidenceSha256": "4e085e6e6fa31ddf5e05cff369018e5e2a84bf308e5b9466f177ff4a0cd835a8",
+      "metadataSha256": "2f592a4e9ea1dc2d3663633c6c7e0252aeba730b4d332a252d1efbc1c1ba3482",
+      "nativeSha256": "df80ce7aa53bd96acf4b6206cee9755d08429c7e7205d50501c3def0e5e3fee5",
+      "cacheSha256": "a3827ea063c79ad50bbc4b7c904a2b08ff9890c18853f33bbd84b35d2df14f13",
+      "nativeCrs": "EPSG:25833",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "Inverse of UTM zone 33N + ETRS89 to WGS 84 (1) + axis order change (2D)",
+      "operationPipeline": "proj=pipeline step inv proj=utm zone=33 ellps=GRS80 step proj=unitconvert xy_in=rad xy_out=deg",
+      "operationAccuracyM": 1,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 2.6700451314147654e-9,
+      "featureCount": 5,
+      "samples": [
+        {
+          "parcelId": "IT-CMRC-2025-14396494",
+          "nativeVertexCount": 9,
+          "adapterVertexCount": 9,
+          "maxVertexDifferenceM": 1.8159102351260335e-9,
+          "maxBoundaryDifferenceM": 1.7485724934469973e-9
+        },
+        {
+          "parcelId": "IT-CMRC-2025-14396495",
+          "nativeVertexCount": 9,
+          "adapterVertexCount": 9,
+          "maxVertexDifferenceM": 1.8159102351260335e-9,
+          "maxBoundaryDifferenceM": 2.2976455347199794e-9
+        },
+        {
+          "parcelId": "IT-CMRC-2025-14168365",
+          "nativeVertexCount": 5,
+          "adapterVertexCount": 5,
+          "maxVertexDifferenceM": 2.191256518138438e-9,
+          "maxBoundaryDifferenceM": 1.5737675674519582e-9
+        },
+        {
+          "parcelId": "IT-CMRC-2025-13932103",
+          "nativeVertexCount": 7,
+          "adapterVertexCount": 7,
+          "maxVertexDifferenceM": 2.6700451314147654e-9,
+          "maxBoundaryDifferenceM": 2.1144839338998206e-9
+        },
+        {
+          "parcelId": "IT-CMRC-2025-13841549",
+          "nativeVertexCount": 9,
+          "adapterVertexCount": 9,
+          "maxVertexDifferenceM": 1.635745589079488e-9,
+          "maxBoundaryDifferenceM": 1.7737721052273571e-9
+        }
+      ],
+      "maxBoundaryDifferenceM": 2.2976455347199794e-9,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "a3827ea063c79ad50bbc4b7c904a2b08ff9890c18853f33bbd84b35d2df14f13",
+  "featureCount": 5,
+  "sampleIds": [
+    "IT-CMRC-2025-14396494",
+    "IT-CMRC-2025-14396495",
+    "IT-CMRC-2025-14168365",
+    "IT-CMRC-2025-13932103",
+    "IT-CMRC-2025-13841549"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 10,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:51.195Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 591
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:51.793Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 473
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.267Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 89
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.357Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 346
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.703Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 92
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.797Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 90
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.887Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 85
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:52.973Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 89
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:53.063Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 92
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "g3w-suite.cittametropolitanaroma.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:14:53.157Z",
+      "queryHash": "5e8048f65546805a5d6a12b87e1d475979508273b7d3be0a879b9981de3b2c9f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 92
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

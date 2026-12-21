@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/",
+    "reason": "Prior failed route supplied in queue instructions; not retried. No usable parcel geometry endpoint was retained."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/general-news/e-registry-operational/",
+    "reason": "Prior failed route supplied in queue instructions; not retried. No usable parcel geometry endpoint was retained."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/director-land-record/",
+    "reason": "Prior failed route supplied in queue instructions; current discovery evidence is informational only and exposes no public parcel geometry service."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/dlr-msg/",
+    "reason": "Current official page loads and documents GIS cadastral mapping, but it exposes no public parcel endpoint, layer, or polygon response; it is not actionable source evidence."
+  },
+  {
+    "url": "https://urbanunit.gov.pk/projects/Index/12",
+    "reason": "503"
+  },
+  {
+    "url": "https://geonode.pakistangis.org/api/layers/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 login wall; anonymous parcel geometry unavailable."
+  },
+  {
+    "url": "https://kplr.gkp.pk/Appointment/SearchLandRecord",
+    "reason": "HTTP 302 login wall; anonymous parcel geometry unavailable."
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/"
+  },
+  {
+    "url": "https://www.kpexcise.gov.pk/app/wp-content/uploads/2021/08/RFP-for-GIS-Based-UIPT-Survey-Mardan.pdf"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/detail/NDMyMmM3ODYtMzI3OC00NTg4LWE2ZWMtODExZjdmNGQ1MDY0"
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/"
+  }
+]

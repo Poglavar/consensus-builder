@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/server/rest/services/PUBLIC/GABORONE_PLOTS/MapServer/0/query?resultRecordCount=1&...",
+    "reason": "400"
+  },
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/server/rest/services/PUBLIC/BOTSWANA_PLOTS/MapServer/0",
+    "reason": "Qualifier exited 0: three native FIDs returned usable polygons with identical geometry across fresh reads. Metric audit and six adapter tests passed. Existing production adapter required no changes. Reuse, CRS lineage, coverage and admission remain follow-ups."
+  },
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/portal/sharing/rest/content/items/2237027bc1c8404abfe151f8b97dc9e?f=pjson",
+    "reason": "HTTP 200 transport with ArcGIS body error CONT_0001: item does not exist or is inaccessible. The service REST itemInfo endpoint was usable instead."
+  },
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/portal/sharing/rest/content/items/2237027bc1c8404abfe151f8b97dc9e/data?f=pjson",
+    "reason": "HTTP 200 transport with ArcGIS body error CONT_0001: item does not exist or is inaccessible."
+  },
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/server/rest/services/PUBLIC/BOTSWANA_PLOTS/MapServer/0/query?f=pjson&where=1%3D1&outFields=FID&returnGeometry=true&outSR=4326&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&resultRecordCount=3",
+    "reason": "HTTP 400 body error: Pagination is not supported. The national layer succeeded after removing resultRecordCount and is retained as related fallback evidence."
+  }
+]

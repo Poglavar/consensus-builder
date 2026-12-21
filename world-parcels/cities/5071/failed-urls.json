@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.vermessungsamt-nuernberg.de/produkte/dienste/geodatendienste.html",
+    "reason": "Retained prior failed URL from the queue. Not retried; current official ADBV Nürnberg and LDBV service pages were checked instead."
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/server/rest/services/Basiskarten/Stadtkarte_grau/MapServer/39",
+    "reason": "Anonymous query succeeds but returns only parcel boundary LineStrings, capped at 2,000 in the bounded window; no usable parcel polygons or parcel IDs."
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/server/rest/services/Fachdaten/Gewerbekataster_KWIS_F_V/MapServer/13",
+    "reason": "Polygon response route is a commercial-land inventory (Gewerbegrundstuecke), not cadastral parcels; it is excluded by source purpose."
+  },
+  {
+    "url": "https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte",
+    "reason": "Public bounded request returns a raster PNG only; capabilities mark the layers queryable=false, so no polygon geometry or safe parcel ID is available."
+  },
+  {
+    "url": "https://geoservices.bayern.de/wfs/v1/ogc_alkis_ave.cgi",
+    "reason": "Official parcel WFS purpose and multipolygon type documented, but anonymous GetCapabilities returns HTTP 401 Basic authentication / HTTP 403 body."
+  },
+  {
+    "url": "https://geoservices.bayern.de/inspire-ows/v1/alkis/cp/dls/wfs",
+    "reason": "Official INSPIRE cadastral-parcel WFS returns HTTP 401 Basic authentication / HTTP 403 body before capabilities or features."
+  },
+  {
+    "url": "https://gdz.bkg.bund.de/index.php/default/flurstuecksinformationen-deutschland-fs-de.html",
+    "reason": "National FS-DE is not an actionable Nuremberg route: the current product explicitly excludes Bavaria and restricts access."
+  },
+  {
+    "url": "https://www.nuernberg.de/internet/geoinformation_bodenordnung/geoportal_landingpage.html"
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/masterportal/stadtplan/config.js"
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/masterportal/GLOBAL/resources/services.json"
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/server/rest/services/Basiskarten/Stadtkarte_grau/MapServer/37"
+  },
+  {
+    "url": "https://www.adbv-nuernberg.de/produkte/liegenschaftsinformationen/alkis.html"
+  },
+  {
+    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/wfs_alkis"
+  },
+  {
+    "url": "https://www.bkg.bund.de/SharedDocs/Produktinformationen/BKG/DE/P-2026/260305_FS-DE.html"
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/server/rest/services/Basiskarten/Stadtkarte_grau/MapServer/39/query"
+  },
+  {
+    "url": "https://geoportal.nuernberg.de/server/rest/services/Fachdaten/Gewerbekataster_KWIS_F_V/MapServer/13/query"
+  }
+]

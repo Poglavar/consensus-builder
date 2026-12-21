@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/produits-et-formalités/produits/cadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage"
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/"
+  },
+  {
+    "url": "https://aurs.org.ma/fr/lese-services/geoportail/"
+  },
+  {
+    "url": "https://geoportail.aurs.org.ma/"
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer"
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/CartesTopo/MapServer"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search"
+  }
+]

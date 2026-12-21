@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.sgriv.com/",
+    "reason": "Supplied prior attempt failed; current recheck now returned HTTP 200, but only public landing/login/registration routes were available and no parcel service was exposed."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Supplied prior attempt failed; current recheck returned HTTP 200, but the page is institutional cadastral prose/contact workflow with no public polygon endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "Supplied prior attempt failed; current recheck returned HTTP 200, but the page lists survey services and no machine-readable parcel layer."
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodata-centre/",
+    "reason": "Supplied route did not establish a usable response; NGSA route was not a verified cadastral polygon source."
+  },
+  {
+    "url": "https://www.mysurveyplan.com/",
+    "reason": "Supplied prior attempt failed; not treated as an official Rivers State cadastral polygon endpoint and no usable first-party parcel response was established."
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodatacentre",
+    "reason": "404"
+  }
+]

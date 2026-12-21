@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.changshu.gov.cn/zgcs/c107489/202002/240a360105be436da55ca0a08aca12d5.shtml",
+    "reason": "Inherited queue-provided prior failed route; not retried because the current run used the live official portal and viewer configuration instead."
+  },
+  {
+    "url": "https://www.changshu.gov.cn/zgcs/c108192/202202/63f9b0a2508c4605bdeb01dcaf71384f.shtml",
+    "reason": "Inherited queue-provided prior failed route; not retried because the current run used the live official portal and viewer configuration instead."
+  },
+  {
+    "url": "https://www.changshu.gov.cn/zgcs/c100283/listtt.shtml",
+    "reason": "Inherited queue-provided prior failed route; not retried because the current run used the live official portal and viewer configuration instead."
+  },
+  {
+    "url": "http://221.224.244.118:8089/KMap/rest/services?f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "http://221.224.244.118:8089/arcgis/rest/services?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%9C%B0%E7%B1%8D&type=res",
+    "reason": "HTTP 200 official catalogue search returned zero records for 地籍."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%AE%97%E5%9C%B0&type=res",
+    "reason": "HTTP 200 official catalogue search returned zero records for 宗地."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E4%B8%8D%E5%8A%A8%E4%BA%A7&type=res",
+    "reason": "HTTP 200 official catalogue search returned zero records for 不动产."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%9C%9F%E5%9C%B0&type=res",
+    "reason": "HTTP 200 official catalogue search returned zero records for 土地."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%B8%B8%E7%86%9F&type=res",
+    "reason": "HTTP 200 official catalogue search returned zero records for 常熟."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E5%9C%B0%E7%B1%8D&resourceType=0",
+    "reason": "HTTP 200 official advanced catalogue search returned zero records for 地籍."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E5%AE%97%E5%9C%B0&resourceType=0",
+    "reason": "HTTP 200 official advanced catalogue search returned zero records for 宗地."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E4%B8%8D%E5%8A%A8%E4%BA%A7&resourceType=0",
+    "reason": "HTTP 200 official advanced catalogue search returned zero records for 不动产."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E5%9C%9F%E5%9C%B0&resourceType=0",
+    "reason": "HTTP 200 official advanced catalogue search returned zero records for 土地."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E5%B8%B8%E7%86%9F&resourceType=0",
+    "reason": "HTTP 200 official advanced catalogue search returned zero records for 常熟."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/changshu/"
+  },
+  {
+    "url": "http://221.224.244.118:8089/KMap/rest/services/CSDT/MapServer"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl"
+  },
+  {
+    "url": "http://221.224.244.118:8089/KMap/rest/services/CSDT/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.changshu.gov.cn/zgcs/zwfw/zwfw.shtml"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/changshu/Emap/map.html"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/changshu/Emap/JS/var.js"
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202403/13/512938/article.html"
+  },
+  {
+    "url": "https://search.ngcc.cn/"
+  },
+  {
+    "url": "http://221.224.244.118:8089/KMap/rest/services/CSDT/MapServer/0/query"
+  }
+]

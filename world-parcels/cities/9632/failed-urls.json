@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://www.dengzhou.gov.cn/zwgk/zfxxgkml/szfxxgkml/zfjg/bmjg/zrzyhghj/",
+    "reason": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.huazhou.gov.cn/",
+    "reason": "DNS resolution timed out after 8 seconds."
+  },
+  {
+    "url": "https://www.maoming.gov.cn/",
+    "reason": "TLS handshake failed with OpenSSL wrong-version-number; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj/gdzwfwwbdczt/index.html",
+    "reason": "HTTP 502 Bad Gateway from the public access gateway."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "HTTP 502 Bad Gateway from the public access gateway; official procedure evidence independently documents YueShengShi identity login."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/sysconf/findAll.do",
+    "reason": "HTTP 404; the viewer JavaScript resolves configuration routes at the host root, not under /phoneAllmap/."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/wfsConfig/queryEntityByType.do?wfsconfig.serviceType=1",
+    "reason": "HTTP 404; false relative-path route from the viewer shell, not a parcel service."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/layerClassify/findAllLayers.do",
+    "reason": "HTTP 404; false relative-path route from the viewer shell, not a parcel service."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/sar/findSarAll.do",
+    "reason": "HTTP 404; false relative-path route from the viewer shell, not a parcel service."
+  },
+  {
+    "url": "http://guangdong.tianditu.gov.cn/sysconf/findAll.do",
+    "reason": "Anonymous HTTP port 80 connection timed out; HTTPS root configuration was usable."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  }
+]

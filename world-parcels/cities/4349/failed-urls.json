@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://maps.swindon.gov.uk/SBCatMyCouncil.aspx?MapSource=mapsources%2FAllMaps"
+  },
+  {
+    "url": "https://www.swindon.gov.uk/localplan"
+  },
+  {
+    "url": "https://www.gov.uk/guidance/inspire-index-polygons-spatial-data"
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?Request=Getcapabilities&Service=WMS",
+    "reason": "Carried forward from the supplied prior evidence; not repeated after the official downloadable local-authority ZIP produced positive polygons."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download?back=true"
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&request=GetMap&layers=inspire:CP.CadastralParcel&crs=EPSG:27700&bbox=410500,183500,411500,184500&width=256&height=256&format=image/png",
+    "reason": "Carried forward from the supplied prior evidence; the historical route did not provide a retained parcel polygon response."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&request=GetFeatureInfo&query_layers=inspire:CP.CadastralParcel&info_format=application/json&crs=EPSG:27700&bbox=410500,183500,411500,184500&width=256&height=256&i=128&j=128",
+    "reason": "Carried forward from the supplied prior evidence; the historical route did not provide a retained parcel polygon response."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities",
+    "reason": "Carried forward from the supplied prior evidence; the historical route did not provide a usable anonymous WFS parcel response."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Swindon_Borough_Council.zip",
+    "reason": "A direct anonymous curl --location request followed the publisher's same-path HTTP 302 until the redirect limit. The cookie-aware official flow then returned a signed S3 redirect and HTTP 200 archive; this is a transport behavior, not source rejection."
+  },
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "The configured relay probe returned HTTP 502 from the relay host. Direct official cookie-aware download succeeded, so this retry records the relay as a separate integration transport failure."
+  },
+  {
+    "url": "https://maps.swindon.gov.uk/GetOWS.ashx?service=WMS&request=GetCapabilities",
+    "reason": "Current anonymous request returned HTTP 500 HTML; no WMS capabilities or parcel layer was available from this local viewer route."
+  },
+  {
+    "url": "https://maps.swindon.gov.uk/atMapConfig.aspx?MapSource=mapsources%2FAllMaps",
+    "reason": "Guessed configuration URL returned HTTP 404. The viewer's actual FileIncluderJS.aspx and atMapSettingsJS.aspx routes were fetched instead."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The current web fetch reported a redirect loop/HTTP 400; separate official catalogue and GOV.UK guidance supplied the needed CRS, GML and licence evidence."
+  }
+]

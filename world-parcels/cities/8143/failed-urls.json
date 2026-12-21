@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://kab-lomboktimur.atrbpn.go.id/"
+  },
+  {
+    "url": "https://kab-lomboktimur.atrbpn.go.id/berita/peringati-hari-agraria-dan-tata-ruang-hantaru-ke-65-tahun-2025-kantah-lotim-raih-dua-penghargaan-tingkat-provinsi",
+    "reason": "Queue-supplied historical failed URL; not retried. The current official Kantah root was rechecked successfully instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.ntbprov.go.id/search?search=tanah",
+    "reason": "404"
+  },
+  {
+    "url": "http://112.78.38.57/geoserver/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Bounded 30-second timeout; no response."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&CONSTRAINTLANGUAGE=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25tanah%25%27",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalog was inspected instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&CONSTRAINTLANGUAGE=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25bidang%25%27",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalog was inspected instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&CONSTRAINTLANGUAGE=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25persil%25%27",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalog was inspected instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&CONSTRAINTLANGUAGE=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25parcel%25%27",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalog was inspected instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&CONSTRAINTLANGUAGE=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25selong%25%27",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalog was inspected instead."
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/csw",
+    "reason": "400"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/"
+  },
+  {
+    "url": "https://geoserver.cirebonkota.go.id/geoserver/bpn/ows"
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/geoserver/wfs"
+  },
+  {
+    "url": "https://geoportal.ntbprov.go.id/geoserver/palapa/wms"
+  },
+  {
+    "url": "http://geospasial.bappeda.ntbprov.go.id/geoserver/wfs"
+  },
+  {
+    "url": "http://112.78.38.57/geoserver/wfs"
+  },
+  {
+    "url": "https://data.ntbprov.go.id/"
+  },
+  {
+    "url": "https://lokageolomboktimur.org/katalog-data.html"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms"
+  }
+]

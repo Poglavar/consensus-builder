@@ -1,0 +1,65 @@
+[
+  {
+    "url": "http://jami.tripura.gov.in/",
+    "reason": "Direct request timed out; this was also provided as a prior failed route."
+  },
+  {
+    "url": "https://jami.tripura.gov.in/",
+    "reason": "Direct request timed out from the research environment."
+  },
+  {
+    "url": "https://jamipariseva.tripura.gov.in/",
+    "reason": "Direct request timed out."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/",
+    "reason": "Dedicated BhuNaksha host timed out."
+  },
+  {
+    "url": "http://bhunaksha.tripura.gov.in/bhunaksha/",
+    "reason": "Redirected to the HTTPS BhuNaksha host, which timed out."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/index.jsp",
+    "reason": "Timed out."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/KhasForestLand.jsp",
+    "reason": "Not accessible through the public fetcher."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/rest/Levels/count",
+    "reason": "Not accessible through the public fetcher."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/WMS?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Not accessible through the public fetcher."
+  },
+  {
+    "url": "https://bhunaksha.tripura.gov.in/bhunaksha/rest/MapInfo/getPlotAtXY",
+    "reason": "Not accessible through the public fetcher."
+  },
+  {
+    "url": "https://jami.tripura.gov.in/Citizen_Service/tehsil_list.aspx",
+    "reason": "Public fetcher timed out."
+  },
+  {
+    "url": "https://jami.tripura.gov.in/Citizen_Service/mouja_list.aspx",
+    "reason": "Public fetcher timed out."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer?f=pjson",
+    "reason": "HTTPS request failed certificate verification in the environment; no TLS bypass was used, and the public fetcher timed out."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer/0?f=pjson",
+    "reason": "Not accessible through the public fetcher."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer/157?f=pjson",
+    "reason": "HTTPS request failed certificate verification in the environment; HTTP metadata route succeeded."
+  },
+  {
+    "url": "http://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer/157"
+  }
+]

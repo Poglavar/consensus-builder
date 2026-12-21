@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.ena.et/web/som/w/som_5861617"
+  },
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/"
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "https://srs-educb.gov.et/dashboard/uploads/douc_proc_manual/523910_year_Plan_policymatrix_2021_3.pdf"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://data.gov.et/en_GB/dataset/spacescienceandgeospatial"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows GetFeature Gode 0.1-degree window"
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.gov.et/api/3/action/package_show?id=spacescienceandgeospatial"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs"
+  }
+]

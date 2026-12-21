@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "8616",
+      "appCityId": "pune",
+      "cityName": "Pune",
+      "qualificationCityName": "Pune",
+      "cityId": "wup2025:8616",
+      "countryCode": "IN",
+      "country": "India",
+      "sourceId": "in-pune-pmc-revenue-survey",
+      "appCenterLatLon": [
+        18.5340124107567,
+        73.8646449028678
+      ],
+      "wupPointLatLon": [
+        18.5340124107567,
+        73.8646449028678
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "9995023e9f9e5c4683977b7d95c0400868997e1b7747f80f9a994f3b59ed7d83",
+        "evidenceOriginalSha256": "9995023e9f9e5c4683977b7d95c0400868997e1b7747f80f9a994f3b59ed7d83",
+        "evidenceExportSha256": "9995023e9f9e5c4683977b7d95c0400868997e1b7747f80f9a994f3b59ed7d83"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "4b6808320e596a70fe5d5dc2f1e78c76047bc8bf366f2d2526ebc8476970f699",
+        "evidenceExportSha256": "4b6808320e596a70fe5d5dc2f1e78c76047bc8bf366f2d2526ebc8476970f699",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": false,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "metric",
+            "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Detailed geometry audit has unresolved findings; retained for the second pass."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "9995023e9f9e5c4683977b7d95c0400868997e1b7747f80f9a994f3b59ed7d83",
+          "cacheSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+          "qualificationSha256": "4b6808320e596a70fe5d5dc2f1e78c76047bc8bf366f2d2526ebc8476970f699"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "in-pune-pmc-revenue-survey:Revenue_1.6128",
+          "in-pune-pmc-revenue-survey:Revenue_1.6161",
+          "in-pune-pmc-revenue-survey:Revenue_1.6172"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "f2d9cb0bed138677604ce135d89fabc1d5d3ff8fd5c1db43110149d07230ce99",
+        "evidenceExportSha256": "80e7d8dc3068e8e95f3807d115e6978b5fdccdc4d8941b27ca33652b629f25cc",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32643",
+        "inputSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 3,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+        "evidenceOriginalSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+        "evidenceExportSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-8616-c81c852e0af9/8616/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "80e7d8dc3068e8e95f3807d115e6978b5fdccdc4d8941b27ca33652b629f25cc",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+        "metricCrs": "EPSG:32643",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 3,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "in-pune-pmc-revenue-survey",
+        "adapter": "wfs",
+        "endpoint": "https://iwmsgis.pmc.gov.in/geoserver/ows",
+        "idField": null,
+        "idFields": null,
+        "idPrefix": "in-pune-pmc-revenue-survey:",
+        "metricSrid": 32643,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "AutoDCR:Revenue_1",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

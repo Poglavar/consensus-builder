@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.dzadnipro.gov.ua/ru/public-information/3-services.html",
+    "reason": "Provided prior failed route; not re-tried. Indexed results describe historical national cadastral services, not a live parcel-polygon endpoint."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/v2/geo/parcel?lat=48.464650886876&lon=35.0208595888766",
+    "reason": "HTTP 404 HTML response. Current National Geoportal docs describe this route, but the current anonymous route was not live at the documented path."
+  },
+  {
+    "url": "https://kadastr.apu.dp.ua/arcgis/rest/services",
+    "reason": "TLS certificate chain verification failed in the request client; the same published ArcGIS catalog was readable over its official HTTP route. HTTPS was not bypassed."
+  },
+  {
+    "url": "https://kadastr.apu.dp.ua/arcgis/rest/services/Kadastr?f=pjson",
+    "reason": "The HTTPS JSON folder request was inaccessible/502 in the request client; the published HTTP folder page was readable and enumerated the services."
+  },
+  {
+    "url": "https://kadastr.apu.dp.ua/arcgis/rest/services/Zemli?f=pjson",
+    "reason": "The HTTPS JSON folder request was inaccessible in the request client; the published HTTP folder page was readable and enumerated the services."
+  },
+  {
+    "url": "https://kadastr.apu.dp.ua/arcgis/rest/services/GenPlan/%D0%9E%D0%A1%D0%9D%D0%9E%D0%92%D0%9D%D0%95_%D0%9A%D0%A0%D0%95%D0%A1%D0%9B%D0%95%D0%9D%D0%9D%D0%AF_2019/MapServer",
+    "reason": "HTTPS viewer/REST fetch returned 502 in the web client; search-indexed metadata was sufficient to identify it as a GenPlan service, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://data.gov.ua/dataset/094c5789-7781-4cdd-9aa6-d86becd02763/resource/278b9a02-8260-4e37-a795-8aa7ca021b27/download/zemelna-dilianka.geojson",
+    "reason": "The CKAN package metadata resolved to Ivano-Frankivsk, not Dnipro; the resource was excluded as wrong city rather than used as Dnipro evidence."
+  }
+]

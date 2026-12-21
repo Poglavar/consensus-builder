@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "HTTP 200 official digital-map page, but it requires a customer request specifying location/scale/layers followed by inspection and payment; no public parcel endpoint or anonymous polygon response was exposed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf",
+    "reason": "HTTP 200 official catalog/guide; it documents maps and land-ownership depiction and mentions Hurghada tourist maps, but provides no downloadable cadastral feature layer or parcel geometry."
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/Egyptian%20National%20Cadaster%20Information%20Systems.pdf",
+    "reason": "HTTP 200 official presentation documenting the national cadaster database and digitized maps, but it contains no current public service URL, Hurghada parcel response, or downloadable polygon dataset."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "HTTP 200 directorate locator with an image map; the Red Sea link is a raster JPEG, not a parcel service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%20%D8%A7%D9%84%D8%A7%D8%AD%D9%85%D8%B1.jpeg",
+    "reason": "Official Red Sea directorate locator image; raster map/office information only, no parcel polygons or IDs."
+  },
+  {
+    "url": "https://redsea.gov.eg/assets/index-uzHmlDam.js",
+    "reason": "Current official governorate application bundle inspected; no cadastral parcel map/API route was exposed."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0",
+    "reason": "Official ArcGIS polygon layer is Building, not cadastral parcels; observed Hurghada window count was 0."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/1",
+    "reason": "Official ArcGIS polygon layer is CITY administrative boundary; observed one broad Hurghada polygon, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/2",
+    "reason": "Official ArcGIS polygon layer is CENTER administrative boundary, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/3",
+    "reason": "Official ArcGIS polygon layer is STATE administrative boundary, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0",
+    "reason": "Official ArcGIS polygon layer is governorate boundaries with gov_name/gov_code fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0",
+    "reason": "Official ArcGIS layer is point geometry (dbo.SURVEY), not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map123/MapServer",
+    "reason": "Official ArcGIS service exposes raster layers, not parcel polygons."
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=1494",
+    "reason": "Official NUCA offered-land page is for a 10th Ramadan zone and displays offered/reservable lots; it is not Hurghada cadastral coverage and is excluded as an offered/planning-lot source."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/1/query"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0/query"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/2/query"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/3/query"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0/query"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer"
+  }
+]

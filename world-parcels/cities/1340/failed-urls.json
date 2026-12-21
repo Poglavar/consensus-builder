@@ -1,0 +1,97 @@
+[
+  {
+    "url": "https://mexicali.gob.mx/portalmexicali/dependencia/dau",
+    "reason": "HTTP 200 municipal department page; it confirms the Catastro department but exposes no anonymous parcel geometry or service endpoint."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/webpub/consultacatastro/Consulta.aspx",
+    "reason": "Redirected/served as the municipal Catastro login page; HTTP 200 login wall, no credentials used."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/portalmexicali/predial",
+    "reason": "HTTP 200 municipal predial page without an anonymous parcel-polygon route."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor",
+    "reason": "HTTP 200 GeoNode landing route; no parcel feature response or public parcel layer was exposed."
+  },
+  {
+    "url": "https://localizacion.geomexicali.info/",
+    "reason": "HTTP 200; first-party Dirección de Administración Urbana / Jefatura de Catastro page requires Usuario and Contraseña. No login attempted."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/maps/",
+    "reason": "HTTP 200 GeoNode map catalogue; public inventory was inspected but no individual cadastral parcel layer was listed."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/geovisor/?url=act-terr",
+    "reason": "HTTP 200 thematic viewer; exposed planning, ejido, colony, vacant-land and other thematic layers, not an anonymous parcel feature service."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/api/layers/?limit=500",
+    "reason": "HTTP 200 GeoNode layer inventory (380 layers); no individual parcel/predio/parcela/lote/terreno layer was present."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/gs/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 401 with WWW-Authenticate: Basic realm=GeoNode; no service metadata or parcel feature response."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/gs/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 401 with WWW-Authenticate: Basic realm=GeoNode; WMS is not sufficient proof of accessible parcel polygons and no capabilities document was returned."
+  },
+  {
+    "url": "https://bajacalifornia.gob.mx/Tramites_Servicios/Predial",
+    "reason": "HTTP 200 state directory linking to municipal predial sites; no anonymous Mexicali parcel polygon endpoint."
+  },
+  {
+    "url": "https://retys.bajacalifornia.gob.mx/Portal/TyS/541?enLinea=True",
+    "reason": "HTTP 200 RPPC procedure page; remote database access requires a paid/authorized account and exposes no public parcel geometry."
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "HTTP 403 from the official RAN public-data catalogue; no access-control bypass attempted."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/",
+    "reason": "HTTP 403 Access Denied from the official RAN SIG host; no account or bypass attempted."
+  },
+  {
+    "url": "http://datos.ran.gob.mx/filescd/dgcat/ran_da_dgcat_poligonos_zona_parcelada_shp_bc.zip",
+    "reason": "HTTP 403 from the official RAN Baja California SHAPE download host."
+  },
+  {
+    "url": "https://datos.ran.gob.mx/filescd/dgcat/ran_da_dgcat_poligonos_zona_parcelada_shp_bc.zip",
+    "reason": "HTTP 403 from the official RAN Baja California SHAPE download host; the resource description identifies parcelled-land zones, not individual urban parcels."
+  },
+  {
+    "url": "https://fanar.ran.gob.mx/cgi-bin/parcelas?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "Historic RAN parcel WMS hostname did not resolve; no service response."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/services/",
+    "reason": "HTTP 200 public catalogue, but no Mexicali/Baja California parcel layer or anonymous polygon response was exposed."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/",
+    "reason": "HTTP 200 login-oriented PNIRC page; no anonymous cadastral geometry."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/ConecGeo/",
+    "reason": "HTTP 200 login-oriented geographic connector page; no anonymous service metadata or polygon response."
+  },
+  {
+    "url": "https://www.inegi.org.mx/temas/mg/",
+    "reason": "HTTP 200 Marco Geoestadístico page; available layers are statistical geography, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.inegi.org.mx/servicios/catalogounico.html",
+    "reason": "HTTP 200 catalogue-service documentation; it exposes statistical areas and manzanas, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://gaia.inegi.org.mx/wscatgeo/v2/geo/mza/02/002",
+    "reason": "Bounded request returned a large statistical manzana response and timed out while downloading; wrong dataset purpose, no parcel geometry retained."
+  },
+  {
+    "url": "https://www.mexicali.gob.mx/sitioimip/geovisor/gs/wfs"
+  }
+]

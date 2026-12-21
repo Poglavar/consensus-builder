@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "1629",
+  "cityName": "Kuala Lumpur",
+  "sourceId": "my-kl-dbkl-cps-lotkadaster-jupem",
+  "candidateSha256": "73bc14653fbb1558d58018be1a3398ee01ec0747e41392a3d5c48ad0f7473308",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32647",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "my-kl-dbkl-cps-lotkadaster-jupem",
+      "cityCode": "1629",
+      "contractSha256": "cc17cc92376abd6b73b9949c7655de1a81d071ac495f07ec965db491575dc16a",
+      "evidenceSha256": "6d06263defd0f196795d4fdab74f258819c05bcc5ab08866d6003630285e2a34",
+      "metadataSha256": "b6fc7da99ead437a4d8c4aa9a407c423089b625a78d7eea7d916483a60c08940",
+      "nativeSha256": "44b4aaac9d87042ab7d48aa4d57948b925bb3cfa0fab672d5382a275c7daa0d8",
+      "cacheSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+      "nativeCrs": "EPSG:4326",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D)",
+      "operationPipeline": "proj=noop ellps=GRS80",
+      "operationAccuracyM": 0,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 0,
+      "featureCount": 3,
+      "samples": [
+        {
+          "parcelId": "MY-KL-DBKL-CPS-UPI-14004405089",
+          "nativeVertexCount": 12,
+          "adapterVertexCount": 12,
+          "maxVertexDifferenceM": 0,
+          "maxBoundaryDifferenceM": 0
+        },
+        {
+          "parcelId": "MY-KL-DBKL-CPS-UPI-14004401064",
+          "nativeVertexCount": 7,
+          "adapterVertexCount": 7,
+          "maxVertexDifferenceM": 0,
+          "maxBoundaryDifferenceM": 0
+        },
+        {
+          "parcelId": "MY-KL-DBKL-CPS-UPI-14004401065",
+          "nativeVertexCount": 5,
+          "adapterVertexCount": 5,
+          "maxVertexDifferenceM": 0,
+          "maxBoundaryDifferenceM": 0
+        }
+      ],
+      "maxBoundaryDifferenceM": 0,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "cc5c6d4705867a3efa6e1c6dc286f03fcd7941d5c587a3eb58d80b91f6ab38fd",
+  "featureCount": 3,
+  "sampleIds": [
+    "MY-KL-DBKL-CPS-UPI-14004405089",
+    "MY-KL-DBKL-CPS-UPI-14004401064",
+    "MY-KL-DBKL-CPS-UPI-14004401065"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 18,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:33.641Z",
+      "queryHash": "23a4344bad6f85ff16c5104429aa0e2a705a74fb6528ba99a64f26512728b646",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 907
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:34.555Z",
+      "queryHash": "23a4344bad6f85ff16c5104429aa0e2a705a74fb6528ba99a64f26512728b646",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 409
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:34.966Z",
+      "queryHash": "5123005a3ff3995022dc969bd0bf10431d33bd95fb6b110d8a619d1da6dbf196",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 287
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:35.256Z",
+      "queryHash": "665ffc0971d36de6e2fdfeac86761d33afade0463116a3ff9d2073de1d2a3910",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 372
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:35.634Z",
+      "queryHash": "665ffc0971d36de6e2fdfeac86761d33afade0463116a3ff9d2073de1d2a3910",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 388
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:36.024Z",
+      "queryHash": "afe188b389dc7b3ce5e6d1c727602004cf50a4ec463fc5a18b16ca091822aaf6",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 294
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:36.319Z",
+      "queryHash": "0985e537407bb6a736ba1b6452300c79935d516f0be9180b75025fed3b9d8dcf",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 365
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:36.685Z",
+      "queryHash": "0985e537407bb6a736ba1b6452300c79935d516f0be9180b75025fed3b9d8dcf",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 367
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:37.054Z",
+      "queryHash": "157666f790c63e1032365228cb0cfb638b6b8ad776c84711a4ed647b74d872d9",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 276
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:37.333Z",
+      "queryHash": "23a4344bad6f85ff16c5104429aa0e2a705a74fb6528ba99a64f26512728b646",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 367
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:37.701Z",
+      "queryHash": "23a4344bad6f85ff16c5104429aa0e2a705a74fb6528ba99a64f26512728b646",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 358
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:38.061Z",
+      "queryHash": "5123005a3ff3995022dc969bd0bf10431d33bd95fb6b110d8a619d1da6dbf196",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 279
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:38.349Z",
+      "queryHash": "665ffc0971d36de6e2fdfeac86761d33afade0463116a3ff9d2073de1d2a3910",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 367
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:38.717Z",
+      "queryHash": "665ffc0971d36de6e2fdfeac86761d33afade0463116a3ff9d2073de1d2a3910",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 356
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:39.073Z",
+      "queryHash": "afe188b389dc7b3ce5e6d1c727602004cf50a4ec463fc5a18b16ca091822aaf6",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 273
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:39.347Z",
+      "queryHash": "0985e537407bb6a736ba1b6452300c79935d516f0be9180b75025fed3b9d8dcf",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 367
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:39.714Z",
+      "queryHash": "0985e537407bb6a736ba1b6452300c79935d516f0be9180b75025fed3b9d8dcf",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 353
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "cps.dbkl.gov.my",
+      "method": "GET",
+      "startedAt": "2026-10-20T15:27:40.068Z",
+      "queryHash": "157666f790c63e1032365228cb0cfb638b6b8ad776c84711a4ed647b74d872d9",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 1,
+      "httpStatus": 200,
+      "elapsedMs": 272
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

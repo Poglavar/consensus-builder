@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://www.lc.gov.gh/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/land-registration-division-lrd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/contact-us/csau/"
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/"
+  },
+  {
+    "url": "https://elis.lc.gov.gh/"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/index.php"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/php/dbaction.php",
+    "reason": "500"
+  },
+  {
+    "url": "https://home.gis.gov.gh/",
+    "reason": "TLS verification failure"
+  }
+]

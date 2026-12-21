@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://sonnmt.tayninh.gov.vn/about/BAN-DO-QUY-HOACH-SU-DUNG-DAT-DEN-2030-THANH-PHO-TAY-NINH.html",
+    "reason": "Prior failed city route supplied in the queue record; not retried because it is a planning-map page, not a parcel service."
+  },
+  {
+    "url": "https://sonnmt.tayninh.gov.vn/laws/",
+    "reason": "Prior failed city route supplied in the queue record; not retried because it is a law index, not a parcel service."
+  },
+  {
+    "url": "https://vbpl.vn/tayninh/Pages/vbpq-print.aspx?ItemID=32475",
+    "reason": "Prior failed city route supplied in the queue record; it is a legal/procedure page, not a polygon service."
+  },
+  {
+    "url": "http://ilis.tayninh.gov.vn/",
+    "reason": "dns-failure"
+  },
+  {
+    "url": "https://gis.tayninh.gov.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gis.longan.gov.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal=",
+    "reason": "500"
+  },
+  {
+    "url": "https://gisevn.esrivn.net/portal/sharing/rest/search?f=json&q=owner%3Avnsdiadmin%20AND%20%28title%3A%22%C4%91%E1%BB%8Ba%20ch%C3%ADnh%22%20OR%20title%3Acadastral%20OR%20title%3Aparcel%29&num=100",
+    "reason": "dns-timeout"
+  },
+  {
+    "url": "https://tayninh.gov.vn/",
+    "reason": "Official provincial homepage timed out; no land-data link could be inspected directly."
+  },
+  {
+    "url": "https://tracuucr.vbdlis.vn/",
+    "reason": "blocked-before-parcel-layer-observation"
+  },
+  {
+    "url": "https://sonnmt.tayninh.gov.vn/tin-hoat-dong/thong-bao-tru-so-lam-viec-cua-so-nong-nghiep-va-moi-truong-6538.html"
+  },
+  {
+    "url": "https://baotayninh.vn/thong-nhat-phan-mem-quan-ly-dat-dai-145933.html"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  }
+]

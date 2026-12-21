@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.jsp",
+    "reason": "Prior queue evidence; known BhuNaksha route, not retried."
+  },
+  {
+    "url": "https://bhunaksha.maharashtra.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://mahabhulekh.maharashtra.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://gis.pmc.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://pmc.gov.in/",
+    "reason": "Prior queue evidence; general municipal site, not a verified parcel API."
+  },
+  {
+    "url": "https://onlinegis.pmc.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://opendata.pune.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://mapservices.pune.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://pmrda.gov.in/",
+    "reason": "Prior queue evidence; not retried."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/georef.js",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/rest/MapInfo/getPlotInfo",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "http://103.224.247.79:8181/demo/geo_tag_leaflet.html",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/rest/MapInfo/getVVVVExtentGeoref",
+    "reason": "400"
+  },
+  {
+    "url": "https://gis.pmrda.gov.in/",
+    "reason": "Current attempt: anonymous GET timed out after 20 seconds; no parcel service was reached."
+  },
+  {
+    "url": "https://gis.pmrda.gov.in/home.do",
+    "reason": "Current attempt: anonymous GET timed out after 20 seconds; no parcel service was reached."
+  },
+  {
+    "url": "https://mahabhumi.mrsac.org.in/server/rest/services/MH_CADASTRAL/MapServer/0/query?where=objectid_1%3D",
+    "reason": "Initial local OID probe was malformed and returned an ArcGIS error because the OID value was omitted; corrected exact-OID requests to the same endpoint returned one Polygon each. This is a request-construction failure, not a provider access failure."
+  },
+  {
+    "url": "https://geoportal.mrsac.org.in/explore/",
+    "reason": "Direct curl timed out after 25 seconds on 2026-10-24; the official web fetch succeeded and exposed the current Cadastral viewer layer."
+  },
+  {
+    "url": "https://geoportal.mrsac.org.in/smartvillage/",
+    "reason": "Official linked route timed out during web inspection; it was not used as parcel evidence."
+  },
+  {
+    "url": "https://mrsac.gov.in/MRSAC/pages/web_applications",
+    "reason": "Web inspection timed out; search results still identified the official MRSAC web-applications page."
+  },
+  {
+    "url": "https://mrsac.gov.in/MRSAC/pages/faq",
+    "reason": "Web inspection timed out; no parcel request was made to this informational route."
+  },
+  {
+    "url": "https://www.bhumiabhilekh.maharashtra.gov.in/Pages/AboutUsDetail?pageId=58",
+    "reason": "Web inspection timed out; Marathi search results still identified the official land-record/e-mojni page."
+  }
+]

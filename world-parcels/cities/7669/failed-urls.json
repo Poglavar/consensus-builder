@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://chiniot.punjab.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://chiniot.punjab.gov.pk/district_profile",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://mcchiniot.lgpunjab.org.pk/map/"
+  },
+  {
+    "url": "https://pulse.gop.pk/"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  },
+  {
+    "url": "https://punjab-zameen.gov.pk/"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/5"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/api/gis/token"
+  }
+]

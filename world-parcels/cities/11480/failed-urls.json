@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://tztx.jszwfw.gov.cn/",
+    "reason": "Retained prior attempt. The current page is a general Taixing government-service portal, not an exposed parcel geometry service; no cadastral layer or polygon endpoint was found."
+  },
+  {
+    "url": "https://www.taixing.gov.cn/zwgk/bmxxgk/zrzyhghj/jggk/jgsz/art/2023/art_9f329b8dd6ba4388a01a9f557c3c5c14.html",
+    "reason": "Retained prior failed URL. Current web-index evidence confirms the page is official Natural Resources and Planning Bureau prose, but the direct curl attempt failed TLS validation because the certificate was expired; no parcel service URL is published on the page."
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=hUNXsKOjBXxJ",
+    "reason": "Retained prior attempt; login/redirect route, not a parcel geometry service, and no credentials or CAPTCHA interaction was attempted."
+  },
+  {
+    "url": "https://www.taixing.gov.cn/",
+    "reason": "Direct curl failed TLS validation with an expired-certificate error; indexed official content was still reviewed separately."
+  },
+  {
+    "url": "http://www.taixing.gov.cn/",
+    "reason": "Direct HTTP request timed out; no parcel endpoint was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1046",
+    "reason": "Official catalogue page is indexed as a Taizhou geospatial service listing, but direct access returned 502/timeouts and the indexed content exposed only generic WMTS/WMS/MAPSERVER offerings, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/",
+    "reason": "Published HTTP entrypoint returned 400 because plain HTTP was sent to an HTTPS port; HTTPS redirected to the registration login."
+  },
+  {
+    "url": "http://bdc.taizhou.gov.cn:8011/",
+    "reason": "HTTP 400: plain HTTP request sent to HTTPS port. This is a transport redirect issue, not a novel endpoint."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/estateplat-olcommon/api/v2/configModel/getFunctional",
+    "reason": "Anonymous GET returned application JSON code 0005 (系统异常，请联系管理员); the platform JavaScript expects a signed/encrypted POST, and no login bypass was attempted."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/estateplat-register/page/v2.1/visual_query",
+    "reason": "HTTP 302 to /estateplat-register/page/v2.1/login; the resulting page requires person/enterprise login and CAPTCHA. No credentials, token, CAPTCHA or private route was used."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/estateplat-register/page/v2.1/djt_query",
+    "reason": "HTTP 302 to /estateplat-register/page/v2.1/login; no anonymous cadastral map response."
+  }
+]

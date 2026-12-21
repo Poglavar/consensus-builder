@@ -1,0 +1,33 @@
+[
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 302 to HTTPS; no capabilities body over HTTP."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed: self-signed certificate; TLS verification was not bypassed."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS verification failed: self-signed certificate; no capabilities or parcel layer could be inspected."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/api/layers/",
+    "reason": "TLS verification failed: self-signed certificate; GeoNode layer enumeration unavailable."
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/om/node/114",
+    "reason": "Working official page, but it is a planning/base-map description rather than an accessible cadastral parcel dataset."
+  },
+  {
+    "url": "https://api.oromialand.et/",
+    "reason": "HTTP 404; public regional land-bureau API root exposed no anonymous parcel route."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Working Adama-specific e-Land application; no Negele geographic binding or parcel response."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows"
+  }
+]

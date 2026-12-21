@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://zrzy.cbs.gov.cn/zwgk/",
+    "reason": "HTTP 404; guessed municipal information path, not a parcel service. The live bureau homepage and registry section were used instead."
+  },
+  {
+    "url": "https://bdc.jl.gov.cn/",
+    "reason": "DNS resolution failed in the bounded request; no official Baishan parcel endpoint was evidenced at this host."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/appcatalog/tree",
+    "reason": "HTTP 404; the current portal does not expose this catalog route at the tested path, and no parcel layer was returned."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/appcatalog/list",
+    "reason": "HTTP 404; no public application catalog response or parcel layer."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/district/tree",
+    "reason": "HTTP 404; no public district-tree response at the tested route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/base/map/list",
+    "reason": "HTTP 404; corrected current route /api/config/base/map/list returned only generic basemap configuration, not parcels."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/indexlayers/list?keyword=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 404; no indexed cadastral-layer route at the tested path."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/indexlayers/list?keyword=%E5%AE%97%E5%9C%B0",
+    "reason": "HTTP 404; no indexed parcel-layer route at the tested path."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/appcatalog/tree",
+    "reason": "HTTP 404; no public application catalog response or parcel layer."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/appcatalog/list",
+    "reason": "HTTP 404; no public application catalog response or parcel layer."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/config/indexlayers/list?keyword=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 404; no public index-layer response."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/config/indexlayers/list?keyword=%E5%AE%97%E5%9C%B0",
+    "reason": "HTTP 404; no public index-layer response."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/config/district/tree",
+    "reason": "HTTP 200 JSON failure: required districtId parameter was missing; route exposed no parcel data."
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/",
+    "reason": "The provincial Natural Resources Department root timed out in the bounded request; indexed official provincial material was used for discovery context, but no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "HTTP 418 WAF interception; indexed catalogue content describes general geodata and not a Baishan cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 WAF interception; no national parcel-vector route could be inspected."
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "HTTP 418 WAF interception; no downloadable parcel dataset could be inspected."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "DNS resolution timed out in the bounded request; no parcel-vector route was exposed."
+  },
+  {
+    "url": "https://zrzy.cbs.gov.cn/bdcdj/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/cityNode/queryByTree"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/mapserver/all/RESPL/tileData.mvt"
+  },
+  {
+    "url": "https://zwfw.jl.gov.cn/jlszwfw/cksx/"
+  }
+]

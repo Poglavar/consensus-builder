@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Prior city evidence records this route as unsuccessful; current search exposes an admin-login-style page and no anonymous polygon response was used."
+  },
+  {
+    "url": "https://sylhet.gov.bd/pages/static-pages/696cb437c4774958d7ba3e26",
+    "reason": "Prior city evidence records this local route as unsuccessful; it was not repeated."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Initial POST without the landing-page session cookie returned HTTP 419. A fresh landing-page session with the viewer CSRF token then returned HTTP 200 and the same endpoint was usable."
+  },
+  {
+    "url": "https://scc.gov.bd/pages/static-pages/6922df43933eb65569e20ee1",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted."
+  },
+  {
+    "url": "https://scc.gov.bd/pages/news/6922d8ec933eb65569dfb410",
+    "reason": "Direct HTTP 403 Cloudflare challenge; search index exposed the official GIS-project statement."
+  },
+  {
+    "url": "https://citizen.scc.gov.bd/",
+    "reason": "HTTP 403 Cloudflare challenge; public citizen-services page exposed no parcel layer."
+  },
+  {
+    "url": "https://nogorapp.scc.gov.bd/",
+    "reason": "HTTP 403 Cloudflare challenge; app page exposed no parcel layer."
+  },
+  {
+    "url": "https://gateway.dlrms.land.gov.bd/core-api/api/public/maps?DISTRICT_BBS_CODE=6091&UPAZILA_BBS_CODE=609162&SURVEY_ID=3&JL_NUMBER_ID=1",
+    "reason": "HTTP 401; viewer API requires an app access token. No token exchange, login or credential use attempted."
+  },
+  {
+    "url": "https://gateway.dlrms.land.gov.bd/core-api/api/public/map-mouzas/jl-numbers?DISTRICT_BBS_CODE=6091&UPAZILA_BBS_CODE=609162&SURVEY_ID=3",
+    "reason": "HTTP 401; viewer API requires an app access token. No token exchange, login or credential use attempted."
+  },
+  {
+    "url": "https://gateway.dlrms.land.gov.bd/core-api/api/public/maps/image-view-file/1",
+    "reason": "HTTP 401; viewer API requires an app access token. No token exchange, login or credential use attempted."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/divisions?ROW_STATUS=1",
+    "reason": "TLS handshake failed with OpenSSL error; TLS verification was not disabled."
+  },
+  {
+    "url": "https://dlrms.land.gov.bd/api/public/divisions?ROW_STATUS=1",
+    "reason": "HTTP 404 from the frontend host; the current viewer JavaScript config points public API calls to the separate gateway/core host."
+  },
+  {
+    "url": "https://lmap.minland.gov.bd/",
+    "reason": "Current web fetch returned 502; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://alams.minland.gov.bd/",
+    "reason": "Current web fetch timed out; search result showed service links only, not a parcel vector source."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Current web fetch timed out; search result showed survey/map service prose only."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://gateway.dlrms.land.gov.bd/core-api/api/public/maps"
+  }
+]

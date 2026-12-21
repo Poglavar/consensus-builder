@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.matac-madagascar.mg/cgi-bin/mapserv.exe?MAP=E:/mapserv_data/oatmap/oat/wms_home.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/carte/p/oatmap/web/ajax.php?ajax_entity=DMap%5CLoadConf%5CChoix&action=path_map_siloat",
+    "reason": "Configuration succeeded but did not list an Antetezambaro or PLOF/cadastral parcel map; no parcel endpoint was available from the official viewer."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv?MAP=/var/www/html/siloat-mada/carte/p/oatmap/mapserv/siloat/wms_home.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "WMS capabilities were available, but the live layer list contained no cadastral parcel/PLOF layer."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv?MAP=/var/www/html/siloat-mada/carte/p/oatmap/mapserv/siloat/PUDI_toamasina.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "The current Toamasina map exposed urban-planning and road layers only; it is the wrong dataset for cadastral parcel geometry."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/siloat/plofinfo",
+    "reason": "Official PLOF route returned a database error stating relation public.outil_PLOF does not exist."
+  },
+  {
+    "url": "https://www.e-voary.mg/tgrn/index.php/coba.php/carteIntercative",
+    "reason": "Login wall; the page is a natural-resource management system, not an open cadastral parcel service. No credentials or bypass were used."
+  },
+  {
+    "url": "https://land-ressources.com/systeme-informatise-foncier-lr-sys/",
+    "reason": "LR-SYS documentation confirms parcel data management but publishes no anonymous instance, API, or vector download."
+  }
+]

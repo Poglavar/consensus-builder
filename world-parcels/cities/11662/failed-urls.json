@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://www.xingning.gov.cn/zfjg/xnszrzyj/flfg/content/post_2906468.html",
+    "reason": "Inherited queue failure; prior bounded read timed out and was not retried."
+  },
+  {
+    "url": "https://www.xingning.gov.cn/zfjg/xnszrzyj/",
+    "reason": "Inherited queue failure; prior read failed and was not retried."
+  },
+  {
+    "url": "https://www.xingning.gov.cn/zfjg/xnszrzyj/gzdt/bjdt/content/post_2924244.html",
+    "reason": "HTTP 404 Not Found; no service configuration or parcel geometry."
+  },
+  {
+    "url": "https://www.xingning.gov.cn/mzxnzrj/attachment/0/147/147339/2448441.pdf",
+    "reason": "HTTP 404 Not Found on current host; no accessible planning-platform attachment."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "Empty HTTP response from the provincial government-service route; official regional documentation says the workflow requires identity authentication."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/portal/v3/guide/114414810072281984A444",
+    "reason": "Empty HTTP response; this guessed government-service route exposed no parcel schema."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/mapList/getMapInfoList",
+    "reason": "HTTP 403 account-token failure; protected map-list route, and no anonymous parcel layer was exposed."
+  },
+  {
+    "url": "https://www.xingning.gov.cn/zfjg/xnszrzyj/gzdt/tzgg/content/post_2904844.html"
+  },
+  {
+    "url": "https://www.xingning.gov.cn/attachment/0/240/240724/2904844.pdf"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/index.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/config/index.js"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/mapList/getMetedataTree"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/dict/dictMap"
+  },
+  {
+    "url": "https://www.zhanjiang.gov.cn/zwgk/zwzt/szzf/mtbd/content/post_1778267.html"
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/attachment/0/209/209804/2606667.pdf"
+  },
+  {
+    "url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240312438108110230.pdf"
+  },
+  {
+    "url": "https://www.xingning.gov.cn/mzxnzrj/gkmlpt/content/2/2771/post_2771076.html"
+  }
+]

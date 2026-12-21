@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://zrzyghj.jiyuan.gov.cn/bmfw/",
+    "reason": "Prior queue evidence recorded this municipal URL as unsuccessful; current recheck returned HTTP 200, so the historical failure is not current absence evidence."
+  },
+  {
+    "url": "http://221.13.152.245:7878/estate/forward/arcgis/rest/services/yituchafang/gyjsyd/MapServer?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error 500: service path not found. The current encrypted viewer config points to YTCF/ZD instead; this stale bundle route was not used as the source."
+  },
+  {
+    "url": "https://221.13.152.245:7878/estate/forward/arcgis/rest/services/YTCF/ZD/MapServer?f=pjson",
+    "reason": "TLS connection failed with OpenSSL wrong-version-number because the public service is HTTP-only; no TLS verification bypass or certificate exception was used."
+  },
+  {
+    "url": "http://221.13.152.245:7878/api/ZdQsdc/mainList",
+    "reason": "HTTP 200 body was 服务端加密异常 without a usable response; it was not needed because readOnemapJson and direct ArcGIS REST metadata/query routes worked."
+  },
+  {
+    "url": "https://zrzyghj.jiyuan.gov.cn/bmfw/Views/DZZZXZ_jy.aspx",
+    "reason": "HTTP 404 ASP.NET route; no parcel geometry was exposed."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution timed out during the bounded national alternative check; this is provider unavailability, not evidence that no national route exists."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 418 CloudWAF block page; no parcel geometry was obtained and no access-control bypass was attempted."
+  }
+]

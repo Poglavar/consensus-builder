@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://ghzy.tj.gov.cn/",
+    "reason": "Prior queue failure retained from the supplied failed-URL list; not retried because the current official ghhzrzy.tj.gov.cn route and specific source pages were used instead."
+  },
+  {
+    "url": "https://gis.tj.gov.cn/",
+    "reason": "Prior queue failure retained from the supplied failed-URL list; not retried."
+  },
+  {
+    "url": "https://www.teda.gov.cn/",
+    "reason": "Prior queue failure retained from the supplied failed-URL list; current search results and official linked pages were used instead."
+  },
+  {
+    "url": "https://zwfw.tj.gov.cn/",
+    "reason": "The portal root returned HTML/JavaScript but no anonymous parcel geometry or public cadastral layer; the registration route remains a service portal/login workflow rather than a usable parcel dataset."
+  },
+  {
+    "url": "https://www.teda.gov.cn/contents/21/31360.html",
+    "reason": "Prior queue failure retained from the supplied failed-URL list; not retried."
+  },
+  {
+    "url": "https://www.maptj.cn/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://tianjin.tianditu.gov.cn/",
+    "reason": "Direct HTTPS curl reported an expired certificate; indexed official pages were readable and the HTTP mirror/configuration was inspected."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156120000",
+    "reason": "CloudWAF returned HTTP 418 access-block page; no catalog records or parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://vgimap.tianditu.gov.cn/",
+    "reason": "CloudWAF returned HTTP 418 access-block page; no public parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=89",
+    "reason": "National成果目录 route returned HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "Natural Resources Ministry registration-display route was unavailable to direct requests because of CloudWAF/DNS/502 failures; no polygon response observed."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "National one-window registration hostname did not resolve within the bounded timeout."
+  },
+  {
+    "url": "http://60.28.130.70:2004/arcgis/rest/services?f=pjson",
+    "reason": "Viewer-referenced ArcGIS REST directory timed out; the accessible sibling 50800 directory exposed only map/imagery services."
+  },
+  {
+    "url": "https://ghhzrzy.tj.gov.cn/",
+    "reason": "Direct site root returned HTTP 403 WZWS response; specific official PDF/page URLs from search were accessible and used."
+  },
+  {
+    "url": "http://www.maptj.cn/"
+  },
+  {
+    "url": "https://arcgisserver.jstdt.cn/arcgis/rest/services/TJ/TJ2/MapServer/0"
+  },
+  {
+    "url": "https://www.rerc.com.cn/"
+  },
+  {
+    "url": "http://60.28.130.70:1006/qjjj/map/map.html"
+  },
+  {
+    "url": "http://60.28.130.70:50800/PBS/rest/services/tdt_jjqj_2020/MapServer"
+  },
+  {
+    "url": "http://www.maptj.cn/static/html/cgml.html"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.dalr.gov.mm/",
+    "reason": "curl DNS resolution failure: Could not resolve host after two bounded retries"
+  },
+  {
+    "url": "https://landrecords.gov.mm/",
+    "reason": "curl DNS resolution failure: Could not resolve host after two bounded retries"
+  },
+  {
+    "url": "https://slrd.gov.mm/",
+    "reason": "Main-site request returned 403; public English/Burmese informational pages were still discoverable through the site and search index."
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage_Building/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage_31102025/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage147_MoRC1/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage147_MoRC/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage147_4112025/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage147_22112025/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "url": "https://maps.ycdc.gov.mm/portal/rest/services/Hosted/Heritage147/FeatureServer",
+    "reason": "HTTP Error 500: Internal Server Error"
+  }
+]

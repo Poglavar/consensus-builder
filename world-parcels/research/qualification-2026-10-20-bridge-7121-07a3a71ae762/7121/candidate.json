@@ -1,0 +1,81 @@
+{
+  "city": {
+    "code": "7121",
+    "name": "Campinas",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "point": [
+      -47.1273638348083,
+      -22.8908640288735
+    ],
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-unicamp-campinas-car-2023",
+    "name": "Campinas Cadastro Ambiental Rural (CAR) 2023",
+    "adapter": "arcgis",
+    "endpoint": "https://services5.arcgis.com/dFCi4j751Fk5jtHP/arcgis/rest/services/CAR_11_04_2023_Campinas/FeatureServer/0",
+    "idField": "COD_IMOVEL",
+    "objectIdField": "FID",
+    "idType": "string",
+    "idPattern": "^SP-3509502-[A-F0-9]{32}$",
+    "idPrefix": "BR-CAMPINAS-CAR-2023-",
+    "outFields": [
+      "FID",
+      "COD_IMOVEL"
+    ],
+    "queryFormat": "geojson",
+    "pageSize": 2000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "BR",
+    "metricSrid": 32723,
+    "cityCodes": [
+      "7121"
+    ],
+    "cityIds": [
+      "campinas"
+    ],
+    "sourceCrs": "SIRGAS 2000 (publisher WKT; EPSG authority and operation unverified)",
+    "scope": "Rural environmental CAR property/possession boundaries extracted 2023-04-11. Partial rural coverage; no complete urban-lot, legal-title or tenure claim.",
+    "licenceUrl": "https://www.arcgis.com/home/item.html?id=412fb1034e224abba7c864eb06d85cb8",
+    "catalogueUrl": "https://www.arcgis.com/home/item.html?id=412fb1034e224abba7c864eb06d85cb8",
+    "licenceNote": "Public service; publisher licenseInfo and accessInformation are empty. Reuse conditions require second-pass confirmation before activation.",
+    "attribution": "Unicamp DEPI/CGEO; underlying SICAR / Serviço Florestal Brasileiro CAR, extracted 2023-04-11.",
+    "sourcePurpose": "rural environmental property/possession register",
+    "dataDate": "2023-04-11"
+  },
+  "sampleIds": [
+    "BR-CAMPINAS-CAR-2023-SP-3509502-63A68B49A37E4024ACBE073FDD6DEEF9",
+    "BR-CAMPINAS-CAR-2023-SP-3509502-5B244DD15E8F4E9D8E872E9C77B4CD8B",
+    "BR-CAMPINAS-CAR-2023-SP-3509502-72C9EBA803974B5CB258B28B86EE19B9"
+  ],
+  "metricEpsg": 32723,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "rural-environmental-property-register",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/publisher-item.json",
+      "evidence/registry-purpose.json"
+    ],
+    "reason": "AREA_IMOVEL publisher identifies a SICAR/SFB CAR extraction; federal guidance establishes CAR as a public rural property/possession register. Not sale listings, proposed developments or zoning overlays."
+  },
+  "currencyEvidence": "evidence/currency-evidence.json",
+  "coverage": {
+    "scope": "bounded-sample",
+    "citywideCompleteness": false,
+    "basis": "Three exact native property records retained; initial qualification will repeat exact-ID reads. Discovery rural scope is not municipal completeness."
+  },
+  "followUps": [
+    "Resolve empty publisher licenceInfo and reuse terms before activation.",
+    "Verify native SIRGAS 2000 authority, wire axes, datum operation and grid requirements independently; output requests EPSG:4326, no fitted offsets.",
+    "Audit nullable/duplicate COD_IMOVEL across paged bounded coverage; adapter rejects null IDs and conflicting geometry rather than inventing FID fallback.",
+    "Measure geometry validity, overlaps, holes, footprint and regional completeness; preserve returned geometry.",
+    "Review rural CAR presentation and source binding separately from urban cadastral lots."
+  ]
+}

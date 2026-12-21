@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.gdzwfw.gov.cn/portal/index?region=440900",
+    "reason": "Queue-retained unsuccessful route; not retried because it is a registration/government-service portal and no parcel-vector endpoint was identified from the current municipal procedure page."
+  },
+  {
+    "url": "https://gdxk.southcn.com/mm/xwbd/content/post_737257.html",
+    "reason": "Queue-retained unsuccessful article route; not treated as evidence of absent cadastre and not retried because it is not a parcel service endpoint."
+  },
+  {
+    "url": "https://zrzyj.maoming.gov.cn/",
+    "reason": "TLS failure: OpenSSL wrong version number"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer?f=pjson",
+    "reason": "HTTP 200 with JSON error 499"
+  },
+  {
+    "url": "https://www.maoming.gov.cn/",
+    "reason": "HTTPS probe failed with TLS wrong version number before HTML; no parcel service was obtained."
+  },
+  {
+    "url": "https://www.maoming.gov.cn/zwgk/",
+    "reason": "HTTPS probe failed with TLS wrong version number before HTML; no parcel service was obtained."
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/map.html",
+    "reason": "Current official-host route returned a short 404 page; no map or parcel service."
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/yzt/index.html",
+    "reason": "Current official-host route returned a short 404 page; no one-map or parcel service."
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/yzt/",
+    "reason": "Current official-host route returned a short 404 page; no one-map or parcel service."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "National catalogue route returned HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/index.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer"
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/ztzl/bdcdj/bszn/"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/config/index.js"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/phoneAllmap/index.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/directory/queryDirectoryTree"
+  },
+  {
+    "url": "http://zrzyj.maoming.gov.cn/sitemap.xml"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services/Basemap/HRB_VEC_BaseMap/MapServer?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn:8899/iportal/sharing/rest/search?q=parcel&f=json&num=20",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn:8899/iportal/sharing/rest/search?q=%E5%9C%B0%E7%B1%8D&f=json&num=20",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://data.harbin.gov.cn/odweb/map/index.htm",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.harbin.gov.cn/odweb/map/index.htm",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/haerbin/Portal/mapView/config.json"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn:8899/iportal/sharing/rest/search"
+  },
+  {
+    "url": "https://www.webmap.cn/tempStore.do?dataId=3584&method=siteDetail&sss=3&storeId=92"
+  }
+]

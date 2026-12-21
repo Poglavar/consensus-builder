@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://buldhana.nic.in/e0-a4-88-e0-a4-ae-e0-a4-b9-e0-a4-b8-e0-a4-82e0-a4b2-e0-a4aa-e0-a4cd-e0-a4b0-e0-a4a3-e0-a4be-e0-a4b2-e0-a5-80/"
+  },
+  {
+    "url": "https://mahabhumi.gov.in/"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html"
+  },
+  {
+    "url": "https://www.bhumiabhilekh.maharashtra.gov.in/Pages/AboutUsDetail?pageId=58"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/"
+  },
+  {
+    "url": "https://www.bhumiabhilekh.maharashtra.gov.in/Services/PropertyCardDownload"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/{z}/{x}/{y}.pbf",
+    "reason": "Current public tile reads cannot complete reliably: the final fresh qualifier failed both exactIds and stableGeometry with HTTP 504. Independent normal-TLS GETs to each required tile returned HTTP 504 with source-host Cloudflare response body Gateway Timeout. The real khamgaon browser check independently failed live parcel retrieval with HTTP 504; render and selection could not proceed. An earlier intermittent HTTP 200 did not complete an exact read. This is a current observed distribution failu"
+  }
+]

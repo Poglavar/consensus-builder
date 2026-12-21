@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://www.suining.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sns.sczwfw.gov.cn/picture/old/3832477384190078976.pdf"
+  },
+  {
+    "url": "https://sns.sczwfw.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.scgis.net.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://dnr.sc.gov.cn/scdnr/zdxxpt/sc_zdxxgk.shtml",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/html/services.html",
+    "reason": "Official service-description route was inaccessible through the web fetcher; no parcel configuration observed."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list?outfields=id,name,blurb,type,createdate&pageindex=1&pagesize=100",
+    "reason": "Anonymous provincial catalogue request was inaccessible; no layer schema or parcel geometry was returned."
+  },
+  {
+    "url": "https://www.scgis.net/services/newtianditudom/",
+    "reason": "Official imagery experience route was inaccessible and is not a parcel-vector source."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  }
+]

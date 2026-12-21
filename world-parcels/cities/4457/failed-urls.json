@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://observatorioinmobiliario.santamarta.gov.co/maps.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4/query",
+    "reason": "curl timeout after 25 seconds"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d7f4b87a9b20482db3d3b912ff835343/data?f=json",
+    "reason": "transfer timed out after 25 seconds while downloading a multi-gigabyte public GDB; incomplete scratch cache only"
+  },
+  {
+    "url": "https://catastrosantamarta.gov.co/",
+    "reason": "Prior city research recorded an unsuccessful attempt; current retry returned HTTP 200 and municipal registry evidence is recorded separately."
+  },
+  {
+    "url": "https://catastrosantamarta.gov.co/mapa-del-sitio",
+    "reason": "Prior city research recorded an unsuccessful attempt."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/catastro/Gestores_Catastrales/MapServer/1",
+    "reason": "Prior city research recorded an unsuccessful attempt."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4",
+    "reason": "Prior city research recorded an unsuccessful attempt."
+  },
+  {
+    "url": "https://www.igac.gov.co/datos-abiertos/datos-abiertos-geoespaciales",
+    "reason": "Prior city research recorded an unsuccessful attempt; current national routes were checked through Colombia en Mapas and Datos Abiertos Colombia instead."
+  },
+  {
+    "url": "https://visoroic.santamarta.gov.co/",
+    "reason": "HTTP 403 Cloudflare challenge."
+  },
+  {
+    "url": "https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_06_2021/FeatureServer/7",
+    "reason": "Current Colombia en Mapas JavaScript route returned HTTP 400 Invalid URL; stale/deleted service path."
+  },
+  {
+    "url": "https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_06_2021/FeatureServer",
+    "reason": "HTTP 400 Invalid URL."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 400; current service advertises WFS 1.1.0 only."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?request=GetFeature&service=WFS&version=1.1.0&typeName=CATASTRO_PUBLICO_31082026:R_TERRENO&bbox=-74.20,11.22,-74.17,11.25,urn:ogc:def:crs:EPSG::4326&maxFeatures=3",
+    "reason": "Timed out after 30 seconds with zero bytes; narrower native-EPSG:3857 probes were used instead."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d7f4b87a9b20482db3d913ff835343/data?f=json",
+    "reason": "Prior city research recorded transfer timeout while downloading a multi-gigabyte public GDB; incomplete cache was not used."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/dcc120ac683e48ddb901238d12a62f97/data"
+  }
+]

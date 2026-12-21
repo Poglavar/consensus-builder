@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.tarabagis.com/ and https://tarabagis.com/",
+    "reason": "www DNS failure; apex 200"
+  },
+  {
+    "url": "https://tagis.tarabastate.gov.ng/tagis-api/index.php",
+    "reason": "blocked"
+  }
+]

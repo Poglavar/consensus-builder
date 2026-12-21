@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1848",
+  "name": "Milan, Italy",
+  "point": [
+    45.5213937062048,
+    9.19245993714288
+  ],
+  "bindings": [
+    {
+      "appCityId": "milan",
+      "runtimeConfig": {
+        "id": "milan",
+        "wupCityCode": "1848",
+        "label": "Milan, Italy",
+        "currency": {
+          "locale": "it-IT",
+          "code": "EUR"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            45.5213937062048,
+            9.19245993714288
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            45.5213937062048,
+            9.19245993714288
+          ],
+          "fallbackDataset": [
+            9.19245993714288,
+            45.5213937062048
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "it-lombardia-siar-particelle-agricole-provincia-milano",
+          "idPrefix": "IT-LOM-SIARL-MI-",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Regione Lombardia — SIARL/SISCO"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "it-lombardia-siar-particelle-agricole-provincia-milano",
+      "name": "Regione Lombardia SIARL — Milan agricultural cadastral parcels (partial)",
+      "adapter": "geojson-snapshot",
+      "snapshotFormat": "shapefile-zip",
+      "endpoint": "https://dati.lombardia.it/api/views/68w7-gci9/files/c4bcd12b-6a67-4c00-a250-bff8a7de53a3",
+      "idPrefix": "IT-LOM-SIARL-MI-",
+      "idFields": [
+        "COD_NAZION",
+        "FOGLIO",
+        "PARTICELLA"
+      ],
+      "outFields": [
+        "COD_NAZION",
+        "FOGLIO",
+        "PARTICELLA"
+      ],
+      "idType": "string",
+      "parcelNumberField": "PARTICELLA",
+      "attributeFilters": {
+        "COD_NAZION": "F205"
+      },
+      "integerDecimalFields": [
+        "FOGLIO"
+      ],
+      "nativeRecordIdentity": "cadastral-shape-sha256-v1",
+      "projectionMetadata": "publisher",
+      "sourceCrsEvidenceUrl": "https://dati.lombardia.it/api/views/68w7-gci9",
+      "sourceCrs": "EPSG:3003",
+      "shapefileMembers": {
+        "shp": "MILANO/particelle_MILANO.shp",
+        "shx": "MILANO/particelle_MILANO.shx",
+        "dbf": "MILANO/particelle_MILANO.dbf"
+      },
+      "expectedSnapshotSha256": "92edd030a831098c97a2170c77ab0219edb2f7b5900455dd8a5a0d04946053a8",
+      "expectedSnapshotFeatures": 221790,
+      "maxDecompressedBytes": 280000000,
+      "maxSnapshotBytes": 50000000,
+      "maxSnapshotFeatures": 230000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 4,
+      "dbfEncoding": "windows-1252",
+      "zipEncoding": "utf-8",
+      "snapshotScope": "archive",
+      "metricSrid": 32632,
+      "countryCode": "IT",
+      "cityIds": [
+        "milan"
+      ],
+      "defaultForCity": true,
+      "capabilities": {
+        "areaEnumeration": true
+      },
+      "maxConcurrentQueries": 1,
+      "operator": "Regione Lombardia",
+      "catalogueUrl": "https://www.dati.lombardia.it/d/68w7-gci9",
+      "scope": "SIARL agricultural cadastral reference geometries with COD_NAZION=F205; partial agricultural coverage of Milan, not complete legal cadastre.",
+      "attribution": "Regione Lombardia — SIARL/SISCO",
+      "licenceNote": "CC0 1.0 Universal per first-party metadata.",
+      "caveats": [
+        "Agricultural use polygons may split cadastral parcels; distinct shapes with the same cadastral reference remain separate. Identical native reference and shape records are represented once.",
+        "Native SHP content SHA-256 suffix distinguishes source geometries; identities are release-specific, not legal parcel/title identifiers.",
+        "Archive has no PRJ; EPSG:3003 is assigned from publisher metadata. EPSG:1660-style Helmert display conversion is approximate; independent survey/grid alignment remains unverified.",
+        "All native vertices and rings are preserved; malformed polygons fail their own queries without repair.",
+        "Archive members dated 2025-12-22; metadata modification dates differ and legal/current cadastral validity is unverified.",
+        "Bounded qualification cells do not establish citywide completeness."
+      ],
+      "dbfEof": "null"
+    }
+  ]
+}

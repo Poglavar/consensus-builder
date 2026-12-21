@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/zwgk/bzdt/gsdt1/",
+    "reason": "Prior recorded attempt failed; current indexed page identifies official standard-map/public-service links but not parcel geometry."
+  },
+  {
+    "url": "https://sxjz.gov.cn/",
+    "reason": "Prior and current anonymous fetches timed out; no municipal GIS route was obtained."
+  },
+  {
+    "url": "https://www.jcgov.gov.cn/dtxx/sxyw/202606/t20260628_2364923.shtml"
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/jggk/",
+    "reason": "Direct anonymous GET timed out; indexed official page was used only for agency/public-service evidence."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Direct anonymous fetch timed out in the web client."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/",
+    "reason": "Direct anonymous TLS connection timed out."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/mapResources/index_zyzx.html",
+    "reason": "Direct anonymous TLS connection timed out / inaccessible; no resource configuration obtained."
+  },
+  {
+    "url": "http://shanxi.tianditu.gov.cn/",
+    "reason": "HTTP fallback timed out; protocol variation is not treated as a new source."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/service/SX_DOM/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "Current anonymous WMTS capabilities request timed out; no capabilities or feature layer response."
+  },
+  {
+    "url": "https://ghhzrzyj.sxjz.gov.cn/",
+    "reason": "Direct anonymous TLS connection timed out; no viewer/API configuration obtained."
+  },
+  {
+    "url": "https://ghhzrzyj.sxjz.gov.cn/tzgg/content_461312",
+    "reason": "Current web client could not access the municipal notice route; no parcel service evidence."
+  },
+  {
+    "url": "http://ghhzrzyj.sxjz.gov.cn/",
+    "reason": "HTTP fallback timed out; protocol variation is not treated as a new source."
+  },
+  {
+    "url": "http://sxjz.gov.cn/",
+    "reason": "HTTP fallback timed out; protocol variation is not treated as a new source."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=statisticsQuery",
+    "reason": "Direct request was blocked by the catalog WAF with HTTP 418; indexed search evidence was still available."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=11&storeId=100&storeName=%E5%B1%B1%E8%A5%BF%E7%9C%81%E7%BB%BC%E5%90%88%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E4%B8%AD%E5%BF%83",
+    "reason": "Direct request returned HTTP 502 Bad Gateway; no WFS metadata or feature response."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=10&storeId=100&storeName=%E5%B1%B1%E8%A5%BF%E7%9C%81%E7%BB%BC%E5%90%88%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E4%B8%AD%E5%BF%83",
+    "reason": "Current web client could not access the alternate catalog filter route."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=4&storeId=100&storeName=%E5%B1%B1%E8%A5%BF%E7%9C%81%E7%BB%BC%E5%90%88%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E4%B8%AD%E5%BF%83"
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/sxjy/"
+  }
+]

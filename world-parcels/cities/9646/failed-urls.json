@@ -1,0 +1,67 @@
+[
+  {
+    "url": "http://www.dzmap.gov.cn:10110/",
+    "reason": "DNS NXDOMAIN; official municipal homepage link could not be resolved."
+  },
+  {
+    "url": "http://www.dzmap.gov.cn:10110/bmdt",
+    "reason": "DNS NXDOMAIN; official municipal便民地图 link could not be resolved."
+  },
+  {
+    "url": "https://www.dzmap.gov.cn:10110/",
+    "reason": "DNS NXDOMAIN; HTTPS protocol variant also did not resolve."
+  },
+  {
+    "url": "http://dzmap.gov.cn:10110/",
+    "reason": "DNS NXDOMAIN; apex-host variant did not resolve."
+  },
+  {
+    "url": "https://dzmap.gov.cn:10110/",
+    "reason": "DNS NXDOMAIN; HTTPS apex-host variant did not resolve."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13485&y=6351&shape=shape",
+    "reason": "HTTP 400 JSON code 308010 parameter error; no geometry returned without the viewer-generated token. The layer is cadastral district, not parcel."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13485&y=6351&shape=shape",
+    "reason": "HTTP 400 JSON code 308010 parameter error; no geometry returned without the viewer-generated token. The layer is cadastral subdistrict, not parcel."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13436&y=6722&shape=shape",
+    "reason": "HTTP 400 JSON code 308010 parameter error on an initial tile probe; no geometry returned."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13436&y=6722&shape=shape",
+    "reason": "HTTP 400 JSON code 308010 parameter error on an initial tile probe; no geometry returned."
+  },
+  {
+    "url": "https://zd.dnr.shandong.gov.cn/zdmng/ZDWeb/",
+    "reason": "Connection timed out; route is a land-acquisition/public-map alternative and not an established cadastral parcel service."
+  },
+  {
+    "url": "http://dzzwfw.sd.gov.cn/dz/department/departmentHall/departmentHallInfo?id=DZS371400ZRZYJ",
+    "reason": "Connection timed out; online-government service entry did not yield a parcel service."
+  },
+  {
+    "url": "https://zrzyj.dezhou.gov.cn/"
+  },
+  {
+    "url": "https://zrzyj.dezhou.gov.cn/n33720059/index.html"
+  },
+  {
+    "url": "https://zrzyj.dezhou.gov.cn/n33720059/n64730036/c86768801/content.html"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/map.html"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3"
+  }
+]

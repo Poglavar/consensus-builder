@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://www.ln.gov.cn/web/qmzx/yhyshjzt/dt/2026012216261718086/index.shtml"
+  },
+  {
+    "url": "https://zrzyjy.hldcqc.com/index.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://zrzyjy.hldcqc.com/index.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://zrzyjy.hldcqc.com/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://search.hld.gov.cn/was5/web/search?StringEncoding=UTF-8&searchscope=doctitle&channelid=229776&searchword=%E5%9C%B0%E7%B1%8D%E5%9B%BE",
+    "reason": "503"
+  },
+  {
+    "url": "https://search.hld.gov.cn/was5/web/search?StringEncoding=UTF-8&searchscope=doctitle&channelid=229776&searchword=%E5%AE%97%E5%9C%B0",
+    "reason": "503"
+  },
+  {
+    "url": "https://search.hld.gov.cn/was5/web/search?StringEncoding=UTF-8&searchscope=doctitle&channelid=229776&searchword=%E4%B8%8D%E5%8A%A8%E4%BA%A7%E7%99%BB%E8%AE%B0",
+    "reason": "503"
+  },
+  {
+    "url": "https://search.hld.gov.cn/was5/web/search?StringEncoding=UTF-8&searchscope=doctitle&channelid=229776&searchword=%E5%9C%B0%E5%9B%BE%E6%9C%8D%E5%8A%A1",
+    "reason": "503"
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/zdxx/land-publish/home/internet-page",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gtdc.mnr.gov.cn/Share",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://zrzy.hld.gov.cn/",
+    "reason": "HTTP 200 official homepage, but no public parcel-vector service or download."
+  },
+  {
+    "url": "https://zrzy.hld.gov.cn/wzfz_18174/sitemap/",
+    "reason": "HTTP 200 official site map, but no cadastral parcel endpoint was linked."
+  },
+  {
+    "url": "https://zrzy.hld.gov.cn/yewu/chxx/",
+    "reason": "HTTP 200 measurement/map-review channel, but no parcel layer or polygon response."
+  },
+  {
+    "url": "https://zrzy.hld.gov.cn/yewu/tdgy/",
+    "reason": "HTTP 200 land-supply channel; offered/planned land notices are not cadastral parcel geometry."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "Normal TLS verification failed because the official host certificate is expired; no bypass authorized."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/SearchMap.html",
+    "reason": "Official standard-map product route, not cadastral parcel geometry; no parcel layer was exposed."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn/d-djtcx/djtcx/index.html",
+    "reason": "Known Shenzhen cadastral service and wrong-city coverage; excluded before probe and not repackaged."
+  },
+  {
+    "url": "https://search.hld.gov.cn/was5/web/search",
+    "reason": "503"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://gtj.linyi.gov.cn/"
+  },
+  {
+    "url": "https://swj.linyi.gov.cn/info/1224/13709.htm",
+    "reason": "Supplied prior failed URL; not retried because it is not a parcel feature endpoint."
+  },
+  {
+    "url": "https://www.linyi.gov.cn/info/9157/302931.htm",
+    "reason": "Supplied prior failed URL; not retried because it is not a parcel feature endpoint."
+  },
+  {
+    "url": "http://111.16.49.17:8091/rs3dservice/open/api",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/resource/noLogin/getResourceOver",
+    "reason": "HTTP 404; route was not the current parcel/resource API."
+  },
+  {
+    "url": "http://111.16.49.17:8091/rs3dservice/open/api?name=webgis.dataset.list",
+    "reason": "HTTP 200 wrapper code -9 with SQL error; no dataset response."
+  },
+  {
+    "url": "http://111.16.49.17:8091/rs3dservice/open/api?name=rs3d.catalog.tree",
+    "reason": "HTTP 200 wrapper with null data for public catalog IDs."
+  },
+  {
+    "url": "http://111.16.49.17:8091/rs3dservice/open/api?name=rs3d.catalog.links",
+    "reason": "HTTP 200 error response stated that the service request does not exist."
+  },
+  {
+    "url": "http://111.16.49.17:8091/rs3dservice/open/api?name=query.unit.list",
+    "reason": "Bounded parcel requests returned no records; the viewer-style SPACE request returned HTTP 400 SQL-injection rejection."
+  }
+]

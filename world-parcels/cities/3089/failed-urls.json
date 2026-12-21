@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://www.myanmar.gov.mm/my/mandalay-city-development-council",
+    "reason": "Supplied prior failed route; retained as unsuccessful prior evidence and not retried as proof of absent cadastre."
+  },
+  {
+    "url": "https://www.myanmar.gov.mm/en/web/guest/mobile-app-gallery/-/asset_publisher/3fLoPJ93cMAT/content/mandalay-city%2F-mandalay-map",
+    "reason": "Supplied prior failed route; the current equivalent Myanmar National Portal page was readable through search/open, but it contained only app description/download labels and no parcel endpoint."
+  },
+  {
+    "url": "https://www.emcdc.com/",
+    "reason": "403"
+  },
+  {
+    "url": "https://mcdc.gov.mm/",
+    "reason": "Connection failure while checking a municipal MCDC domain variant; no service response."
+  },
+  {
+    "url": "https://www.mcdc.gov.mm/",
+    "reason": "Connection failure while checking a municipal MCDC domain variant; no service response."
+  },
+  {
+    "url": "https://www.mandalaycity.gov.mm/",
+    "reason": "DNS resolution failure; no service response."
+  },
+  {
+    "url": "https://asean.org/wp-content/uploads/2023/09/2023-ASCN-ME-Report-Final_14Aug2023-for-public.pdf",
+    "reason": "Direct PDF open returned HTTP 403. Search-indexed report text was still used as project evidence; no geometry was extracted or treated as a service."
+  },
+  {
+    "url": "https://myanmar.gov.mm/my/mandalay-city-development-council"
+  },
+  {
+    "url": "https://slrd.gov.mm/en/about-us"
+  },
+  {
+    "url": "https://slrd.gov.mm/my/about-history"
+  }
+]

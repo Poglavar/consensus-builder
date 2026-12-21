@@ -1,0 +1,34 @@
+[
+  {
+    "url": "http://60.172.12.10:8090/homeNav/",
+    "reason": "Supplied historical failed URL; not replayed in HTTP mode without a fixed cause."
+  },
+  {
+    "url": "https://zrgh.fy.gov.cn/",
+    "reason": "DNS resolution timed out; current municipal entrypoint unavailable from this environment."
+  },
+  {
+    "url": "https://60.172.12.10:8090/homeNav/",
+    "reason": "HTTPS protocol-alternative diagnostic timed out; no response or source evidence."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF block before parcel-layer/configuration access."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/huainan/",
+    "reason": "HTTP 418 CloudWAF block; non-Fuyang city route and no parcel geometry."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF block; no national parcel geometry."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "DNS resolution timed out; no parcel endpoint."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1070",
+    "reason": "Current direct request returned HTTP 418 CloudWAF; indexed metadata exposed no parcel layer or geometry."
+  }
+]

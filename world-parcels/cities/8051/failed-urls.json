@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://bdc.sxrer.cn/",
+    "reason": "Anonymous TLS connection timed out after 25 seconds; no viewer, API, schema, CRS, parcel ID or geometry was returned."
+  },
+  {
+    "url": "http://bdc.sxrer.cn/",
+    "reason": "Bounded plain-HTTP retry did not complete before the research process timeout; no response or geometry was returned."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed during the bounded national alternative check; no parcel route was obtained."
+  },
+  {
+    "url": "https://zrzyt.shaanxi.gov.cn/zrzygz/bdcdj/index_2.html",
+    "reason": "Official provincial Natural Resources page timed out in the web retrieval route; indexed/search evidence was reviewed separately."
+  },
+  {
+    "url": "https://www.xingping.gov.cn/",
+    "reason": "Bounded local official-root check failed DNS; no current parcel service was exposed."
+  },
+  {
+    "url": "https://xingping.gov.cn/",
+    "reason": "Bounded local official-root check failed DNS; no current parcel service was exposed."
+  }
+]

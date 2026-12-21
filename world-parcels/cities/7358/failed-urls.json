@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://qena.gov.eg/",
+    "reason": "connection timeout after 5 seconds"
+  },
+  {
+    "url": "https://qena.gov.eg/sport/1.pdf",
+    "reason": "connection timeout after 5 seconds"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/bitstream/handle/123456789/86622/WQ10_20250113_5572.pdf?isAllowed=y&sequence=2"
+  },
+  {
+    "url": "https://www.alamiria.com/Sec/TashTxt?id=YWQULOSd56Q%3D"
+  }
+]

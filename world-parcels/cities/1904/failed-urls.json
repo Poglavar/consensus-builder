@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.municallao.gob.pe/portal-anterior/index.php/planos",
+    "reason": "Supplied prior failed URL. Current discovery results exposed the page/PDF map but no public parcel-vector endpoint; it was not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson",
+    "reason": "HTTPS request timed out after 25 seconds. The official IDEP page still documents the route; no login, CAPTCHA bypass, or TLS exception was attempted."
+  },
+  {
+    "url": "http://geoportal.cofopri.gob.pe/cofopri/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson",
+    "reason": "HTTP request timed out after 20 seconds. This was a route check only; HTTP/HTTPS changes were not used for novelty."
+  },
+  {
+    "url": "https://geomininter.mininter.gob.pe/arcgis/rest/services/Hosted/Predios/FeatureServer/0?f=pjson",
+    "reason": "Official polygon-layer metadata request timed out after 25 seconds; no geometry or source binding was established."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2"
+  }
+]

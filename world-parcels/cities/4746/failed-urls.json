@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://longxuyen.angiang.gov.vn/",
+    "reason": "A later bounded TLS retry failed DNS resolution after an earlier HTTP 200 observation; the site was not treated as absent."
+  },
+  {
+    "url": "https://longxuyen.angiang.gov.vn/cong-khai-kq-dang-ky-dat-dai-gcn-qsdd-cua-ho-dan"
+  },
+  {
+    "url": "https://angiang.gov.vn/vi/thong-tin-ve-quy-hoach-su-dung-dat",
+    "reason": "Queue-supplied prior unsuccessful planning URL; not retried and not treated as cadastral absence."
+  },
+  {
+    "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-101-2024-nd-cp-quy-dinh-dang-ky-cap-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-119240801170006295.htm",
+    "reason": "Queue-supplied prior unsuccessful legal/procedure URL; not a parcel endpoint and not retried."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/dia-chinh/features",
+    "reason": "blocked-before-polygon-observation"
+  },
+  {
+    "url": "https://angiang.gov.vn/",
+    "reason": "TLS certificate verification failed in curl; no certificate exception was authorized."
+  },
+  {
+    "url": "https://tracuu-longxuyen.angiang.gov.vn/",
+    "reason": "DNS resolution failed; no response or parcel service observed."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/dia-chinh/feature-detail",
+    "reason": "HTTP 401 Chưa đăng nhập on anonymous feature-detail request."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/14/12991/7717.mvt",
+    "reason": "HTTP 401 Chưa đăng nhập for exact WUP point-centered vector tile."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/12/3247/1929.mvt",
+    "reason": "HTTP 401 Chưa đăng nhập for coarser exact-point vector tile."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/config-data",
+    "reason": "HTTP 401 Chưa đăng nhập; authenticated route not bypassed."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/no-auth/config-data",
+    "reason": "HTTP 404; current no-auth route was not present."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/cong-khai/vector-views-tiles/dia-chinh/14/12991/7717.mvt",
+    "reason": "HTTP 404 for guessed public-share cadastral tile path; no share key was available."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest/search?q=cadastral&num=100&f=json",
+    "reason": "Returned ArcGIS Web Adaptor Application Error HTML instead of JSON."
+  },
+  {
+    "url": "https://gisun.esrivn.net/portal/sharing/rest/search?q=cadastral&num=100&f=json",
+    "reason": "Host resolution/access failure."
+  },
+  {
+    "url": "https://gisevn.esrivn.net/portal/sharing/rest/search?q=%C4%91%E1%BB%8Ba%20ch%C3%ADnh&num=100&f=json",
+    "reason": "Web tool reported the URL inaccessible; no catalogue response."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/{z}/{x}/{y}.mvt"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://longxuyen.angiang.gov.vn/quy-hoach-ke-hoach-su-dung-dat"
+  },
+  {
+    "url": "https://angiang.gov.vn/vi/ke-hoach-tiep-tuc-thuc-hien-cong-tac-do-dac-lap-ban-do-dia-chinh-lap-ho-so-dia-chinh-va-hoan-thanh-co-so-du-lieu-dat-dai-tinh-an-giang"
+  },
+  {
+    "url": "https://dichvucong1.angiang.gov.vn/dich-vu-cong/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=41250"
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/"
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/config"
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/api/public-region"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/"
+  },
+  {
+    "url": "https://dt.mplis.gov.vn/dc/Helps/guides/CungCapThongTin/HoSoDiaChinh.html"
+  },
+  {
+    "url": "https://www.geoinfo-lab.org/gisideas12/papers/BUILDING%20THE%20CADASTRAL%20INFORMATION%20LOOKUP%20SYSTEM%20BASED%20ON%20OPEN%20SOURCE%20WEBGIS%20TECHNOLOGY%20FOR%20COMMUNE%20OFFICERS.....pdf"
+  }
+]

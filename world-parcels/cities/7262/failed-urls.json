@@ -1,0 +1,103 @@
+[
+  {
+    "url": "https://kuduskab.go.id/",
+    "reason": "Official municipal homepage was reachable as a page but exposed no public cadastral polygon endpoint; this was the supplied prior failed URL and was not treated as proof of absence."
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/api/data-pemeriksaan",
+    "reason": "HTTP 403: No token provided."
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/api/data-publikasi",
+    "reason": "HTTP 403: No token provided."
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/api/publikasi-csw",
+    "reason": "HTTP 404; no public publication route."
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/geoserver/",
+    "reason": "HTTP 403 at the GeoServer root; published municipal WMS/WFS capabilities were separately reachable and had no parcel layer."
+  },
+  {
+    "url": "https://siaplita.kuduskab.go.id/",
+    "reason": "Connection timed out after 20 seconds; no service response."
+  },
+  {
+    "url": "https://simpbb.kuduskab.go.id/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://sipetarung.pupr.kuduskab.go.id/Pengeringan",
+    "reason": "Connection timed out after 8 seconds; no service response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 404 Next.js HTML; legacy route is not a WMS service."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 404 Next.js HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404 Next.js HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 nginx HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=umum%3APersil&outputFormat=application%2Fjson",
+    "reason": "Anonymous bounded feature request returned HTTP 403 nginx HTML; no geometry or ID response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 nginx HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms?service=WMS&version=1.3.0&request=GetMap&layers=umum%3APersil",
+    "reason": "Kudus bounded map request returned HTTP 403 nginx HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=bhumi_persil",
+    "reason": "Kudus bounded map request returned HTTP 403 nginx HTML."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/umum/wms?layer=Persil&filter=&BBOX=110.8488237051%2C-6.8052297638%2C110.8588237051%2C-6.7952297638",
+    "reason": "HTTP 400: Missing layer or filter parameter; no parcel response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "Viewer proxy probe returned HTTP 400 Unexpected token < in JSON at position 0 after the upstream public service returned HTML 403; no access control was bypassed."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wfs",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/umum/wms?layer=Persil&filter=&BBOX=110.8488237051,-6.8052297638,110.8588237051,-6.7952297638",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/geoserver/palapa/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoportal.kuduskab.go.id/geoserver/palapa/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.jatengprov.go.id/en/dataset/peta-jenis-tanah"
+  }
+]

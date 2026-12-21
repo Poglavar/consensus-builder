@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://kasai-central.gouv.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.kasai-central.gouv.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://provincekasai-central.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cland_district%2Cterritoire%2Cville%2Ccommune%2Cquartier%2Cparcel_type%2Clatitude%2Clongitude%2Cgps_coordinates%2Carea_sqm%2Ccreated_at&province=ilike.*Kasa%C3%AF-Central*&land_district=ilike.*Demba*&limit=10",
+    "reason": "400"
+  }
+]

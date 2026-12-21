@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.ssnbss.org/home/geographical-information-system/",
+    "reason": "Anonymous GET returned HTTP 403; indexed first-party content exposed GIS/admin and land-cover/topographic services but no public cadastral parcel endpoint."
+  },
+  {
+    "url": "https://www.ssnbss.org/contact/",
+    "reason": "Anonymous GET returned HTTP 403/timeout in separate checks; no public parcel-data access route was exposed."
+  },
+  {
+    "url": "https://www.mofp.gov.ss/laws/LandAct2009.pdf",
+    "reason": "Official Land Act PDF loaded, but it is legal/procedural context and contains no machine-readable parcel polygons or endpoint."
+  },
+  {
+    "url": "https://www.mojca.gov.ss/wp-content/uploads/2023/03/Land-Act-2009.pdf",
+    "reason": "TLS certificate expired; verification was not disabled and no certificate exception was authorized."
+  },
+  {
+    "url": "https://tenderportal.ppdaa.gov.ss/ministries?page=1",
+    "reason": "Official procurement directory lists the Ministry of Lands, Housing and Urban Development but provides no public ministry website or parcel service link."
+  },
+  {
+    "url": "https://geonode.igad.int/",
+    "reason": "Regional IGAD GeoNode anonymous request timed out after bounded retries; no parcel data was obtained."
+  },
+  {
+    "url": "https://geonode.igad.int/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Regional WFS capabilities request timed out; no cadastral feature type or schema was obtained."
+  },
+  {
+    "url": "https://geonode.igad.int/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Asouthsudan&outputFormat=application%2Fjson&maxFeatures=1",
+    "reason": "Regional South Sudan layer request timed out. Indexed layer metadata identifies STATE/NAME/Admin_3 location attributes, not parcels."
+  },
+  {
+    "url": "https://land.igadportal.org/",
+    "reason": "Regional land-governance portal publishes thematic land-cover, population, migration, minerals and similar maps, not cadastral parcel polygons or a Renk parcel query."
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/South%20Sudan%20Admin2%20boundaries%20(HDX%202024-10-01)/FeatureServer/0/query?where=1%3D1&geometry=32.8096403658146%2C11.7476920597579&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=json",
+    "reason": "Positive Polygon response is the Renk county administrative boundary (OBJECTID=78), not cadastral parcels; excluded without retention."
+  },
+  {
+    "url": "https://services3.arcgis.com/vQ3OYhyPnynK3Zqb/ArcGIS/rest/services/My_South_Sudan_/FeatureServer/0/query?where=1%3D1&geometry=32.8096403658146%2C11.7476920597579&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=json",
+    "reason": "Positive Polygon response has STUDENT=Monkey and generic thematic fields, not cadastral parcels; excluded without retention."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%22South%20Sudan%22%20cadastral&num=100&start=1&f=json",
+    "reason": "Public ArcGIS catalog returned zero results; equivalent South Sudan parcel, Renk land parcel and Renk cadastral searches also returned zero results."
+  },
+  {
+    "url": "https://cad-atlas.com/city/renk-south-sudan/architectural-map/",
+    "reason": "Commercial architectural/site-plan offer advertises buildings, streets and topography, not a first-party cadastral parcel dataset or public parcel API."
+  },
+  {
+    "url": "https://www.google.com/search?q=Renk+South+Sudan+cadastral+parcels+land+registry+GIS+map"
+  },
+  {
+    "url": "https://www.biddingsource.com/tenders/10430867"
+  },
+  {
+    "url": "https://www.worldbank.org/content/dam/sites/b-ready/documents/pdf/economy/2025/south-sudan-2025.pdf"
+  },
+  {
+    "url": "https://documents.worldbank.org/curated/en/421901468336313987/pdf/869580WP0P14370nance0in0South0Sudan.pdf"
+  },
+  {
+    "url": "https://geonode.igad.int/layers/geonode%3Asouthsudan"
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/South%20Sudan%20Admin2%20boundaries%20(HDX%202024-10-01)/FeatureServer/0/query?where=1%3D1&geometry=32.8046403658146%2C11.7426920597579%2C32.8146403658146%2C11.7526920597579&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2Cadmin2Name%2Cadmin2Pcod&returnGeometry=true&outSR=4326&f=json"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://www.admkrsk.ru/administration/structure/munpropertydep/Pages/funk.aspx"
+  },
+  {
+    "url": "https://www.admkrsk.ru/administration/structure/infotelecomupr/Pages/isinfo.aspx?RecordID=463"
+  },
+  {
+    "url": "https://www.admkrsk.ru/citytoday/property/Pages/PPK_Roskadastr.aspx"
+  },
+  {
+    "url": "https://start-egis.krskcit.ru/"
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/portal/map/imap/app.html",
+    "reason": "Redirected to a current route that returned HTTP 404; the shell was still found at the redirected app path."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/app/portal/map/imap/app.html",
+    "reason": "HTTP 404 response containing the current app shell, but no working viewer session or parcel response."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/api/encrypt/conf/imap",
+    "reason": "HTTP 401 Unauthorized GeoCad; no anonymous parcel configuration."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/api/banks/9/graphic/layers?tree=true",
+    "reason": "HTTP 401; no anonymous graphic-layer metadata."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/app/maps/conf.json",
+    "reason": "HTTP 404; configuration was only found at the root /maps/conf.json route."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/maps/imap/htmlPage.html",
+    "reason": "HTTP 404 old viewer route."
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/app/maps/imap/htmlPage.html",
+    "reason": "HTTP 404 old viewer route."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=2&query=24%3A50%3A0100466",
+    "reason": "Bounded anonymous geometry request timed out after 25 seconds."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer?f=pjson",
+    "reason": "Service metadata request timed out after 20 seconds."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18?f=pjson",
+    "reason": "Direct parcel-layer metadata request, retried over IPv4, timed out after 20 seconds."
+  },
+  {
+    "url": "http://24bpd.ru/content/opendata",
+    "reason": "Regional open-data route timed out after 20 seconds."
+  },
+  {
+    "url": "https://www.admkrsk.ru/administration/structure/infotelecomupr/Pages/isinfo.aspx?RecordID=469"
+  },
+  {
+    "url": "https://www.admkrsk.ru/citytoday/property/kkr/Pages/default.aspx"
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/maps/conf.json"
+  },
+  {
+    "url": "https://web-gis.admkrsk.ru/api/free/config/summary?map=imap"
+  }
+]

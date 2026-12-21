@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://cadis.citizen.gov.gh/",
+    "reason": "TLS hostname validation failure"
+  },
+  {
+    "url": "https://data.gov.gh/dataset/shapefiles-all-districts-ghana-2012-216-districts",
+    "reason": "catalogue search result; direct fetch timed out/unavailable"
+  },
+  {
+    "url": "https://www.lc.gov.gh/bono-east-region/"
+  },
+  {
+    "url": "https://oasl.dlrev.org/oasl_portal/"
+  },
+  {
+    "url": "https://igf.dlrev.org/php/dbaction.php"
+  },
+  {
+    "url": "https://www.google.com/search?q=Techiman+Ghana+official+cadastral+parcel+map+GIS+Lands+Commission+parcel+polygons"
+  },
+  {
+    "url": "https://www.google.com/search?q=Techiman+asase+nhoma+GIS+Lands+Commission+Bono+East+official"
+  }
+]

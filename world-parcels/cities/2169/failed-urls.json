@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://agscatasto.provincia.bergamo.it/arcgis/rest/services/Catasto/catasto/MapServer?f=pjson",
+    "reason": "Official provincial cadastral MapServer metadata request timed out after 20 seconds; one bounded retry timed out after 30 seconds. No geometry was retained from this route."
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://bahirdar.gov.et/en/sub_administration",
+    "reason": "curl status 6: could not resolve host"
+  },
+  {
+    "url": "https://bahirdar.gov.et/en/office",
+    "reason": "502"
+  },
+  {
+    "url": "https://bahirdar.gov.et/en/structure",
+    "reason": "502"
+  },
+  {
+    "url": "https://bahirdar.gov.et/en/resource_types/regulations",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://amhara.mui.gov.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.scribd.com/document/953834626/Urban-Landholding-Registn-and-Info-Agency-Establishment-Reg-No-136-2015"
+  },
+  {
+    "url": "https://bahirdar.gov.et/en/office/house-development-and-administration-office"
+  },
+  {
+    "url": "https://bahirdar.gov.et/am/office/house-development-and-administration-office"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://amhara.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://justice.gov.et/en/directives/urban-cadastral-survey-directive-no-735-2013/"
+  }
+]

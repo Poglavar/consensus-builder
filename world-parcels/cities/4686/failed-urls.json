@@ -1,0 +1,60 @@
+[
+  {
+    "url": "http://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution timed out after 6 seconds"
+  },
+  {
+    "url": "https://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution timed out after 8 seconds"
+  },
+  {
+    "url": "https://www.ocofofasttrack.osunstate.gov.ng/",
+    "reason": "Connection refused/failed after 0.5 seconds"
+  },
+  {
+    "url": "https://lands.osunstate.gov.ng/",
+    "reason": "TLS certificate expired"
+  },
+  {
+    "url": "https://3uj5gmztd2.eu-west-2.awsapprunner.com/api/v1",
+    "reason": "503"
+  },
+  {
+    "url": "https://3uj5gmztd2.eu-west-2.awsapprunner.com/api/v1/verify",
+    "reason": "503"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "Connection timed out after 6 seconds"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ikirun-2-2/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ministries/ministry-of-lands-and-physical-planning/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ministries/office-of-surveyor-general/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/directory/links/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/survey-search.html"
+  },
+  {
+    "url": "https://geoinfotech.ng/project/osun-state-project/"
+  },
+  {
+    "url": "https://www.progis.com.ng/projects/"
+  },
+  {
+    "url": "https://www.cofo.osunstate.gov.ng/"
+  },
+  {
+    "url": "https://3uj5gmztd2.eu-west-2.awsapprunner.com/api/v1/"
+  }
+]

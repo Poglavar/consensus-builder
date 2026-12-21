@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://observatoire-territoire.mg/siloat/plofinfo",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.matsf.gov.mg/?page_id=398"
+  },
+  {
+    "url": "https://www.matsf.gov.mg/?page_id=4573"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/opt/"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/carte/"
+  },
+  {
+    "url": "https://www.resiliencemada.gov.mg/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/carte/p/oatmap/web/ajax.php"
+  },
+  {
+    "url": "https://www.ftm.mg/"
+  },
+  {
+    "url": "https://www.matsf.gov.mg/"
+  },
+  {
+    "url": "https://minae.digital.gov.mg/wp-content/uploads/pdf/CASEF/EIES%20Piste%20Antsirabe%20-Ambano%20-%20AXE%20Ambatonikolahy.pdf"
+  },
+  {
+    "url": "https://www.matsf.gov.mg/index.php?rest_route=/"
+  },
+  {
+    "url": "https://www.e-voary.mg/sige/carte"
+  }
+]

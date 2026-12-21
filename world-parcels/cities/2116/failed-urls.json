@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://emlak.gov.az/mapmodule",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://kitkm.gov.az/az/news/view/161",
+    "reason": "Prior queue route was retained as discovery evidence; no parcel service endpoint is linked and it was not retried."
+  },
+  {
+    "url": "https://emlak.gov.az/az/page/view/32",
+    "reason": "Prior queue route was retained as TEKUİS prose evidence; no parcel endpoint is linked and it was not retried."
+  },
+  {
+    "url": "https://www.emlak.gov.az/az/page/view/218",
+    "reason": "Prior queue route was retained as historical evidence; it was not retried."
+  },
+  {
+    "url": "https://unvanportali.az/",
+    "reason": "HTTPS connection timed out after 10 seconds; no viewer HTML or configuration."
+  },
+  {
+    "url": "https://www.unvanportali.az/",
+    "reason": "HTTPS connection timed out after 8 seconds; no viewer HTML or configuration."
+  },
+  {
+    "url": "https://urbancadastre.gov.az/",
+    "reason": "HTTPS connection timed out after 8 seconds; no layer metadata or geometry."
+  },
+  {
+    "url": "http://urbancadastre.gov.az/",
+    "reason": "HTTP connection timed out after 8 seconds; no layer metadata or geometry."
+  },
+  {
+    "url": "https://geoportal.gov.az/",
+    "reason": "HTTPS connection timed out; no service configuration or geometry."
+  },
+  {
+    "url": "https://uris.gov.az/",
+    "reason": "Official domain was inaccessible through the web reader; no service configuration or geometry."
+  },
+  {
+    "url": "https://rmiis.emlak.gov.az/",
+    "reason": "HTTPS connection timed out after 8 seconds; endpoint semantics and parcel layer were unestablished."
+  },
+  {
+    "url": "https://necas.emlak.gov.az/",
+    "reason": "DNS resolution failed; endpoint semantics and parcel layer were unestablished."
+  },
+  {
+    "url": "https://e-emlak.gov.az/",
+    "reason": "HTTPS connection timed out; current official notices say the former portal was migrated to e-services.economy.gov.az, and no parcel geometry was obtained."
+  },
+  {
+    "url": "https://sumqayit-ih.gov.az/",
+    "reason": "Municipal/local HTTPS route timed out after 8 seconds; no parcel map or download."
+  },
+  {
+    "url": "https://sumqayit-bl.gov.az/",
+    "reason": "Municipal/local HTTPS route timed out after 8 seconds; no parcel map or download."
+  },
+  {
+    "url": "https://arxkom.gov.az/index.php/sehersalma/sehersalma-kadastri",
+    "reason": "Direct HTTPS route timed out; search-indexed official prose exposed no parcel service URL."
+  }
+]

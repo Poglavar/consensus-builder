@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://lands.oyostate.gov.ng/oyo-giss.html",
+    "reason": "200 via first-party web fetch; local curl DNS failure"
+  },
+  {
+    "url": "https://surveyorgeneral.oyostate.gov.ng/",
+    "reason": "TLS hostname validation failure locally; first-party web fetch timeout"
+  },
+  {
+    "url": "https://surveyorgeneral.oyostate.gov.ng/contact-us/",
+    "reason": "TLS hostname validation failure locally"
+  },
+  {
+    "url": "https://landsandhousing.oyostate.gov.ng/oyo-govt-unveils-plan-to-digitalize-building-survey-plan-approval/",
+    "reason": "TLS hostname validation failure locally; first-party web open returned 502"
+  },
+  {
+    "url": "https://las.oysglands.com/"
+  },
+  {
+    "url": "https://las.oysglands.com/robots.txt"
+  },
+  {
+    "url": "https://las.oysglands.com/favicon.ico"
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/land-application.html"
+  }
+]

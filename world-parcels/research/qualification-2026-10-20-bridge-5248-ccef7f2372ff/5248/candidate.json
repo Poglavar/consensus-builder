@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "5248",
+    "name": "Toluca",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "point": [
+      -99.6265552780563,
+      19.2890968271045
+    ],
+    "currency": {
+      "locale": "es-MX",
+      "code": "MXN"
+    }
+  },
+  "descriptor": {
+    "id": "mx-sedatu-situ-ran-parcelas-2020",
+    "name": "PIT15 Parcelas México Registro Agrario Nacional 2020",
+    "adapter": "wfs",
+    "endpoint": "https://ide.sedatu.gob.mx/geoserver/ows",
+    "featureType": "geonode:a__15_PARCELAS_RAN_2020",
+    "version": "1.0.0",
+    "geometryField": "the_geom",
+    "idField": "CLAVE",
+    "idType": "string",
+    "idPrefix": "MX-SEDATU-RAN-2020-",
+    "idPattern": "^[0-9]{8}-[0-9]{19}$",
+    "outFields": [
+      "CLAVE"
+    ],
+    "parcelNumberField": "CLAVE",
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 3000,
+    "maxBboxKm2": 25,
+    "countryCode": "MX",
+    "metricSrid": 32614,
+    "sourceCrs": "EPSG:4326",
+    "maxConcurrentQueries": 1,
+    "minRequestIntervalMs": 250,
+    "operator": "SEDATU SITU / Registro Agrario Nacional (RAN)",
+    "attribution": "SEDATU SITU / Registro Agrario Nacional, PIT15 Parcelas México 2020. CC BY 4.0 as published in layer HTML metadata.",
+    "licenceNote": "First-party HTML explicitly publishes CC BY 4.0; API licence identifier is empty and is_copyable=false. The latter may represent platform copy permissions; reconcile before activation rather than treating technical qualification as reuse approval.",
+    "scope": "State of México extract of RAN social-property parcel records. Bounded Toluca-area samples only; municipal fiscal/urban parcels and citywide completeness are unverified.",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "evidenceFile": "evidence/source-metadata.json"
+  },
+  "sampleIds": [
+    "MX-SEDATU-RAN-2020-15106003-0100000100000000504",
+    "MX-SEDATU-RAN-2020-15106003-0100000100000000505",
+    "MX-SEDATU-RAN-2020-15106003-0100000100000000506"
+  ],
+  "metricEpsg": 32614,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "registry-social-property-parcels",
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json"
+    ],
+    "reason": "First-party purpose identifies parcels allocated within ejidos/communities under agrarian law, sourced from RAN registry records; these are social-property parcel polygons rather than listings, proposed developments or planning overlays."
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source-purpose.json",
+    "evidence/native-clave-exact.json",
+    "evidence/currency-evidence.json"
+  ],
+  "inputBindings": {
+    "receiptCanonicalSha256": "01930467ef6c7ebad2b2e0e5a6494b9a67695cbecaa6e5019dde2fa2fd696ddb",
+    "cityIdentitySha256": "8cd4369b208a753ba1b84de783be1df4e440e074a7c358b79eb3dcbe631bd06f",
+    "packetSha256": "6a93c9c3ce4014e2174b71831936f0d0030e30f5e84a853efd3bd52834942e10"
+  },
+  "followUps": [
+    "Layer metadata declares EPSG:4326 and live GeoJSON is longitude,latitude. Stored native CRS, source datum, transformation/operation/grid accuracy and independent alignment are unverified; no fitted offsets or coordinate edits applied.",
+    "No initial-pass area/citywide coverage claim. Authoritative Toluca boundary intersection, broader sample distribution and municipal fiscal-parcel coverage remain unverified. MUN_ID refers to agrarian registration context rather than municipal-boundary proof.",
+    "Count-backed WFS paging and bounds are covered by focused adapter contract tests. Live completeness, maximum transfer/page sizes, duplicate/overlap topology, currentness and binding remain second-pass work.",
+    "Reconcile API blank licence and is_copyable=false with explicit first-party HTML CC BY 4.0 before activation; technical availability does not resolve platform reuse semantics.",
+    "CLAVE is documented as a unique 28-character polygon key; persistence across dataset releases is unverified."
+  ]
+}

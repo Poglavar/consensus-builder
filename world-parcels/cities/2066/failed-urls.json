@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://www.pereira.gov.co/tramites/124/consulta-sistema-de-informacion-geografica/",
+    "reason": "HTTP 403 from the web fetch environment. This was a general municipal GIS-procedure page, not the parcel service itself; no access-control bypass was attempted, and the first-party ArcGIS portal/service remained publicly accessible."
+  }
+]

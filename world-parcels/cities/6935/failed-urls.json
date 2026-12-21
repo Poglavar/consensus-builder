@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://mapd.kcmo.org/kcgis/rest/services/AGOL/MapServer/6?f=pjson",
+    "reason": "Two bounded anonymous metadata GET attempts timed out (20 seconds and 45 seconds). The official web layer page was still observable in discovery evidence."
+  },
+  {
+    "url": "https://maps5.kcmo.org/kcgis/rest/services/Socrata/MapServer/28?f=pjson",
+    "reason": "Two bounded anonymous metadata GET attempts timed out at 30 seconds; the URL was found in the successful Open Data KC metadata as an ArcGIS connection."
+  },
+  {
+    "url": "https://jcgis.jacksongov.org/arcgis/rest/services?f=pjson",
+    "reason": "Two bounded anonymous county REST-catalog GET attempts timed out at 25 seconds."
+  },
+  {
+    "url": "https://data.kcmo.org/api/views/uiit-k6uf",
+    "reason": "HTTP 404 dataset/view missing; this older discovery ID is retired."
+  },
+  {
+    "url": "https://data.kcmo.org/resource/uiit-k6uf.json?$limit=1",
+    "reason": "HTTP 404 dataset.missing."
+  },
+  {
+    "url": "https://data.kcmo.org/resource/uiit-k6uf.geojson?$limit=1",
+    "reason": "HTTP 404 dataset.missing."
+  },
+  {
+    "url": "https://data.kcmo.org/api/views/metadata/v1/uiit-k6uf",
+    "reason": "HTTP 404 view not found."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://urban.riversstateapps.ng/verify.html",
+    "reason": "404"
+  },
+  {
+    "url": "https://osgof.gov.ng/request-for-maps/",
+    "reason": "404"
+  },
+  {
+    "url": "https://rsipa.riversstateapps.ng/lands-and-survey/",
+    "reason": "Official process page reachable, but no public parcel endpoint, polygon download or safe-ID response."
+  },
+  {
+    "url": "https://rsipa.riversstateapps.ng/rivers-state-ministry-of-lands-and-survey/",
+    "reason": "Official custodian page reachable, but no public parcel geometry service."
+  },
+  {
+    "url": "https://www.sgriv.com/",
+    "reason": "Officially branded portal reachable, but public landing page exposes no parcel layer or geometry."
+  },
+  {
+    "url": "https://www.sgriv.com/register",
+    "reason": "Account-creation wall; no anonymous parcel service exposed and no account was created."
+  },
+  {
+    "url": "https://www.sgriv.com/login",
+    "reason": "Authentication/Turnstile wall; no login or private access attempted."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/",
+    "reason": "Public planning portal exposes application workflows, not cadastral polygons."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/login.html",
+    "reason": "RIVTIN/account authentication wall; no parcel geometry exposed anonymously."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/frontend/verify.html",
+    "reason": "Application-status verification only; no parcel geometry."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Federal surveying/cadastral service prose only; no public Ahoada parcel vector route."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Cadastral/legal-survey mandate page, no downloadable parcel polygons or service endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/cartography-geography-information-systems-gis/",
+    "reason": "GIS/cartography mandate page, no cadastral layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/survey-coordination/",
+    "reason": "Geospatial coordination page, no public parcel service."
+  },
+  {
+    "url": "https://www.nationalpopulation.gov.ng/EAD",
+    "reason": "Official spatial data is enumeration/building/administrative coverage, not cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Ahoada",
+    "reason": "No relevant Ahoada cadastral parcel item returned."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Rivers%20State%20parcel",
+    "reason": "No first-party Rivers/Ahoada cadastral layer identified among public results."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=geonode:parcels"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:parcels&outputFormat=application/json&srsName=CRS:84&bbox=6.64274131380632,5.08380641180632,6.64674131380632,5.08780641180632,CRS:84&count=10"
+  }
+]

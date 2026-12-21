@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "942",
+      "appCityId": "budapest",
+      "cityName": "Budapest",
+      "qualificationCityName": "Budapest",
+      "cityId": "wup2025:942",
+      "countryCode": "HU",
+      "country": "Hungary",
+      "sourceId": "hu-lechner-oeny-cadastral-parcels",
+      "appCenterLatLon": [
+        47.498413385628,
+        19.0835031026958
+      ],
+      "wupPointLatLon": [
+        47.498413385628,
+        19.0835031026958
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d364c6d9c081e9ad9942abba176f113e7bf5fdb0c774c8e1d79b39e4cc1e4184",
+        "evidenceOriginalSha256": "d364c6d9c081e9ad9942abba176f113e7bf5fdb0c774c8e1d79b39e4cc1e4184",
+        "evidenceExportSha256": "d364c6d9c081e9ad9942abba176f113e7bf5fdb0c774c8e1d79b39e4cc1e4184"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "b70d8a4ef123f717fb29266381a89a28ab8dd8951e3f268bdf0ade2cc4323281",
+        "evidenceExportSha256": "9f0c8deee41e6d350773be77888d9cc80a8b8126472399fcc85c0a3fa66083b7",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": true
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ],
+          "candidateSha256": "d364c6d9c081e9ad9942abba176f113e7bf5fdb0c774c8e1d79b39e4cc1e4184",
+          "cacheSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+          "qualificationSha256": "b70d8a4ef123f717fb29266381a89a28ab8dd8951e3f268bdf0ade2cc4323281"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "HU-OENY-HRSZ-2682879",
+          "HU-OENY-HRSZ-2735059",
+          "HU-OENY-HRSZ-447694"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+          "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "f0dea803e5a1735e9705cdc57a46c3db2f94520395cceed60df4ad1343e33a63",
+        "evidenceExportSha256": "7cff1d65231fb079917d607836354d2c82c8d6b65736f2dc669431526dae43b7",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32634",
+        "inputSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+        "evidenceOriginalSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+        "evidenceExportSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/alignment-report.json",
+        "independentAlignment": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/independent-alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-942-f224aecd2c81/942/initial-review.json"
+      },
+      "alignment": {
+        "status": "verified",
+        "report": {
+          "schemaVersion": 1,
+          "passed": true,
+          "sourceId": "hu-lechner-oeny-cadastral-parcels",
+          "cityCode": "942",
+          "contractSha256": "5991d7316c8fd973b4ea65237199588aa31b3dc4e9271dd695e1683a3f26ce71",
+          "evidenceSha256": "229e3bff5d290203c04998f7fdebbee8637d1613da9a333d7afb1ac5f25dcf3a",
+          "metadataSha256": "9ad2988d7c57f811ff206540ac948c7309dc1f764c4d474480742ef614f2eb35",
+          "nativeSha256": "2c860eeacbc1f4fac7e9116d28bf9f8e9e393186c402d5e68bab477682c65468",
+          "cacheSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+          "nativeCrs": "EPSG:23700",
+          "nativeAxisOrder": "east-north",
+          "outputCrs": "EPSG:4326",
+          "coordinateOperation": "Inverse of Egyseges Orszagos Vetuleti + HD72 to WGS 84 (4) + axis order change (2D)",
+          "operationPipeline": "proj=pipeline step inv proj=somerc lat_0=47.1443937222222 lon_0=19.0485717777778 k_0=0.99993 x_0=650000 y_0=200000 ellps=GRS67 step proj=push v_3 step proj=cart ellps=GRS67 step proj=helmert x=52.17 y=-71.82 z=-14.9 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+          "operationAccuracyM": 1,
+          "bestOperationAvailable": true,
+          "ballparkAllowed": false,
+          "toleranceM": 0.25,
+          "maxVertexDifferenceM": 0.00014442582322858057,
+          "featureCount": 3,
+          "samples": [
+            {
+              "parcelId": "HU-OENY-HRSZ-2682879",
+              "nativeVertexCount": 122,
+              "adapterVertexCount": 122,
+              "maxVertexDifferenceM": 0.00014442582322858057,
+              "maxBoundaryDifferenceM": 0.00014442494431663258
+            },
+            {
+              "parcelId": "HU-OENY-HRSZ-2735059",
+              "nativeVertexCount": 74,
+              "adapterVertexCount": 74,
+              "maxVertexDifferenceM": 0.00014416653281298648,
+              "maxBoundaryDifferenceM": 0.00014416246108082115
+            },
+            {
+              "parcelId": "HU-OENY-HRSZ-447694",
+              "nativeVertexCount": 367,
+              "adapterVertexCount": 367,
+              "maxVertexDifferenceM": 0.00014424848774441496,
+              "maxBoundaryDifferenceM": 0.00014424409110790526
+            }
+          ],
+          "maxBoundaryDifferenceM": 0.00014442494431663258,
+          "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+          "operationChoiceUnresolved": false,
+          "sourceGeometryChanged": false,
+          "fittedOffsetApplied": false,
+          "sourceGeoreferencing": "unverified",
+          "limitations": [
+            "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+            "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+          ]
+        },
+        "evidenceExportSha256": "ca8df1ba43cd87510ae655c0334c404ee6fb5740398e13b72458a90b7335668f"
+      },
+      "independentMetricAudit": {
+        "sha256": "7cff1d65231fb079917d607836354d2c82c8d6b65736f2dc669431526dae43b7",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+        "metricCrs": "EPSG:32634",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "hu-lechner-oeny-cadastral-parcels",
+        "adapter": "oeny-point",
+        "endpoint": "https://www.oeny.hu/hk-api/parcels/at",
+        "idField": "id",
+        "idFields": null,
+        "idPrefix": "HU-OENY-HRSZ-",
+        "metricSrid": 32634,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

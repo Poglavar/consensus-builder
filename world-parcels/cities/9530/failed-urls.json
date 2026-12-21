@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://nrpb.xinxiang.gov.cn/",
+    "reason": "Supplied historical failed URL; not retried because no recorded cause to fix was available."
+  },
+  {
+    "url": "https://nrpb.xinxiang.gov.cn/zwgk/public/6638711/9703373.html",
+    "reason": "Supplied historical failed URL; not retried because no recorded cause to fix was available."
+  },
+  {
+    "url": "https://www.xxsbdc.cn/",
+    "reason": "TLS certificate subject did not match www.xxsbdc.cn; verification was preserved. The equivalent first-party HTTP homepage was reachable."
+  },
+  {
+    "url": "http://bm.xxsbdc.cn/",
+    "reason": "Public service host timed out before returning a response."
+  },
+  {
+    "url": "https://bm.xxsbdc.cn/",
+    "reason": "Public service host timed out before returning a response."
+  },
+  {
+    "url": "http://bm.xxsbdc.cn/identity/Index",
+    "reason": "Exact first-party linked public-hall endpoint timed out before returning HTML or service configuration."
+  },
+  {
+    "url": "https://bm.xxsbdc.cn/identity/Index",
+    "reason": "Exact HTTPS variant of the first-party linked public-hall endpoint timed out before returning HTML or service configuration."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike",
+    "reason": "GET returned HTTP 405; the current official JavaScript requires POST. POST searches for 地籍 and 宗地 returned zero resources and the catalog contained no parcel layer."
+  },
+  {
+    "url": "http://www.xxsbdc.cn/"
+  },
+  {
+    "url": "http://www.xxsbdc.cn/ljgl-z/bsdt/6807639.js?num=1&ect=1789958918258"
+  },
+  {
+    "url": "https://www.hnzwfw.gov.cn/portal/department/001003017002026?region=410700000000&creditCode=124107000055125663"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/xinxiang/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/xinxiang/map.htm"
+  },
+  {
+    "url": "https://www.xinxiang.gov.cn/s/so"
+  }
+]

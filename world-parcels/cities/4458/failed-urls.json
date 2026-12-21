@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://alcaldiadematurin.gob.ve/",
+    "reason": "curl connection timeout after 10 seconds"
+  },
+  {
+    "url": "https://maturin.gob.ve/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://alcaldiamaturin.gob.ve/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.scribd.com/document/956314131/12-Ordinance-on-Property-Tax-of-the-Municipality-of-Maturin-in-the-State-of-Monagas",
+    "reason": "Prior queue evidence marked this route unsuccessful; it is a secondary document and not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://elorientaldemonagas.com/alcaldia-de-maturin-avanza-en-la-modernizacion-de-los-servicios-catastrales/",
+    "reason": "Prior queue evidence marked this route unsuccessful; it is municipal-news context, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://laprensademonagas.com/alcaldia-proceso-mas-de-600-cedulas-catastrales-en-el-inicio-de-2026/",
+    "reason": "Prior queue evidence marked this route unsuccessful; it is municipal-news context, not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://igvsb.gob.ve/filtrar-servicio",
+    "reason": "419"
+  },
+  {
+    "url": "https://suptrima.sigeat.com/",
+    "reason": "Anonymous route redirects to a credentialed login wall; no public parcel geometry or map/API was exposed."
+  },
+  {
+    "url": "http://www.igvsb.gob.ve/index.html",
+    "reason": "Legacy route redirected and returned HTTP 404."
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "Anonymous WMS capabilities request timed out during DNS resolution."
+  },
+  {
+    "url": "http://siga.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "Anonymous WMS capabilities request timed out during DNS resolution."
+  },
+  {
+    "url": "http://visor.ide.igvsb.gob.ve/nacional/portal.php",
+    "reason": "National viewer request timed out during DNS resolution."
+  },
+  {
+    "url": "https://monagas.gob.ve/",
+    "reason": "Regional official-domain request failed DNS resolution."
+  },
+  {
+    "url": "https://igvsb.gob.ve/servicio/7"
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv"
+  },
+  {
+    "url": "http://siga.geoportalsb.gob.ve/cgi-bin/mapserv"
+  }
+]

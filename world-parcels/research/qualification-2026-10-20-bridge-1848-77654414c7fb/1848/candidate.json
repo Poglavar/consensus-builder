@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1848",
+    "name": "Milan",
+    "country": "Italy",
+    "countryCode": "IT",
+    "iso2": "IT",
+    "iso3": "ITA",
+    "locId": 380,
+    "point": [
+      9.19245993714288,
+      45.5213937062048
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "it-IT",
+      "code": "EUR"
+    }
+  },
+  "descriptor": {
+    "id": "it-lombardia-siar-particelle-agricole-provincia-milano",
+    "name": "Regione Lombardia SIARL agricultural parcel records — Provincia di Milano",
+    "adapter": "geojson-snapshot",
+    "snapshotFormat": "shapefile-zip",
+    "endpoint": "https://dati.lombardia.it/api/views/68w7-gci9/files/c4bcd12b-6a67-4c00-a250-bff8a7de53a3",
+    "countryCode": "IT",
+    "cityIds": [
+      "milan"
+    ],
+    "idPrefix": "IT-LOM-SIARL-MI-RG1-",
+    "idField": "ID_PARTICE",
+    "idFields": [
+      "ID_PARTICE"
+    ],
+    "idType": "integer",
+    "outFields": [
+      "ID_PARTICE"
+    ],
+    "sourceCrs": "EPSG:3003",
+    "sourceCrsEvidenceUrl": "https://dati.lombardia.it/api/views/68w7-gci9",
+    "missingPrj": "first-party-metadata",
+    "integerDecimalFields": true,
+    "identityKind": "shapefile-record-geometry-sha256-v1",
+    "geometryValidation": "on-read",
+    "metricSrid": 32632,
+    "returnsWGS84": true,
+    "capabilities": {
+      "areaEnumeration": true
+    },
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxSnapshotBytes": 83886080,
+    "maxDecompressedBytes": 300000000,
+    "maxSnapshotFeatures": 600000,
+    "maxRecordPoints": 1000000,
+    "maxSnapshotPoints": 15000000,
+    "defaultForCity": false,
+    "snapshotScope": "archive",
+    "shapefileMembers": {
+      "shp": "MILANO/particelle_MILANO.shp",
+      "shx": "MILANO/particelle_MILANO.shx",
+      "dbf": "MILANO/particelle_MILANO.dbf"
+    },
+    "zipEncoding": "utf-8",
+    "dbfEncoding": "windows-1252",
+    "expectedSnapshotSha256": "92edd030a831098c97a2170c77ab0219edb2f7b5900455dd8a5a0d04946053a8",
+    "expectedSnapshotFeatures": 221790,
+    "authority": "Regione Lombardia, Direzione Agricoltura / SIARL",
+    "attribution": "Regione Lombardia",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "landingPage": "https://www.dati.lombardia.it/d/68w7-gci9",
+    "sourcePurpose": "Agricultural parcel records in SIARL-GIS linked to cadastral-field records; not a full legal cadastral parcel layer.",
+    "coverageScope": "Provincia di Milano agricultural subset; bounded municipal samples only.",
+    "archiveMemberDate": "2025-12-22",
+    "dbfEofByte": 0
+  },
+  "sampleIds": [
+    "IT-LOM-SIARL-MI-RG1-837583~93a46ecde4222e66915142208dde30599e9fe31587c7a9f14ad6b97608bf9506~136",
+    "IT-LOM-SIARL-MI-RG1-2997817~f506d8fcf3a3aef2ce6fcce06e462c83ba746bce68be9bb81ffa954286d87bf9~44513",
+    "IT-LOM-SIARL-MI-RG1-835892~3db7b29464335e93af2c1d0de5def7f1756069eac6350d00bbb1fb81435132f2~133065"
+  ],
+  "absentId": "IT-LOM-SIARL-MI-RG1-0~0000000000000000000000000000000000000000000000000000000000000000~1",
+  "metricEpsg": 32632,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "scope": "agricultural-registry-subset",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/linked-table-metadata.json",
+      "evidence/sample-row-mapping.json"
+    ],
+    "reason": "Official agricultural registry parcel graphics explicitly linked to cadastral sheet/parcel/subalterno/Belfiore records, not listings, proposals or planning overlays. Coverage does not establish the full legal cadastre."
+  },
+  "source": {
+    "sourceId": "it-lombardia-siar-particelle-agricole-provincia-milano",
+    "endpoint": "https://dati.lombardia.it/api/views/68w7-gci9/files/c4bcd12b-6a67-4c00-a250-bff8a7de53a3"
+  },
+  "discoveryBinding": {
+    "receiptCanonicalSha256": "5a6fc1fed0d9a6edbc5ec3aafdc25fff523be9ce77b70acb302ce6f2a8fb84bc",
+    "packetSha256": "8cd7b19c897c8a28e1e81540b36f90ae7df0307b38258e257a9a3e3f16d716bb",
+    "cityIdentitySha256": "9e599e0542de96047e31e80235f6d20c7efc1fc93441cb83e07169de55f750c2"
+  },
+  "currencyEvidence": {
+    "file": "evidence/currency-evidence.json"
+  },
+  "followUps": [
+    "Agricultural subset: bounded samples and 13 cells do not establish citywide or provincial legal cadastral completeness.",
+    "Repeated ID_PARTICE and cadastral composites are retained as distinct source rows; agricultural part/duplicate semantics need second-pass review.",
+    "Archive lacks PRJ: EPSG:3003 is assigned from first-party description. The published Monte Mario to WGS84 (4) operation has 4 m accuracy; publisher operation/grid/reference-frame realization and survey alignment remain unverified.",
+    "Structural validation is lazy for geometry-derived references: an unusable selected polygon raises an error, never a repaired or omitted polygon. Wider invalid rings and GeometryCollection interpretations remain second-pass work.",
+    "Vintage discrepancy: polygon custom metadata says 22/12/2024; linked table says 22/12/2025 and ZIP members are dated 2025-12-22. Archive date is a file date, not an asserted survey/update epoch.",
+    "No source catalog admission, city binding, legal title/currentness guarantee or empirical offset fitting.",
+    "Archive contains 22 empty Polygon rows. Their exact references remain indexed; they have no spatial extent, and exact reads fail explicitly as unusable geometry."
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "98a753599c7c80c9c4376c618d1a19f5188dac33b4c2d6fe32c9b539759330c9"
+  }
+}

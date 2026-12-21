@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://kadastr.uz/ru/news/news-01-14-10-2023",
+    "reason": "Supplied prior failed URL; not retried directly in this attempt."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services",
+    "reason": "promising-but-blocked"
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "TLS-verified anonymous GET timed out before any response body."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "TLS-verified ArcGIS REST service-directory GET timed out before service metadata."
+  },
+  {
+    "url": "http://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "HTTP fallback timed out; scheme change does not create a new source."
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "Local TLS certificate-chain verification failed; no insecure retry. This route was also wrong-purpose agricultural GIS, not an evidenced cadastral parcel layer."
+  },
+  {
+    "url": "http://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "HTTP fallback timed out; wrong-purpose agricultural GIS."
+  },
+  {
+    "url": "https://dshk.uz/",
+    "reason": "HTTP 403; accessible indexed guidance describes urban-planning layers, not an identified parcel polygon API."
+  },
+  {
+    "url": "https://api.dshk.uz/",
+    "reason": "HTTP 403; no anonymous API metadata."
+  },
+  {
+    "url": "https://fargonakadastr.uz/",
+    "reason": "DNS resolution failed; no regional public parcel service could be inspected."
+  },
+  {
+    "url": "https://davreestr.uz/",
+    "reason": "Anonymous GET timed out; official descriptions indicate a rights-register workflow rather than an anonymous polygon API."
+  },
+  {
+    "url": "https://gis.kadastr.uz/",
+    "reason": "DNS resolution failed; this older route was not treated as evidence of absence."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/639e417ede6e430b8d3f91fbc503e2c4?f=pjson",
+    "reason": "HTTP 403; no login or access-control bypass attempted and item metadata was not used as a parcel response."
+  }
+]

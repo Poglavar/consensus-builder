@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://tgeodata.emra.gov.eg/en",
+    "reason": "TLS verification failure: expired certificate"
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-طلب بيان مساحي عن قطعة الأرض",
+    "reason": "TLS verification failure: expired certificate"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer"
+  }
+]

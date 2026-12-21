@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NorthKoreaMap.do",
+    "reason": "Viewer route was inaccessible through the web fetcher; no parcel configuration or response was obtained."
+  },
+  {
+    "url": "https://nkinfo.unikorea.go.kr/nkp/overview/nkMap.do",
+    "reason": "North Korea map route was inaccessible through the web fetcher; no parcel layer was obtained."
+  },
+  {
+    "url": "https://map.ngii.go.kr/",
+    "reason": "HTTP 400 Request Blocked."
+  },
+  {
+    "url": "http://map.ngii.go.kr/mn/mainPage.do",
+    "reason": "HTTP 400 Request Blocked."
+  },
+  {
+    "url": "https://map.ngii.go.kr/mn/mainPage.do",
+    "reason": "HTTP 400 Request Blocked."
+  },
+  {
+    "url": "http://map.kgeop.go.kr:20000/bag/api/map/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.kgeop.go.kr/proxy/proxyUrl.jsp?url=http://map.kgeop.go.kr:20000/bag/api/map/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 200 with empty body; no service response."
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=lp_pa_cbnd_bubun&outputFormat=application/json&srsName=EPSG:4326&bbox=127.609%2C39.842%2C127.611%2C39.844%2CEPSG%3A4326",
+    "reason": "Connection died after retries; not interpreted as a zero-feature result."
+  },
+  {
+    "url": "https://api.vworld.kr/req/data?service=data&request=GetFeature&version=2.0&data=LP_PA_CBND_BUBUN&geomFilter=POINT%28127.609763727222%2039.8425452003986%29&geometry=true&format=json",
+    "reason": "Connection died after retries; not interpreted as a zero-feature result."
+  },
+  {
+    "url": "https://www.vworld.kr/",
+    "reason": "Web access returned HTTP 502 Bad Gateway; VWorld is South-Korea scope and was not treated as a DPRK lead."
+  },
+  {
+    "url": "http://map.kgeop.go.kr:20000/bag/api/map/wfs"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/geopass/api/getJusoList.do"
+  }
+]

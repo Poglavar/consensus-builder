@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/home.html",
+    "reason": "Prior queue failed URL retained; not repeated under the no-retry policy."
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/32/map.html",
+    "reason": "Prior queue failed URL retained; not repeated under the no-retry policy."
+  },
+  {
+    "url": "https://dslr.kerala.gov.in/en/sub-offices-2/",
+    "reason": "Prior queue failed URL retained from the queue evidence; current official search result was used for custodian evidence instead of repeating the failed route."
+  },
+  {
+    "url": "https://dslr.kerala.gov.in/en/2021/02/20/e-maps-news/",
+    "reason": "Prior queue failed URL retained; not repeated under the no-retry policy."
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0",
+    "reason": "HTTP 200 polygon service, but exact WUP point returned zero and the bounded positive polygons are Plot_Licensee permit/project plots, not an actionable cadastral parcel source."
+  },
+  {
+    "url": "https://opensdi.kerala.gov.in/",
+    "reason": "Connection failed before HTTP response; no public portal configuration could be inspected."
+  },
+  {
+    "url": "https://opensdi.kerala.gov.in/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Documented WFS route connection failed before HTTP response; no feature types or parcel layer could be verified."
+  },
+  {
+    "url": "http://opensdi.kerala.gov.in/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP variant also failed to connect; protocol changes are not treated as a new source."
+  },
+  {
+    "url": "https://gis.townplanning.kerala.gov.in/tcp/",
+    "reason": "TLS verification failed with EE certificate key too weak; no exception was authorized. Portal purpose is planning/survey-block data, not cadastral parcels."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/592",
+    "reason": "Direct TLS verification failed in curl; the official page is a status report and not a parcel-geometry endpoint."
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/",
+    "reason": "Portal loaded, but the current client exposes land-resource, land-use, road and boundary layers rather than cadastral parcel geometry."
+  },
+  {
+    "url": "https://thrissurcorporation.lsgkerala.gov.in/index.php/en/map/299",
+    "reason": "Portal loaded, but the page contains only a static map image/PDF and no parcel feature service."
+  },
+  {
+    "url": "https://opensdi.kerala.gov.in/geoserver/ows",
+    "reason": "blocked_not_candidate"
+  },
+  {
+    "url": "https://www.geoportal.natmo.gov.in/dataset/thrissurtrichur"
+  },
+  {
+    "url": "https://entebhoomi.kerala.gov.in/web/ilms/map"
+  }
+]

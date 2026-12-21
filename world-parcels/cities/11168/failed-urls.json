@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://tzcjj.anqing.gov.cn/tzzc/fzgh/2004189185.html",
+    "reason": "Inherited failed URL; reviewed as prior evidence only and not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://zrzyhghj.anqing.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/apiConfig.json",
+    "reason": "418"
+  },
+  {
+    "url": "http://catalog.ngac.org.cn/geoportal/rest/find/document?f=json&max=20&start=1&searchText=%E5%AE%89%E5%BA%86",
+    "reason": "Connection timeout after bounded 20-second request."
+  },
+  {
+    "url": "https://catalog.ngac.org.cn/geoportal/rest/find/document?f=json&max=20&start=1&searchText=%E5%AE%89%E5%BA%86",
+    "reason": "HTTPS retry also timed out after bounded 20-second request; no further retries."
+  },
+  {
+    "url": "http://catalog.ngac.org.cn/geoportal/rest/find/document?f=json&max=20&start=1&searchText=%E5%AE%89%E庆",
+    "reason": "Bounded connection timeout; HTTPS retry also timed out."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  }
+]

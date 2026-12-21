@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/v1/"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key%2Cconfig_value%2Cis_active&is_active=eq.true"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cis_subdivided&province=eq.Tanganyika&ville=eq.Nyunzu"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cis_subdivided&province=eq.Tanganyika&limit=2000"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-5.965&latitude=lt.-5.945&longitude=gte.27.998&longitude=lt.28.008"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-5.965&latitude=lt.-5.945&longitude=gte.28.008&longitude=lt.28.018"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-5.965&latitude=lt.-5.945&longitude=gte.28.018&longitude=lt.28.028"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  }
+]

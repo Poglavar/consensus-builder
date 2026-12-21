@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://gis.cookcountyil.gov/hosting/rest/services/hosted/parcel/FeatureServer/0",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gis.cookcountyil.gov/traditional/rest/services/DOTHlayers/MapServer/7",
+    "reason": "Prior supplied attempt unsuccessful; no response reason recorded; not retried."
+  },
+  {
+    "url": "https://maps.cookcountyil.gov/files/opendata/parcels/Parcels2020.gdb.zip",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://services7.arcgis.com/A03QrhyHnDaUmK0W/arcgis/rest/services/Parcel_Zones_TEST/FeatureServer/0",
+    "reason": "HTTP 400: requested layer 0 was not found."
+  },
+  {
+    "url": "https://services.arcgis.com/aScBVpZOvioggfOZ/ArcGIS/rest/services/Cook_County_MUGSI_WFL1/FeatureServer/5",
+    "reason": "HTTP 400: Invalid URL; historical service route is not currently usable."
+  },
+  {
+    "url": "https://services.arcgis.com/aScBVpZOvioggfOZ/ArcGIS/rest/services/Cook_County_MUGSI_WFL1/FeatureServer",
+    "reason": "HTTP 400: Invalid URL; historical service route is not currently usable."
+  },
+  {
+    "url": "https://gis.cookcountyil.gov/hosting/rest/services/Hosted",
+    "reason": "Timed out after 30 seconds while checking the current official Hosted service list."
+  },
+  {
+    "url": "https://datacatalog.cookcountyil.gov/resource/77tz-riq7.json"
+  },
+  {
+    "url": "https://services7.arcgis.com/A03QrhyHnDaUmK0W/arcgis/rest/services/City_of_Chicago_DPD_PINs_As_of_20230531/FeatureServer/0"
+  }
+]

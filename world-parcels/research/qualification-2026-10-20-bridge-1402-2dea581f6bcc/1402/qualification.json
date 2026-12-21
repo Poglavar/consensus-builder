@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "1402",
+  "cityName": "Al-Quds (East Jerusalem)",
+  "sourceId": "ps-molg-geomolg-parcelsregistered-11",
+  "candidateSha256": "031c6caeb054f7e358ad3fec19d444f7113873da9bf08c77e93b501e07313d9d",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": false,
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "metric",
+        "reason": "Not established during initial qualification; investigate in the second pass."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+  "featureCount": 3,
+  "sampleIds": [
+    "PS-GEOMOLG-OBJECTID-165386",
+    "PS-GEOMOLG-OBJECTID-165400",
+    "PS-GEOMOLG-OBJECTID-165419"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:34.239Z",
+      "queryHash": "ee34f4c1153b9e03717086a8d49d01896599e3cab4e8f5f89b769af9357e5f87",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1614
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:35.860Z",
+      "queryHash": "ee34f4c1153b9e03717086a8d49d01896599e3cab4e8f5f89b769af9357e5f87",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 122
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:35.984Z",
+      "queryHash": "6a46927eec4777345c1f0eb976c74cb580364bff11afadd71b6e14e55f5f48ad",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 161
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:36.149Z",
+      "queryHash": "ee34f4c1153b9e03717086a8d49d01896599e3cab4e8f5f89b769af9357e5f87",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 362
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:36.512Z",
+      "queryHash": "ee34f4c1153b9e03717086a8d49d01896599e3cab4e8f5f89b769af9357e5f87",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 143
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "orthophotos.geomolg.ps",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:57:36.656Z",
+      "queryHash": "6a46927eec4777345c1f0eb976c74cb580364bff11afadd71b6e14e55f5f48ad",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 121
+    }
+  ],
+  "failures": {
+    "metric": {
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    }
+  },
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

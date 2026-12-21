@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://www.datacentral.com.ng/",
+    "reason": "DNS resolution failed; official KOGIS public-map-viewer link did not reach a service."
+  },
+  {
+    "url": "https://datacentral.com.ng/",
+    "reason": "DNS resolution failed for the apex variant; no service request reached a map/API endpoint."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Approved_Parcels.zip",
+    "reason": "HTTP 404; official showdocs page listed the file but no bytes were retrieved."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Registered_Parcels.zip",
+    "reason": "HTTP 404; official showdocs page listed the file but no bytes were retrieved."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Proposed_Parcels.zip",
+    "reason": "HTTP 404; official showdocs page listed the file but no bytes were retrieved."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Parcel_Sides.zip",
+    "reason": "HTTP 404; official showdocs page listed the file but no bytes were retrieved."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcels.htm",
+    "reason": "HTTP 404; guessed path from the official metadata page's empty Approved_Cadastre/parcels.htm href."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcel.htm",
+    "reason": "HTTP 404; singular metadata-path check."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/",
+    "reason": "HTTP 404; historical metadata directory unavailable."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/",
+    "reason": "HTTP 404; historical KOGIS web-root route unavailable."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISData/Files/",
+    "reason": "HTTP 404; historical data directory unavailable."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISData/Files/Approved_Parcels.zip",
+    "reason": "HTTP 404; historical data-file route unavailable."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISData/Approved_Parcels.zip",
+    "reason": "HTTP 404; alternate historical data-file route unavailable."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISData/Files/Downloads/Approved_Parcels.zip",
+    "reason": "HTTP 404; alternate historical download route unavailable."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=parcel&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON total=0; national catalog returned no parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=cadastral&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON total=0; national catalog returned no cadastral resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=Egbe&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON total=0; national catalog returned no Egbe resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=Kogi&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON total=0; national catalog returned no Kogi resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=land&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON total=0; national catalog returned no land resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=CSW&request=GetCapabilities",
+    "reason": "HTTP 200 OGC exception InvalidParameterValue: no CSW service configured."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:towns_villages&bbox=5.505,8.214,5.523,8.227,EPSG:4326&resultType=hits",
+    "reason": "HTTP 200 numberMatched=0 on the non-parcel towns_villages Point layer; wrong thematic layer, not evidence of cadastral absence."
+  }
+]

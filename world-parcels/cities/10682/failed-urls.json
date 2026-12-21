@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/hnzwfw/portal/WCcByBF0QjqavaDWE5rr7w/index.html",
+    "reason": "Official page loaded as an identity-number-gated registration query with no anonymous parcel geometry or feature-service endpoint. The same URL was already recorded in the queue's failed-URL evidence and was not retried through alternate credentials or access controls."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/",
+    "reason": "The official provincial portal linked this Zhuzhou node, but the root route returned a cache-miss/unreadable response in the bounded web fetch; no parcel layer or API configuration was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/portal/index.html",
+    "reason": "The linked Zhuzhou node returned no readable service metadata in the bounded fetch. No parcel layer, WFS typeName, ArcGIS layer ID or GeoJSON response was observed."
+  },
+  {
+    "url": "https://zrzyj.zhuzhou.gov.cn/",
+    "reason": "The city bureau domain referenced by official recruitment material was not accessible to the bounded web fetch; no map or parcel service could be inspected."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/login",
+    "reason": "The current provincial unified-registration platform is a JavaScript application whose public landing page is a login wall; no anonymous parcel feature endpoint was exposed, and a direct bounded request timed out."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/index.html",
+    "reason": "A direct bounded shell request timed out. The same official portal was readable through indexed web access, but its published resources exposed base/专题 services rather than cadastral parcel polygons."
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/gzdt/sxxx/202606/t20260618_34007947.html"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  }
+]

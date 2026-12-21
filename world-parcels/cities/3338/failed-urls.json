@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "503"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "viewer-open-error"
+  },
+  {
+    "url": "https://dcwblida.dz/index.php?Itemid=58&id=66&option=com_content&view=article"
+  },
+  {
+    "url": "https://news.radioalgerie.dz/ar/node/56816"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://www.dcwblida.dz/index.php?Itemid=58&id=66&option=com_content&view=article"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://portal.lsdi.ly/"
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax/info?id=1297"
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax/info?id=454"
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax/info?id=476"
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows"
+  }
+]

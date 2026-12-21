@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.moj.gov.iq/view.9386/",
+    "reason": "Prior failed route supplied in the queue; current official article is readable but is an archival announcement, not a parcel service."
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.7998/",
+    "reason": "Prior unsuccessful route supplied in the queue; archival record announcement, no public polygon endpoint."
+  },
+  {
+    "url": "https://najafmunicipality.com/en/services/",
+    "reason": "Prior unsuccessful local-services route supplied in the queue; no usable cadastral endpoint was available."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "Prior unsuccessful Ur Portal route supplied in the queue; alternate current catalog route was checked, but no anonymous polygon service was exposed."
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATA.aspx",
+    "reason": "TLS certificate verification failed with default verification; no TLS exception was authorized."
+  },
+  {
+    "url": "https://www.najaf.gov.iq/",
+    "reason": "Current local-government root was inaccessible to the web reader; no GIS endpoint could be verified."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a"
+  },
+  {
+    "url": "https://atlsmap.com/api/map_tile.php"
+  },
+  {
+    "url": "https://iraqlandbackend-production.up.railway.app/api/get-properties"
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/index/new-service/10360"
+  },
+  {
+    "url": "https://www.arcgis.com/apps/SimpleViewer/index.html?appid=307cdce0cd0f47ff9b6553a9c9e83229"
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.9289/"
+  },
+  {
+    "url": "https://moj.gov.iq/contact_us.php"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51259/10039/cat"
+  },
+  {
+    "url": "https://physicalplanning.uokufa.edu.iq/%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%D8%A7%D8%AA"
+  },
+  {
+    "url": "https://atlsmap.com/"
+  },
+  {
+    "url": "https://www.iraqlandregistry.com/"
+  }
+]

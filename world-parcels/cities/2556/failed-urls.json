@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "web fetch timeout"
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/CSGSearch/MapServer",
+    "reason": "502"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "transport failure/timeout"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Passed parcel-availability-v1: three usable polygons, repeatable native-ID reads and unchanged geometry. Qualifier exited 0; eight focused tests passed. Completeness, binding, alignment, currentness and reuse remain follow-ups."
+  }
+]

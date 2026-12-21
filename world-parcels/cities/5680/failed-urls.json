@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks",
+    "reason": "400"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/"
+  },
+  {
+    "url": "https://geoportal.gov.sd/"
+  },
+  {
+    "url": "http://redseasawakin.gov.sd/"
+  },
+  {
+    "url": "http://redseaplan.gov.sd/"
+  }
+]

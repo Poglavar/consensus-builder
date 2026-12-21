@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "curl: (28) Failed to connect to fadaeldjazair.mf.gov.dz port 443 after 7003 ms: Timeout was reached"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php"
+  },
+  {
+    "url": "https://a.dgdn.dz/msila.html"
+  }
+]

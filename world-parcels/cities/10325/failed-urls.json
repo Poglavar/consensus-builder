@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://eservices.tn.gov.in/eservicesnew/"
+  },
+  {
+    "url": "https://www.tnurbantree.tn.gov.in/vaniyambadi/ward-map/"
+  },
+  {
+    "url": "https://www.tnurbantree.tn.gov.in/vaniyambadi/revenue/"
+  },
+  {
+    "url": "https://www.tngis.tn.gov.in/apps.html"
+  },
+  {
+    "url": "https://tnglms.in/"
+  },
+  {
+    "url": "https://play.google.com/store/apps/details?id=org.tnega.tamil.nilam"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/14/11770/7610.pbf",
+    "reason": "Current external provider failure: normal-TLS live GETs at the exact receipt tile return HTTP 504. Two fresh qualifier runs fail exactIds and stableGeometry with upstream HTTP 504 and retain zero polygons. Independent Node/curl checks and the real browser reproduce the error; the publisher PMTiles asset also returns HTTP 504 to a bounded byte-range request. The real city loads, but fresh polygon fetching, rendering and selection cannot complete. This is a time-specific availability hold, not evi"
+  }
+]

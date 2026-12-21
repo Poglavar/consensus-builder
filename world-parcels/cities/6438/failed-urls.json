@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://kavar.gov.ir/",
+    "reason": "DNS resolution failure; this was also the queue-supplied failed route. No local government GIS endpoint was exposed."
+  },
+  {
+    "url": "https://www.kavar.gov.ir/",
+    "reason": "DNS resolution failure; no local government site response."
+  },
+  {
+    "url": "https://fr.ssaa.ir/",
+    "reason": "Anonymous HTTPS request timed out before any provincial registry page or service configuration was returned."
+  },
+  {
+    "url": "https://www.fr.ssaa.ir/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "Anonymous HTTPS request timed out before the national registry site returned."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Anonymous HTTPS request timed out; no GNSS/cadastral service page or polygon route was returned."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "HTTP 403 Safeline response; no national mapping service page was available in the anonymous request."
+  },
+  {
+    "url": "https://rasa.ncc.gov.ir/",
+    "reason": "HTTP 403 Safeline response; no Rasa catalog/service configuration was available."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/layersf/rasa",
+    "reason": "HTTP 403 Safeline response; no layer catalog or parcel geometry was returned and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://gis-sdi.ncc.org.ir/HomePage.aspx?TabID=6773&Site=gis-sdi.ncc.org&Lang=fa-IR",
+    "reason": "Historical host did not resolve."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "Anonymous request timed out; search evidence identifies this as mining cadastre, not general land parcels."
+  },
+  {
+    "url": "https://kateb.ir/",
+    "reason": "Anonymous request timed out; no public parcel-vector response was obtained."
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0?f=geojson&where=1%3D1&outFields=FID&geometry=52.6927237058683%2C29.2041217864392&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326",
+    "reason": "HTTP 400 because the ArcGIS query operation requires the /query path. The corrected /query request succeeded but returned administrative polygons, not parcels."
+  },
+  {
+    "url": "https://apsgeomatics.com/"
+  },
+  {
+    "url": "https://avval.ir/profile/b81e8/%D8%A7%D8%AF%D8%A7%D8%B1%D9%87-%DA%A9%D9%84-%D8%AB%D8%A8%D8%AA-%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3"
+  },
+  {
+    "url": "https://www.tasnimnews.ir/fa/news/1397/10/05/1908158/%D8%B3%D8%A7%D9%85%D8%A7%D9%86%D9%87-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA-%D9%85%DA%A9%D8%A7%D9%86%DB%8C-sdi-%D8%AF%D8%B1-%D9%81%D8%A7%D8%B1%D8%B3-%D8%B1%D8%A7%D9%87-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF"
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0"
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0/query?f=geojson&where=1%3D1&outFields=FID&geometry=52.67%2C29.18%2C52.72%2C29.23&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&returnGeometry=true"
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0/query?f=geojson&where=1%3D1&outFields=FID&geometry=52.6927237058683%2C29.2041217864392&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&returnGeometry=true"
+  }
+]

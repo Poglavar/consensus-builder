@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://guangxi.chinatax.gov.cn/xwdt/jcdt/202603/t20260317_430570.html"
+  },
+  {
+    "url": "https://guangxi.chinatax.gov.cn/guilin/tzgg_15124/tzgg_15125/201809/t20180926_255111.html"
+  },
+  {
+    "url": "https://dnr.gxzf.gov.cn/xwzx/zrzx/t17616356.shtml"
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "502"
+  },
+  {
+    "url": "https://zrzyj.guilin.gov.cn/",
+    "reason": "Official municipal custodian host timed out before returning a response; no service configuration could be inspected."
+  },
+  {
+    "url": "https://dnr.gxzf.gov.cn/",
+    "reason": "Official regional home page timed out from the request environment; indexed official subpages were checked separately."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/",
+    "reason": "Official regional map portal timed out before returning a response; no public feature endpoint or viewer configuration was obtained."
+  },
+  {
+    "url": "https://data.gxzf.gov.cn/",
+    "reason": "Official regional open-data portal timed out before returning a response; no parcel dataset endpoint was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=79",
+    "reason": "Catalog store page returned no parcel layer/service metadata or polygon geometry."
+  },
+  {
+    "url": "http://www.glbdc.cn/online/public/search/certificateSearch",
+    "reason": "Guilin real-estate portal hostname failed DNS resolution."
+  },
+  {
+    "url": "http://glbdc.cn/",
+    "reason": "Guilin real-estate portal root hostname failed DNS resolution."
+  },
+  {
+    "url": "https://glbdc.cn/online/public/search/certificateSearch"
+  }
+]

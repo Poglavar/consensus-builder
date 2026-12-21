@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://gujrat.punjab.gov.pk/land_record_center",
+    "reason": "Provided prior failed route; current district administration page was used for local revenue evidence, but no public parcel API was exposed there."
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Provided prior failed route; current PULSE viewer/configuration was used instead."
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Provided prior failed route; current retry succeeded with HTTP 200 and exposed the Gujrat viewer configuration."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Punjab/Pulse_Map/MapServer",
+    "reason": "Provided prior failed route; current viewer pointed to VendorMaps/Punjab_Cdastral_Maps instead."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer?f=pjson",
+    "reason": "Provided prior failed route and no-token ArcGIS route; service metadata required the official viewer token."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/GPC/GPC_Parcels/MapServer?f=pjson",
+    "reason": "Provided prior failed route; it was not the current PULSE cadastral layer and was not retried."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services?f=pjson",
+    "reason": "Current anonymous services-directory GET returned ArcGIS error 499 Token Required; no access control was bypassed."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/9?f=pjson",
+    "reason": "Current anonymous Gujrat-layer metadata GET returned ArcGIS error 499 Token Required; the official viewer token route then succeeded."
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/api/gis/token",
+    "reason": "ReadTimeout"
+  },
+  {
+    "url": "https://gujrat.punjab.gov.pk/administration"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/gujrat/"
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/map-qc.html"
+  },
+  {
+    "url": "https://hafizabad.punjab.gov.pk/gis_maps"
+  },
+  {
+    "url": "https://pc.gov.pk/uploads/downloads/Schemes%20approved%20by%20CDWP%20%26%20ECNEC%202024.pdf"
+  },
+  {
+    "url": "https://digitallibrary.punjab.gov.pk/handle/123456789/131670"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/9"
+  }
+]

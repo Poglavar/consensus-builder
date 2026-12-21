@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://chapainawabganj.gov.bd/pages/static-pages/697fb33635ce18e1c06cb20f",
+    "reason": "Prior queue failure supplied for this city; not retried because it did not advertise a parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.chapainawabganj.gov.bd/en/site/page/ORCb-%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97",
+    "reason": "Prior queue failure supplied for this city; direct TLS verification also failed in this run, and no certificate exception was authorized."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Prior failed URL; known DLRS provider/source is excluded from new-source probing under the frozen snapshot policy and was not repackaged."
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/",
+    "reason": "Prior failed URL; known DLRS provider/source is excluded from new-source probing under the frozen snapshot policy and was not repackaged."
+  },
+  {
+    "url": "https://chapainawabganj.gov.bd/pages/static-pages/697f99c635ce18e1c06c093a",
+    "reason": "Official district map page was found in search, but direct curl failed TLS certificate verification; no certificate exception was authorized. Search evidence identifies a district map/prose page, not a parcel service."
+  },
+  {
+    "url": "https://rhd.chapainawabganj.gov.bd/pages/static-pages/698009d635ce18e1c06e34b3",
+    "reason": "Direct curl failed TLS certificate verification; search evidence identifies a roads-department land-management citizen charter, not a cadastral parcel service."
+  },
+  {
+    "url": "https://sob.gov.bd/",
+    "reason": "Direct curl failed TLS certificate verification; official search evidence describes paid topographic/GIS products, not an anonymous cadastral parcel service."
+  },
+  {
+    "url": "https://apps.barc.gov.bd/lri/",
+    "reason": "Public page requires login/signup to view or download land-resource data; its documented purpose is agricultural land-resource information, not cadastral parcels."
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/uploadeddocument/unitpublication/10/1327/Chapainawabganj%20Municipality%20Master%20Plan%20%28Bangla%29%202017-2037.pdf",
+    "reason": "Official planning PDF; planning zones/master-plan material is not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://ecds.bbs.gov.bd/",
+    "reason": "Official BBS GIS result exposes environmental, land-use, soil/agriculture and other statistical layers; no cadastral parcel layer for Chapainawabganj was identified."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200"
+  },
+  {
+    "url": "https://gis.lged.gov.bd/Map/Public/published-map"
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  }
+]

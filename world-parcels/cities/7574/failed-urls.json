@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://geo.sjc.sp.gov.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geosanja.sjc.sp.gov.br/",
+    "reason": "Redirected to blocked geo.sjc.sp.gov.br instead of exposing parcel vectors."
+  },
+  {
+    "url": "https://sjview.sjc.sp.gov.br/",
+    "reason": "Redirected to blocked geo.sjc.sp.gov.br instead of exposing parcel vectors."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10?f=pjson",
+    "reason": "HTTP 403 IBAMA security page; public layer was not probed further."
+  },
+  {
+    "url": "https://grd.defesacivil.rs.gov.br/server/rest/services/h_plancon/fnd_imov_certificados_incra/FeatureServer/0?f=pjson",
+    "reason": "Successful response but wrong geographic extent: Rio Grande do Sul only, so unsuccessful for this city."
+  },
+  {
+    "url": "https://geo.ambientare.com.br/server/rest/services/0_DADOS_REFERENCIAIS/DADOS_REFERENCIAIS_SOCIO/MapServer/25?f=pjson",
+    "reason": "First request hit a transient DNS timeout; the bounded retry succeeded and supplied the candidate metadata."
+  },
+  {
+    "url": "https://geo.ambientare.com.br/server/rest/services/0_DADOS_REFERENCIAIS/DADOS_REFERENCIAIS_SOCIO/MapServer/25"
+  },
+  {
+    "url": "https://servicos.sjc.sp.gov.br/mapas_de_loteamentos/"
+  },
+  {
+    "url": "https://geo.ambientare.com.br/server/rest/services/0_DADOS_REFERENCIAIS/DADOS_REFERENCIAIS_SOCIO/MapServer/25/query"
+  }
+]

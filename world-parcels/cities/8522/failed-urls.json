@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://satupeta.gorontaloprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputSchema=http%3A%2F%2Fwww.opengis.net%2Fcat%2Fcsw%2F2.0.2&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25tanah%25%27",
+    "reason": "HTTP 200 CSW ExceptionReport: Invalid Filter syntax; no parcel metadata returned. A corrected no-constraint CSW enumeration succeeded and returned 64 non-cadastral records."
+  },
+  {
+    "url": "https://petabidanggorontalo.wixsite.com/itnmalang/peta",
+    "reason": "Unsuccessful as a city source: the page is a non-first-party academic project for Limboto Barat, Kabupaten Gorontalo, outside Kota Gorontalo coverage."
+  },
+  {
+    "url": "https://petabidanggorontalo.wixsite.com/itnmalang/data-unduh",
+    "reason": "Unsuccessful as a city source: downloadable material is tied to the Limboto Barat, Kabupaten Gorontalo academic project, not this city, and no current public city parcel vector was exposed."
+  },
+  {
+    "url": "https://gorontalokota.ina-sdi.or.id/geoserver/wms"
+  },
+  {
+    "url": "https://satupeta.gorontaloprov.go.id/geoserver/palapa/wms"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources"
+  },
+  {
+    "url": "https://data.gorontalokota.go.id/dataset"
+  }
+]

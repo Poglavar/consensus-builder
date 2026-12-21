@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://dq.zwfw.hlj.gov.cn/daqing/"
+  },
+  {
+    "url": "http://111.41.199.246:88/emap/system/zwmap",
+    "reason": "Supplied prior URL; old official generic-map route timed out in the prior bounded attempt and was not retried without a route-specific fix."
+  },
+  {
+    "url": "http://202.97.194.108:7008/idCard/bdx/",
+    "reason": "Supplied prior URL; old registration-guide route timed out in the prior bounded attempt and was not retried without a route-specific fix."
+  },
+  {
+    "url": "http://www.dqsbdc.org.cn/estateplat-olcommon/api/v2/heilongjiangZwfwModel/redirecturl",
+    "reason": "HTTP 302 to the Heilongjiang identity-login service; no anonymous parcel response or geometry."
+  },
+  {
+    "url": "https://www.dqsbdc.org.cn/estateplat-register/page/v2.1/visual_query",
+    "reason": "HTTP 302 to /estateplat-register/page/v2.1/login; concrete Daqing-linked map query is login-gated."
+  },
+  {
+    "url": "https://www.dqsbdc.org.cn/estateplat-register/page/v2.1/new_user_index",
+    "reason": "HTTP 302 to /estateplat-register/page/v2.1/login; no anonymous map or parcel geometry."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/tdtserver/api/hlj",
+    "reason": "HTTP 200 JSON {code:50000,msg:Not Found}; this base API route exposed no catalog or parcel resource."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/ljj4",
+    "reason": "HTTP 200 login page for the provincial iPortal service API; no parcel feature response and no login attempted."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iserver/services",
+    "reason": "HTTP 404; no public service directory or parcel endpoint."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=92",
+    "reason": "Prior bounded national-catalog route returned a gateway/access failure; no parcel geometry route was established."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "Prior bounded national-catalog route returned HTTP 418 CloudWAF; no bypass attempted."
+  },
+  {
+    "url": "http://bdcyc.mnr.gov.cn/",
+    "reason": "Prior bounded national one-window route failed DNS resolution; no parcel geometry observed."
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "Prior bounded generic-vector route redirected to /sso/login; it is not a demonstrated cadastral layer and no login/bypass was attempted."
+  }
+]

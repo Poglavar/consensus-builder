@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://xt.hebccw.cn/system/2023/06/20/101166935.shtml",
+    "reason": "Prior unsuccessful URL supplied in the queue context; not retried under this run because it is not evidence of absent cadastre."
+  },
+  {
+    "url": "https://info.xingtai.gov.cn/gknb.jsp",
+    "reason": "Prior unsuccessful URL supplied in the queue context; not retried under this run because it is not evidence of absent cadastre."
+  },
+  {
+    "url": "https://hebei.gov.cn/",
+    "reason": "Prior unsuccessful URL supplied in the queue context; not retried under this run because it is not evidence of absent cadastre."
+  },
+  {
+    "url": "https://www.xingtai.gov.cn/zwgk/czyjszl/bmys/zrzyghj/",
+    "reason": "Direct HTTPS request timed out within the bounded municipal probe; no parcel viewer, API, or download was obtained."
+  },
+  {
+    "url": "https://www.xingtai.gov.cn/",
+    "reason": "Direct HTTPS request timed out within the bounded municipal probe; no parcel service was obtained."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/layers/1.json",
+    "reason": "HTTP 404 resource-template error; the map service has no second numeric child layer route."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-XingTai/rest/maps/%E5%9B%BD%E5%9C%9F%E5%8F%98%E6%9B%B4%E8%B0%83%E6%9F%A5"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/queryResults.json?returnContent=true"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/streetscape/static/config/app-config.js"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/layers.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-HBDATA-2/rest/data/datasources/name/HBDATA/datasets.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-XingTai/rest/maps/%E5%9B%BD%E5%9C%9F%E5%8F%98%E6%9B%B4%E8%B0%83%E6%9F%A5/layers.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb2/rest/maps/CZ_IDT_BD/layers.json"
+  }
+]

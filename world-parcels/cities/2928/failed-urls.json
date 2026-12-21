@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=1.0.0&request=GetCapabilities&tema=parcelageo_ap",
+    "reason": "DNS resolution failed (curl error 6); no service response."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=1.0.0&request=GetCapabilities&tema=parcelageo_ap",
+    "reason": "DNS resolution failed (curl error 6); no service response."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Macapa&uf=AP&page=0&size=1",
+    "reason": "Anonymous GET timed out after 30 seconds (curl error 28); no geometry response."
+  }
+]

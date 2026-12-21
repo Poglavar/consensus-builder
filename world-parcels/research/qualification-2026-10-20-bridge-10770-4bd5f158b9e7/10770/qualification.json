@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "10770",
+  "cityName": "Tianjia‘an",
+  "sourceId": "cn-huainan-mapshine-cadastral-parcels",
+  "candidateSha256": "d5852aeabfa05456af3421174d01eac13dda301d8dc5e47257520348271dbe28",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 4
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 1,
+      "returnedCount": 1
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 1
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "9e40527742d3f79a43475bbdd39fb9cc457a00da512c15d941458b2f6acfb8a1",
+      "featureCount": 1,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32650",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": false,
+      "reason": "native CRS must be a published EPSG code",
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "native CRS must be a published EPSG code"
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "9e40527742d3f79a43475bbdd39fb9cc457a00da512c15d941458b2f6acfb8a1",
+  "featureCount": 1,
+  "sampleIds": [
+    "CN-HUAINAN-MAPSHINE-2814"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "mapshine.cn",
+      "method": "POST",
+      "startedAt": "2026-10-20T22:59:14.492Z",
+      "queryHash": "1b9b9ba5a84c5bc579f033a6c31dcb803c8de933d5431276e49e6831af71ecb7",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 2512
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "mapshine.cn",
+      "method": "POST",
+      "startedAt": "2026-10-20T22:59:17.011Z",
+      "queryHash": "1b9b9ba5a84c5bc579f033a6c31dcb803c8de933d5431276e49e6831af71ecb7",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 242
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

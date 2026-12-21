@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "curl timeout after 20 seconds"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "curl timeout after 20 seconds"
+  },
+  {
+    "url": "https://a.dgdn.dz/",
+    "reason": "curl timeout after 20 seconds"
+  },
+  {
+    "url": "https://portailfadaeldjazair.mf.gov.dz/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "https://fadaeldjazair.gov.dz/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "https://a.dgdn.dz/relizane.html",
+    "reason": "Legacy local-page route produced no response before the bounded command timeout; no body or parcel endpoint was captured."
+  },
+  {
+    "url": "https://www.wilaya-relizane.dz/",
+    "reason": "Likely wilaya government route timed out after 12 seconds."
+  },
+  {
+    "url": "https://wilaya-relizane.dz/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "https://relizane.wilaya.dz/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "https://relizane.dz/",
+    "reason": "Hostname did not resolve."
+  }
+]

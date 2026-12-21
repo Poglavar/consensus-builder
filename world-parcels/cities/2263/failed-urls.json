@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "500"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_adm_boundaries&outputFormat=application/json&srsname=EPSG:21096&bbox=450000,0,451000,1000,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wms?service=WMS&request=GetCapabilities&version=1.1.1",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_adm_boundaries&outputFormat=application/json&srsname=EPSG:21096&bbox=523393.82,50056.40,525393.82,52056.40,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_adm_boundaries&outputFormat=application/json&srsname=EPSG:21096&bbox=521393.82,48056.40,523393.82,50056.40,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_adm_boundaries&outputFormat=application/json&srsname=EPSG:21096&bbox=525393.82,52056.40,527393.82,54056.40,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://ulis.go.ug/"
+  },
+  {
+    "url": "https://www.ulis.go.ug/"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://mlhud.go.ug/mzos/jinja/"
+  },
+  {
+    "url": "https://mlhud.go.ug/ugnlis/"
+  }
+]

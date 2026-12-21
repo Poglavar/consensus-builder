@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://gis.cityofadelaide.com.au/server/rest/services/Salesforce/Parcel_Public_Layer/FeatureServer/8?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://lsa4.geohub.sa.gov.au/server/rest/services/LSA/LocationSAViewerV34/MapServer/124/query?where=1%3D1%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outSR=4326%26resultRecordCount=10%26returnGeometry=true%26outFields=objectid%2Cparcel_id%2Cplanparcel%26f=pjson%26geometry=138.598237%2C-34.892543%2C138.600237%2C-34.890543",
+    "reason": "Malformed encoding put separators inside where; HTTP 200 HTML REST form instead of JSON. Corrected bounded query returned 10 polygons."
+  },
+  {
+    "url": "https://gis.cityofadelaide.com.au/server/rest/services/Salesforce/Parcel_Public_Layer/MapServer/8/query?geometryType=esriGeometryPoint&inSR=4326&outSR=4326&geometry=138.599237166828,-34.8915426977892",
+    "reason": "HTTP 200 zero-feature response at the unchanged WUP point; local extent/coverage result only."
+  },
+  {
+    "url": "https://gis.cityofadelaide.com.au/server/rest/services/Salesforce/Parcel_Public_Layer/MapServer/8/query?geometryType=esriGeometryEnvelope&inSR=7854&outSR=4326&resultRecordCount=10&geometry=280590,6132209,280790,6132409",
+    "reason": "HTTP 200 returned attributes but geometry:null for every record; no usable polygon observed."
+  },
+  {
+    "url": "https://location.sa.gov.au/lms/Reports/ReportMetadata.aspx?p_no=832&pa=dpti",
+    "reason": "Web fetcher returned HTTP 403; official search result and current viewer/layer metadata supplied purpose evidence."
+  }
+]

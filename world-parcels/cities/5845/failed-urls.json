@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/"
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/46"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS",
+    "reason": "rejected"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "500"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "reason": "500"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/rest/MapInfo/getPlotAtXY",
+    "reason": "HTTP 200 but returned only plot-info attributes and no polygon coordinates; opaque id was not safe to retain as durable identity."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/rest/MapInfo/getVVVVExtentGeoref",
+    "reason": "HTTP 200 but returned only a village-sheet extent and gisCode, not parcel polygons."
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx",
+    "reason": "HTTP 200 official village-wise map page, but the exposed route is image/PDF viewing rather than a public parcel-vector response."
+  },
+  {
+    "url": "https://enaksha.lgpunjab.gov.in/",
+    "reason": "Anonymous HTTPS request did not return within the bounded timeout; no viewer configuration or parcel geometry obtained."
+  },
+  {
+    "url": "https://bathinda.nic.in/service/property-registration-online/",
+    "reason": "HTTP 200 property-registration procedure page; no cadastral polygon service or geometry download."
+  },
+  {
+    "url": "https://www.mcbathinda.com/pdf/GIS%20based%20Draft%20Cadastral%20Maps%20%28Bathinda%29.pdf",
+    "reason": "Official draft cadastral map PDF/image; not a usable polygon dataset."
+  }
+]

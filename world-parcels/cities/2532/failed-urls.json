@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.campogrande.ms.gov.br/cgnoticias/noticia/prefeitura-lanca-nova-plataforma-para-o-sistema-municipal-de-geoprocessamento/",
+    "reason": "Inherited failed URL; not retried because current SISGRAN is a live first-party alternative."
+  },
+  {
+    "url": "https://simgeoctm.campogrande.ms.gov.br/portal/apps/webappviewer/index.html?id=59fee306ae414141ae4d199b364beff8",
+    "reason": "Inherited SIMGEO viewer failure; not retried or repackaged."
+  },
+  {
+    "url": "https://www.campogrande.ms.gov.br/cgnoticias/noticia/atendimentos-de-cartografia-serao-suspensos-nos-dias-29-e-30-de-maio-para-adequacoes-no-espaco/",
+    "reason": "Inherited cartography-notice failure; not a current polygon endpoint."
+  },
+  {
+    "url": "https://sisgran.campogrande.ms.gov.br/sisgran/api/v1/maps/wms?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=sisgran%3Avw_infra_imoveis",
+    "reason": "HTTP 400: public edge permits WMS only; no bypass attempted."
+  },
+  {
+    "url": "https://sisgran.campogrande.ms.gov.br/sisgran/api/v1/maps/features/infra-imoveis?limit=3&fields=gid",
+    "reason": "HTTP 200 but selector ignored and unsafe fields exposed; raw cache deleted and route excluded from safe retention."
+  },
+  {
+    "url": "https://sisgran.campogrande.ms.gov.br/sisgran/api/v1/maps/wms?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=sisgran%3Avw_infra_imoveis&PROPERTYNAME=gid%2Cgeom",
+    "reason": "400"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorerForPrinceSite/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorerForPrinceSite/MapServer/21?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.amana-md.gov.sa/NewsCenter/Details/2394"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/Portal/apps/sites/"
+  },
+  {
+    "url": "https://www.amana-md.gov.sa/MDWebsite/Service/ServiceCard/2202"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorerForPrinceSite/MapServer/21"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorer/MapServer?f=pjson",
+    "reason": "HTTP 200 envelope with ArcGIS error 499 Token Required"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorer/MapServer/21?f=pjson",
+    "reason": "HTTP 200 envelope with ArcGIS error 499 Token Required"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorer/MapServer/21/query?f=geojson&where=1%3D1&geometry=39.6019655495%2C24.4582821430%2C39.6059655495%2C24.4622821430&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSUBDIVISIONPLAN_ID%2CSUBDIVISIONPARCELNUMBER%2CSUBDIVISIONPLANPARTNUMBER&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "HTTP 200 envelope with ArcGIS error 499 Token Required"
+  },
+  {
+    "url": "https://open.data.gov.sa/ar/datasets/view/0fd5351e-3d29-45ba-a546-9781af63c470",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://open.data.gov.sa/ar/datasets/view/30bc6cfc-6af9-4051-82b1-010459fb38a1",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://open.data.gov.sa/ar/datasets/view/62c4b802-6b6a-4cc0-bb60-fa1dc12bb2cc",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://rega.gov.sa/rega-services/platforms/geospatial-real-estate-portal/",
+    "reason": "HTTP 503 during direct endpoint follow-up"
+  },
+  {
+    "url": "https://geomed.amana-md.gov.sa/arcgis/rest/services/GeoExplorer/GeoExplorer/MapServer/21"
+  }
+]

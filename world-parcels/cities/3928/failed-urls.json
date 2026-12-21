@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/Predios_2026/MapServer/0?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/Predios_2026/MapServer/0/query?f=json&where=1%3D1&geometry=-74.79636%2C10.94360%2C-74.79616%2C10.94380&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "403"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/Predios_2026/MapServer/0/query",
+    "reason": "403"
+  },
+  {
+    "url": "https://catastro.barranquilla.gov.co/servicios/",
+    "reason": "prior evidence: unsuccessful route; no status recorded"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/",
+    "reason": "prior evidence: unsuccessful route; no status recorded"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/gis/rest/services/catastro/datosabiertos/MapServer?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&bbox=-74.7973%2C10.9427%2C-74.7953%2C10.9447%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=3",
+    "reason": "service returned InvalidParameterValue: output format application/json is unsupported; retry with documented GEOJSON format succeeded but returned zero features"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/315/query",
+    "reason": "403"
+  },
+  {
+    "url": "https://catastro.barranquilla.gov.co/"
+  },
+  {
+    "url": "https://barranquilla.gov.co/carta-catastral"
+  },
+  {
+    "url": "https://www.ambq.gov.co/transparencia/datos-abiertos/"
+  },
+  {
+    "url": "https://api.us.socrata.com/api/catalog/v1"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/e0dfe7bf112f448bb14662b6279df9d4?f=pjson"
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO"
+  },
+  {
+    "url": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer"
+  }
+]

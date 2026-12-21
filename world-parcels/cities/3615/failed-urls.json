@@ -1,0 +1,166 @@
+[
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Supplied prior failed URL; not retried in this run."
+  },
+  {
+    "url": "https://pop.admpereslavl.ru/publichnaya-kadastrovaya-karta-teper-dostupna-na-cifrovoy-platfo",
+    "reason": "Supplied prior failed URL; not retried in this run."
+  },
+  {
+    "url": "https://yamo.adm.yar.ru/gos_organ/rosreestr.php",
+    "reason": "Supplied prior failed URL; not retried in this run."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/",
+    "reason": "HTTP 404 from the current official regional GISOGD public portal hostname."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/robots.txt",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/sitemap.xml",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/map",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/gis",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/portal",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/web",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/api",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/swagger",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/openapi.json",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gisogd.gis76.ru/gisogd",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "http://gis76.ru/",
+    "reason": "HTTP 404; no redirect to a live portal."
+  },
+  {
+    "url": "https://gis76.ru/",
+    "reason": "HTTP 404; no live portal HTML."
+  },
+  {
+    "url": "http://geoportal76.ru/",
+    "reason": "HTTP 404 after HTTP request."
+  },
+  {
+    "url": "https://geoportal76.ru/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://www.gis76.ru/",
+    "reason": "DNS resolution failure for the www hostname."
+  },
+  {
+    "url": "https://www.geoportal76.ru/",
+    "reason": "DNS resolution failure for the www hostname."
+  },
+  {
+    "url": "https://gis76.ru/layers",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gis76.ru/geoobjects/srs",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gis76.ru/ws?wsdl",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gis76.ru/map",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://gis76.ru/security/token/get",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://geoportal76.ru/layers",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://geoportal76.ru/geoobjects/srs",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://geoportal76.ru/ws?wsdl",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://geoportal76.ru/map",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://geoportal76.ru/security/token/get",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://zemresurs.gis76.ru/",
+    "reason": "HTTP 404 after HTTPS request."
+  },
+  {
+    "url": "http://zemresurs.gis76.ru/",
+    "reason": "Redirected to HTTPS and returned HTTP 404."
+  },
+  {
+    "url": "https://infostroy.gis76.ru/",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "http://infostroy.gis76.ru/",
+    "reason": "Redirected to HTTPS and returned HTTP 404."
+  },
+  {
+    "url": "https://rskarta.com/map/yaroslavskaya-oblast/yaroslavl",
+    "reason": "Bounded 20-second HTTPS request timed out without response bytes."
+  },
+  {
+    "url": "https://publichnaya-kadastrovaya-karta.com/map?obj=25568986",
+    "reason": "HTTP 403; no anonymous parcel geometry route observed."
+  },
+  {
+    "url": "https://osm2cdr.ru/api/cadastre/76:23:011001:5386",
+    "reason": "HTTP 404; not the documented lookup route."
+  },
+  {
+    "url": "https://osm2cdr.ru/api/cadastre?cadastre=76%3A23%3A011001%3A5386",
+    "reason": "HTTP 404; not the documented lookup route."
+  },
+  {
+    "url": "https://osm2cdr.ru/api/parcel?cadastre=76%3A23%3A011001%3A5386",
+    "reason": "HTTP 404; no parcel endpoint at this path."
+  },
+  {
+    "url": "https://osm2cdr.ru/api/cadastre/lookup?number=76%3A23%3A011001%3A5386",
+    "reason": "HTTP 403 browser_check_required; no browser-check or access-control bypass attempted."
+  },
+  {
+    "url": "https://osm2cdr.ru/api/cadastre/by-point?lat=57.6293321926899&lon=39.8624610725571",
+    "reason": "HTTP 403 browser_check_required; no browser-check or access-control bypass attempted."
+  }
+]

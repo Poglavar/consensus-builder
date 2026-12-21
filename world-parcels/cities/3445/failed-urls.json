@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://ogprs.ogunstate.gov.ng/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://olarmsold.ogunstate.gov.ng/"
+  },
+  {
+    "url": "https://gis.ogunstate.gov.ng/catalogue/"
+  },
+  {
+    "url": "https://ogunstate.gov.ng/?cat=15"
+  }
+]

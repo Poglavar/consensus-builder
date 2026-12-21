@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://zrzyj.dazhou.gov.cn/uploadfile/44/Attachment/0f4eeacd18.pdf",
+    "reason": "Queue-provided prior parcel-source/document route rechecked; HTTP 404 Not Found. It was not treated as evidence that Dazhou lacks a cadastre."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "Official Sichuan resource-catalog route returned HTTP 418 WAF attack-behavior block before a parcel-specific record could be inspected; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.scgis.net/services/dlgq_lcfg/",
+    "reason": "Official listed Sichuan forest/grass thematic service did not complete within the bounded 20-second request; its catalog purpose is non-cadastral, so it is not a candidate."
+  },
+  {
+    "url": "https://www.scgis.net/services/dlgq_zztd/",
+    "reason": "Official listed Sichuan planted-land thematic service request did not complete before the bounded command timeout; its catalog purpose is non-cadastral, so it is not a candidate."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/dazhou/portal/api/public/service/list"
+  },
+  {
+    "url": "https://www.dazhoudata.cn/oportal/catalog/f346508681224c73b9625708a1d5d23c"
+  }
+]

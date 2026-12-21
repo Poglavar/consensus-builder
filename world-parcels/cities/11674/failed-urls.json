@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.qz.gov.cn/art/2019/5/23/art_1229040350_15097.html",
+    "reason": "Retained from the queue's failed-URL evidence; direct page route was not usable as a current machine-readable parcel service. Indexed official content was only agency prose."
+  },
+  {
+    "url": "https://www.qz.gov.cn/",
+    "reason": "HTTP 403 from the current direct request."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "Current route redirected to HTTP and did not expose a working viewer; the HTTPS route returned 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/index.html",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/rescenter/resources/base/list.do",
+    "reason": "Current resource-center JavaScript identifies this as the list endpoint, but anonymous POST returned FAILURE: 未携带授权参数，非法访问！; no parcel layer metadata was available."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/atlas-vtile/index.html",
+    "reason": "HTTP 420 blacklist page from the provider; no access-control bypass attempted."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 provider blacklist response from the current request."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 provider blacklist response from the current request."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/search/list"
+  }
+]

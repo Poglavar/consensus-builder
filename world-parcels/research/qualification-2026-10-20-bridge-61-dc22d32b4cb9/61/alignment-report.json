@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "sourceId": "it-comune-torino-catasto-urbano",
+  "cityCode": "61",
+  "contractSha256": "f2ec50045eed139a10f84220e22015fc84a1b367b2f47258ad2e2731ae14c527",
+  "evidenceSha256": "5d8f467e678b846a307154b392cbf1db53f27690d05ca7d0e52764bb5ed0655d",
+  "metadataSha256": "135e6fb766a726289b7f763f6e5a26c13bb86fed7e05e6ada496d9e1b2971698",
+  "nativeSha256": "dcc4a0c23f29d1005acaff2b9cce7dcae077c5a3a27cead4fd4799e8f63304d6",
+  "cacheSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+  "nativeCrs": "EPSG:3003",
+  "nativeAxisOrder": "east-north",
+  "outputCrs": "EPSG:4326",
+  "coordinateOperation": "Inverse of Italy zone 1 + Monte Mario to WGS 84 (4) + axis order change (2D)",
+  "operationPipeline": "proj=pipeline step inv proj=tmerc lat_0=0 lon_0=9 k=0.9996 x_0=1500000 y_0=0 ellps=intl step proj=push v_3 step proj=cart ellps=intl step proj=helmert x=-104.1 y=-49.1 z=-9.9 rx=0.971 ry=-2.917 rz=0.714 s=-11.68 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+  "operationAccuracyM": 4.0,
+  "bestOperationAvailable": true,
+  "ballparkAllowed": false,
+  "toleranceM": 0.25,
+  "maxVertexDifferenceM": 2.478200626621141e-09,
+  "featureCount": 3,
+  "samples": [
+    {
+      "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+      "nativeVertexCount": 6,
+      "adapterVertexCount": 6,
+      "maxVertexDifferenceM": 2.125393604158202e-09,
+      "maxBoundaryDifferenceM": 2.4767461036187267e-09
+    },
+    {
+      "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+      "nativeVertexCount": 26,
+      "adapterVertexCount": 26,
+      "maxVertexDifferenceM": 2.478200626621141e-09,
+      "maxBoundaryDifferenceM": 2.791823473778365e-09
+    },
+    {
+      "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687",
+      "nativeVertexCount": 5,
+      "adapterVertexCount": 5,
+      "maxVertexDifferenceM": 2.1391666442119674e-09,
+      "maxBoundaryDifferenceM": 1.8516500941389081e-09
+    }
+  ],
+  "maxBoundaryDifferenceM": 2.791823473778365e-09,
+  "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+  "operationChoiceUnresolved": false,
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified",
+  "limitations": [
+    "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+    "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+  ]
+}

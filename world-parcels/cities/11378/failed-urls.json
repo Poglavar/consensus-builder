@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://bnr.ganzhou.gov.cn/",
+    "reason": "Direct web fetch timed out during this run; search indexing still exposed official pages."
+  },
+  {
+    "url": "https://bnr.ganzhou.gov.cn/gzzrzy/c102687/202008/86c0a9a965ab45dbac538bf088cecca2.shtml",
+    "reason": "Direct curl returned HTTP 403; the page was nevertheless observed through public web indexing/open and is recorded as an official map publication, not a parcel service."
+  },
+  {
+    "url": "https://bnr.ganzhou.gov.cn/gzzrzy/c102687/202008/86c0a9a965ab45dbac538bf088cecca2/files/44b1cc085ed5462ea755afdedc87e3df.rar",
+    "reason": "Official map-article archive attachment returned HTTP 403 and was not a documented cadastral polygon dataset."
+  },
+  {
+    "url": "https://www.gzsbdcdj.org.cn/inline/public/search/diagram2",
+    "reason": "Anonymous request redirected to the platform login; no credentials or CAPTCHA bypass was used."
+  },
+  {
+    "url": "https://www.gzsbdcdj.org.cn/inline/public/search/diagram",
+    "reason": "Anonymous request redirected to the platform login; this is a related property-diagram route and did not expose parcel geometry."
+  },
+  {
+    "url": "http://117.163.32.86:9001/bdcquery/",
+    "reason": "Concrete viewer endpoint from official JavaScript timed out on anonymous HTTP connection before any response."
+  },
+  {
+    "url": "http://117.163.32.86:9001/bdcquery",
+    "reason": "The same configured viewer endpoint without the trailing slash was also tested and timed out before any response; trailing-slash normalization does not constitute a new source."
+  },
+  {
+    "url": "https://www.gzsbdcdj.org.cn/inline/index"
+  },
+  {
+    "url": "https://www.gzsbdcdj.org.cn/inline/platform/home/vsQuery"
+  },
+  {
+    "url": "https://bnr.ganzhou.gov.cn/gzzrzy/c102695/202504/8f4d4e1f3c5d4a6cbc96d917181fb94c.shtml"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1 and https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  }
+]

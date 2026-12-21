@@ -1,0 +1,48 @@
+[
+  {
+    "url": "http://gis.ahvaz.ir/",
+    "reason": "Historical failed URL supplied by the queue; not retried because it is prior evidence, not proof of absent cadastre."
+  },
+  {
+    "url": "https://gis.ahvaz.ir/",
+    "reason": "Historical failed URL supplied by the queue; not retried because it is prior evidence, not proof of absent cadastre."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://ahvaz.ir/",
+    "reason": "Current municipal root returned a 301 to www.ahvaz.ir and no parcel service content."
+  },
+  {
+    "url": "https://www.ahvaz.ir/",
+    "reason": "Current municipal root returned a self-referential 302 splash-page response; no viewer configuration or parcel endpoint was exposed."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Three bounded requests returned HTTP 502 Bad Gateway. Probing stopped after repeated 5xx responses; retry the same official route only after service recovery."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/layersf",
+    "reason": "Three bounded requests returned HTTP 502 Bad Gateway. Probing stopped after repeated 5xx responses; retry the same official route only after service recovery."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "Three bounded TLS connection attempts timed out; no anonymous registration/cadastre response was obtained."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Three bounded TLS connection attempts timed out; no anonymous response was obtained; search evidence describes this as GNSS infrastructure rather than an open parcel layer."
+  },
+  {
+    "url": "https://ssaa.ir/ and https://shamim.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://zamin.gov.ir/"
+  },
+  {
+    "url": "https://ahvaz.ir/ and https://www.ahvaz.ir/"
+  }
+]

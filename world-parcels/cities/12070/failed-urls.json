@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://www.zjhy.gov.cn/art/2024/8/26/art_1622221_59111271.html",
+    "reason": "Prior city knowledge marks this official route unsuccessful; not retried because it is a failed route, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://www.zjhy.gov.cn/module/download/downfile.jsp?classid=0&filename=7eaa5d9c6fa1414fa66bb198a732890d.pdf",
+    "reason": "Prior city knowledge marks this official PDF route unsuccessful; not retried."
+  },
+  {
+    "url": "http://www.zjtzgtj.gov.cn/bdcdjzt/",
+    "reason": "DNS resolution failed (curl status 000); no viewer or service configuration available."
+  },
+  {
+    "url": "https://zjtzgtj.gov.cn/bdcdjzt/",
+    "reason": "Apex-host HTTPS variant also failed DNS resolution; no current replacement endpoint was discoverable from the official page."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 blacklist page; no public viewer configuration or parcel layer could be inspected."
+  },
+  {
+    "url": "http://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 blacklist page over HTTP as well; scheme change did not provide an alternative service."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404 current route."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/map/index.do",
+    "reason": "HTTP 404 current route."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=%E5%8F%B0%E5%B7%9E%E5%B8%82",
+    "reason": "HTTP 200 with response code 401 未授权; no login or token bypass attempted."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=county&searchString=%E5%9C%B0%E7%B1%8D&content=&searchType=1",
+    "reason": "HTTP 200 empty data result; no cadastral dataset."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=county&searchString=%E5%AE%97%E5%9C%B0&content=&searchType=1",
+    "reason": "HTTP 200 empty data result; no parcel dataset."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=county&searchString=%E5%9C%9F%E5%9C%B0&content=&searchType=1",
+    "reason": "HTTP 200 empty data result; land-search route yielded no parcel dataset."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=county&searchString=%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90&content=&searchType=1",
+    "reason": "HTTP 200 empty data result."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=county&searchString=%E5%9C%B0%E5%9B%BE&content=&searchType=1",
+    "reason": "HTTP 200 empty data result."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page?pageNum=1&pageSize=20&orderField=2&isDownload=&uncode=&orgType=&searchString=&content=&searchType=1",
+    "reason": "HTTP 200 empty data result even without the county filter."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/list?pageNum=1&pageSize=20&searchString=%E5%9C%B0%E7%B1%8D&searchType=1",
+    "reason": "HTTP 200 empty data result."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "POST cadastral-resource search returned an empty result for 地籍; a separate 宗地 POST to the same route returned HTTP 502. No parcel resource metadata or geometry was returned."
+  }
+]

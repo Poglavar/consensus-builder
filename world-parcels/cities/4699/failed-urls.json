@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://moj.gov.iq/view.9289/"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat"
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a"
+  },
+  {
+    "url": "https://www.iraqlandregistry.com/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/901b09fa08c740dbbb8da1c5deb43ac0/data?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/AlMuthana_Data/FeatureServer?f=pjson",
+    "reason": "HTTP 200 with ArcGIS provider code 499 Token Required; service schema unavailable."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/AlMuthana_Data/FeatureServer/0/query",
+    "reason": "Exact-city WGS84 bbox probe returned ArcGIS provider code 499 Token Required; not a zero-hit result."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/AlMuthana/FeatureServer?f=pjson",
+    "reason": "HTTP 200 with ArcGIS provider code 499 Token Required; service schema unavailable."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/VESU5BnBKvvyR7dI/arcgis/rest/services/%D8%A7%D9%85%D9%84%D8%A7%D9%839_2023_%D8%A7%D9%84%D8%A7%D8%B3%D9%88%D8%A7%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%84/FeatureServer?f=pjson",
+    "reason": "HTTP 200 with ArcGIS provider code 499 Token Required; no parcel geometry and the title indicates a market/property dataset."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/New_File_Geodatabase_gdb/FeatureServer?f=pjson",
+    "reason": "HTTP 400 Invalid URL; no usable public service route."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirected to the portal homepage instead of a documented map or parcel service."
+  },
+  {
+    "url": "https://moaals.gov.iq/",
+    "reason": "Bounded anonymous GET timed out."
+  },
+  {
+    "url": "https://moaals.gov.iq/gis",
+    "reason": "Bounded anonymous GET timed out."
+  },
+  {
+    "url": "https://moaals.gov.iq/GIS",
+    "reason": "Bounded anonymous GET timed out."
+  },
+  {
+    "url": "https://moaals.gov.iq/alocation",
+    "reason": "Bounded anonymous GET timed out."
+  },
+  {
+    "url": "https://moaals.gov.iq/?lang=ar",
+    "reason": "Bounded anonymous GET timed out."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/AlMuthana_Data/FeatureServer",
+    "reason": "Rejected as a discovery candidate because cadastral purpose and positive parcel geometry were not established."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/AlMuthana/FeatureServer",
+    "reason": "Rejected; no schema, purpose or geometry, and catalog extent was world-like rather than a reliable city scope."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/VESU5BnBKvvyR7dI/arcgis/rest/services/%D8%A7%D9%85%D9%84%D8%A7%D9%839_2023_%D8%A7%D9%84%D8%A7%D8%B3%D9%88%D8%A7%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%84/FeatureServer",
+    "reason": "Rejected; Arabic title indicates central-market/property data, not first-party cadastral purpose, and no polygon response was available."
+  },
+  {
+    "url": "https://muthana.gov.iq/wp-json/wp/v2/posts/2052"
+  }
+]

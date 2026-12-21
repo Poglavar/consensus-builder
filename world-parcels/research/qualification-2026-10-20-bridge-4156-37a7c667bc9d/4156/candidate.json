@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "4156",
+    "name": "Roma (Rome)",
+    "country": "Italy",
+    "countryCode": "IT",
+    "point": [
+      12.5141147622555,
+      41.8887787574096
+    ],
+    "currency": {
+      "locale": "it-IT",
+      "code": "EUR"
+    }
+  },
+  "descriptor": {
+    "id": "it-cmrc-g3w-catasto-2025",
+    "name": "Città metropolitana di Roma Capitale — Catasto 2025 / Catasto Totale",
+    "adapter": "g3w-vector",
+    "endpoint": "https://g3w-suite.cittametropolitanaroma.it/vector/api/data/qdjango/125/Catasto_Totale_ef618782_d8fc_4184_a6c5_091c251d9e2b/",
+    "idField": "gid",
+    "idType": "integer",
+    "idPrefix": "IT-CMRC-2025-",
+    "identityKind": "native",
+    "outFields": [
+      "gid",
+      "tipo",
+      "codice_comune"
+    ],
+    "parcelNumberField": "gid",
+    "municipalityCode": "H501",
+    "parcelType": "T",
+    "sourceCrs": "EPSG:25833",
+    "projection": "+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+    "responseSrid": 25833,
+    "boundsSrid": 25833,
+    "boundsProjection": "+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+    "boundsQueryMode": "g3w-paged-bbox",
+    "idsQueryMode": "g3w-exact-fid",
+    "pageSize": 100,
+    "idBatchSize": 1,
+    "maxFeatures": 10000,
+    "maxPages": 100,
+    "maxBboxKm2": 2,
+    "metricSrid": 32633,
+    "countryCode": "IT",
+    "cityIds": [
+      "4156"
+    ],
+    "defaultForCity": false,
+    "capabilities": {
+      "areaEnumeration": true
+    },
+    "maxConcurrentQueries": 1,
+    "operator": "Città metropolitana di Roma Capitale — Sistema Informativo Territoriale",
+    "catalogueUrl": "https://geoportale.cittametropolitanaroma.it/index.php/catalogo-cartografico?page=3",
+    "metadataUrl": "https://g3w-suite.cittametropolitanaroma.it/api/config/8/qdjango/125",
+    "scope": "Metropolitan source; Rome ground subset codice_comune=H501 and tipo=T. Qualification uses five exact native IDs in two bounded Rome windows; municipal extent and citywide completeness are unverified.",
+    "attribution": "Città metropolitana di Roma Capitale · Catasto 2025 / Catasto Totale",
+    "licenceNote": "Anonymous public vector reads work. No explicit redistribution/reuse licence is declared in inspected layer metadata; public access does not establish reuse permission.",
+    "caveats": [
+      "The source publishes mixed cadastral categories; the first-party SLD identifies T as Terreni. F, A and S are excluded from ground.",
+      "EPSG:25833 source polygons are retained unchanged in evidence; runtime converts every vertex to WGS84 without clipping, simplification, repair, rounding or offsets.",
+      "The configuration supplies a zero-parameter ETRS89-to-WGS84 transform. Datum realization, epoch, survey accuracy and publisher operation remain second-pass follow-ups.",
+      "gid repeatability is tested for this qualification only; persistence through database reloads is unverified.",
+      "The project name is Catasto 2025 while indexed catalogue text says 2020. Neither proves row-level vintage.",
+      "Bounds paging uses total count and ordering=gid with fail-closed duplicate/short-page/count-change checks. Whole-city enumeration is not established."
+    ]
+  },
+  "sampleIds": [
+    "IT-CMRC-2025-14396494",
+    "IT-CMRC-2025-14396495",
+    "IT-CMRC-2025-14168365",
+    "IT-CMRC-2025-13932103",
+    "IT-CMRC-2025-13841549"
+  ],
+  "metricEpsg": 32633,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/classification.json",
+      "evidence/source-metadata.json",
+      "evidence/source-style.sld"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/classification.json",
+    "evidence/source-metadata.json",
+    "evidence/source-style.sld",
+    "evidence/currency.json"
+  ],
+  "coverage": {
+    "scope": "bounded-sample",
+    "citywideCompleteness": false,
+    "basis": "Five exact native polygons in the two receipt-confirmed Rome windows. Initial qualifier does not run the optional deep-review 13-cell sampling.",
+    "distributedAcrossCity": false
+  },
+  "qualificationFollowUps": [
+    "City/municipal binding and area completeness",
+    "Bounds paging and maximums under real load",
+    "Survey accuracy, datum realization and observation epoch",
+    "Reuse/redistribution licence and row-level source vintage",
+    "Native gid persistence across future database reloads"
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "4e085e6e6fa31ddf5e05cff369018e5e2a84bf308e5b9466f177ff4a0cd835a8"
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_AGT_gdb/FeatureServer/0",
+    "reason": "blocked-source-purpose"
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-servicos/82",
+    "reason": "HTTP 200 official geographic-database service page, but placeholder/prose only; no public parcel endpoint, layer, schema, download or geometry response."
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-servicos/85",
+    "reason": "HTTP 200 official map-sales page, but no anonymous Luena parcel-vector download or service configuration."
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-eventos/3",
+    "reason": "HTTP 200 official cadastral-campaign announcement; it describes registration and NIP/cadastral certification, not an accessible polygon dataset."
+  },
+  {
+    "url": "https://sirp.snicqr45.org/pedidosonline/",
+    "reason": "HTTP 200 property/cadastral certificate workflow; the page requires a private account and owner/property documents for requests, and exposes no anonymous parcel polygons. No login or credentials were used."
+  },
+  {
+    "url": "https://moxico.gov.ao/web/noticias/terrenos-para-auto-construcao-no-luena",
+    "reason": "HTTP 200 local land-lotting announcement for planned Reserva C lots; planning lots are not evidence of existing cadastral parcel polygons."
+  },
+  {
+    "url": "https://angola-geoportal-powered-by-esri-africa.hub.arcgis.com/",
+    "reason": "HTTP 200 public Hub catalog inspected via its current configuration; Angola-specific catalog content exposed settlement extents and general OSM/imagery resources, not a Luena cadastral parcel layer."
+  },
+  {
+    "url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_AGO_Settlement_Extents_v3_0/FeatureServer/0/query",
+    "reason": "HTTP 200 Polygon response in the Luena bbox, but schema and fields are settlement extents/building counts, not cadastral parcels; excluded as wrong purpose."
+  },
+  {
+    "url": "https://ggpen.gov.ao/?p=7690",
+    "reason": "HTTP 200 official GGPEN TECH-GEST description emphasizes satellite/ML infrastructure and asset inventory, land-use/occupancy and surrounding-area mapping; it does not establish cadastral parcel-boundary semantics for Moxico_AGT."
+  },
+  {
+    "url": "https://igca.gov.ao/"
+  },
+  {
+    "url": "https://www.igca.gov.ao/contactos"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0b141d2401874bab861d7f6b3af7179c?f=pjson"
+  }
+]

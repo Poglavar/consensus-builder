@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "8199",
+      "appCityId": "samarinda",
+      "cityName": "Samarinda",
+      "qualificationCityName": "Samarinda",
+      "cityId": "wup2025:8199",
+      "countryCode": "ID",
+      "country": "Indonesia",
+      "sourceId": "ID-SAMARINDA-KANTAH-GEOTAS-WFS-BIDANG-TERDAFTAR",
+      "appCenterLatLon": [
+        -0.495342688995459,
+        117.146215066518
+      ],
+      "wupPointLatLon": [
+        -0.495342688995459,
+        117.146215066518
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "e41f2094c66f637db11eb313e6d9b7d3dda42c6464316957a3e200a998419cad",
+        "evidenceOriginalSha256": "e41f2094c66f637db11eb313e6d9b7d3dda42c6464316957a3e200a998419cad",
+        "evidenceExportSha256": "e41f2094c66f637db11eb313e6d9b7d3dda42c6464316957a3e200a998419cad"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "e54d6a1afd4507501cbbb45cdbe601e6f671abce4d2d995d06bc9f18d50cc6e0",
+        "evidenceExportSha256": "41b15643d8fdee2139d7fb3da9ffaf5c4db6433a71dd0c0b1b1898165f46058c",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "e41f2094c66f637db11eb313e6d9b7d3dda42c6464316957a3e200a998419cad",
+          "cacheSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+          "qualificationSha256": "e54d6a1afd4507501cbbb45cdbe601e6f671abce4d2d995d06bc9f18d50cc6e0"
+        },
+        "featureCount": 2,
+        "sampleIds": [
+          "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.24220",
+          "ID-SAMARINDA-GEOTAS-MAPS_Bidang_Tanah_Terdaftar.23980"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "7df97500ac6f1a3ef5abb54ca923ac1841416dd99c9dfae6240f678c41a98bec",
+        "evidenceExportSha256": "01cb123cb883c5763708123e3f5cd812a0290061eba9920bada66ecdcc6f77c2",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32750",
+        "inputSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+        "evidenceOriginalSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+        "evidenceExportSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+        "featureCount": 2
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-8199-ad5e6e4c0613/8199/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "01cb123cb883c5763708123e3f5cd812a0290061eba9920bada66ecdcc6f77c2",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "ec8cfcd5363cfd9ef4763100f2181d7682686b8bafe994e44b11978a66999cf3",
+        "metricCrs": "EPSG:32750",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ID-SAMARINDA-KANTAH-GEOTAS-WFS-BIDANG-TERDAFTAR",
+        "adapter": "wfs",
+        "endpoint": "https://geoserver.atrbpnsamarinda.my.id/geoserver/ows",
+        "idField": null,
+        "idFields": null,
+        "idPrefix": "ID-SAMARINDA-GEOTAS-",
+        "metricSrid": 32750,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "ANALISIS_SPASIAL_ATRBPNSMD:MAPS_Bidang_Tanah_Terdaftar",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

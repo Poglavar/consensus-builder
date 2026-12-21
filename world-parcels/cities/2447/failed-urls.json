@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://ices-oblix.sinaloa.gob.mx/visores/mazatlanmanzanero/",
+    "reason": "522"
+  },
+  {
+    "url": "https://ices.gob.mx/",
+    "reason": "Provided prior failed route; current run received an HTML redirect to the current /portal/ route."
+  },
+  {
+    "url": "https://www.ices.gob.mx/sistema/visor/manzanero/mazatlan/",
+    "reason": "Provided prior route; current ICES portal's live link is vte.sinaloa.gob.mx instead."
+  },
+  {
+    "url": "https://pagoscatastro.sinaloa.gob.mx/InformacionCatastral",
+    "reason": "Provided prior route is a cadastral-information/payment workflow requiring a clave catastral, not a parcel-polygon service; not used as a geometry source."
+  },
+  {
+    "url": "https://portalregistral.sinaloa.gob.mx/",
+    "reason": "Provided prior route; no anonymous parcel-vector service was established."
+  },
+  {
+    "url": "https://servicios.mazatlan.gob.mx/predial/",
+    "reason": "Municipal predial route returned HTTP 403 Cloudflare managed challenge; no bypass attempted and no parcel geometry obtained."
+  },
+  {
+    "url": "https://geoservervte.sinaloa.gob.mx/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ices%3APredioMazatlan&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-106.415%2C23.233%2C-106.395%2C23.253%2CCRS%3A84&count=3&propertyName=Clave%2CClave%20Catastral%2Cgeom",
+    "reason": "HTTP 400: the server rejected the space-containing Clave Catastral property request despite listing the field; corrected safe request propertyName=Clave,geom returned polygons."
+  },
+  {
+    "url": "https://geoservervte.sinaloa.gob.mx/geoserver/wfs?...propertyName=Clave%2CClave%20Catastral%2Cgeom",
+    "reason": "400"
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4715",
+    "name": "Torreón",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "iso3": "MEX",
+    "locId": 484,
+    "point": [
+      -103.439943151329,
+      25.5481572916593
+    ],
+    "currency": {
+      "locale": "es-MX",
+      "code": "MXN"
+    }
+  },
+  "descriptor": {
+    "id": "mx-torreon-predios-2019",
+    "adapter": "arcgis",
+    "endpoint": "https://services9.arcgis.com/fp5f46XvVGKIUi0R/arcgis/rest/services/PREDIOS_TORREON/FeatureServer",
+    "layerId": 0,
+    "idPrefix": "MEX-PREDIOS_TORREON-OID-",
+    "idField": "OBJECTID",
+    "objectIdField": "OBJECTID",
+    "idType": "integer",
+    "outFields": [
+      "OBJECTID"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 1,
+    "timeoutMs": 45000,
+    "maxConcurrentQueries": 2,
+    "name": "Torreón PREDIOS_TORREON / PREDIOS_2019",
+    "operator": "solucionessig (public ArcGIS publisher; official authorization unverified)",
+    "catalogueUrl": "https://www.arcgis.com/sharing/rest/content/items/a37e08190fbe46edb80ce11044996e14?f=pjson",
+    "attribution": "solucionessig · PREDIOS_TORREON / PREDIOS_2019",
+    "countryCode": "MX",
+    "metricSrid": 32613,
+    "cityIds": [
+      "4715"
+    ],
+    "scope": "Bounded positive Torreón urban parcel observations; citywide completeness and municipal-boundary conformity unverified.",
+    "licenceNote": "Public anonymous access. Item licence and attribution terms are empty; permission and official authority remain second-pass follow-ups. Publication labelled 2019; currentness unverified."
+  },
+  "sampleIds": [
+    "MEX-PREDIOS_TORREON-OID-2768",
+    "MEX-PREDIOS_TORREON-OID-2769",
+    "MEX-PREDIOS_TORREON-OID-125597",
+    "MEX-PREDIOS_TORREON-OID-18391",
+    "MEX-PREDIOS_TORREON-OID-2770"
+  ],
+  "metricEpsg": 32613,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-root.json: serviceDescription PREDIOS 2019; explicit systematic parcel publication.",
+      "evidence/source-layer.json: PREDIOS_2019 polygon layer with CATASTRO, REGIMEN, TENENCIA, USO_SUELO and parcel area schema. This identifies cadastral/property records rather than sale listings, proposals or planning overlays.",
+      "evidence/safe-native-sample.geojson: full polygons requested using only OBJECTID and unchanged geometry."
+    ],
+    "evidenceFiles": [
+      "evidence/source-root.json",
+      "evidence/source-layer.json",
+      "evidence/source-item.json",
+      "evidence/safe-native-sample.geojson"
+    ]
+  },
+  "inputBinding": {
+    "receiptCanonicalSha256": "639935a9ff1a28b8f022cd5d44905bc734accd7e417dd28d5119675b7f63a3f5",
+    "cityIdentitySha256": "1944db48d20ea1218aea20e8669fd79ce2025fa71c7935ca11a40216d4fdfcde",
+    "checked": [
+      {
+        "role": "packet",
+        "sha256": "11401095fee4c62d05bacdfa3b8207d33853c207b67e7bf905b0bd04db41b6ae"
+      },
+      {
+        "role": "review",
+        "sha256": "6fe0fa6edb45ac142b312f8d535269ca8f4f9cc3e69f562f23a30c404e8db0de"
+      },
+      {
+        "role": "sample",
+        "sha256": "942efa49d2eee04d80940bfebf93568bd1da5e42bbcc05ec4899cf76311b4976"
+      }
+    ]
+  },
+  "identityPolicy": {
+    "kind": "native-oid",
+    "field": "OBJECTID",
+    "mappingFile": "evidence/identity-mapping.json",
+    "limits": "Repeatability is tested within this observation. No cross-release cadastral-key or OBJECTID continuity claim."
+  },
+  "followUps": [
+    "Confirm municipal/state authority of solucionessig and resolve reuse licence/attribution before activation.",
+    "Verify 2019 vintage, current/historic semantics and relationship to official cadastral fabric.",
+    "Native CRS metadata reports EPSG:4326 and requests use explicit longitude,latitude WGS84 output. Native wire-axis, datum operation/grid and independent alignment proof are deferred; no offset or geometry change is applied.",
+    "Metric EPSG:32613 is an analysis CRS, not evidence of the source native CRS or survey accuracy.",
+    "Assess holes/multipart, invalid rings, overlaps, duplicate outlines and broader quality after initial availability.",
+    "Area paging limits, municipal conformity, full urban extent and complete grid coverage remain unverified. Initial samples and any thirteen bounded cells cannot establish citywide completeness.",
+    "Verify native OID continuity across releases and broader source binding."
+  ]
+}

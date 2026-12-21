@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after approximately 8 seconds; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://a.dgdn.dz/jijel.html",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.mtpib.gov.dz/w18/",
+    "reason": "TLS certificate hostname verification failed; request stopped without disabling verification."
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "Connection timed out after approximately 8 seconds."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Connection timed out after approximately 8 seconds."
+  }
+]

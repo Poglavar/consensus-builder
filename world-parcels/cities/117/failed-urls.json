@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.pla.gov.ps/ar/تجربة-سلطة-الأراضي-في-مجال-نظم-معلومات-الأراضي-933.html",
+    "reason": "Prior queue failure carried forward; not retried because no cause was fixed and the official current viewer route was found separately."
+  },
+  {
+    "url": "https://pla.gov.ps/ar/1671",
+    "reason": "Prior queue failure carried forward; not retried because no cause was fixed and the official current viewer route was found separately."
+  },
+  {
+    "url": "https://khany-mun.org/",
+    "reason": "Prior queue failure carried forward; not retried because no cause was fixed; no parcel endpoint was evidenced there."
+  },
+  {
+    "url": "https://new.khany-mun.org/ar/home/page/185/وحدة-التنمية-والاستثمار",
+    "reason": "Prior queue failure carried forward; not retried because no cause was fixed; no parcel endpoint was evidenced there."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required on the unauthenticated route; this was a separate current ParcelSearch route, not the candidate service."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required on the unauthenticated route; the current service extent also excludes the Khan Yunis native point."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0/query",
+    "reason": "A token-assisted exact WUP-point query returned zero features and an initial WGS84 envelope request timed out. The service extent starts at native x=139464 while the unchanged Khan Yunis point is x=82969.586, so this is a wrong-extent/access result, not evidence that Khan Yunis lacks cadastre."
+  },
+  {
+    "url": "https://geomolg.ps/Geocortex/Essentials/REST/sites/ParcelSearch/map/configuration",
+    "reason": "HTTP 500 Internal Server Error; the current map JSON route was used instead and exposed the public configuration."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query?returnCountOnly=true",
+    "reason": "Three diagnostic requests accidentally omitted the envelope due to a local parser mistake and returned the unfiltered total 528983; those results were discarded. Correct returnIdsOnly envelope probes returned 4, 43 and 4 IDs."
+  }
+]

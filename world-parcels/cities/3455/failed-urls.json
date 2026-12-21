@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://kr.gov.ua/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geo.kr.gov.ua/"
+  },
+  {
+    "url": "https://kr.gov.ua/departament-regulyuvannya-mistobudivnoyi-diyalnosti-ta-zemelnih-vidnosin",
+    "reason": "HTTP 403 from the official municipal page. Search-indexed municipal context was recorded, but no endpoint was inferred from the error."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/",
+    "reason": "HTTP 403 JSON: missing signature or timestamp. The public legacy frontend loaded, but no anonymous parcel request was possible without bypassing the service's access control."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/docs",
+    "reason": "HTTP 403 JSON: missing signature or timestamp."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/openapi.json",
+    "reason": "HTTP 403 JSON: missing signature or timestamp."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/map",
+    "reason": "HTTP 403 JSON: missing signature or timestamp."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/maps",
+    "reason": "HTTP 403 JSON: missing signature or timestamp."
+  },
+  {
+    "url": "https://api-geo-va.kr.gov.ua/api/layers",
+    "reason": "HTTP 403 JSON: missing signature or timestamp."
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel?lat=47.9124891394484&lon=33.4094007331177",
+    "reason": "HTTP 302 redirect to /login; no JSON parcel response or geometry."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/v2/geo/parcel?lat=47.9124891394484&lon=33.4094007331177",
+    "reason": "HTTP 404 current page; the older documented v2 path is not live at that URL."
+  },
+  {
+    "url": "https://nsdi.gov.ua/wfs/default/parcels?REQUEST=GetCapabilities&SERVICE=WFS&VERSION=2.0.0",
+    "reason": "HTTP 302 redirect to /login; no capabilities or parcel features."
+  },
+  {
+    "url": "https://nsdi.gov.ua/wfs/default/parcels?REQUEST=DescribeFeatureType&SERVICE=WFS&VERSION=2.0.0",
+    "reason": "HTTP 302 redirect to /login; no schema response."
+  },
+  {
+    "url": "https://nsdi.gov.ua/csw?REQUEST=GetCapabilities&SERVICE=CSW&VERSION=2.0.2",
+    "reason": "HTTP 302 redirect to /login; no catalog response."
+  },
+  {
+    "url": "https://map.land.gov.ua/geoserver/kadastr/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Request timed out after the bounded 20-second timeout; no response body or geometry."
+  },
+  {
+    "url": "https://e.land.gov.ua/back/cadaster/?cad_num=1211000000%3A01%3A001%3A0001",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://nsdi.gov.ua/geo/parcel"
+  },
+  {
+    "url": "https://geo.kr.gov.ua/api/data/site.gis.registers.cust.table"
+  }
+]

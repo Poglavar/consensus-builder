@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Failed to connect after 5 seconds; TLS connection timed out before HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Current route was not reachable during bounded anonymous checks; no HTML or JavaScript returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Current route was not reachable during bounded anonymous checks; no HTML or JavaScript returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Current route was not reachable during bounded anonymous checks."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Current route was not reachable during bounded anonymous checks."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "Failed to connect to port 80 after 5 seconds; timeout."
+  },
+  {
+    "url": "https://a.dgdn.dz/bordj-bou-arreridj.html",
+    "reason": "Failed to connect after 5 seconds; TLS connection timed out before HTTP response."
+  },
+  {
+    "url": "http://a.dgdn.dz/bordj-bou-arreridj.html",
+    "reason": "Failed to connect to port 80 after 5 seconds; timeout."
+  },
+  {
+    "url": "https://www.bibans-info.gov.dz/",
+    "reason": "Failed to connect after 5 seconds; TLS connection timed out before HTTP response."
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "Failed to connect after 5 seconds; TLS connection timed out before HTTP response."
+  }
+]

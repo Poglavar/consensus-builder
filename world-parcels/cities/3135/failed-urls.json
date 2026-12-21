@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://gis.garissa.go.ke/server/rest/services/Hosted?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/",
+    "reason": "404"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/configurationservice/api/v1/record-setup/registry/list-county-registries?county_id=78a86d4e-ac99-4eee-acc3-88a3841da170"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/book/%D8%B3%D8%B9%D8%A7%D8%AF-%D8%B9%D9%88%D8%B6-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%AD%D9%85%D8%B2%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-%D8%B6%D8%AF-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%B5%D9%84%D8%AD%D8%A9-%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1-%D9%88%D8%A2%D8%AE%D8%B1-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9"
+  },
+  {
+    "url": "https://aqari.nctr.sd/en"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks?neighborhood_id=24"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=..."
+  },
+  {
+    "url": "https://api.sp.nctr.sd and https//aqarierp.nctr.sd"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D9%82%D9%86%D8%A7.jpeg"
+  },
+  {
+    "url": "https://moj.gov.eg/news/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%84-%D8%AA%D9%81%D8%AA%D8%AA%D8%AD-%D9%85%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%ث%D9%8A%D9%82-%D8%A8%D9%85%D8%حَافَظَة-%D9%82%D9%86%D8%A7"
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/handle/123456789/78744"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/TrainingBranchs.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/egy_his_maps.aspx"
+  },
+  {
+    "url": "https://www.qena.gov.eg/"
+  },
+  {
+    "url": "https://moj.gov.eg/news/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%84-%D8%AA%D9%81%D8%AA%D8%AA%D8%AD-%D9%85%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%ث%D9%8A%D9%82-%D8%A8%D9%مَحَافَظَة-%D9%قِنا"
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer/9?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer/11?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer/9/query?where=1%3D1&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID%2CName&returnGeometry=true&outSR=4326&resultRecordCount=50&f=geojson"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer/11/query?where=1%3D1&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID%2CUNITCODE%2CUrban_Rural&returnGeometry=true&outSR=4326&resultRecordCount=50&f=geojson"
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6"
+  },
+  {
+    "url": "https://gopp.gov.eg/"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/qenaa/FeatureServer"
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "4456",
+      "appCityId": "leon",
+      "cityName": "León",
+      "qualificationCityName": "León",
+      "cityId": "wup2025:4456",
+      "countryCode": "MX",
+      "country": "Mexico",
+      "sourceId": "mx-leon-implan-predios-piloto-wfs",
+      "appCenterLatLon": [
+        21.1241552910899,
+        -101.66695408078
+      ],
+      "wupPointLatLon": [
+        21.1241552910899,
+        -101.66695408078
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d4795954e8824b13a2612c8505094d5cec5892d408437fdb01613850a8e692e3",
+        "evidenceOriginalSha256": "d4795954e8824b13a2612c8505094d5cec5892d408437fdb01613850a8e692e3",
+        "evidenceExportSha256": "d4795954e8824b13a2612c8505094d5cec5892d408437fdb01613850a8e692e3"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "b93b3fe80d82190843c93fcdb9dcb444a9ee08e4224279b44dd3f64f9971828c",
+        "evidenceExportSha256": "e556f9c66ca6b67fa49f5fc8d0f781dad0fc3fb8f0e0b1c765a0ebd79d40116d",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "d4795954e8824b13a2612c8505094d5cec5892d408437fdb01613850a8e692e3",
+          "cacheSha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+          "qualificationSha256": "b93b3fe80d82190843c93fcdb9dcb444a9ee08e4224279b44dd3f64f9971828c"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-250512",
+          "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-260327",
+          "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-370689"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "71ed1c2654c71f0efb118f380df1d8433f082ede748804aea736d2565d0053e0",
+        "evidenceExportSha256": "3f60dc55cb950f853b5f30e1da90b16c0b25e01aacd4b5a35f6e0236c8a335fe",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32614",
+        "inputSha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+        "evidenceOriginalSha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+        "evidenceExportSha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-4456-11883fc99933/4456/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "3f60dc55cb950f853b5f30e1da90b16c0b25e01aacd4b5a35f6e0236c8a335fe",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "67fac6c7582e1657f907fec29924ce2f355eee5f93894a28649b87bd22e64a13",
+        "metricCrs": "EPSG:32614",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "mx-leon-implan-predios-piloto-wfs",
+        "adapter": "wfs",
+        "endpoint": "https://plataformaleon.gob.mx/geoserver/wfs",
+        "idField": "objectid",
+        "idFields": null,
+        "idPrefix": "MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-",
+        "metricSrid": 32614,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "implan:predios_piloto",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": true,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "7121",
+      "appCityId": "campinas",
+      "cityName": "Campinas",
+      "qualificationCityName": "Campinas",
+      "cityId": "wup2025:7121",
+      "countryCode": "BR",
+      "country": "Brazil",
+      "sourceId": "br-unicamp-campinas-car-2023",
+      "appCenterLatLon": [
+        -22.8908640288735,
+        -47.1273638348083
+      ],
+      "wupPointLatLon": [
+        -22.8908640288735,
+        -47.1273638348083
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "c796e81887f3b2c63e4c13a18b7f72b6a7c076ab3db71f66d8aa09f3e714cb34",
+        "evidenceOriginalSha256": "c796e81887f3b2c63e4c13a18b7f72b6a7c076ab3db71f66d8aa09f3e714cb34",
+        "evidenceExportSha256": "c796e81887f3b2c63e4c13a18b7f72b6a7c076ab3db71f66d8aa09f3e714cb34"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "6194e41a993f6e37349c68d31414428579bef89ed1339b1f5ff5a3933ec2ab00",
+        "evidenceExportSha256": "ef191785e3c2bee92e675907d2a50e6a640672a11a6460432ced536b75bf1630",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "c796e81887f3b2c63e4c13a18b7f72b6a7c076ab3db71f66d8aa09f3e714cb34",
+          "cacheSha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+          "qualificationSha256": "6194e41a993f6e37349c68d31414428579bef89ed1339b1f5ff5a3933ec2ab00"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "BR-CAMPINAS-CAR-2023-SP-3509502-63A68B49A37E4024ACBE073FDD6DEEF9",
+          "BR-CAMPINAS-CAR-2023-SP-3509502-5B244DD15E8F4E9D8E872E9C77B4CD8B",
+          "BR-CAMPINAS-CAR-2023-SP-3509502-72C9EBA803974B5CB258B28B86EE19B9"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "7ebde1d43a7f0e0be84fc26ae28f8360bd952975a3f4d399f60ec97a62284470",
+        "evidenceExportSha256": "26b68fc2c174d04195206b30c930c90d193d7c10fc9b4179daf03683bc3f494d",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32723",
+        "inputSha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+        "evidenceOriginalSha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+        "evidenceExportSha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-7121-07a3a71ae762/7121/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "26b68fc2c174d04195206b30c930c90d193d7c10fc9b4179daf03683bc3f494d",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "065c7ba8658bc7a264c8c050a524e4652c0b87f578d871caf4a53e99c54d9ce1",
+        "metricCrs": "EPSG:32723",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "br-unicamp-campinas-car-2023",
+        "adapter": "arcgis",
+        "endpoint": "https://services5.arcgis.com/dFCi4j751Fk5jtHP/arcgis/rest/services/CAR_11_04_2023_Campinas/FeatureServer/0",
+        "idField": "COD_IMOVEL",
+        "idFields": null,
+        "idPrefix": "BR-CAMPINAS-CAR-2023-",
+        "metricSrid": 32723,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

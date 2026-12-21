@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "8042",
+    "name": "Gujranwala",
+    "country": "Pakistan",
+    "countryCode": "PK",
+    "iso3": "PAK",
+    "point": [
+      74.1820231235573,
+      32.1597101035345
+    ],
+    "currency": {
+      "locale": "ur-PK",
+      "code": "PKR"
+    }
+  },
+  "descriptor": {
+    "id": "pk-pulse-gujranwala-cadastral",
+    "name": "Punjab PULSE Gujranwala cadastral reference polygons",
+    "adapter": "pulse-public",
+    "endpoint": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/8",
+    "idPrefix": "PK-PULSE-GUJRANWALA-",
+    "idField": "OBJECTID",
+    "objectIdField": "OBJECTID",
+    "idType": "integer",
+    "outFields": [
+      "OBJECTID"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "offset",
+    "idsQueryMode": "offset",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 3000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 20000,
+    "maxConcurrentQueries": 2,
+    "capabilities": {
+      "areaEnumeration": true
+    },
+    "countryCode": "PK",
+    "cityIds": [
+      "gujranwala"
+    ],
+    "metricSrid": 32643,
+    "sourceCrs": "EPSG:3857",
+    "operator": "Punjab Urban Land Systems Enhancement (PULSE) / Punjab Land Records Authority, Government of Punjab",
+    "scope": "Gujranwala layer 8, Mussavie-derived cadastral reference property-line polygons. Discovery observes four capped windows around the immutable city locator. No citywide, districtwide or current-record completeness claim. OBJECTID is a source feature identity, not a legal cadastral/title identifier.",
+    "attribution": "Punjab PULSE / Punjab Land Records Authority, Government of Punjab; Punjab_Cdastral_Maps, Gujranwala layer 8; indicative cadastral reference polygons",
+    "catalogueUrl": "https://lis.pulse.gop.pk/",
+    "licenceNote": "Anonymous public reader access. No explicit geometry reuse licence established. Indicative property lines must not be used as legal boundaries. Attribution, reuse conditions, currentness, source revision continuity and legal status remain second-pass follow-ups."
+  },
+  "sampleIds": [
+    "PK-PULSE-GUJRANWALA-4772502",
+    "PK-PULSE-GUJRANWALA-4772503",
+    "PK-PULSE-GUJRANWALA-4772507"
+  ],
+  "absentId": "PK-PULSE-GUJRANWALA-2147483647",
+  "metricEpsg": 32643,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "First-party cadastral reference parcel records derived from Mussavie maps, linked by the provincial PULSE project to land records. Indicative property lines; legal boundaries and title are not established.",
+    "evidence": [
+      "evidence/discovery-viewer-purpose.json: first-party https://lis.pulse.gop.pk/ viewer maps Gujranwala to layer 8 of Punjab_Cdastral_Maps and describes Mussavie-derived indicative property lines.",
+      "evidence/discovery-source-metadata.json: Gujranwala esriGeometryPolygon feature layer, native OBJECTID OID and Shape geometry; cadastral schema field names support the viewer purpose. No personal attribute values are requested.",
+      "evidence/viewer-purpose.json: fresh first-party HTTP 200 confirms layer 8 and Mussavie-based indicative property lines.",
+      "evidence/publisher-purpose.json: fresh first-party https://pulse.gop.pk/ project purpose excerpts document parcel mapping.",
+      "evidence/source-metadata.json: fresh first-party layer metadata names Gujranwala, declares polygons, native OBJECTID OID and native EPSG3857."
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/discovery-viewer-purpose.json",
+    "evidence/discovery-source-metadata.json",
+    "evidence/discovery-safe-sample.geojson",
+    "evidence/currency-provenance.json",
+    "evidence/viewer-purpose.json",
+    "evidence/publisher-purpose.json",
+    "evidence/source-metadata.json",
+    "evidence/source-metadata-request.json",
+    "evidence/public-bootstrap.json",
+    "evidence/authority-read-failures.json",
+    "evidence/exact-transport-diagnostic.json",
+    "evidence/exact-transport-offset.json"
+  ],
+  "followUps": [
+    "Native CRS metadata declares ArcGIS WKID102100/latest EPSG3857; native wire axes, datum operation/grid and independent native-to-response alignment proof remain unverified. No fitted offset or source geometry change.",
+    "13 bounded qualifier cells, if run in second pass, cannot establish citywide completeness. Initial pass reads only known sample IDs repeatedly.",
+    "Exact absence, bounded paging/transfer limits, topology beyond the sample, source binding and long-term OBJECTID continuity across revisions require second-pass review.",
+    "Do not infer historic/current validity filters from Status/propstatus field names. No status filter is applied.",
+    "Publisher reuse licence, attribution obligations, currentness and legal-boundary accuracy remain unresolved.",
+    "Live layer-8 object-ID count/manifest path intermittently returned ArcGIS 400 Unable to complete operation; ordered offset GeoJSON exact reads succeeded. Production descriptor uses explicit OBJECTID order and offset paging, matching successful discovery requests. Retained diagnostics and the first unsuccessful qualifier run; paging completeness remains a second-pass follow-up."
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "43b294f64a4319855201219515446fedb181399cb00f6013ee07d148aa5ca3f0",
+    "cityIdentitySha256": "49d56c21f1be41973a42dce97fa1fced83106c06a1fd8553969e7c322667a6a3",
+    "packetSha256": "88e9bf82ad485a51539a645599e6402dca72e966433c1b9f10990bc5b903c09a",
+    "reviewSha256": "68b620eab4109131621c6cb4b61cc46d0d0bf8b478b312ad45031b6526fdd389"
+  }
+}

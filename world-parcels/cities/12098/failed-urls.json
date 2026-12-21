@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3485/site/attach/0/50356288654b4d2b8bfabd856875eb51.pdf",
+    "reason": "Carried forward from the queue's failed-urls evidence; not retried because it is a document route and not an observed parcel service."
+  },
+  {
+    "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3485/site/attach/0/6b01b6cd516143febb2749ba7cfacd74.pdf",
+    "reason": "Carried forward from the queue's failed-urls evidence; not retried because it is a document route and not an observed parcel service."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/",
+    "reason": "Carried forward from the queue's failed-urls evidence. The current /tz/open catalog route was rechecked successfully and did not expose parcel polygons; the root failure is not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://zrzy.zjtz.gov.cn/",
+    "reason": "Current anonymous request returned HTTP 403 Forbidden; no viewer/configuration could be inspected."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=%E6%B5%99%E6%B1%9F%E7%9C%81&callback=cb",
+    "reason": "Current request returned JSON code 401 未授权. This was a provincial platform discovery route, not a parcel feature response."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "Current anonymous JSON request returned 未携带授权参数，非法访问！; public resource listing requires an authorization parameter."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "Current request returned HTTP 420 web-protection page; no public viewer JavaScript/configuration was available through this route."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "Current anonymous request returned HTTP 418 from the national Tianditu root; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/athena/catalog/page"
+  },
+  {
+    "url": "https://data.zjtz.gov.cn/tz/open/table?deptId=869c25d0694d403c82d3caff0b8809d9"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/rescenter/index.html"
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202310/12/508153/article.html"
+  }
+]

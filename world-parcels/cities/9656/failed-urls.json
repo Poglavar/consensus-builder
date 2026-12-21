@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://www.kaili.gov.cn/zwgk/bmxxgkml/zrzyj/dwzz/"
+  },
+  {
+    "url": "https://www.kaili.gov.cn/zwgk/bmxxgkml/zrzyj/zwfw/"
+  },
+  {
+    "url": "https://www.kaili.gov.cn/search?searchWord=%E4%B8%8D%E5%8A%A8%E4%BA%A7",
+    "reason": "HTTP 404 Not Found; current municipal search route does not provide a usable parcel-source result."
+  },
+  {
+    "url": "https://www.kaili.gov.cn/"
+  },
+  {
+    "url": "https://zwfw.guizhou.gov.cn/",
+    "reason": "HTTP 558 with zero-byte body from the public service portal."
+  },
+  {
+    "url": "https://zwfw.guizhou.gov.cn/bmqjd/35017.html?areacode=522601",
+    "reason": "The official Kaili Natural Resources service link returned HTTP 558 with zero-byte body; no viewer JavaScript/configuration or parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://zwfw.guizhou.gov.cn/jdANDcPage.do?ShortCode=522601&oorgCode=11522601MB1E178783&bmcode=11522601MB1E178783&areacode=52260104",
+    "reason": "Official Kaili page-linked Guizhou service route returned HTTP 558 with zero-byte body."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=19",
+    "reason": "Official national geospatial-service catalog returned HTTP 418; no catalog response was available to inspect."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "Official national Tian地图 root returned an access-intercept page (HTTP 418), so no parcel route was exposed there."
+  },
+  {
+    "url": "https://qiandongnan.gov.cn/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://zrzyj.qdn.gov.cn/",
+    "reason": "Returned a generic nginx welcome page rather than an official natural-resources or cadastral service."
+  },
+  {
+    "url": "https://www.kaili.gov.cn/wzfw/",
+    "reason": "HTTP 404 Not Found; no current municipal web-service route."
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer/0/query?f=geojson&where=1%3D1&geometry=107.959995927961%2C26.5819375144437&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true",
+    "reason": "ArcGIS REST returned HTTP 400: output format not supported. A bounded pjson query was then used; it returned a polyline layer with zero features, not parcels."
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer/1?f=pjson",
+    "reason": "ArcGIS error code 500/message json; layer does not expose a usable sublayer. IDs 2 through 9 returned the same error."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer"
+  },
+  {
+    "url": "https://data.guizhou.gov.cn/api/search/data/getDataDirectoryListByParams"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/config/thematic_production.json"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer/0/query"
+  }
+]

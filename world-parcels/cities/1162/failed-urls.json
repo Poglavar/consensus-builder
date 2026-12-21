@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.comune.genova.it/tutti-gli-argomenti/cartografia/geoservizi"
+  },
+  {
+    "url": "https://wfs.cartografia.agenziaentrate.gov.it/inspire/wfs/owfs01.php?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "403"
+  },
+  {
+    "url": "https://wfs.cartografia.agenziaentrate.gov.it/inspire/wfs/owfs01.php?language=ita&SERVICE=WFS&VERSION=2.0.0&TYPENAMES=CP%3ACadastralParcel&SRSNAME=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A6706&BBOX=44.4174972269902%2C8.92080513587392%2C44.4176972269902%2C8.92100513587392%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A6706&REQUEST=GetFeature&COUNT=3&PROPERTYNAME=CP%3AinspireId%2CCP%3Ageometry",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.regione.liguria.it/servizi/servizi-enti-locali/catasto-regionale.html",
+    "reason": "Web fetch timed out during live open; search result and the working regional catalogue/metadata/WFS routes supplied the evidence."
+  },
+  {
+    "url": "https://mappe.comune.genova.it/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Live request timed out after 30 seconds with a partial response; the municipal WFS and CSW routes were sufficient to inspect public layer configuration."
+  }
+]

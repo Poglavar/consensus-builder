@@ -1,0 +1,46 @@
+{
+  "sourceId": "ru-tatarstan-karta-cadastre-2011",
+  "endpoint": "https://karta.tatar.ru/GIS/AJAX/CadastreGeom",
+  "classification": "cadastral-parcels",
+  "layer": {
+    "id": 36,
+    "name": "Кадастр",
+    "description": null,
+    "jsClass": "CadastreLayer",
+    "url": null,
+    "layers": "",
+    "format": "",
+    "maxExtent": "",
+    "maxResolution": null,
+    "minResolution": null,
+    "numZoomLevels": null,
+    "projection": "",
+    "units": "",
+    "srs": "",
+    "strategy": null,
+    "feature": "",
+    "transparent": 0,
+    "securityKey": "AreasRealEstateCadastreLayer",
+    "title": "Кадастровые участки (март 2011г.)",
+    "iconUrl": "/images/icons/btn_cadastre.png",
+    "isBaseLayer": 0
+  },
+  "evidenceFiles": [
+    "layer-purpose.body",
+    "layer-purpose-request.json",
+    "central-native.body",
+    "central-native-request.json"
+  ],
+  "nativeCrs": "spatialreferencing.org:900913",
+  "nativeGeometrySha256": "1f22e6675590a08da71c4b0acdaf0cef452664b778230e8d4c8dac49dd02a2ee",
+  "projectionInterpretation": {
+    "runtime": "EPSG:3857 to EPSG:4326 via proj4, x/y order, without fitted offset",
+    "status": "unverified",
+    "reason": "Provider declares spatialreferencing.org:900913; authoritative EPSG equivalence, storage CRS, wire-axis definition, datum operation and grid evidence deferred."
+  },
+  "nativeNumberAssociation": "No native cad_num appears in the geometry-only response; no info/attribute endpoint requested.",
+  "currencyEvidence": "currency-evidence.json",
+  "coverage": "bounded one-parcel observation; exact queue point is not covered by this sample",
+  "reuse": "unverified",
+  "attribution": "Republic of Tatarstan Geoportal — cadastral parcels (March 2011)."
+}

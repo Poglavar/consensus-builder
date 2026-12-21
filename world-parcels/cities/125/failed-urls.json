@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://assosa.gov.et/en/office",
+    "reason": "502"
+  },
+  {
+    "url": "https://assosa.gov.et/en/service_category",
+    "reason": "502"
+  },
+  {
+    "url": "https://assosa.gov.et/en/city/details/1",
+    "reason": "502"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS certificate verification failed with a self-signed certificate; no certificate exception was authorized."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP redirected to the same HTTPS host, so it did not provide a safe alternate route."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS certificate verification failed with a self-signed certificate."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_show?id=ssgi-wfs",
+    "reason": "TLS certificate verification failed with an untrusted local issuer; the CKAN API response could not be inspected safely."
+  },
+  {
+    "url": "http://data.moa.gov.et/api/3/action/package_search?q=Asosa",
+    "reason": "HTTP redirected to HTTPS and produced no parcel response."
+  },
+  {
+    "url": "https://assosa.gov.et/am",
+    "reason": "Official Amharic homepage returned a cache miss through the public fetcher; no cadastral content was obtained."
+  },
+  {
+    "url": "https://benishangul-gumuz.mui.gov.et/",
+    "reason": "Official Ministry regional landing page was inaccessible through the public fetcher; no parcel content was obtained."
+  },
+  {
+    "url": "https://assosa.gov.et/index.php/en/gallery"
+  },
+  {
+    "url": "https://assosa.gov.et/en/available-api"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/about/"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastra-lead-executive-current-projects/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  }
+]

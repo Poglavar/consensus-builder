@@ -1,0 +1,100 @@
+[
+  {
+    "url": "https://www.bpnkabjember.com/profil/",
+    "reason": "Prior failed URL supplied in queue evidence; not retried in this attempt."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/unsur_peta",
+    "reason": "Prior failed URL supplied in queue evidence; not retried in this attempt."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/peta",
+    "reason": "Prior failed URL supplied in queue evidence; not retried in this attempt."
+  },
+  {
+    "url": "https://kab-cianjur.atrbpn.go.id/assets/a8b68d71-41e5-44ac-a4ab-80be01dfe7be",
+    "reason": "Prior failed URL supplied in queue evidence; unrelated Cianjur asset and not retried in this Balung attempt."
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/main/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/catalogue/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/",
+    "reason": "403"
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/public/index.php",
+    "reason": "403"
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/api/3/action/package_search?q=tanah&rows=100",
+    "reason": "403"
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/api/3/action/package_search?q=persil&rows=100",
+    "reason": "403"
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/api/3/action/package_search?q=bidang&rows=100",
+    "reason": "403"
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/rest/workspaces.json",
+    "reason": "401"
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/rest/layers.json",
+    "reason": "401"
+  },
+  {
+    "url": "http://bapenda.jemberkab.go.id:9223/",
+    "reason": "400"
+  },
+  {
+    "url": "https://jemberkab.ina-sdi.or.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "TLS certificate verification failed; HTTP route was checked separately and had no parcel layer."
+  },
+  {
+    "url": "https://jemberkab.ina-sdi.or.id/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS certificate verification failed; HTTP route was checked separately and had no feature types."
+  },
+  {
+    "url": "https://bapenda.jemberkab.go.id/cek-pbb",
+    "reason": "TLS certificate verification failed; no TLS bypass used."
+  },
+  {
+    "url": "https://bapenda.jemberkab.go.id/",
+    "reason": "TLS certificate verification failed; no TLS bypass used."
+  },
+  {
+    "url": "https://dashboardpajakdaerah.jemberkab.go.id/",
+    "reason": "TLS certificate verification failed; no TLS bypass used."
+  },
+  {
+    "url": "https://pbbdesa.jemberkab.go.id/cek-pbb",
+    "reason": "TLS certificate verification failed; no TLS bypass used."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/21"
+  },
+  {
+    "url": "https://geoportal.pertanian.go.id/arcgis/rest/services/Hosted/JEMBER_10_BALUNG/FeatureServer/0"
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/wfs"
+  },
+  {
+    "url": "https://geoportal.pertanian.go.id/arcgis/rest/services/Hosted/JEMBER_10_BALUNG/FeatureServer/0/query?where=kecamatan%3D%27Balung%27&outFields=objectid%2Cid_petak%2Ckecamatan%2Cdesa%2Cpenggunaan_lahan&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "Supplied prior route failure; current root-host checks also timed out, so the viewer/configuration could not be followed."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Current GET timed out after 20 seconds; indexed official layer description is non-cadastral general cartography."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "HTTPS GET timed out after 15 seconds with default TLS verification."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "HTTP GET timed out after 5 seconds; no insecure service response."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_francais.pdf",
+    "reason": "HTTP 503 Service Unavailable; no polygon or service configuration response."
+  }
+]

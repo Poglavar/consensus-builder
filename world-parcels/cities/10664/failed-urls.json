@@ -1,0 +1,89 @@
+[
+  {
+    "url": "https://gtj.linyi.gov.cn/zwgk.htm",
+    "reason": "Prior queue evidence recorded this route as unsuccessful; not retried because Yitang is 议堂镇 in Pizhou/Xuzhou, not Linyi."
+  },
+  {
+    "url": "https://gtj.linyi.gov.cn/info/2559/171823.htm",
+    "reason": "Prior queue evidence recorded this route as unsuccessful; not retried because it is a Linyi route unrelated to the verified local custodian."
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services?f=pjson",
+    "reason": "HTTP 400: service-directory route required an undocumented tag1 field; explicit viewer-configured service endpoints were used instead."
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/?f=pjson",
+    "reason": "HTTP 400: service-directory route required an undocumented tag1 field; explicit viewer-configured service endpoints were used instead."
+  },
+  {
+    "url": "http://58.213.154.120:81/xzpz/",
+    "reason": "Connection timed out after 20 seconds; legacy alternate route not retried."
+  },
+  {
+    "url": "http://122.97.218.179:18088/pzzrzy/assets/index-DcO7zKD5.js",
+    "reason": "Asset request timed out after 30 seconds with a partial response; the entry page was reachable but no parcel endpoint was observed before stopping."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156320382",
+    "reason": "HTTP 418 CloudWAF block: request was reported as suspected attack behavior. No bypass attempted."
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "HTTP 418 CloudWAF block: request was reported as suspected attack behavior. No bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "HTTP 418 CloudWAF block: request was reported as suspected attack behavior. No bypass attempted."
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzjj/MapServer"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/PZSL/MapServer"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/PZSLZJ/MapServer"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pz2025/MapServer"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/PZYXZJ/MapServer"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzmap/MapServer/0"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzmap/MapServer/1"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzmap/MapServer/2"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzmap/MapServer/3"
+  },
+  {
+    "url": "https://pztdt.cn:6443/KMap/rest/services/pzmap/MapServer/3/query"
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/xzpz/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/pizhou/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/pizhou/js/app.a9ed76e4.js"
+  },
+  {
+    "url": "https://pztdt.cn:6443/Token/RemoteTokenServer"
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/jsbzdt/index.html"
+  },
+  {
+    "url": "http://122.97.218.179:18088/pzzrzy/index.html"
+  },
+  {
+    "url": "http://122.97.218.179:18088/pz3d/index.html"
+  }
+]

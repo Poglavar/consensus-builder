@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://portal.londrina.pr.gov.br/mapa-cidade",
+    "reason": "Prior queue-recorded failure; current first-party recheck succeeded and linked the SIGLON Web AppBuilder application."
+  },
+  {
+    "url": "https://portal.londrina.pr.gov.br/o-que-e-siglon",
+    "reason": "Prior queue-recorded failure; current first-party recheck succeeded and documented SIGLON as the municipal geographic information system."
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/BCarSiglon/MapServer/0?f=pjson",
+    "reason": "Prior queue-recorded failure for a different BCarSiglon layer; not retried."
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/BCarSiglon/MapServer/0",
+    "reason": "Prior queue-recorded failure for a different BCarSiglon layer; not retried."
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/BCarSiglon/MapServer/0/query?geometry=-51.1766120351161%2C-23.3040374340556&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CQUADR_C%2CLOTE_C&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Prior queue-recorded timeout/failure for the different BCarSiglon layer; not retried."
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/Ger12Camadas/MapServer/5/query?geometry=-51.1766120351161%2C-23.3040374340556&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CGLEBA%2CLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Current layer query timed out twice without response bytes when the point was supplied in EPSG:4326; the equivalent native EPSG:31982 point query succeeded with one polygon."
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/Ger12Camadas/MapServer/5"
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/Ger12Camadas/MapServer/5?f=pjson"
+  },
+  {
+    "url": "https://geo.londrina.pr.gov.br/server/rest/services/Gerais/Ger12Camadas/MapServer/5/query"
+  },
+  {
+    "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-planejamento/siglon/download-mapas-shp-kmz/52519-lotes-glebas-shp/file"
+  }
+]

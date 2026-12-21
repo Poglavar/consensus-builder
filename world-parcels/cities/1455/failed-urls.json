@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/ows",
+    "reason": "blocked_before_layer_verification"
+  },
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 with Cloudflare challenge marker; no capabilities or layer names returned."
+  },
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 with Cloudflare challenge marker; alternate WFS path did not provide capabilities."
+  },
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/gwc/demo",
+    "reason": "HTTP 403 with Cloudflare challenge marker; no layer preview available from the anonymous request."
+  },
+  {
+    "url": "https://metadatos.iderd.gob.do/geonetwork/srv/spa/csw?REQUEST=GetCapabilities&SERVICE=CSW",
+    "reason": "Official directory link returned HTTP 503 from the web fetch; no metadata records available."
+  },
+  {
+    "url": "https://portalgeoestadistico.one.gob.do/",
+    "reason": "Official national geoportal route returned HTTP 502 from the web fetch; no parcel service could be inspected."
+  },
+  {
+    "url": "https://www.catastro.gob.do/transparencia/index.php/datos-abiertos",
+    "reason": "Direct curl request returned HTTP 403; search/web content was still readable and showed no parcel geometry download."
+  },
+  {
+    "url": "https://adn.gob.do/catastro-municipal/"
+  },
+  {
+    "url": "https://www.catastro.gob.do/index.php/servicios/item/448-ubicacion-de-inmueble-por-designacion-catastral"
+  },
+  {
+    "url": "https://servicios.ri.gob.do/ConsultaParcelario"
+  },
+  {
+    "url": "https://plataforma.sini.gob.do/geoserver/ows"
+  },
+  {
+    "url": "https://atlas.ri.gob.do/geoserver/wfs"
+  },
+  {
+    "url": "https://iderd.gob.do/recursos/directorio-de-geoservicios/"
+  },
+  {
+    "url": "https://plataforma.sini.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://geoportal.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Official GeoServer returned an XML exception stating No workspace specified; no workspace-independent parcel service could be used."
+  },
+  {
+    "url": "https://geoportal.cl/geoportal/catalog/download/b77b1e63-742d-335b-8649-04b5bced563e",
+    "reason": "The official 232435678-byte multi-region parcel ZIP ignores nonzero HTTP Range requests (HTTP 200, no Content-Range, byte-zero ZIP header). Before PREDIOSBIOBIO.shp is reachable, unrelated PREDIOS/PREDIOS FINAL.zip requires sequential traversal through byte 17637297, exceeding the required 16777216-byte stream cap. Live production exact reads therefore stop with no parcel polygons. Current official metadata exposes only this download; checked public service routes supplied no alternative Concepc"
+  }
+]

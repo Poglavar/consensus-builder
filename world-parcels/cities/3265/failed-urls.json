@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://pohang.go.kr/phgis/system"
+  },
+  {
+    "url": "https://pohang.go.kr/phgis/gs-gate/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 but the large anonymous capabilities response exceeded the bounded 20-second request and timed out after partial transfer; WFS on the same official gateway succeeded and supplied polygons."
+  },
+  {
+    "url": "https://pohang.go.kr/phgis/gs-gate/wfs?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=uis%3ALP_PA_CBND&SRSNAME=EPSG%3A5187&BBOX=240222.502,388934.405,240822.502,389534.405,EPSG%3A5187&MAXFEATURES=3&PROPERTYNAME=PNU%2CGEOM&OUTPUTFORMAT=application%2Fjson",
+    "reason": "HTTP 200 valid empty FeatureCollection (totalFeatures 0) in the selected north-east window; this is a no-hit observation, not an access or absence finding."
+  },
+  {
+    "url": "https://pohang.go.kr/phgis/gs-gate/wfs?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=uis%3ALP_PA_CBND&SRSNAME=EPSG%3A5187&BBOX=208722.058,372201.347,209322.058,372801.347,EPSG%3A5187&MAXFEATURES=3&PROPERTYNAME=PNU%2CGEOM&OUTPUTFORMAT=application%2Fjson",
+    "reason": "HTTP 200 valid empty FeatureCollection (totalFeatures 0) in the selected south-west window; this is a no-hit observation, not an access or absence finding."
+  }
+]

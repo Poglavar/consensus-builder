@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://acl.louhajanj.munshiganj.gov.bd/",
+    "reason": "Prior queue evidence marks this local route unsuccessful; it was not retried under the current source-novelty policy."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-2/wfs200?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "HTTP 200 but the official Munshiganj/Louhajang mauza-selector request returned an empty array; no parcel request could be formed."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "HTTP 200 empty parcel response at the immutable WUP point and at three internal Louhajang boundary probes; no absence inference made."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom (forMauza at immutable WUP point)",
+    "reason": "HTTP 200 JSON Server Error."
+  },
+  {
+    "url": "https://louhajanj.munshiganj.gov.bd/",
+    "reason": "TLS certificate verification failed in direct curl; no exception or bypass was used."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "TLS self-signed certificate verification failed in direct curl; no exception or bypass was used."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wfs"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200"
+  }
+]

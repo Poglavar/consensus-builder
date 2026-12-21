@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://map.cheongju.go.kr/intro.do",
+    "reason": "Queue-retained failed URL; it was not used as evidence of absent cadastre."
+  },
+  {
+    "url": "https://map.cheongju.go.kr/mapclient/getCapabilities.do",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://map.cheongju.go.kr/getWfs.do",
+    "reason": "A direct ordinary-query DWithin request returned the municipal HTML business-exception page; the viewer-compatible double-escaped query form is required for successful GetFeature requests."
+  },
+  {
+    "url": "https://data.chungbuk.go.kr/",
+    "reason": "Regional official data portal timed out after 20 seconds with no response; no parcel service was obtained."
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://plateforme-urbaine.cm/api/qgis/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "500"
+  },
+  {
+    "url": "https://qgis.plateforme-urbaine.cm/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "500"
+  },
+  {
+    "url": "https://limbe.cm/index-fr.php"
+  },
+  {
+    "url": "https://registrefoncier237.com/verify"
+  },
+  {
+    "url": "https://armp.cm/details?id_publication=55205&type_publication=AO"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/contact/"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/docs/"
+  },
+  {
+    "url": "https://limbe.cm/organisation-structurelle-de-la-municipalite-de-limbe.html"
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/publications/294/"
+  }
+]

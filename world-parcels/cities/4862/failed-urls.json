@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://portalmapa.goiania.go.gov.br/servicogyn/rest/services/MapaServer/Feature_Base/MapServer/0/query?where=1%3D1&geometry=689000%2C8150000%2C689800%2C8150800&geometryType=esriGeometryEnvelope&inSR=31982&spatialRel=esriSpatialRelIntersects&outFields=id&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with ArcGIS error code 400, Failed to execute query; no feature response obtained for this tested window."
+  },
+  {
+    "url": "https://www.goiania.go.gov.br/html/seplam/informacoes/geoprocessamento.htm",
+    "reason": "HTTP 200 official geoprocessamento information page, but it describes restricted MUBDG access and does not itself expose a public parcel polygon endpoint; the separate current SIGGO viewer route was followed."
+  },
+  {
+    "url": "https://portalmapa.goiania.go.gov.br/mapafacil/configs/config_widgets.json",
+    "reason": "HTTP 404 while following a nonessential viewer configuration guess; no parcel-source request or data was involved."
+  },
+  {
+    "url": "http://www4.goiania.go.gov.br/daber/dadosabertos/sedetec/geoespaciais/lot.json",
+    "reason": "Initial full-transfer attempt was interrupted by the local bounded execution timeout after HTTP 200 and 100 MB; the same provider resource was resumed with a byte range and completed at 269065121 bytes. Provider failure is not claimed."
+  },
+  {
+    "url": "https://portalmapa.goiania.go.gov.br/servicogyn/rest/services/MapaServer/Feature_Base/MapServer/0/query?where=1%3D1%26geometry=682196%2C8151852%2C683196%2C8152852%26geometryType=esriGeometryEnvelope%26inSR=31982%26spatialRel=esriSpatialRelIntersects%26outFields=id%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26f=json",
+    "reason": "Malformed local request encoded the ampersands into the where value and returned HTML service-directory content instead of a feature response; corrected literal query separators succeeded."
+  },
+  {
+    "url": "https://portalmapa.goiania.go.gov.br/",
+    "reason": "HTTP 403 Portuguese server error for the viewer directory. The public REST service and layer endpoint remained anonymously readable; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.sieg.go.gov.br/siegdownloads/",
+    "reason": "Official state geoservice-download route timed out during bounded retrieval; no parcel-specific layer was established there."
+  },
+  {
+    "url": "https://dados.sieg.go.gov.br/Sieg/rgg/geoservicos/geoservicos.zip",
+    "reason": "Official state geoservice package returned HTTP 502; no retry or bypass was attempted, and the accessible SIEG description did not identify a Goiânia cadastral parcel layer."
+  },
+  {
+    "url": "https://portalmapa.goiania.go.gov.br/servicogyn/rest/services/MapaServer/Feature_Base/MapServer/0/query?where=1%3D1%26geometry=682196%2C8151852%26geometryType=esriGeometryEnvelope%26inSR=31982%26spatialRel=esriSpatialRelIntersects%26outFields=id%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26f=json",
+    "reason": "Malformed local request encoded ampersands into the where value and returned HTML service-directory content; corrected literal query separators succeeded."
+  }
+]

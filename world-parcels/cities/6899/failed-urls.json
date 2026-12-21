@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://rykhan.punjab.gov.pk/Revenue_department",
+    "reason": "Supplied prior failed route; current bounded HTTPS retry succeeded with HTTP 200 and returned local revenue/Arazi Record Center evidence."
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Web search open attempt timed out; current bounded direct HTTPS retry succeeded with HTTP 200 and exposed the viewer configuration."
+  },
+  {
+    "url": "https://pulse.gop.pk/",
+    "reason": "Web search open attempt timed out; current bounded direct HTTPS retry succeeded with HTTP 200 and returned official PULSE parcel-mapping purpose evidence."
+  },
+  {
+    "url": "https://punjab-zameen.gov.pk/",
+    "reason": "Web search open attempt timed out; current bounded direct HTTPS retry succeeded with HTTP 200 but exposed no separate Rahim Yar Khan parcel-vector endpoint."
+  }
+]

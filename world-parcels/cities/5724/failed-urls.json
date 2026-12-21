@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://lualaba.gouv.cd/"
+  },
+  {
+    "url": "https://www.google.com/search?q=Kolwezi+Democratic+Republic+of+the+Congo+official+cadastral+parcels+land+registry+GIS+cadastre+WFS+ArcGIS+Haut-Katanga+site%3Agouv.cd"
+  },
+  {
+    "url": "https://www.google.com/search?q=Kolwezi+RDC+cadastre+parcelles+registre+foncier+SIG+g%C3%A9oportail+officiel+Lualaba"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates%2Clatitude%2Clongitude&province=eq.Lualaba&ville=eq.Kolwezi&order=id.asc&limit=3"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id&ville=eq.Kolwezi&limit=0"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id&province=eq.Lualaba&ville=eq.Kolwezi&limit=0"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/"
+  }
+]

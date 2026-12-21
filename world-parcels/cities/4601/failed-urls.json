@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/9cfafb99-3582-4494-b9c6-a69ef718a38e/resource/12346739-44c9-4efd-b2fa-8478e4db3c80/download/47201-3600-2025.zip",
+    "reason": "Initial bounded curl without redirect-following received HTTP 302 HTML instead of the archive; the documented redirect was then followed successfully with TLS verification, so this is a request handling note rather than a source access blocker."
+  },
+  {
+    "url": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/47/aigid-moj-47201/47201_%E9%82%A3%E8%A6%87%E5%B8%82_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%9915%E7%B3%BB_%E7%AD%86R_2026.shp.zip"
+  },
+  {
+    "url": "https://tiles.kenzkenz.net/uploads/dqyHV8DykbdSVvDXrHc7xweuKT02/pmtiles/6aa8dc9a70081.pmtiles"
+  }
+]

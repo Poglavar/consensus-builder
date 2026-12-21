@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "sourceId": "hu-lechner-oeny-cadastral-parcels",
+  "cityCode": "942",
+  "contractSha256": "5991d7316c8fd973b4ea65237199588aa31b3dc4e9271dd695e1683a3f26ce71",
+  "evidenceSha256": "229e3bff5d290203c04998f7fdebbee8637d1613da9a333d7afb1ac5f25dcf3a",
+  "metadataSha256": "9ad2988d7c57f811ff206540ac948c7309dc1f764c4d474480742ef614f2eb35",
+  "nativeSha256": "2c860eeacbc1f4fac7e9116d28bf9f8e9e393186c402d5e68bab477682c65468",
+  "cacheSha256": "b957a01a6ea5753f04987a33a10d9afdc617276a4fa13fce26d0a1c80d19358c",
+  "nativeCrs": "EPSG:23700",
+  "nativeAxisOrder": "east-north",
+  "outputCrs": "EPSG:4326",
+  "coordinateOperation": "Inverse of Egyseges Orszagos Vetuleti + HD72 to WGS 84 (4) + axis order change (2D)",
+  "operationPipeline": "proj=pipeline step inv proj=somerc lat_0=47.1443937222222 lon_0=19.0485717777778 k_0=0.99993 x_0=650000 y_0=200000 ellps=GRS67 step proj=push v_3 step proj=cart ellps=GRS67 step proj=helmert x=52.17 y=-71.82 z=-14.9 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+  "operationAccuracyM": 1.0,
+  "bestOperationAvailable": true,
+  "ballparkAllowed": false,
+  "toleranceM": 0.25,
+  "maxVertexDifferenceM": 0.00014442582322858057,
+  "featureCount": 3,
+  "samples": [
+    {
+      "parcelId": "HU-OENY-HRSZ-2682879",
+      "nativeVertexCount": 122,
+      "adapterVertexCount": 122,
+      "maxVertexDifferenceM": 0.00014442582322858057,
+      "maxBoundaryDifferenceM": 0.00014442494431663258
+    },
+    {
+      "parcelId": "HU-OENY-HRSZ-2735059",
+      "nativeVertexCount": 74,
+      "adapterVertexCount": 74,
+      "maxVertexDifferenceM": 0.00014416653281298648,
+      "maxBoundaryDifferenceM": 0.00014416246108082115
+    },
+    {
+      "parcelId": "HU-OENY-HRSZ-447694",
+      "nativeVertexCount": 367,
+      "adapterVertexCount": 367,
+      "maxVertexDifferenceM": 0.00014424848774441496,
+      "maxBoundaryDifferenceM": 0.00014424409110790526
+    }
+  ],
+  "maxBoundaryDifferenceM": 0.00014442494431663258,
+  "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+  "operationChoiceUnresolved": false,
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified",
+  "limitations": [
+    "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+    "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+  ]
+}

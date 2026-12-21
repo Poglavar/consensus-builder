@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://imlis.im.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://myimoapp.com/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://myimoapp.com/_next/static/development/_buildManifest.js",
+    "reason": "404"
+  },
+  {
+    "url": "https://myimoapp.com/_next/static/chunks/_buildManifest.js",
+    "reason": "404"
+  },
+  {
+    "url": "https://lands.imo.gov.ng/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://myimo.app/ and https://myimo.im.gov.ng/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://lands.im.gov.ng/"
+  },
+  {
+    "url": "https://lands.im.gov.ng/services"
+  },
+  {
+    "url": "https://lands.im.gov.ng/department"
+  },
+  {
+    "url": "https://lands.im.gov.ng/projects"
+  },
+  {
+    "url": "https://lands.im.gov.ng/contact"
+  },
+  {
+    "url": "https://mdeeg.im.gov.ng/news/governor-hope-uzodinma-commissions-imo-state-land-information-service-centre"
+  },
+  {
+    "url": "https://play.google.com/store/apps/details?id=com.imoapp.myimoapp"
+  },
+  {
+    "url": "https://myimoapp.com/e-government"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/app/login"
+  },
+  {
+    "url": "https://imlis.im.gov.ng/"
+  },
+  {
+    "url": "https://imogis.com/lander"
+  }
+]

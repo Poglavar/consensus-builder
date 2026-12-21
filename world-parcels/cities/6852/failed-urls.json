@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.9774056715223,5.87044727912665,38.9974056715223,5.89044727912665,EPSG:4326",
+    "reason": "HTTP 200 empty FeatureCollection; the official layer extent is Adama and this bounded Kibre probe returned numberMatched=0. This is a wrong-extent result, not evidence that Kibre lacks a cadastre."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.9774056715223,5.87044727912665,38.9974056715223,5.89044727912665,EPSG:4326",
+    "reason": "HTTP 200 empty FeatureCollection; the official layer extent is Addis Ababa and this bounded Kibre probe returned numberMatched=0. This is a wrong-extent result, not evidence that Kibre lacks a cadastre."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed with a local-issuer certificate error; no certificate bypass was used."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP route returned an empty reply; no capabilities or parcel layer could be inspected."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/api/layers/",
+    "reason": "HTTP route returned an empty reply; no layer metadata could be inspected."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "TLS verification failed with a local-issuer certificate error; no certificate bypass was used."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test",
+    "reason": "Official catalog search exposed Bishoftu Town parcel-code datasets, not a Kibre Mengist/Adola parcel dataset."
+  },
+  {
+    "url": "https://oromialand.et/",
+    "reason": "Official regional land-bureau site loaded, but its current JavaScript exposed no public GIS, WFS, GeoServer, parcel, or polygon-download route."
+  },
+  {
+    "url": "https://oromia.gov.et/",
+    "reason": "Official Oromia site loaded, but no Kibre Mengist/Adola parcel-vector route was exposed."
+  },
+  {
+    "url": "https://www.uds.gov.et/index",
+    "reason": "Official Oromia urban-development site loaded, but no Kibre Mengist/Adola parcel-vector route was exposed."
+  },
+  {
+    "url": "https://oromialand.org/",
+    "reason": "Regional land/cadastre marketing shell loaded, but current routes and API bundle exposed no anonymous parcel-vector endpoint or downloadable polygons."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastral",
+    "reason": "TLS verification failed with a local-issuer certificate error; no certificate bypass was used."
+  },
+  {
+    "url": "https://www.moa.gov.et/program-and-projects/",
+    "reason": "TLS verification failed with a local-issuer certificate error; no certificate bypass was used."
+  },
+  {
+    "url": "https://lis.ipdc.gov.et/api/v1",
+    "reason": "Current official IPDC Land Information System API returned HTTP 403 with 'No token provided'; no authentication or token use was attempted."
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/",
+    "reason": "Official Ministry land-and-cadastre page provides institutional responsibilities and policy prose, not a public parcel polygon service."
+  },
+  {
+    "url": "https://www.ffic.gov.et/Portals/0/1381-2017.pdf",
+    "reason": "Official parcel-index-map directive is legal/procedural documentation and does not expose downloadable parcel polygons or a query service."
+  },
+  {
+    "url": "https://www.intaps.com/products/nrlais",
+    "reason": "NRLAIS vendor page describes parcel geometry and national deployments but exposes no public Kibre Mengist endpoint, download, or bounded polygon response."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&propertyName=uniqueparcelid,geometry,citycode&bbox=39.24,8.50,39.26,8.52,EPSG:4326"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://lis.ipdc.gov.et/service/service/10/"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://new.ogunstate.gov.ng/archive/YEWA%20SOUTH%20LOCAL%20GOVERNMENT%20AUDITED%20ACCOUNT%20YEAR%202021.pdf",
+    "reason": "connection failure on direct recheck"
+  },
+  {
+    "url": "https://ogprs.ogunstate.gov.ng/",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

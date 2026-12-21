@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=1%3D1&geometry=-25.89%2C25.59%2C-25.84%2C25.64&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Csg21_code%2Cparcel_key%2Clayer%2Cprovince%2Cmajor_region%2Cmajor_code%2Cminor_region%2Cminor_code%2Cparcel%2Cportion%2Cproperty_description%2Csg_diagram&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS returned HTTP 400 because the first envelope was supplied in latitude,longitude order instead of required x=longitude,y=latitude order; this was corrected and not treated as a coverage failure."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=1%3D1&geometry=-25.84%2C25.64%2C-25.79%2C25.69&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Csg21_code%2Cparcel_key%2Clayer%2Cprovince%2Cmajor_region%2Cmajor_code%2Cminor_region%2Cminor_code%2Cparcel%2Cportion%2Cproperty_description%2Csg_diagram&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS returned HTTP 400 for the second latitude,longitude-ordered diagnostic envelope; it was not used to infer absence."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=1%3D1&geometry=25.59%2C-25.89%2C25.64%2C-25.84&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Csg21_code%2Cparcel_key%2Clayer%2Cprovince%2Cmajor_region%2Cmajor_code%2Cminor_region%2Cminor_code%2Cparcel%2Cportion%2Cproperty_description%2Csg_diagram&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS returned HTTP 400 for the comma-envelope plus restricted outFields form. The same bounded request succeeded with the official outFields=* form and was retained only after attribute minimization."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=1%3D1&geometry=25.64%2C-25.84%2C25.69%2C-25.79&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Csg21_code%2Cparcel_key%2Clayer%2Cprovince%2Cmajor_region%2Cmajor_code%2Cminor_region%2Cminor_code%2Cparcel%2Cportion%2Cproperty_description%2Csg_diagram&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS returned HTTP 400 for the second correctly ordered envelope when using the restricted field-list form; the diagnostic was repeated later with outFields=* and returned zero features."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=layer%3D%27Erven%27&outFields=sg21_code%2Cparcel_key%2Clayer%2Cparcel%2Cportion&returnGeometry=false&resultRecordCount=3&f=json",
+    "reason": "ArcGIS returned HTTP 400 for this restricted field-list query; the layer schema and positive geometry were independently observed with outFields=* and no access control was bypassed."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4/query?where=1%3D1&outFields=sg21_code&returnGeometry=false&resultRecordCount=3&f=json",
+    "reason": "ArcGIS returned HTTP 400 for a single-field restricted query; this is a provider query-shape defect, not an evidence of absent parcels."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/1/query?where=1%3D1&geometry=25.6094579612092%2C-25.8660980158163&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "The DFFE-hosted CSG Farm Portions query returned HTTP 400 with inSR=4326 and GeoJSON geometry output. The layer succeeded with its source CRS EPSG:4148 and JSON geometry output; this was a CRS/format route failure, not a source blocker."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/1/query?where=1%3D1&geometry=25.6094579612092%2C-25.8660980158163&geometryType=esriGeometryPoint&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&resultRecordCount=1&f=geojson",
+    "reason": "The DFFE-hosted CSG mirror returned HTTP 400 for this GeoJSON output route; the same source returned a positive parcel with outSR=4148/f=json and the official CSG viewer returned GeoJSON successfully."
+  },
+  {
+    "url": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Current exact WUP point query returned HTTP 200 with zero features; centre-point miss only, not evidence of no cadastral coverage."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "Current exact WUP point query returned HTTP 200 with zero features; nearby bounded windows returned positive Erven polygons, so this is a point miss only."
+  }
+]

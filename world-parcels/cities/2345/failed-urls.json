@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://services.gov.krd/en/service/moj-09-en",
+    "reason": "403"
+  },
+  {
+    "url": "https://services.gov.krd/en/service/moj-01-en",
+    "reason": "Direct HTTPS GET returned HTTP 403 Cloudflare challenge; no parcel service or geometry route was exposed. This was a supplied prior failed URL and was rechecked only as an official alternative route."
+  },
+  {
+    "url": "https://krso.gov.krd/en/statistics/map",
+    "reason": "403"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "418"
+  },
+  {
+    "url": "https://krso.gov.krd/ku/statistics/%D9%86%D9%87-%D8%AE%D8%B4%D9%87-%D8%B3%D8%A7%D8%B2%D9%89",
+    "reason": "Direct HTTPS GET returned HTTP 403 Cloudflare challenge; first-party search content describes administrative/thematic GIS maps and no parcel layer."
+  },
+  {
+    "url": "https://gov.krd/moj-ar/contact/",
+    "reason": "Direct HTTPS GET returned HTTP 403 Cloudflare challenge; the first-party search result still identifies the Directorate General of Land Registry."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "Official Iraq Geographic Portal state-land-ownership view redirected HTTP 302 to /Default.aspx and returned no map/layer configuration or geometry."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/256ef724595a4643ba0d59935446b493/data?f=json",
+    "reason": "ArcGIS returned an error object with code 403, 'Subscription is disabled'; the public item metadata identifies the map as informal settlements and excludes the Kurdistan Region, so it is not a parcel source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/256ef724595a4643ba0d59935446b493/data"
+  },
+  {
+    "url": "https://www.hawlergov.org/app/ku/node/7067"
+  },
+  {
+    "url": "https://moj.gov.iq/view.9289/"
+  }
+]

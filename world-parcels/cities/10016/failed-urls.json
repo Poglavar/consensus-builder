@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://zrzyj.panjin.gov.cn/2024_07/31_13/content-481623.html",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is an explanatory cadastral-data page rather than a parcel-vector endpoint."
+  },
+  {
+    "url": "https://zrzyj.panjin.gov.cn/2017_03/17_09/content-211857.html",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is a registration-procedure page rather than a parcel-vector endpoint."
+  },
+  {
+    "url": "https://zrzyj.panjin.gov.cn/2024_12/31_16/content-484871.html",
+    "reason": "Queue-supplied prior unsuccessful route; not retried in this bounded search."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/",
+    "reason": "timeout/no response"
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "timeout/no response"
+  },
+  {
+    "url": "https://zrzyj.panjin.gov.cn/",
+    "reason": "HTTP 200 official bureau homepage, but no public parcel-vector service or download was exposed."
+  },
+  {
+    "url": "https://zrzyj.panjin.gov.cn/9897/",
+    "reason": "HTTP 200 official site map, but no cadastral parcel endpoint was linked."
+  },
+  {
+    "url": "https://zrzyj.panjin.gov.cn/search/fullsearch.html?search=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 200 returned the CMS shell/no usable cadastral result or geometry."
+  },
+  {
+    "url": "http://zwfw.panjin.gov.cn/epoint-web-zwdt/pjzwdt/pages/depttasklist/depttasklist.html?ouguid=52c7e260-3321-40f4-9e74-aede6067e152",
+    "reason": "HTTP 200 procedure catalog; no map, parcel layer or geometry."
+  },
+  {
+    "url": "http://zwfw.panjin.gov.cn/epoint-web-zwdt/pjzwdt/pages/depttasklist/js/depttasklist.js",
+    "reason": "HTTP 200 procedure-list JavaScript; no parcel service configuration."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/panjin/",
+    "reason": "Normal TLS verification failed because the host certificate is expired; certificate bypass was not authorized."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "Normal TLS verification failed because the host certificate is expired; no layer or geometry could be inspected."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/SearchMap.html",
+    "reason": "Official standard-map page is not a parcel-vector source; direct fetch timed out in this run."
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/dnr-market/pj/",
+    "reason": "Official land-secondary-market route for offered/transfer/lease/mortgage land; excluded as non-cadastral parcel data."
+  },
+  {
+    "url": "https://panjin.gov.cn/html/1875/2013-08-06/content-69762.html",
+    "reason": "Historical Digital Panjin platform notice is marked obsolete and exposes no current cadastral parcel endpoint."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "National catalogue route yielded no actionable anonymous Panjin parcel-vector endpoint."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "National Tianditu catalogue route yielded no actionable anonymous Panjin parcel-vector endpoint."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.esa.gov.eg/zemam_maps.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://rern.gov.eg/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://assets.mof.gov.eg/files0cb868e0-08ce-11ec-a1b5-d3b23deafc98.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1525"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://info.cpfh-gabon.com/",
+    "reason": "406"
+  },
+  {
+    "url": "https://habitat.gouv.ga/en-matiere-de-cadastre/"
+  },
+  {
+    "url": "https://anuttc.ga/qui-sommes-nous/"
+  },
+  {
+    "url": "https://gouvernement.ga/2026/04/02/la-sni-lance-la-commercialisation-de-2-500-parcelles-a-travers-le-pays/"
+  },
+  {
+    "url": "https://ugeo.univga.com/api/v2/datasets/"
+  },
+  {
+    "url": "https://interieur.gouv.ga/decoupage-administratif/"
+  },
+  {
+    "url": "https://info.cpfh-gabon.com/terrain/{id}"
+  }
+]

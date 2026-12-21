@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://kadastr.uz/uz/news/news-02-27-10-2023"
+  },
+  {
+    "url": "https://gov.uz/oz/kadastr/news/view/199050"
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "Official viewer request timed out from this environment; no JavaScript/configuration or anonymous parcel response was obtained. This route was already in retained city knowledge and was not treated as evidence of cadastral absence."
+  },
+  {
+    "url": "https://dshk.uz/ru/"
+  },
+  {
+    "url": "https://gov.uz/en/namangancity/contacts"
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "Official ArcGIS REST service-directory request timed out after 20 seconds; no service list or layer metadata returned."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/info?f=pjson",
+    "reason": "Second official ArcGIS REST info request timed out after 15 seconds; no server metadata returned."
+  },
+  {
+    "url": "https://api.dshk.uz/",
+    "reason": "HTTP 403 from the State Urban Cadastre API host; DSHK is also an urban-planning/city-development source rather than an established registered-parcel dataset for this task."
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "TLS certificate verification failed; no TLS exception was authorized. First-party description identifies this as agricultural-land monitoring/field geospatial data, not the registered cadastral parcel registry."
+  }
+]

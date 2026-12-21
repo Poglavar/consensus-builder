@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://sagar.nic.in/en/service/land-records/"
+  },
+  {
+    "url": "https://sagar.nic.in/en/sagargis/"
+  },
+  {
+    "url": "https://mptownplan.gov.in/plan_sagar.html"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/madhya-pradesh/surveys/mpbhulekh/{z}/{x}/{y}.pbf",
+    "reason": "Qualifier schemaVersion 2 passed bounded snapshot checks and the metric audit with zero blockers. Alignment remains unverified: authoritative native CRS, wire axis order, unchanged native geometry, and a verified datum operation/grid are missing. Independent native-CRS recomputation could not run. IDs are geometry-derived references, not native cadastral IDs. Candidate/cache hashes verified; sour…"
+  }
+]

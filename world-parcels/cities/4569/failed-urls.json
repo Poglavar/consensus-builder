@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://caroni.sigat.net/",
+    "reason": "HTTP 200 municipal SIGAT portal, but current HTML exposes tax/inmueble procedures and documents only; no map viewer, WFS, ArcGIS REST route, parcel download or polygon response."
+  },
+  {
+    "url": "https://caroni.sigat.net/js/index.js",
+    "reason": "HTTP 200 current JavaScript only fetches tax-value data; no cadastral geometry or parcel service configuration."
+  },
+  {
+    "url": "https://stributoscaroni.gconex.com/portal/",
+    "reason": "HTTP 200 tax portal; SIGAT/inmueble access is a tax/procedure route and no anonymous parcel geometry endpoint is exposed."
+  },
+  {
+    "url": "https://stributoscaroni.gconex.com/consulta/index.html",
+    "reason": "HTTP 200 consultation shell exposes juridical/RUC/vehicle tax queries only; no cadastral map or parcel polygon."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/ad5de851e9d9467ea59b6a9c1332763a/data",
+    "reason": "HTTP 200 dashboard configuration references CARONI_DEMO layers but contains no feature-service URL or geometry; it is a historical tax/cadastre dashboard configuration."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d2573873-893e-4f79-8dbb-2573ddaa8435",
+    "reason": "HTTP 400: referenced CARONI_DEMO layer item does not exist or is inaccessible; no layer metadata, fields, CRS, IDs or polygon could be read."
+  },
+  {
+    "url": "https://igvsb.gob.ve/servicios_cartograficos",
+    "reason": "HTTP 200 national cartography catalogue; listed services are general reference cartography, not cadastral parcels."
+  },
+  {
+    "url": "https://igvsb.gob.ve/servicio/7",
+    "reason": "HTTP 200 Capas Vectoriales page; the current list contains boundaries, populated places, hydrography, airports, urban centres, roads and similar layers, but no parcels/predios/terrenos/lots."
+  },
+  {
+    "url": "https://www.igvsb.gob.ve/",
+    "reason": "TLS certificate subject-name mismatch for the www alias; TLS verification was not bypassed. The canonical no-www portal was used instead."
+  },
+  {
+    "url": "https://www.geoportalsb.gob.ve/",
+    "reason": "Current request was inaccessible/DNS-unavailable; no viewer configuration or parcel service could be inspected."
+  },
+  {
+    "url": "https://geo.gobiernoenlinea.ve/",
+    "reason": "Current request failed DNS resolution; no viewer configuration or parcel service could be inspected."
+  },
+  {
+    "url": "https://services.arcgis.com/BUcv5bNAIPrLnI6e/arcgis/rest/services/SIGOT_WFL1/FeatureServer/268"
+  }
+]

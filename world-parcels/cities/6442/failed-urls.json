@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.yl.gov.cn/zwgk/fdzdgknr/czxx/czyjs/bmczjs/yls2024nsjbmssdwjsgkml/202509/P020251014573312209972.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://zrzyt.shaanxi.gov.cn/zrzygz/bdcdj/index_2.html",
+    "reason": "Prior supplied unsuccessful route; not retried because current local and provincial routes were checked separately."
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/back/api/res/services/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.yl.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "http://www.yl.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ylzygh.com:14443/resources/newHtml/login/QrcodeLogin.html",
+    "reason": "promising-but-blocked; no geometry observed; not a qualification candidate"
+  },
+  {
+    "url": "https://bdc.sxrer.cn/",
+    "reason": "blocked-before-inspection"
+  },
+  {
+    "url": "https://www.xysbdc.com/running/index",
+    "reason": "Regional registration alternative timed out; it was not treated as evidence about Yulin coverage."
+  },
+  {
+    "url": "https://zwfwxtzx.shaanxi.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ylzygh.com:18606/",
+    "reason": "Official municipal 多测合一 host timed out over HTTPS."
+  },
+  {
+    "url": "http://www.ylzygh.com:18606/",
+    "reason": "HTTP counterpart timed out."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "National one-window host failed DNS/connection resolution; not evidence of absence."
+  },
+  {
+    "url": "https://zwfw.shaanxi.gov.cn/sx/convenience/convenientService",
+    "reason": "Official provincial convenience route timed out."
+  },
+  {
+    "url": "https://zwfwxtzx.shaanxi.gov.cn/recept/online/accept"
+  },
+  {
+    "url": "https://zyghj.yl.gov.cn/wsbs/"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/portal/resource"
+  },
+  {
+    "url": "https://zwfw.yl.gov.cn/yl-web-zwdt/rest/sxzwdtTask/getSyTaskKindsByOu"
+  }
+]

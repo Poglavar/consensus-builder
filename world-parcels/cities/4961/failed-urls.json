@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.city.otsu.lg.jp/machi/c/ch/1395209266135.html",
+    "reason": "Prior failed URL supplied by the queue; retained as historical evidence and not treated as proof that Otsu lacks cadastre."
+  },
+  {
+    "url": "https://www.city.otsu.lg.jp/shisei/koho/o/19901.html",
+    "reason": "Official My Town page says it does not publish 地番図 information; no public parcel polygon endpoint was exposed there."
+  },
+  {
+    "url": "https://www.city.otsu.lg.jp/soshiki/036/1808/g/toshi/chiseki/1391501177120.html",
+    "reason": "Official cadastral-survey page documents application-based survey-result delivery and implementation PDFs, not an anonymous downloadable parcel service."
+  },
+  {
+    "url": "https://www.pref.shiga.lg.jp/ce00/2114.html",
+    "reason": "Regional open-data catalog was checked but did not expose an Otsu parcel polygon layer; it remains survey-status/catalog prose."
+  }
+]

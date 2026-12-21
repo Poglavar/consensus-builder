@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/",
+    "reason": "TLS-verification-failed"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS-verification-failed"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+  },
+  {
+    "url": "https://geoportail.afor.ci/"
+  }
+]

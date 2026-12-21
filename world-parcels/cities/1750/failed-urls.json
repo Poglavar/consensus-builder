@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://a.dgdn.dz/mostaganem.html",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://wilaya-mostaganem.dz/ar/accueil/",
+    "reason": "TLS certificate verification failed: certificate has expired (curl error 60)."
+  },
+  {
+    "url": "https://wilaya-mostaganem.dz/accueil/",
+    "reason": "TLS certificate verification failed: certificate has expired (curl error 60)."
+  },
+  {
+    "url": "https://wilaya-mostaganem.dz/ar/%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A6%D8%B1-%D9%88%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A7%D8%AA/",
+    "reason": "TLS certificate verification failed: certificate has expired (curl error 60)."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Connection timed out after the 5-second connection bound; no HTTP response returned."
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://a.dgdn.dz/DOCUMENTS/Decret_n_76_63_du_25_mars_1976.pdf",
+    "reason": "Connection timed out after the 5-second connection bound."
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/BO_2021_S1_BIS.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO50NV_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://a.dgdn.dz/"
+  },
+  {
+    "url": "https://www.apn.dz/documents/JOD/9_legislature/jod_9leg_283.pdf"
+  },
+  {
+    "url": "https://www.univ-mosta.dz/wp-content/uploads/2025/07/logement-LPA.pdf"
+  }
+]

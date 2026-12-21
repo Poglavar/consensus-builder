@@ -1,0 +1,37 @@
+[
+  {
+    "url": "http://www.yellowpages.com.eg/egov_locator_cities/Map.php?Lang=AR&ID=56",
+    "reason": "403"
+  },
+  {
+    "url": "https://sohag.gov.eg/default.aspx"
+  },
+  {
+    "url": "https://sohag.gov.eg/gov2/area/map/default.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer?f=html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer/1"
+  }
+]

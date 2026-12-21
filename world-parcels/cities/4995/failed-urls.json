@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://niigata.e-map.geogeo.jp/",
+    "reason": "Supplied prior queue evidence marks the historical root attempt unsuccessful; the current recheck returned HTTP 200 and exposed the live viewer configuration."
+  },
+  {
+    "url": "https://www.city.niigata.lg.jp/shisei/tokei/toshikeikaku/sistem/tokeijyouhou.html",
+    "reason": "Supplied prior queue evidence marks this city planning-information route unsuccessful; it was not treated as evidence that parcel data is absent."
+  },
+  {
+    "url": "https://niigata.e-map.geogeo.jp/maps?mode=attribute&lid=0&mid=20&layerid=9000000010&linkkey=411720",
+    "reason": "The public attribute-page route returned HTTP 200 but did not populate init_attr for the observed itemid, so it is not a verified exact-ID geometry read. Point/bbox JSON routes remain the positive discovery endpoints."
+  }
+]

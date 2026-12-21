@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.gdtniger.ne/",
+    "reason": "curl connection timeout after 10 seconds; no HTTP response"
+  },
+  {
+    "url": "http://gdtniger.ne/",
+    "reason": "DNS resolution failure; no HTTP response"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/ARRETE%20N%C2%B000035%20PORTANT%20ORGANISATION%20DGI.pdf",
+    "reason": "Expired certificate validation failure; curl status 60"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/index.php?Itemid=177&catid=32&id=118%3Acommunique-du-18-08-2017-les-admis-au-concours&option=com_content&view=article",
+    "reason": "Expired certificate validation failure; curl status 60"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/LeFisc000.pdf",
+    "reason": "Not retried after same source-host certificate failure"
+  }
+]

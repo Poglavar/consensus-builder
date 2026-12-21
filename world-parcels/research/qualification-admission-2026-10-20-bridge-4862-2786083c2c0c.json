@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "4862",
+      "appCityId": "goiania",
+      "cityName": "Goiânia",
+      "qualificationCityName": "Goiânia",
+      "cityId": "wup2025:4862",
+      "countryCode": "BR",
+      "country": "Brazil",
+      "sourceId": "br-goiania-prefeitura-siggo-feature-base-lote",
+      "appCenterLatLon": [
+        -16.7044742060347,
+        -49.2865080463885
+      ],
+      "wupPointLatLon": [
+        -16.7044742060347,
+        -49.2865080463885
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "8d2812994355187d9ead97cf14ea1e7618c114c2f7ca7af1cf735497f603d6f0",
+        "evidenceOriginalSha256": "8d2812994355187d9ead97cf14ea1e7618c114c2f7ca7af1cf735497f603d6f0",
+        "evidenceExportSha256": "8d2812994355187d9ead97cf14ea1e7618c114c2f7ca7af1cf735497f603d6f0"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "24badc15b47500cc6528ea6a0fc6dfae086322acfdabaf61ad59bec8c97032bd",
+        "evidenceExportSha256": "af24970da390bc5efb2c4aab2e7314913bf7523f5ce7be07c0f3c95b3280900d",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "8d2812994355187d9ead97cf14ea1e7618c114c2f7ca7af1cf735497f603d6f0",
+          "cacheSha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+          "qualificationSha256": "24badc15b47500cc6528ea6a0fc6dfae086322acfdabaf61ad59bec8c97032bd"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "BR-GOIANIA-SIGGO-LOT-000100771113",
+          "BR-GOIANIA-SIGGO-LOT-000100775713",
+          "BR-GOIANIA-SIGGO-LOT-000101375858"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "bdd58f03b37b19679fb235b83853239cdda2e837c4581e084418492eb6f74b89",
+        "evidenceExportSha256": "c7f729e4f189aa5da752cbc42d5816241b0cb1a95727725e766ed9e6c36fa045",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32722",
+        "inputSha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+        "evidenceOriginalSha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+        "evidenceExportSha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-4862-2786083c2c0c/4862/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "c7f729e4f189aa5da752cbc42d5816241b0cb1a95727725e766ed9e6c36fa045",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "0f30257cfb7d0bf66a7b288b31a3612ca8612393185d6cafe43a89d2e1bfc85f",
+        "metricCrs": "EPSG:32722",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "br-goiania-prefeitura-siggo-feature-base-lote",
+        "adapter": "arcgis",
+        "endpoint": "https://portalmapa.goiania.go.gov.br/servicogyn/rest/services/MapaServer/Feature_Base/MapServer/0",
+        "idField": "id",
+        "idFields": null,
+        "idPrefix": "BR-GOIANIA-SIGGO-LOT-",
+        "metricSrid": 32722,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "offset",
+          "idsQueryMode": "offset",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": true,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

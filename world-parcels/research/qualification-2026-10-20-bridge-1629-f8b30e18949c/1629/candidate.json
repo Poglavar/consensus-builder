@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1629",
+    "name": "Kuala Lumpur",
+    "country": "Malaysia",
+    "countryCode": "MY",
+    "iso2": "MY",
+    "iso3": "MYS",
+    "locId": 458,
+    "capital": true,
+    "point": [
+      101.643811960075,
+      3.10136688137099
+    ],
+    "currency": {
+      "locale": "ms-MY",
+      "code": "MYR"
+    }
+  },
+  "descriptor": {
+    "id": "my-kl-dbkl-cps-lotkadaster-jupem",
+    "name": "DBKL CPS / GeoKL LotKadaster_JUPEM",
+    "adapter": "arcgis",
+    "endpoint": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3",
+    "idField": "UPI",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[0-9]+$",
+    "idPrefix": "MY-KL-DBKL-CPS-UPI-",
+    "outFields": [
+      "OBJECTID",
+      "UPI"
+    ],
+    "queryFormat": "esri-json",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "single-equality",
+    "pageSize": 500,
+    "idBatchSize": 1,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 2,
+    "timeoutMs": 40000,
+    "countryCode": "MY",
+    "metricSrid": 32647,
+    "sourceCrs": "EPSG:4326",
+    "returnsWGS84": true,
+    "cityIds": [
+      "kuala_lumpur"
+    ],
+    "defaultForCity": true,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "operator": "Dewan Bandaraya Kuala Lumpur (DBKL); cadastral source layer labelled JUPEM",
+    "catalogueUrl": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3?f=pjson",
+    "attribution": "Dewan Bandaraya Kuala Lumpur (DBKL); LotKadaster_JUPEM / JUPEM cadastral lots",
+    "licenceNote": "No reuse or redistribution licence established. Public query access and technical qualification do not grant reuse permission. Resolve DBKL/JUPEM terms before activation.",
+    "scope": "Only three bounded central Kuala Lumpur parcel polygons initially qualified. Exact immutable queue-point discovery window was empty. No citywide completeness, currentness, legal title or survey accuracy established."
+  },
+  "sampleIds": [
+    "MY-KL-DBKL-CPS-UPI-14004405089",
+    "MY-KL-DBKL-CPS-UPI-14004401064",
+    "MY-KL-DBKL-CPS-UPI-14004401065"
+  ],
+  "metricEpsg": 32647,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/classification.json",
+      "evidence/source-metadata.json",
+      "evidence/exact-object-json.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/currency-evidence.json"
+  ],
+  "followUps": [
+    "Bounded UPI uniqueness is checked by exact manifests; global UPI uniqueness, historical overlap and split/merge continuity remain unknown. Distinct geometries sharing a UPI fail closed; do not suppress them.",
+    "Area enumeration, paging limits and wider coverage require second-pass review. No 13-cell or citywide completeness claim is made.",
+    "Layer declares EPSG:4326; independent alignment check tests unchanged coordinates, not survey accuracy or original survey datum.",
+    "Reuse/redistribution terms, currentness, legal-title semantics and eventual city binding require review before activation."
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "596a2dbf985cd61cca7463119de3fcfe120211a7ae6d8256c2292a8904ce5948",
+    "cityIdentitySha256": "522bb6ceb9173a82e0011d003cecd490d7d1fa3861f294b935bc8113ca53b029"
+  },
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "af9292f41dab78aa6d41424e701905545cf249083cc632c406e2aa4c46162554"
+  }
+}

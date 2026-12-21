@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.wujiang.gov.cn/zgwj/zgjxsdw/201708/4139f518c7d24c478d324be12b89d7e3.shtml",
+    "reason": "Prior failed route supplied in queue context; not retried."
+  },
+  {
+    "url": "https://www.wujiang.gov.cn/zgwj/zfhcxjslm/wj2021_bmfw.shtml",
+    "reason": "Prior failed route supplied in queue context; not retried."
+  },
+  {
+    "url": "https://cgj.suzhou.gov.cn/srsz/qxdt/202306/443be487d2db40cd8d9ff9da7f8a7fe8.shtml",
+    "reason": "Prior failed route supplied in queue context; not retried."
+  },
+  {
+    "url": "https://www.wujiang.gov.cn/zgwj/ggkjgh/nav_list_2.shtml",
+    "reason": "Prior failed route supplied in queue context; not retried."
+  },
+  {
+    "url": "https://real-estate.szbdcdjwx.com:100/",
+    "reason": "Current documented Su-Yi-Deng PC host; DNS resolution failed in the research environment."
+  },
+  {
+    "url": "https://58.210.114.13:100/",
+    "reason": "Older published Su-Yi-Deng PC route; timed out."
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/jsjis/front/login.do?uuid=2Cki3OJU7n98",
+    "reason": "Official provincial registration route returned the real-name unified-authentication login page; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/szJJ/MapServer?f=pjson",
+    "reason": "Suzhou viewer-referenced route redirected to KMap login instead of returning ArcGIS service JSON."
+  },
+  {
+    "url": "https://tianditu.zjgsmwy.com:8088/KMap/rest/services/SZDT/MapServer?f=pjson",
+    "reason": "Suzhou viewer-referenced route redirected to KMap login instead of returning ArcGIS service JSON."
+  },
+  {
+    "url": "http://218.4.157.242:8083/OneMapServer/rest/services/SpaceTimeBigData_SZSDZDT_TDT_CGCS2000_20250714/MapServer?f=pjson",
+    "reason": "Viewer-referenced base/imagery map route timed out; it was not identified as a parcel layer."
+  },
+  {
+    "url": "https://data.suzhou.gov.cn/",
+    "reason": "Official Suzhou open-data portal host did not resolve from the research environment; no cadastral download could be checked."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1109",
+    "reason": "Official national catalog page returned HTTP 502 during direct retrieval; indexed catalog material found no Shengze parcel polygon service."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://sigcmb.com/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://sigcmb.com/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://gov.gw/",
+    "reason": "DNS resolution failure; curl exit 6"
+  },
+  {
+    "url": "https://salb.un.org/en/data/gnb",
+    "reason": "403"
+  }
+]

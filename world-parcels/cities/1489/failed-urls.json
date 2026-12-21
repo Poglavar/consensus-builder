@@ -1,0 +1,106 @@
+[
+  {
+    "url": "https://gis.ni.rs/smartPortal/gunisPublic",
+    "reason": "Prior queue evidence: unsuccessful city viewer route; no current parcel polygon response."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer?f=pjson",
+    "reason": "Prior queue evidence: unsuccessful/obsolete Hosted service route."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer/0?f=pjson",
+    "reason": "Prior queue evidence: unsuccessful/obsolete Hosted layer route."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer/0/query?where=nepokretnost%3D%27parcela%27&outFields=objectid&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=3",
+    "reason": "Prior queue evidence: no usable parcel GeoJSON response."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer/0/query?geometry=21.9103223663759%2C43.3188198916352&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&where=nepokretnost%3D%27parcela%27&outFields=objectid&returnGeometry=true&outSR=4326&f=pjson",
+    "reason": "Prior queue evidence: no usable parcel response at the exact point."
+  },
+  {
+    "url": "https://www.rgz.gov.rs/javni-pristup",
+    "reason": "Prior queue evidence: public eKatastar route did not expose bounded anonymous parcel polygons."
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/regdkp/ows?service=WFS&request=GetCapabilities",
+    "reason": "Current bounded anonymous request timed out after 20 seconds; no WFS capabilities or parcel geometry returned."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/",
+    "reason": "Current anonymous request timed out after 20 seconds."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/rga-portal-api/gis/wms/proxy",
+    "reason": "Current anonymous request to the saved RGZ WMS proxy route timed out after 20 seconds; no WMS response or parcel layer was returned."
+  },
+  {
+    "url": "https://a3.geosrbija.rs/",
+    "reason": "Current anonymous request timed out after 20 seconds."
+  },
+  {
+    "url": "https://a3.geosrbija.rs/WebServices/search/SearchProxy.asmx/Search",
+    "reason": "Current bounded POST search request with limit 3 timed out after 20 seconds; no body returned."
+  },
+  {
+    "url": "https://www.rgz.gov.rs/geo-srbija",
+    "reason": "Current curl followed a redirect loop (50 redirects); no viewer configuration or polygon response was obtained."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Nis_SmartPortal/MapServer/1/query",
+    "reason": "Current request returned ArcGIS JSON error 400 Invalid or missing input parameters; layer 1 was not the actual parcel layer."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Nis_SmartPortal/MapServer/1?f=pjson",
+    "reason": "Current request returned ArcGIS JSON error 500 message json."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Nis_SmartPortal/MapServer/1?f=json",
+    "reason": "Current request returned ArcGIS JSON error 500 message json."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Nis_SmartPortal/MapServer/14/query?geometry=21.9125%2C43.322%2C21.9145%2C43.324&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=objectid%2Cko%2Cbrparcele%2Cbrdelaparc&returnGeometry=true&outSR=4326&resultRecordCount=1&f=geojson",
+    "reason": "Two bounded retries timed out after 20 seconds with no body; no further retries were made after the successful probe."
+  },
+  {
+    "url": "https://gis.ni.rs/smartPortal/qunisPublic",
+    "reason": "HTML shell serves, but its init route returns JSON 404 Not found; current tenant is gunisPublic."
+  },
+  {
+    "url": "https://gis.ni.rs/smartPortal/init?tenant=qunisPublic",
+    "reason": "Current init request returned JSON 404 Not found."
+  },
+  {
+    "url": "https://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer/0/query?geometry=21.9103223663759%2C43.3188198916352&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&where=nepokretnost%3D%27parcela%27&outFields=objectid%2Cbrparcele%2Cbrdelaparc%2Cko%2Cgis_id%2Cnepokretnost&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Current bounded request returned HTTP 200 HTML ArcGIS Web Adaptor error: Could not access any server machines; no JSON geometry."
+  },
+  {
+    "url": "http://gis.ni.rs/server/rest/services/Hosted/Nis_NEP/MapServer/0/query?geometry=21.9103223663759%2C43.3188198916352&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&where=nepokretnost%3D%27parcela%27&outFields=objectid%2Cbrparcele%2Cbrdelaparc%2Cko%2Cgis_id%2Cnepokretnost&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP variant returned 500 HTML ArcGIS Web Adaptor no-server-machines error."
+  },
+  {
+    "url": "https://rest.geosrbija.rs/api/dkp/v1/parcela",
+    "reason": "Current anonymous bounded connection timed out after 5 seconds; no body or polygon response."
+  },
+  {
+    "url": "https://rest.geosrbija.rs/api/arpj/v1/katopstina",
+    "reason": "Current anonymous bounded connection timed out after 5 seconds; no body returned."
+  },
+  {
+    "url": "https://a3.geosrbija.rs/karte",
+    "reason": "Current anonymous connection timed out after a five-second connect timeout."
+  },
+  {
+    "url": "https://geosrbija.rs/usluge/rest-api/",
+    "reason": "Legacy documented route timed out from the current worker."
+  },
+  {
+    "url": "https://geosrbija.rs/ogc-servisi/",
+    "reason": "Legacy documented route timed out from the current worker."
+  },
+  {
+    "url": "https://gis.ni.rs/smartApi/widgets/ModuleServlet?tenant=gunisPublic&module=searchWidget.min",
+    "reason": "Token-redacted attempt to fetch the viewer's minified search module returned HTTP 500; the public init JSON already exposed the endpoint without needing this module."
+  }
+]

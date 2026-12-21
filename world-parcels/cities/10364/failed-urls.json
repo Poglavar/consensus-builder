@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/jjbdcdj/bdckpzs/202606/t20260603_5950639.shtml",
+    "reason": "Inherited queue failure supplied for this city; not retried because current official Hubei/Xiaogan routes were checked instead."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/xiaogan/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://www.tiandituhubei.com/newmapserver4/ogc/HBWMTS/hubeiVector/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "http://www.tiandituhubei.com/newmapserver4/ogc/HBWMTS/hubeiVector/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/web/bszn/bmsy.html?department=11420000MB1644959R",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://zrzy.xiaogan.gov.cn/",
+    "reason": "Connection reset before any page, viewer JavaScript, service link or parcel response."
+  },
+  {
+    "url": "http://zrzy.xiaogan.gov.cn/",
+    "reason": "HTTP fallback also reset before any page or parcel response."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF block; no bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index",
+    "reason": "HTTP 418 CloudWAF block on former national catalogue route; no bypass attempted."
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/fgfgg/szdt/202011/t20201118_3036393.shtml"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/fgfczl/sxdtfg/202512/t20251205_5827824.shtml"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/zrzyyw/202109/P020210913416524745240.pdf"
+  }
+]

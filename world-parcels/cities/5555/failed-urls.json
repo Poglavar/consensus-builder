@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/",
+    "reason": "timeout after 20 seconds; request batch stopped"
+  },
+  {
+    "url": "https://ppk.rosreestr.ru/",
+    "reason": "not completed after preceding bounded timeout"
+  },
+  {
+    "url": "https://rosreestr.gov.ru/wps/portal/p/cc_ib_portal_services/online_request",
+    "reason": "not completed after preceding bounded timeout"
+  },
+  {
+    "url": "https://geo.cap.ru/portal/metadatainfo",
+    "reason": "Current regional portal check returned HTTP 418; no parcel service was exposed."
+  },
+  {
+    "url": "https://sdi.cap.ru/geoportal/catalog/main/home.page",
+    "reason": "Current regional portal check timed out after 20 seconds; TLS verification was not disabled and no retry was made."
+  },
+  {
+    "url": "https://datacatalogs.ru/items/rec52f0Skuj13soBo/",
+    "reason": "Catalog page discovery was blocked by HTTP 403; the catalog did not provide an actionable current parcel endpoint."
+  },
+  {
+    "url": "https://kk.reestr54.ru/chuvashskaya-respublika/",
+    "reason": "First POST without the page-issued hidden CSRF token and Referer returned HTTP 403. The corrected request used the page-issued token and same-origin Referer and succeeded; no access control was bypassed."
+  }
+]

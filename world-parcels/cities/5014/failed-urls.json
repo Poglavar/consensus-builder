@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://debretabor.gov.et/",
+    "reason": "Current HTTPS request failed with an OpenSSL handshake error in this environment; the HTTP fallback returned 404. No parcel map, polygon download or public spatial API was obtained."
+  },
+  {
+    "url": "http://debretabor.gov.et/",
+    "reason": "HTTP route returned 404; no parcel service was exposed."
+  },
+  {
+    "url": "https://cityofdebretabor.org/",
+    "reason": "Domain did not resolve from the research environment; no current official parcel route could be inspected."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/en/debre-tabor-city-administration/",
+    "reason": "Official regional page returned 200 and confirmed city administration/municipality context, but its HTML contained no cadastral parcel map, WFS, ArcGIS, downloadable polygon file or viewer configuration."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/%e1%8b%b0%e1%89%a5%e1%88%a8-%e1%89%b3%e1%89%a6%e1%88%ad-%e1%8a%a8%e1%89%b0%e1%88%9b-%e1%8a%a0%e1%88%b5%e1%89%b0%e1%8b%b3%e1%8b%b0%e1%88%ad/",
+    "reason": "Official Amharic regional page returned 200 and confirmed the same city context, but exposed no cadastral parcel polygon route."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/pages/4488",
+    "reason": "Official WordPress JSON for the English Debre Tabor page returned page prose only; no parcel endpoint or geometry resource was present."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/pages/4372",
+    "reason": "Official WordPress JSON for the Amharic Debre Tabor page was checked as the native-language route; no parcel endpoint or geometry resource was present."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/pages?per_page=100",
+    "reason": "Current regional page inventory exposed city, planning, publication and generic pages, but no cadastral data service or downloadable parcel layer."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/search?search=land&per_page=100",
+    "reason": "Official regional search returned generic pages/templates and no Debre Tabor land parcel service."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=Debre%20Tabor",
+    "reason": "Official catalog search did not return a Debre Tabor cadastral parcel dataset."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=parcel",
+    "reason": "Official catalog results included parcel-related records such as Bishoftu parcel-code data, but no Debre Tabor parcel polygon dataset; administrative boundaries were excluded."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatia-institute-ssgi",
+    "reason": "SSGI catalog search exposed Amhara administrative-boundary and other non-parcel layers, not a Debre Tabor cadastral parcel layer."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Debre%20Tabor&rows=100",
+    "reason": "Anonymous catalog API request failed TLS verification because the host certificate chain was not trusted; no TLS bypass was used. Web-indexed catalog searches were used instead."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Official national NSDI host failed TLS verification due to a self-signed certificate; no TLS exception was authorized."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Official national WFS GetCapabilities route failed the same self-signed-certificate verification; service layer names and parcel geometry could not be inspected."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Alternate official NSDI host also failed certificate verification; access controls and TLS were not bypassed."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official e-Land page is explicitly Addis Ababa Land Holding Registration and Information Agency; it is outside Debre Tabor and was not treated as regional coverage."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows",
+    "reason": "Current shared source catalog identifies this as an Addis Ababa-only cadastral WFS; no Debre Tabor request was made because its declared city scope excludes Debre Tabor."
+  },
+  {
+    "url": "https://www.researchgate.net/publication/403658828_Cross-Border_Land_Tenure_Detection_With_Siamese_Neural_Network_A_Deep_Learning_Approach",
+    "reason": "The paper provides evidence of a real official land-office vector shapefile lead and parcel polygons, but the underlying dataset is available only from the corresponding author on reasonable request; no public polygon response or download was available for retention."
+  },
+  {
+    "url": "https://www.ifad.org/documents/48415603/49455874/Supervision%2Bmission%2BOctober%2B2013_2.pdf/fd4d90d6-b55e-e0f4-7662-2b9f4a8d9df0?t=1726611763784",
+    "reason": "Official project report documents planned/partial cadastral survey activity in Debre Tabor, but provides no accessible parcel polygon dataset or service endpoint."
+  }
+]

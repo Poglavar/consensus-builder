@@ -1,0 +1,105 @@
+[
+  {
+    "url": "https://websig.civil.ist.utl.pt/timorgis/Home%401%400.aspx",
+    "reason": "Web fetch returned 502; direct HTTPS request failed DNS resolution. Historical official link; no parcel service response."
+  },
+  {
+    "url": "http://websig.civil.ist.utl.pt/timorgis/Home@1@0.aspx",
+    "reason": "Direct HTTP request failed DNS resolution."
+  },
+  {
+    "url": "https://mj.gov.tl/images/2018/01_AICA_MAPA_Dili_060218_060297.jpg",
+    "reason": "Official raster map link could not be fetched by the bounded web tool because the response exceeded its content limit; not a vector parcel service."
+  },
+  {
+    "url": "https://mj.gov.tl/images/2018/02_AICA_MAPA_Dili_060209_060304.jpg",
+    "reason": "Official raster map link could not be fetched by the bounded web tool because the response exceeded its content limit; not a vector parcel service."
+  },
+  {
+    "url": "https://mj.gov.tl/images/2018/07_AICA_MAPA_Dili_060210_060280.jpg",
+    "reason": "Official raster map link timed out in the bounded web fetch; not a vector parcel service."
+  },
+  {
+    "url": "https://mj.gov.tl/images/2021/TL_map_Adm_ArcGIS.jpg",
+    "reason": "HTTP 200 raster response, but bounded direct download timed out after 20 seconds; route is an administrative image, not parcel geometry."
+  },
+  {
+    "url": "https://mj.gov.tl/files/2021/TL_map_Adm_ArcGIS.jpg",
+    "reason": "HTTP 404 alternate path; current page source uses images/ and the map is administrative raster data, not parcel geometry."
+  },
+  {
+    "url": "https://www.gov.tl/",
+    "reason": "Prior country probe reported proxy CONNECT failure; not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://geoportal.gov.tl/",
+    "reason": "Prior country probe reported proxy CONNECT failure; not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Timor-Leste+cadastre+parcel&f=json&num=5",
+    "reason": "Prior broad catalog search returned zero results; not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1606"
+  },
+  {
+    "url": "https://gis.adn.gov.tl/static/map_data/statusp_364.js"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/489"
+  },
+  {
+    "url": "https://timor-leste.gov.tl/?lang=pt&p=6431&print=1"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1939"
+  },
+  {
+    "url": "https://dili.gov.tl/"
+  },
+  {
+    "url": "https://portal.municipio.gov.tl/"
+  },
+  {
+    "url": "https://datasearch.municipio.gov.tl/"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1479"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1480"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1604"
+  },
+  {
+    "url": "https://mj.gov.tl/?q=node/1605"
+  },
+  {
+    "url": "https://mj.gov.tl/files/2018/01_AICA_AVISO_Dili_060218_060297.pdf"
+  },
+  {
+    "url": "https://mj.gov.tl/files/2018/02_AICA_AVISO_Dili_060209_060304.pdf"
+  },
+  {
+    "url": "https://mj.gov.tl/files/2018/07_AICA_AVISO_Dili_060210_060280.pdf"
+  },
+  {
+    "url": "https://gis.adn.gov.tl/explore/project/status/municipality/tl-dl/"
+  },
+  {
+    "url": "https://gis.adn.gov.tl/static/map_data/municipality/municipality.js"
+  },
+  {
+    "url": "https://gis.adn.gov.tl/static/map_data/administrative_post/post.js"
+  },
+  {
+    "url": "https://mj.gov.tl/files/Area%20Protezida%20TL/index.html"
+  },
+  {
+    "url": "https://github.com/timorleste/raster-surface-overlay-vector-map"
+  },
+  {
+    "url": "https://dili.gov.tl/ and https://datasearch.municipio.gov.tl/"
+  }
+]

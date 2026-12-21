@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2354",
+      "appCityId": "shymkent",
+      "cityName": "Shymkent",
+      "qualificationCityName": "Shymkent",
+      "cityId": "wup2025:2354",
+      "countryCode": "KZ",
+      "country": "Kazakhstan",
+      "sourceId": "kz-shymkent-rgis-aisgzk-merge1",
+      "appCenterLatLon": [
+        42.3369257073586,
+        69.5992009029268
+      ],
+      "wupPointLatLon": [
+        42.3369257073586,
+        69.5992009029268
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "e7e7f03614fc59802d9862b733bbc4cc4c9aeacc6f88e5c589cf77ece28ab549",
+        "evidenceOriginalSha256": "e7e7f03614fc59802d9862b733bbc4cc4c9aeacc6f88e5c589cf77ece28ab549",
+        "evidenceExportSha256": "e7e7f03614fc59802d9862b733bbc4cc4c9aeacc6f88e5c589cf77ece28ab549"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "b9b76d8caf752e9f7cc5e2d6fe66e585afb2c3f412e8f58acebd509cb0c9bf31",
+        "evidenceExportSha256": "ed538d2987a4f737e6509b61a326897e9f8d952e63135a64928699ae324a6bf7",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "e7e7f03614fc59802d9862b733bbc4cc4c9aeacc6f88e5c589cf77ece28ab549",
+          "cacheSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+          "qualificationSha256": "b9b76d8caf752e9f7cc5e2d6fe66e585afb2c3f412e8f58acebd509cb0c9bf31"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "KZ-SHYMKENT-AISGZK:193091221109",
+          "KZ-SHYMKENT-AISGZK:193091221097",
+          "KZ-SHYMKENT-AISGZK:19309122433"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "8733a61c1222b88761ffc5ad4edfe0085953951a73face0541fce7d9ed9d6fde",
+        "evidenceExportSha256": "f04387c8bc1ab3acfa342ae771c36bdb2fd3169d86be870c5222e105212bca0b",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32642",
+        "inputSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+        "evidenceOriginalSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+        "evidenceExportSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-2354-aa159fcde09e/2354/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "f04387c8bc1ab3acfa342ae771c36bdb2fd3169d86be870c5222e105212bca0b",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "32ac9b5ea656aa2ca2603cb0163d3ef9c0fee3085c1ee3664af04af24860133d",
+        "metricCrs": "EPSG:32642",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "kz-shymkent-rgis-aisgzk-merge1",
+        "adapter": "wfs",
+        "endpoint": "https://geo-shym.kz/geoserver/gis_shymkent/ows",
+        "idField": "cad_number",
+        "idFields": null,
+        "idPrefix": "KZ-SHYMKENT-AISGZK:",
+        "metricSrid": 32642,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "gis_shymkent:aisgzk_shymkent_merge1",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

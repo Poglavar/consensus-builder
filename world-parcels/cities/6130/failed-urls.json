@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/search?q=Ikole&status=validated&page=1&limit=10",
+    "reason": "401"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/stats",
+    "reason": "401"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://ekitigeospatial.com/"
+  }
+]

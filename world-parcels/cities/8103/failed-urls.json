@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://petrolina.pe.gov.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geope.pe.gov.br/login",
+    "reason": "HTTP 200 login wall; no anonymous parcel service."
+  },
+  {
+    "url": "https://petrolina.pe.gov.br/wp-content/uploads/2019/01/2.2_Loteamento.pdf",
+    "reason": "Supplied prior unsuccessful route; document is not a parcel-vector service and was not retried."
+  },
+  {
+    "url": "https://petrolina.pe.gov.br/wp-content/uploads/2022/04/41-50.pdf",
+    "reason": "Supplied prior route is a budget PDF, not a parcel-vector service; no retry."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0/query",
+    "reason": "403"
+  },
+  {
+    "url": "http://iptubr.com.br/petrolina/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://iptubr.com.br/petrolina/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geope.pe.gov.br/js-privado/mapConfig.min.js",
+    "reason": "401"
+  },
+  {
+    "url": "https://geope.pe.gov.br/js-privado/dataLoader.min.js",
+    "reason": "401"
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/v3/api-docs",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Petrolina&uf=PE&page=0&size=1",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas/serpro?municipio=Petrolina&uf=PE&page=0&size=1",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://geope.pe.gov.br/",
+    "reason": "HTTP 302 redirect to /login."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/swagger-ui/index.html",
+    "reason": "Bounded connection timeout."
+  },
+  {
+    "url": "https://services6.arcgis.com/I3DQ3EZHGExW02k1/ArcGIS/rest/services/service_a82f785215374652bfb778f818074772/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 but wrong point/form dataset for Metrô de São Paulo, not parcel geometry."
+  }
+]

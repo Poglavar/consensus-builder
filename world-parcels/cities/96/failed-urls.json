@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://map.nca.by/"
+  },
+  {
+    "url": "https://grodno.gov.by/",
+    "reason": "HTTPS connection failed during bounded request; no city-local parcel service was established."
+  },
+  {
+    "url": "https://gki.gov.by/",
+    "reason": "Timed out after 20 seconds with no response; no alternate access attempted."
+  },
+  {
+    "url": "https://gismap.by/",
+    "reason": "HTTP 403 Forbidden; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.gismap.by/",
+    "reason": "DNS resolution failed; no alternate host was assumed."
+  },
+  {
+    "url": "https://map.nca.by/api/layer/available",
+    "reason": "Initial request without the current viewer's public headers returned invalid_client; following the official JavaScript configuration made the same catalogue route succeed."
+  },
+  {
+    "url": "https://map.nca.by/api/layer/user",
+    "reason": "Returned request_unauthorized even with public viewer headers; user-specific route not needed for public parcel tiles."
+  },
+  {
+    "url": "https://map.nca.by/api/layer/categories",
+    "reason": "Returned request_unauthorized even with public viewer headers; no parcel geometry route."
+  },
+  {
+    "url": "https://map.nca.by/api/layer/administration/categories",
+    "reason": "Initial request returned invalid_client; administrative route not needed for public parcel tiles."
+  },
+  {
+    "url": "https://map.nca.by/tiles/294b19b9-3259-44e5-b8e8-000000000001/12/2268/1335.pbf",
+    "reason": "Returned a Not Found body for the initially miscomputed tile coordinate; correct Hrodna z12 coordinate 2319/1321 succeeded."
+  },
+  {
+    "url": "https://map.nca.by/tiles/294b19b9-3259-44e5-b8e8-000000000001/14/9073/5340.pbf",
+    "reason": "Returned a Not Found body for the initially miscomputed tile coordinate; correct Hrodna z14 coordinate 9276/5285 succeeded."
+  },
+  {
+    "url": "https://map.nca.by/tiles/294b19b9-3259-44e5-b8e8-000000000001/16/36295/21362.pbf",
+    "reason": "Returned a Not Found body for the initially miscomputed tile coordinate; correct Hrodna z16 coordinate 37105/21141 succeeded."
+  }
+]

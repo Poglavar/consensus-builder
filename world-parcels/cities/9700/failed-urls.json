@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.hnzwfw.gov.cn/portal/guide/372C882BD7F4E4B9E8858924D187C75E?region=410900000000"
+  },
+  {
+    "url": "https://dnr.henan.gov.cn/2025/06-12/3168586.html",
+    "reason": "Provided prior failed route. Current indexed official content is readable and documents internal cadastral-survey/data integration, but it is agency prose with no public parcel endpoint or geometry."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/puyang/",
+    "reason": "Direct GET timed out after 20 seconds with no response body; indexed content only describes map/base-map and thematic services, with no disclosed cadastral vector layer."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/puyang/dtxz",
+    "reason": "Provided prior failed route; indexed map-download content exposes ordinary city/district maps, not cadastral parcel polygons. Direct portal access was unavailable."
+  },
+  {
+    "url": "https://www.hnzwfw.gov.cn/portal/guide/372C882BD7F4E4B9E8854924D187C75E?region=410900000000",
+    "reason": "Provided prior failed route; current official search found a different Puyang guide, but neither route exposed a public parcel-vector service."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/puyang/message",
+    "reason": "Portal update-log route timed out when opened; indexed text reports a resource-catalog update but does not disclose a parcel vector service."
+  },
+  {
+    "url": "http://henan.tianditu.gov.cn/puyang/",
+    "reason": "HTTP fallback also timed out after 20 seconds; changing protocol did not reveal a service."
+  },
+  {
+    "url": "https://zyghj.puyang.gov.cn/",
+    "reason": "Municipal natural-resources hostname timed out; no service metadata or geometry was returned."
+  },
+  {
+    "url": "https://z.mnr.gov.cn/",
+    "reason": "National land-information portal DNS resolution timed out in the bounded check; no parcel service was obtained."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/zt/td/bdcdj/",
+    "reason": "National registration landing page was identified through indexed results, but it is policy/news material and not a Puyang parcel-geometry service."
+  },
+  {
+    "url": "https://osm2cdr.com/en/map/china/henan/puyang/puyang/",
+    "reason": "Excluded as an OpenStreetMap export of buildings/roads/water/boundaries rather than a first-party cadastral parcel dataset."
+  }
+]

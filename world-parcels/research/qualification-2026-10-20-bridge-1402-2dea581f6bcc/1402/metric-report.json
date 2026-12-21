@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "266a17316aff268f2e66e2bedacb09663d70fe8f85fa9d8b8d206aff2d69e3b7",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32636",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 3,
+  "validFeatureCount": 0,
+  "perFeature": [
+    {
+      "id": "165386",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "165400",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "165419",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "invalidCount": 3,
+  "invalid": [
+    {
+      "id": "165386",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "165400",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "165419",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": false
+}

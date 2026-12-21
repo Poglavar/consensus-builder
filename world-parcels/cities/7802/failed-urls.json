@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://dados.pbh.gov.br/api/3/action/package_search?q=lote&rows=8",
+    "reason": "403"
+  },
+  {
+    "url": "https://dados.pbh.gov.br/dataset/lote",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhmap.pbh.gov.br/v2/api/idebhgeo/lote?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhmap.pbh.gov.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://ide.pbh.gov.br/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://dados.pbh.gov.br/api/3/action/package_list"
+  },
+  {
+    "url": "https://dados.pbh.gov.br/api/3/action/package_search?q=lote&rows=3",
+    "reason": "403"
+  },
+  {
+    "url": "https://dados.pbh.gov.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs"
+  },
+  {
+    "url": "https://ide.pbh.gov.br/ ; https://bhmapogc.pbh.gov.br/ ; https://geoserver.pbh.gov.br/"
+  },
+  {
+    "url": "https://prefeitura.pbh.gov.br/"
+  },
+  {
+    "url": "https://idesisema.meioambiente.mg.gov.br/"
+  },
+  {
+    "url": "https://www.sigef.incra.gov.br/ ; https://certificacao.incra.gov.br/csv_shp/export_shp.py"
+  },
+  {
+    "url": "https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=ide_bhgeo%3ALOTE_CTM",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  }
+]

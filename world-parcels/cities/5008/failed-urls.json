@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Saved the candidate using the existing production adapter. Qualifier exited 0: classification, exact IDs and stable geometry passed for three unchanged usable polygons. Metric audit and six adapter tests passed. Coverage, binding, alignment, currentness and reuse remain follow-ups; citywide completeness is unverified."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Prior route did not yield a usable Edendale parcel response; the current actionable national route is the DFFE-hosted CSG_Cadaster service and the separate CSGSearch service root."
+  },
+  {
+    "url": "https://www.etenders.gov.za/home/Download/?blobName=b43cfb81-5ba0-42e4-8276-cd3db231ba64.pdf&downloadedFileName=ETC+-+Cadastral.pdf",
+    "reason": "Procurement/document route, not an observed parcel polygon endpoint; no usable Edendale feature response."
+  },
+  {
+    "url": "https://gis.kznpidh.gov.za/home/",
+    "reason": "Prior KZN viewer route did not expose a usable anonymous parcel feature response; the current actionable regional route is the KZN COGTA ArcGIS service recorded above."
+  },
+  {
+    "url": "https://gis.kznpidh.gov.za/portal/apps/dashboards/e51a0410b7dc46e09088c44d50ec1a46",
+    "reason": "Prior dashboard route did not expose a usable Edendale parcel polygon API."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "The portal is official and useful as authority evidence, but the page itself did not return parcel polygons; the actionable service endpoint is the DFFE-hosted ArcGIS layer."
+  },
+  {
+    "url": "https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer",
+    "reason": "Durban municipal service route is geographically inapplicable to Edendale/Msunduzi and was not used as city evidence."
+  },
+  {
+    "url": "https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer/17/query",
+    "reason": "Durban layer query is geographically inapplicable to Edendale/Msunduzi and did not provide Edendale parcel evidence."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/apps/mapviewer/index.html?webmap=8dc745dca75849b3be0952916253af22",
+    "reason": "Prior viewer route did not provide a usable anonymous Edendale polygon response; direct REST service metadata and query routes were used instead."
+  }
+]

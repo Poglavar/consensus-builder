@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://www.bps.gov.bi/assets/index-4de2cb6d.js",
+    "reason": "first attempt timeout after partial transfer; second bounded attempt 200"
+  },
+  {
+    "url": "https://geoportail-areen.bi/",
+    "reason": "401"
+  },
+  {
+    "url": "https://obuha.bi/"
+  }
+]

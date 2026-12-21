@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://bogis.bornostate.gov.ng/",
+    "reason": "Official BOGIS custodian page returned 200, but no public parcel-vector endpoint or polygon response was exposed."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/about",
+    "reason": "Official BOGIS land-registration page returned 200, but no parcel geometry or public feature service was exposed."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/properties",
+    "reason": "HTTP 200 public page, but current HTML is a loading/procedure shell with no parcel viewer, API, service configuration or polygon response."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/information",
+    "reason": "HTTP 200 descriptive page; no anonymous parcel-vector route or geometry."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/land-registeration-guide",
+    "reason": "HTTP 200 registration procedure page; no parcel polygons or public service endpoint."
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/",
+    "reason": "HTTP 200 application-only portal; no parcel-vector route in public HTML."
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/login",
+    "reason": "Authentication wall; no login or OTP attempted and no anonymous parcel route exposed."
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/build/assets/welcome-CtfLIqfU.js",
+    "reason": "Public JavaScript exposes application routes but no parcel map/service configuration."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/assets/web/js/main.js",
+    "reason": "Public-site JavaScript contains template/carousel behavior only and no parcel-service configuration."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/assets/web/docx/2.%20Borno%20State%20Land%20Use%20Regulations%202022.pdf",
+    "reason": "Official regulation proves BOGIS CAS/repository purpose and stated CRS, but is not a public parcel-vector dataset and contains no Dikwa polygon response."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/assets/web/img/Term%20of%20Reference%20of%20Digital%20Archive.pdf",
+    "reason": "Official archive TOR documents controlled on-premise/internal access; no public parcel-vector endpoint or geometry."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official national cadastral mandate page, but no anonymous Dikwa parcel polygon, service layer or download."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "Official request-services page for cadastral maps/plans, but no public parcel-vector route."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "Official geospatial catalogue context without a Dikwa parcel service."
+  },
+  {
+    "url": "https://bomlgea.bornostate.gov.ng/about",
+    "reason": "Local-government oversight page, not a cadastral parcel service."
+  },
+  {
+    "url": "https://bornostate.gov.ng/wb/mdas",
+    "reason": "State MDA directory without parcel geometry or public cadastral layer."
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/assets/web/docx/1.%20Borno%20Geographic%20Information%20Service%20%28BOGIS%29%20Law%202019.pdf"
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/assets/web/docx/5.%20Borno%20State%20Data%20Sharing%20and%20Harmonization%202022.pdf"
+  }
+]

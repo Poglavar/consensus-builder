@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "893",
+      "appCityId": "san_salvador",
+      "cityName": "San Salvador",
+      "qualificationCityName": "San Salvador",
+      "cityId": "wup2025:893",
+      "countryCode": "SV",
+      "country": "El Salvador",
+      "sourceId": "sv-opamss-san-salvador-planimetria-31",
+      "appCenterLatLon": [
+        13.7182927900234,
+        -89.1755135685697
+      ],
+      "wupPointLatLon": [
+        13.7182927900234,
+        -89.1755135685697
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "b9becd6bcad68fb5d5121648c37f39cee763bd47393c7eeee290070499c8fa62",
+        "evidenceOriginalSha256": "b9becd6bcad68fb5d5121648c37f39cee763bd47393c7eeee290070499c8fa62",
+        "evidenceExportSha256": "b9becd6bcad68fb5d5121648c37f39cee763bd47393c7eeee290070499c8fa62"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "fa5c8dcf1242827ae722c1e3335c48dec8be7e1a0c7a75959ddf9e4137e37a27",
+        "evidenceExportSha256": "68da860b1fa9a03c9b705ffa3fc03047016a899daf060c69c4c30f7de5b8d7c2",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "b9becd6bcad68fb5d5121648c37f39cee763bd47393c7eeee290070499c8fa62",
+          "cacheSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+          "qualificationSha256": "fa5c8dcf1242827ae722c1e3335c48dec8be7e1a0c7a75959ddf9e4137e37a27"
+        },
+        "featureCount": 2,
+        "sampleIds": [
+          "OPAMSS:cod_parcel:061405280130",
+          "OPAMSS:cod_parcel:061405280131"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "9a0f2809f7f2795a433fe9f58764581918a5749f58adc74c242590d0a593aa1f",
+        "evidenceExportSha256": "2deaaeeda4f2af7b6851f9f350102fd89ebd2b3d63e028c819b85dfecf114bcd",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32616",
+        "inputSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+        "evidenceOriginalSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+        "evidenceExportSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+        "featureCount": 2
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-893-9ed87c994f8e/893/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "2deaaeeda4f2af7b6851f9f350102fd89ebd2b3d63e028c819b85dfecf114bcd",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+        "metricCrs": "EPSG:32616",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "sv-opamss-san-salvador-planimetria-31",
+        "adapter": "arcgis",
+        "endpoint": "https://geovisor.opamss.org.sv/server/rest/services/Geo_OPAMSS_Planimetria/MapServer/31",
+        "idField": "cod_parcel",
+        "idFields": null,
+        "idPrefix": "OPAMSS:cod_parcel:",
+        "metricSrid": 32616,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

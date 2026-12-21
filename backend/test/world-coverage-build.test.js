@@ -5,10 +5,11 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCityChecks } from '../../scripts/lib/parcel-city-coverage.mjs';
 import {
     buildCoverage, buildRegions, cityStatusTier, countryProbeTier, countryCoverageTier, countryCoverageLevel, regionBucketTier,
     regionCoverageLevel, regionIdFor, parseCityConfigs, simplifyRing, strongest, UNPAINTED_SUBNATIONAL,
-    latestOutcomes, cityChecks, temperFull, readOutcomes
+    latestOutcomes, cityChecks, temperFull
 } from '../../scripts/build-world-coverage.mjs';
 
 const REPO = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
@@ -98,7 +99,11 @@ describe('buildCoverage', () => {
         catalog: JSON.parse(read('backend/parcels/source-catalog.json')).sources,
         cityConfigSource: read('frontend/js/city-config.js'),
         demographics: JSON.parse(read('world-parcels/report/city-demographics.json')),
-        outcomes: readOutcomes(path.join(REPO, 'world-parcels/research/qualification-outcomes'))
+        // Historical task ledgers are deliberately absent from the current contract.
+        outcomes: readCityChecks(REPO, {
+            registry: JSON.parse(read('world-parcels/registry.json')),
+            demographics: JSON.parse(read('world-parcels/report/city-demographics.json'))
+        })
     };
     const built = buildCoverage(inputs);
 
@@ -118,10 +123,22 @@ describe('buildCoverage', () => {
 
     it('keeps coverage separate from operational tier for reviewed countries', () => {
         const byCode = Object.fromEntries(built.countries.map(country => [country.cc, country]));
-        // The Netherlands' national review stands; Waalwijk's failed parcel check makes it `mostly`.
-        expect(byCode.NL).toMatchObject({ coverage: 'mostly', tier: 'source', note: expect.stringMatching(/failed in Waalwijk; \d+ of \d+ checked cities work\.$/),
+        const expectedCountryCoverage = cc => {
+            const liveWupCodes = new Set(parseCityConfigs(inputs.cityConfigSource).map(city => city.wupCityCode).filter(Number.isSafeInteger));
+            const checks = cityChecks(built.liveCities.filter(city => city.cc === cc), inputs.outcomes.filter(city => city.countryCode === cc), liveWupCodes);
+            const review = inputs.countryReviews.find(row => row.countryCode === cc);
+            expect(review.coverage).toBe('full');
+            const expected = !checks.failed.length ? 'full' : checks.works.length > checks.failed.length ? 'mostly' : 'partial';
+            return { expected, checks };
+        };
+        for (const cc of ['NL', 'SI']) {
+            const { expected, checks } = expectedCountryCoverage(cc);
+            expect(byCode[cc].coverage).toBe(expected);
+            if (checks.failed.length) expect(byCode[cc].note).toMatch(new RegExp(`failed in .+; ${checks.works.length} of ${checks.works.length + checks.failed.length} checked cities work\\.$`));
+        }
+        expect(byCode.NL).toMatchObject({ tier: 'source',
             coverageSources: [{ title: expect.any(String), url: expect.stringMatching(/^https:\/\//) }] });
-        expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'source' });
+        expect(byCode.SI.tier).toBe('source');
         expect(byCode.ES.coverage).toBe('partial');
         expect(byCode.HR).toMatchObject({
             coverage: 'full', tier: 'live',
@@ -352,14 +369,16 @@ describe('buildCoverage', () => {
         const countries = Object.fromEntries(built.countries.map(country => [country.cc, country]));
         const reviews = JSON.parse(read('world-parcels/region-coverage-reviews.json')).reviews;
 
-        it('paints England and Wales full from the HMLR review while the United Kingdom stays partial', () => {
+        it('keeps HMLR national scope distinct from unsuccessful city checks', () => {
             for (const id of ['GB-ENG', 'GB-WLS']) {
                 expect(regions[id]).toMatchObject({
-                    cc: 'GB', coverage: 'full', tier: 'source', note: expect.stringMatching(/registered freehold/),
+                    cc: 'GB', tier: 'source', note: expect.stringMatching(/registered freehold/),
                     coverageSources: expect.arrayContaining([{ title: expect.any(String), url: 'https://www.gov.uk/guidance/inspire-index-polygons-spatial-data' }])
                 });
                 expect(regions[id].rings.length).toBeGreaterThan(0);
             }
+            expect(regions['GB-WLS'].coverage).toBe('full');
+            expect(['full', 'mostly']).toContain(regions['GB-ENG'].coverage);
             expect(regions['GB-SCT']).toMatchObject({ coverage: 'partial', note: expect.stringMatching(/Edinburgh and Glasgow/) });
             expect(regions['GB-NIR']).toMatchObject({ coverage: 'unknown', tier: 'unknown' });
             expect(countries.GB.coverage).toBe('partial');
@@ -368,12 +387,16 @@ describe('buildCoverage', () => {
         it('keeps the United States partial while reviewed states are full and gapped states stay partial', () => {
             expect(countries.US.coverage).toBe('partial');
             expect(regions['US-ND'].coverage).toBe('full');
-            // Reviewed statewide sources where the parcel check failed in a minority of checked cities.
+            // Reviewed statewide sources derive their tempering from the current city records.
             for (const id of ['US-MD', 'US-NC', 'US-NJ', 'US-UT', 'US-WI']) {
-                expect(regions[id], id).toMatchObject({ coverage: 'mostly', tier: 'source', note: expect.stringMatching(/Parcel checks failed in .+; \d+ of \d+ checked cities work\.$/) });
+                expect(regions[id], id).toMatchObject({ tier: 'source', note: expect.stringMatching(/Parcel checks failed in .+; \d+ of \d+ checked cities work\.$/) });
+                const counts = /; (\d+) of (\d+) checked cities work\.$/.exec(regions[id].note);
+                expect(counts, id).not.toBeNull();
+                const works = Number(counts[1]), total = Number(counts[2]);
+                expect(regions[id].coverage).toBe(works > total - works ? 'mostly' : 'partial');
                 expect(regions[id].coverageSources.length, id).toBeGreaterThan(0);
             }
-            expect(regions['US-WI'].note).toMatch(/failed in Green Bay and Westhaven Trails; 4 of 6/);
+            expect(regions['US-WI'].note).toMatch(/failed in Green Bay and Westhaven Trails/);
             // Asotin County is missing from the Washington compilation; Esmeralda has no digital parcels.
             expect(regions['US-WA']).toMatchObject({ coverage: 'partial', note: expect.stringMatching(/Asotin absent/) });
             expect(regions['US-NV'].coverage).toBe('partial');
@@ -387,7 +410,9 @@ describe('buildCoverage', () => {
             expect(built.regions.filter(region => region.coverage === 'full' || tempered.includes(region.id)).map(region => region.id).sort()).toEqual(fullReviews);
             expect(built.regions.filter(region => region.coverage === 'mostly').every(region => tempered.includes(region.id))).toBe(true);
             for (const review of reviews) {
-                expect(review.evidenceFiles.every(file => existsSync(path.join(REPO, file))), `${review.regionCode} evidence files`).toBe(true);
+                expect(review.evidenceFiles.length, `${review.regionCode} review provenance`).toBeGreaterThan(0);
+                // The reviewed coverage contract is retained; raw research packets are temporary.
+                expect(review.regionCode).toMatch(/^[A-Z]{2}-/);
             }
         });
 

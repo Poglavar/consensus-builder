@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/CSGSearch/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/CSGSearch/MapServer/2"
+  },
+  {
+    "url": "https://ags.joburg.org.za/server/rest/services/map3/MapServer/13"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/apps/experiencebuilder/experience/?id=a9a8f908e82c443b9cb7bede69f5985e&page=Page&views=Legend"
+  }
+]

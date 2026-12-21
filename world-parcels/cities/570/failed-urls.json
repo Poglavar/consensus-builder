@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.nic.gov.sd/public/projectDetails/3",
+    "reason": "TLS verification failed because the presented certificate did not match the www.nic.gov.sd hostname; the non-www official URL was used successfully instead."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "Official linked geoportal hostname did not resolve through DNS."
+  },
+  {
+    "url": "http://www.geoportal.gov.sd/",
+    "reason": "Plain HTTP official linked hostname did not resolve through DNS."
+  },
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "Plain HTTP apex hostname did not resolve through DNS."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Direct WFS capabilities URL could not resolve the official www hostname."
+  },
+  {
+    "url": "https://geoportal.gov.sd/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Direct WFS capabilities URL could not resolve the official apex hostname within the bounded timeout."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks",
+    "reason": "Anonymous block metadata request returned HTTP 400 missing neighborhood_id; no parcel geometry was returned."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/states",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/states and returned the application 404 shell."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/cities",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/cities and returned the application 404 shell."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/neighborhoods",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/neighborhoods and returned the application 404 shell."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/blocks",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/blocks and returned the application 404 shell."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/offices",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/offices and returned the application 404 shell."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/land/plots",
+    "reason": "Guessed pre-baseURL route redirected to /ar/slr/api/land/plots and returned the application 404 shell."
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/ and https://geoportal.gov.sd/"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/neighborhoods"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/offices"
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://www.investdanang.gov.vn/vi/web/guest/chi-tiet-tin-tuc?dinhdanh=1407846"
+  },
+  {
+    "url": "https://ttdd.tnmt.danang.gov.vn/",
+    "reason": "Connection timed out after 10 seconds; known municipal portal unavailable for current vector inspection."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/portal/sharing/rest/search?num=100&f=json",
+    "reason": "500"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/portal/sharing/portals/self?f=json",
+    "reason": "500"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal=https%3A%2F%2Fvnsdi.mae.gov.vn%2Fportal%2F",
+    "reason": "500"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/getToken",
+    "reason": "404"
+  },
+  {
+    "url": "https://ttdd.tnmt.danang.gov.vn/CatalogQuyDat/",
+    "reason": "Connection timed out after 10 seconds; known historical land-fund route unavailable and not parcel-vector evidence."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/server/rest/services/BDHCVN?f=pjson",
+    "reason": "HTTP 200 wrapper contained an ArcGIS backend error: could not connect to the internal Portal machine, so no service/layer configuration was returned."
+  },
+  {
+    "url": "https://water.esrivn.net/CloudCoreTechApi/odata/Config/Init?appid=0&userid=0",
+    "reason": "Official viewer configuration route timed out after 20 seconds with no response."
+  },
+  {
+    "url": "https://opendata.danang.gov.vn/",
+    "reason": "DNS resolution failed; no city open-data dataset could be inspected."
+  },
+  {
+    "url": "https://congdulieu.vn/",
+    "reason": "Connection/DNS resolution timed out; no open-data catalog could be inspected."
+  },
+  {
+    "url": "https://khodulieu.danang.gov.vn/",
+    "reason": "Preliminary headers answered 200 but the body request failed to connect; no catalog or parcel resource could be inspected."
+  },
+  {
+    "url": "https://thongtinquyhoachxaydung.danang.gov.vn/",
+    "reason": "Connection timed out; this planning host was not a cadastral-vector candidate."
+  },
+  {
+    "url": "https://gisportal.danang.gov.vn/sxd/",
+    "reason": "URLError: timed out"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/server/rest/services"
+  },
+  {
+    "url": "https://danang.gov.vn/thong-tin-dat-dai"
+  },
+  {
+    "url": "https://egov.danang.gov.vn/"
+  },
+  {
+    "url": "https://gopy.danang.gov.vn/cgyfiles/2025/9/26/3176%20TTQLDL_1758876983228.pdf"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/assets/config-dosm.json"
+  },
+  {
+    "url": "https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=347742"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/portal/sharing/rest/search"
+  },
+  {
+    "url": "https://thongtin.diagioi.gov.vn/docs/files/code/REST_API/wfs-js.html"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure (curl exit 6)"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=deleted_at&province=eq.Tanganyika&limit=1",
+    "reason": "400"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,gps_coordinates,province,ville,commune,quartier,latitude,longitude,parcel_type,land_district,territoire,collectivite,groupement,village,is_subdivided,created_at,updated_at&ville=eq.Manono&limit=3",
+    "reason": "400"
+  }
+]

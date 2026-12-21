@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after 5 seconds; DNS resolved 41.111.165.232 but no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after 5 seconds; no HTML or JavaScript."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after 5 seconds; no HTML or JavaScript."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after 5 seconds; no public-service page or endpoint configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Connection timed out after 5 seconds; no form, protocol, schema or geometry."
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://a.dgdn.dz/constantine.html",
+    "reason": "Connection timed out after 5 seconds; no HTML or map configuration."
+  },
+  {
+    "url": "https://www.wilaya-constantine.dz/",
+    "reason": "DNS resolution timeout after 5 seconds."
+  },
+  {
+    "url": "https://www.constantine.dz/",
+    "reason": "DNS could not resolve host."
+  }
+]

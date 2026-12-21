@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://campinas.sp.gov.br/sites/metadadosgeoespaciais",
+    "reason": "Connection timeout on current official link target."
+  },
+  {
+    "url": "https://zoneamento.campinas.sp.gov.br/",
+    "reason": "Connection timeout; no viewer JavaScript/configuration or parcel response obtained."
+  },
+  {
+    "url": "https://portal-adm.campinas.sp.gov.br/servico/consultar-metadados-espaciais",
+    "reason": "The service page is accessible, but it linked to the timed-out metadadosgeoespaciais target and did not itself expose a parcel endpoint."
+  },
+  {
+    "url": "http://zoneamento.campinas.sp.gov.br/",
+    "reason": "Connection timeout over HTTP; same service host was not reinterpreted as a new source."
+  },
+  {
+    "url": "https://informacao-didc.campinas.sp.gov.br/metadados.php",
+    "reason": "Historical municipal DIDC metadata catalog documented lot/cadastral downloads, but HTTPS connection timed out."
+  },
+  {
+    "url": "http://informacao-didc.campinas.sp.gov.br/metadados.php",
+    "reason": "Historical DIDC metadata route also timed out over HTTP."
+  },
+  {
+    "url": "https://informacao-didc.campinas.sp.gov.br/",
+    "reason": "Historical DIDC host root timed out."
+  },
+  {
+    "url": "http://informacao-didc.campinas.sp.gov.br/",
+    "reason": "Historical DIDC host root timed out over HTTP."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/MapServer/1?f=pjson",
+    "reason": "HTTP 403 for official national CAR layer metadata; query route was not pursued after repeated 403 responses."
+  },
+  {
+    "url": "https://geo.cati.sp.gov.br/server/rest/services/cadastro_ambiental_rural?f=pjson",
+    "reason": "Official state CATI folder listing returned ArcGIS error 499 Token Required anonymously; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/portals/dFCi4j751Fk5jtHP?f=pjson",
+    "reason": "ArcGIS organization metadata returned HTTP 403; public service and layer metadata remained accessible."
+  },
+  {
+    "url": "https://portal-adm.campinas.sp.gov.br/servico/consultar-zoneamento",
+    "reason": "Web inspection returned HTTP 400 content-length refusal on the large official page; the linked public map did not expose parcel geometry in this run."
+  },
+  {
+    "url": "https://portal-adm.campinas.sp.gov.br/servico/busca-do-codigo-cartografico",
+    "reason": "Web inspection returned HTTP 400 content-length refusal on the large official page; no parcel geometry endpoint was exposed."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0?f=pjson",
+    "reason": "New official PAMGIA SIGEF layer metadata returned HTTP 403; no access-control bypass or alternate token was attempted."
+  },
+  {
+    "url": "https://consulta.car.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=consulta_publica%3Airu&outputFormat=application%2Fjson&srsName=EPSG%3A4674&bbox=-47.14%2C-22.90%2C-47.12%2C-22.88%2CEPSG%3A4674&count=3&propertyName=cod_imovel%2Cthe_geom",
+    "reason": "HTTP 400; actual geometry field is geom, not the_geom. The error exposed the case-sensitive safe field names and was not retained."
+  },
+  {
+    "url": "https://consulta.car.gov.br/api/geoServices/getGeoServerLayerLink",
+    "reason": "POST with themes=[\"imovel_rural\"] returned HTTP 500 after two bounded retries; direct WFS discovery succeeded through the official viewer configuration instead."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0",
+    "reason": "403"
+  }
+]

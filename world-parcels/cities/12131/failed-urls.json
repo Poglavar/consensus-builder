@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS",
+    "reason": "Supplied prior failed route; official NLSC documentation describes this cadastral WFS as application/service controlled, so it was not retried or repackaged as a candidate."
+  },
+  {
+    "url": "https://gis.limi.com.tw/server/rest/services/Hosted/%E5%98%89%E7%BE%A9%E5%B8%82%E5%9C%B0%E7%B1%8D112_from%E5%98%89%E5%B8%82%E5%BA%9C_97/FeatureServer/103",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://lands.cyhg.gov.tw/",
+    "reason": "Strict-TLS request timed out; no parcel response."
+  },
+  {
+    "url": "https://www.chiayi.gov.tw/",
+    "reason": "Strict-TLS DNS request timed out; no parcel response."
+  },
+  {
+    "url": "https://www.land.chiayi.gov.tw/",
+    "reason": "Strict-TLS DNS request timed out; no parcel response."
+  },
+  {
+    "url": "https://easymap.land.moi.gov.tw/Index",
+    "reason": "Strict-TLS request timed out; no parcel response."
+  },
+  {
+    "url": "https://3dmaps.nlsc.gov.tw/FrontMap/",
+    "reason": "Strict TLS verification failed on the observed connection; no certificate exception was used and no parcel geometry was obtained."
+  },
+  {
+    "url": "https://pqt-chiayietw.land.nat.gov.tw/CountyChange.servlet?COUNTY=10017",
+    "reason": "Returned HTTP 302 to the authenticated index instead of parcel data."
+  },
+  {
+    "url": "https://pqt-chiayietw.land.nat.gov.tw/CountyChange.servlet?COUNTY=16",
+    "reason": "Returned HTTP 302 to the authenticated index instead of parcel data."
+  },
+  {
+    "url": "https://pqt-chiayietw.land.nat.gov.tw/CountyChange.servlet?COUNTY=%E5%98%89%E7%BE%A9%E5%B8%82",
+    "reason": "Returned HTTP 302 to the authenticated index instead of parcel data."
+  },
+  {
+    "url": "https://pqt-chiayietw.land.nat.gov.tw/Qry_QryParcelInfo",
+    "reason": "Anonymous POST parcel probe returned HTTP 200 with an empty body; no geometry or safe feature identity."
+  },
+  {
+    "url": "https://gis.limi.com.tw/server/rest/services/Hosted/%E5%98%89%E7%BE%A9%E5%B8%82%E5%9C%B0%E7%B1%8D112_from%E5%98%89%E5%B8%82%E5%BA%9C_97/FeatureServer/103?f=pjson",
+    "reason": "Live strict-TLS metadata request returned Cloudflare HTTP 522."
+  },
+  {
+    "url": "https://gis.limi.com.tw/server/rest/services/Hosted/%E5%98%89%E7%BE%A9%E5%B8%82%E5%9C%B0%E7%B1%8D112_from%E5%98%89%E5%B8%82%E5%BA%9C_97/FeatureServer/103/query",
+    "reason": "Exact WUP-point query using EPSG:3826 geometry returned Cloudflare HTTP 522; no count, feature, or polygon was observed."
+  }
+]

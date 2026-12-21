@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "1848",
+  "cityName": "Milan",
+  "sourceId": "it-lombardia-siar-particelle-agricole-provincia-milano",
+  "candidateSha256": "0d15e26b83fd6c289ae1696dbaf955f938f49d565d2885da472ad711bf0a97cb",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "d80a4da8b3b3324172974248f621657a41b4c192758c98ee3b3c0e7dfc7d149a",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32632",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "it-lombardia-siar-particelle-agricole-provincia-milano",
+      "cityCode": "1848",
+      "contractSha256": "ee311834c0159e2b5df5a42eb727b3e0794516e9f020bd00a88778c45a010f79",
+      "evidenceSha256": "27d60f07d7c333b2c146c537b636fb6e0d70a7efc441c653387e84d78f96f7ce",
+      "metadataSha256": "1685a43b1f26bc685c58ae765d52bda4fb12ae10ea6ba007c0ea9c02dc77c327",
+      "nativeSha256": "33e3fe996bced22c1b4b51488a1902966ca3dfc0620156494ab4112cefd84c77",
+      "cacheSha256": "d80a4da8b3b3324172974248f621657a41b4c192758c98ee3b3c0e7dfc7d149a",
+      "nativeCrs": "EPSG:3003",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "Inverse of Italy zone 1 + Monte Mario to WGS 84 (4) + axis order change (2D)",
+      "operationPipeline": "proj=pipeline step inv proj=tmerc lat_0=0 lon_0=9 k=0.9996 x_0=1500000 y_0=0 ellps=intl step proj=push v_3 step proj=cart ellps=intl step proj=helmert x=-104.1 y=-49.1 z=-9.9 rx=0.971 ry=-2.917 rz=0.714 s=-11.68 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+      "operationAccuracyM": 4,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 3.8906691735059e-9,
+      "featureCount": 3,
+      "samples": [
+        {
+          "parcelId": "IT-LOM-SIARL-MI-RG1-837583~93a46ecde4222e66915142208dde30599e9fe31587c7a9f14ad6b97608bf9506~136",
+          "nativeVertexCount": 7,
+          "adapterVertexCount": 7,
+          "maxVertexDifferenceM": 3.8906691735059e-9,
+          "maxBoundaryDifferenceM": 3.895146691911611e-9
+        },
+        {
+          "parcelId": "IT-LOM-SIARL-MI-RG1-2997817~f506d8fcf3a3aef2ce6fcce06e462c83ba746bce68be9bb81ffa954286d87bf9~44513",
+          "nativeVertexCount": 6,
+          "adapterVertexCount": 6,
+          "maxVertexDifferenceM": 1.898694689238098e-9,
+          "maxBoundaryDifferenceM": 1.980825491091637e-9
+        },
+        {
+          "parcelId": "IT-LOM-SIARL-MI-RG1-835892~3db7b29464335e93af2c1d0de5def7f1756069eac6350d00bbb1fb81435132f2~133065",
+          "nativeVertexCount": 21,
+          "adapterVertexCount": 21,
+          "maxVertexDifferenceM": 3.2562006088244663e-9,
+          "maxBoundaryDifferenceM": 2.9569352576124092e-9
+        }
+      ],
+      "maxBoundaryDifferenceM": 3.895146691911611e-9,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "d80a4da8b3b3324172974248f621657a41b4c192758c98ee3b3c0e7dfc7d149a",
+  "featureCount": 3,
+  "sampleIds": [
+    "IT-LOM-SIARL-MI-RG1-837583~93a46ecde4222e66915142208dde30599e9fe31587c7a9f14ad6b97608bf9506~136",
+    "IT-LOM-SIARL-MI-RG1-2997817~f506d8fcf3a3aef2ce6fcce06e462c83ba746bce68be9bb81ffa954286d87bf9~44513",
+    "IT-LOM-SIARL-MI-RG1-835892~3db7b29464335e93af2c1d0de5def7f1756069eac6350d00bbb1fb81435132f2~133065"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "dati.lombardia.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:19:34.629Z",
+      "queryHash": "2855d5adce4fbd0e7a4013b8c913cb8dc2cf7db6e1ee9d0d12b0b9c8eccf4910",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 509
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "dati.lombardia.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T16:19:58.767Z",
+      "queryHash": "2855d5adce4fbd0e7a4013b8c913cb8dc2cf7db6e1ee9d0d12b0b9c8eccf4910",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 510
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

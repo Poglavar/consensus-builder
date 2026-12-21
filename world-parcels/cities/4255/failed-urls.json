@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://kplr.gkp.pk/",
+    "reason": "Supplied prior route now returns HTTP 200 and proves Shabqadar service coverage, but exposes no anonymous parcel geometry or public parcel layer."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/latest-home/",
+    "reason": "Supplied prior route is an official Revenue home/news page; it provides agency prose and links, not an anonymous Shabqadar parcel-polygon service."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "Supplied prior route now returns HTTP 200, but SDLR is scoped to merged districts and exposes no Shabqadar parcel geometry."
+  },
+  {
+    "url": "https://nsdi.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://lcbkp.gov.pk/pages/tmas-in-khyber-pakhtunkhwa?lang=ur",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.apps.lgkp.gov.pk/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://kplr.gkp.pk/Appointment/SearchLandRecord",
+    "reason": "HTTP 302 to /Account/Login?code=0; the resulting admin login wall blocked anonymous parcel search. No credentials were used."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Public landing page describes account/CNIC/biometric ownership search and e-Fard issuance, but exposes no anonymous parcel geometry."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/Account/Login",
+    "reason": "Login page requires CNIC or email and password; no parcel geometry is available anonymously and no login was attempted."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/progress",
+    "reason": "HTTP 302 to /login; additionally the SDLR project is for merged districts, not settled Charsadda/Shabqadar."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Official Charsadda digitization progress page returned HTTP 200 but no public parcel polygon endpoint or download."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/settlement-and-land-record-7-districts/",
+    "reason": "Official merged-district GIS page returned HTTP 200 but is wrong regional scope and has no public parcel geometry."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/dlr-msg/",
+    "reason": "Official GIS-cadastre policy page returned HTTP 200 but no anonymous parcel service was exposed."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Official census/administrative GIS page returned HTTP 200 but is not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "Official national mapping site returned HTTP 200 but no public Shabqadar parcel geometry or service endpoint was found."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/35"
+  }
+]

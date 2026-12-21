@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/524/query?where=1%3D1&geometry=34.7800%2C32.0840%2C34.7815%2C32.0853&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=oid_chelka%2Cms_gush%2Cms_chelka%2Cms_gush_vechelka%2Ctr_idkun_acharon&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Retained prior attempt on the known municipal source returned HTTP 571 maintenance HTML; not used as the new candidate."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8177d54a2c6f4745b2956a8f1f254f40/data?f=pjson",
+    "reason": "The web fetch route could not access this item-data URL; item metadata and the public FeatureServer layer were accessible through ordinary GET."
+  },
+  {
+    "url": "https://data.gov.il/api/3/action/package_show?id=israel_mapping_center/e-new-data-gov-il",
+    "reason": "HTTP 404; CKAN-style package route did not expose the official assessment-parcels dataset."
+  },
+  {
+    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=a03a4d39-29d6-4245-b07c-2554d4eab17c&limit=1",
+    "reason": "HTTP 404; official page/search result exposed a resource UUID but no working anonymous datastore route."
+  },
+  {
+    "url": "https://data.gov.il/api/3/action/package_show?id=a03a4d39-29d6-4245-b07c-2554d4eab17c",
+    "reason": "HTTP 404; resource UUID is not a package identifier."
+  },
+  {
+    "url": "https://data.gov.il/he/datasets/israel_mapping_center/e-new-data-gov-il",
+    "reason": "Direct curl returned HTTP 403; search indexing established an official assessment-parcels ZIP listing, but the download URL was not exposed anonymously."
+  },
+  {
+    "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer"
+  },
+  {
+    "url": "https://www.gov.il/en/Departments/Topics/cadaster-3d"
+  },
+  {
+    "url": "https://open.govmap.gov.il/geoserver/opendata/wfs"
+  },
+  {
+    "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/524"
+  },
+  {
+    "url": "https://utility.arcgis.com/usrsvcs/servers/8177d54a2c6f4745b2956a8f1f254f40/rest/services/Hosted/CadasterGushHelkaBaaluiot/FeatureServer/0"
+  }
+]

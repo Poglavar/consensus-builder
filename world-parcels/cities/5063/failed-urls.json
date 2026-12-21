@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/12",
+    "reason": "Prior queue record marked this direct Pima GIS route unsuccessful; current web metadata describes the layer, but it was not retried under the prior-failure rule."
+  },
+  {
+    "url": "https://pimamaps.pima.gov/Geocortex/Essentials/PublicPM/REST/sites/pchydrosite/map/mapservices/primarysource-10",
+    "reason": "Prior queue record marked this Geocortex route unsuccessful; the current viewer configuration was checked through a different map-directory URL."
+  },
+  {
+    "url": "https://gis.pima.gov/parcels/",
+    "reason": "Prior queue record marked the parcel-search UI unsuccessful; it is a search interface rather than the retained polygon service."
+  },
+  {
+    "url": "https://pro.tucsonaz.gov/parcel_search/10926004D",
+    "reason": "Prior queue record marked this Tucson parcel-search route unsuccessful; no polygon service was obtained from it."
+  },
+  {
+    "url": "https://pimamaps.pima.gov/arcgis/rest/services/LandRecords/ParcelsGroup/MapServer/0?f=pjson",
+    "reason": "Current viewer configuration route returned HTTP 403 Cloudflare managed challenge; no retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://services3.arcgis.com/9coHY2fvuFjG9HQX/ArcGIS/rest/services/Pima_County_Properties_HFL/FeatureServer/16/query",
+    "reason": "Metadata was accessible, but live attribute/count queries returned zero features; it was not used as the candidate despite its stale indexed description."
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Parcels/MapServer/10?f=pjson",
+    "reason": "Official ADWR map-server host returned HTTP 403 Cloudflare managed challenge; the accessible public ArcGIS FeatureServer copy was used instead."
+  }
+]

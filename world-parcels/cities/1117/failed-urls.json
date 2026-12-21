@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://www.foi.gov.ph/requests/cadastral-map-of-baguio-city/",
+    "reason": "Queue-provided prior failed route; the current first-party FOI page is available and was rechecked as registry evidence, but it exposes no public parcel vector service."
+  },
+  {
+    "url": "https://main.baguio.gov.ph/",
+    "reason": "Queue-provided prior failed municipal route; not repeated because the first-party Open Data Portal provided a current alternate municipal route."
+  },
+  {
+    "url": "https://map.baguio.gov.ph/",
+    "reason": "Queue-provided prior failed municipal map route; not repeated without a new cause."
+  },
+  {
+    "url": "https://ebpls.baguio.gov.ph/",
+    "reason": "Queue-provided prior failed municipal business-permit route; not a verified parcel-vector source and not repeated without a new cause."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/regions/14/link-status",
+    "reason": "401"
+  },
+  {
+    "url": "https://data.baguio.gov.ph/api/v1/dataset/s?search=Baguio&limit=100",
+    "reason": "HTTP 200 but bounded curl timed out after receiving 1,158,897 bytes from an oversized broad dataset listing; no parcel geometry was returned. A bounded search=parcel request completed with zero results."
+  },
+  {
+    "url": "http://124.106.17.249:54125/api/provinces?regionId=14",
+    "reason": "Official LAMS CAR API timed out twice under bounded timeouts before schema or province data; repeated probing stopped."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=denr_parcel_data&QUERY_LAYERS=denr_parcel_data&INFO_FORMAT=application/json&CRS=CRS:84&BBOX=120.59236215245,16.4203678734897,120.59636215245,16.4243678734897&WIDTH=101&HEIGHT=101&I=50&J=50&FEATURE_COUNT=3",
+    "reason": "HTTP 200 empty GeoJSON response because the LMB layer’s advertised Metro Manila extent excludes Baguio; classified as wrong extent, not provider absence."
+  },
+  {
+    "url": "http://124.106.17.249:54125/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  }
+]

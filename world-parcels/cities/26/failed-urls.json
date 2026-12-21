@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.surveys.gov.tt/publicmap",
+    "reason": "Two bounded anonymous GET attempts timed out after 20 seconds and 30 seconds. The official viewer was not treated as absent; the current CMIS Hub route was followed instead."
+  },
+  {
+    "url": "https://cmis.surveys.gov.tt/server/rest/services/Cadastral_Parcel_Service/FeatureServer?f=pjson",
+    "reason": "HTTP 499 Token Required. This stale service path was exposed in the current Experience configuration but was not usable anonymously."
+  },
+  {
+    "url": "https://cmis.surveys.gov.tt/server/rest/services/Cadastral_Parcel_Service/FeatureServer/5?f=pjson",
+    "reason": "HTTP 404 Service not found. The current web-map data exposes a different working public path under CMIS_Parcels/Cadastral_Parcels_Public."
+  }
+]

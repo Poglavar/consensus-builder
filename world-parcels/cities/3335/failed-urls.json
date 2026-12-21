@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET returned HTTP 302 to the identical path with a 464-byte self-redirect body; the current ?back=true catalogue route returned HTTP 200."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Warrington_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path with a 464-byte self-redirect body; ordinary anonymous session-cookie setup followed the same public endpoint to the signed publisher object and then HTTP 200."
+  },
+  {
+    "url": "https://www.warrington.gov.uk/maps",
+    "reason": "Current anonymous GET returned HTTP 403 with a Cloudflare challenge; no CAPTCHA or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.warrington.gov.uk/planning",
+    "reason": "Current anonymous GET returned HTTP 403 with a Cloudflare challenge; no CAPTCHA or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.warrington.gov.uk/landcharges",
+    "reason": "Current anonymous GET returned HTTP 403 with a Cloudflare challenge; no CAPTCHA or access-control bypass was attempted."
+  }
+]

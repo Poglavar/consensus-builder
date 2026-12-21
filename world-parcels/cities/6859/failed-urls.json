@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://tuxtla.gob.mx/1Mapa-municipal",
+    "reason": "403"
+  },
+  {
+    "url": "https://sigetux.tuxtla.gob.mx/",
+    "reason": "403"
+  },
+  {
+    "url": "https://chiapas.gob.mx/funcionarios/estatal/ejecutivo/instituto-registral",
+    "reason": "Prior official directory route was unsuccessful; IREC/state cadastral custodian was independently confirmed through current first-party pages."
+  },
+  {
+    "url": "https://tuxtla.gob.mx/ventanilla/",
+    "reason": "Prior municipal procedure route was unsuccessful and did not expose parcel geometry."
+  },
+  {
+    "url": "https://sigetux.tuxtla.gob.mx/iciplam/doctos/MANUAL_DE_USUARIO_GEOTUX_v2.pdf",
+    "reason": "Documentation route was not an accessible parcel polygon dataset and was unsuccessful from the direct request path."
+  },
+  {
+    "url": "https://innovacion.tuxtla.gob.mx/taip/ArchivosFracciones/898.pdf",
+    "reason": "Municipal procedure/administrative document, not a parcel polygon service; prior direct route was unsuccessful."
+  },
+  {
+    "url": "https://apicatastro.tuxtla.gob.mx/",
+    "reason": "HTTP 200 Laravel landing page; no public parcel response or documented feature endpoint was exposed."
+  },
+  {
+    "url": "https://catastrosig.tuxtla.gob.mx:8181/geoserver/GDB07101/",
+    "reason": "TLS certificate chain verification failed; no certificate exception was authorized, so no GeoServer probing or bypass was attempted."
+  },
+  {
+    "url": "http://catastrosig.tuxtla.gob.mx:8181/geoserver/GDB07101/",
+    "reason": "HTTP 400: server reported that this host/port combination requires TLS."
+  },
+  {
+    "url": "https://catastrogeo.tuxtla.gob.mx:8181/SIG/",
+    "reason": "TLS certificate chain verification failed; no certificate exception was authorized."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/?name__icontains=parcelas&page_size=100",
+    "reason": "The public API ignored the attempted filter and the large response timed out after 20 seconds; it was not used as source evidence."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/1678",
+    "reason": "HTTP 404 Not Found while checking the public dataset-detail sequence; the live WFS layer remained directly accessible."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/rest/layers/geonode%3Aa__07_PARCELAS_RAN_2020.json",
+    "reason": "HTTP 401 GeoServer REST authentication wall; no login or credential attempt was made."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Aa__07_PARCELAS_RAN_2020&resultType=hits&srsName=EPSG%3A4326&bbox=-93.14%2C16.68%2C-93.10%2C16.72%2CEPSG%3A4326",
+    "reason": "HTTP 200 XML reported numberOfFeatures=0, inconsistent with the same bounded GetFeature returning 3 features; not used for enumeration or completeness."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Aa__07_PARCELAS_RAN_2020&resultType=hits",
+    "reason": "HTTP 200 but inconsistent zero count; not used for completeness."
+  }
+]

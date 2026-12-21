@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://banglarbhumi.gov.in/",
+    "reason": "timeout (web fetch HTTP 400)"
+  },
+  {
+    "url": "https://banglarbhumi.gov.in/BanglarBhumi/KnowYourProperty.action",
+    "reason": "timeout/invalid operation in fetch/indexed output"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24426/14273.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24425/14274.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24426/14274.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24426/14272.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24427/14273.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/15/24425/14275.pbf",
+    "reason": "404"
+  }
+]

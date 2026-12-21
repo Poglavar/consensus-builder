@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "451",
+    "id": "yerevan",
+    "name": "Yerevan",
+    "country": "Armenia",
+    "countryCode": "AM",
+    "iso3": "ARM",
+    "point": [
+      44.505655051258,
+      40.180088343519
+    ],
+    "currency": {
+      "locale": "hy-AM",
+      "code": "AMD"
+    }
+  },
+  "descriptor": {
+    "id": "am-yerevan-municipal-cadastral-parcels",
+    "name": "Yerevan municipal cadastral land parcels",
+    "adapter": "arcgis",
+    "endpoint": "https://gis.yerevan.am/server/rest/services/Հողամաս_search/FeatureServer/1/query",
+    "idField": "cadastre_code",
+    "objectIdField": "objectid",
+    "idType": "string",
+    "idPattern": "^[0-9]{2}-[0-9]{3}-[0-9]{4}-[0-9]{4}$",
+    "idPrefix": "AM-YEREVAN-GIS-",
+    "parcelNumberField": "cadastre_code",
+    "outFields": [
+      "objectid",
+      "cadastre_code"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 2000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "AM",
+    "metricSrid": 32638,
+    "cityIds": [
+      "yerevan"
+    ],
+    "maxConcurrentQueries": 2,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Yerevan Municipality Geoportal / Yerevan City Management Technologies",
+    "attribution": "Yerevan Municipality Geoportal / Yerevan City Management Technologies",
+    "licenceNote": "Public anonymous GET access verified; public item has no explicit reuse licence. Reuse terms and attribution requirements remain a follow-up.",
+    "scope": "Bounded Yerevan municipal cadastral parcel samples. Geographic completeness, city-boundary coverage and current-versus-historic semantics are unmeasured.",
+    "evidenceFile": "evidence/source-layer-metadata.json"
+  },
+  "sampleIds": [
+    "AM-YEREVAN-GIS-01-006-0524-0159",
+    "AM-YEREVAN-GIS-01-004-0009-0382",
+    "AM-YEREVAN-GIS-01-009-0054-0012"
+  ],
+  "metricEpsg": 32638,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-layer-metadata.json",
+      "evidence/source-item-metadata.json",
+      "evidence/source-safe-exact-response.geojson"
+    ],
+    "basis": "First-party public municipal Feature Service, polygon layer named Հողամաս search (land-plot search), parent Cadastre layers, cadastre_code field and three matching full native-code polygons. This is a systematic cadastral land-plot layer, with no sale/development/planning attributes observed. National legal-title authority is not asserted."
+  },
+  "evidenceFiles": [
+    "evidence/input-integrity.json",
+    "evidence/source-layer-metadata.json",
+    "evidence/source-item-metadata.json",
+    "evidence/source-service-metadata.json",
+    "evidence/source-safe-exact-request.json",
+    "evidence/source-safe-exact-response.geojson",
+    "evidence/country-currency-locale.json",
+    "evidence/source-review.json"
+  ],
+  "qualificationScope": "parcel-availability-v1 initial exact-ID availability; projection, coverage, binding and detailed geometry review are second-pass follow-ups."
+}

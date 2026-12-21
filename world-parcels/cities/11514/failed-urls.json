@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://www.changzhou.gov.cn/"
+  },
+  {
+    "url": "https://zrzyj.changzhou.gov.cn/"
+  },
+  {
+    "url": "https://data.changzhou.gov.cn/"
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/"
+  },
+  {
+    "url": "https://www.jiangsu.tianditu.gov.cn/"
+  },
+  {
+    "url": "http://zrzy.jiangsu.gov.cn/cz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/CZ_Vector/MapServer?f=pjson",
+    "reason": "TLS certificate verification failed; no source-specific TLS exception was authorized."
+  },
+  {
+    "url": "https://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/CZ_Vector_Anno/MapServer?f=pjson",
+    "reason": "TLS certificate verification failed; no source-specific TLS exception was authorized."
+  },
+  {
+    "url": "https://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/ZTCG/TDTZTFW2025/MapServer?f=pjson",
+    "reason": "TLS certificate verification failed; no source-specific TLS exception was authorized."
+  },
+  {
+    "url": "http://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/CZ_Vector/MapServer?f=pjson",
+    "reason": "HTTP 400."
+  },
+  {
+    "url": "http://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/CZ_Vector_Anno/MapServer?f=pjson",
+    "reason": "HTTP 400."
+  },
+  {
+    "url": "http://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/ZTCG/TDTZTFW2025/MapServer?f=pjson",
+    "reason": "HTTP 400."
+  },
+  {
+    "url": "https://www.0519bdc.com/",
+    "reason": "Anonymous request timed out."
+  },
+  {
+    "url": "http://www.0519bdc.com/",
+    "reason": "Anonymous request timed out or returned no usable response."
+  },
+  {
+    "url": "https://0519bdc.com/",
+    "reason": "Anonymous request timed out."
+  },
+  {
+    "url": "http://0519bdc.com/",
+    "reason": "Anonymous request returned no usable response."
+  },
+  {
+    "url": "https://www.0519bdc.com/estateplat-register/page/v2.1/login?url=https%3A%2F%2Fwww.0519bdc.com%2F",
+    "reason": "Authentication wall; anonymous parcel geometry was not available."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/changzhou/server/index"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/changzhou/backend/resource/getResourceList"
+  },
+  {
+    "url": "https://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/CZ_Vector/MapServer"
+  },
+  {
+    "url": "https://www.0519bdc.com/estateplat-register/page/v2.1/login"
+  },
+  {
+    "url": "https://www.changzhou.gov.cn/opendata/index.php?m=open&c=index&a=search"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://bhunaksha.assam.gov.in/",
+    "reason": "Historical failed URL supplied in queue context; current recheck on this run returned HTTP 200 and is documented in requestOutcomes."
+  },
+  {
+    "url": "https://dharitree.assam.gov.in/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/click_info",
+    "reason": "The exact immutable WUP point was tested against the nearest published Sadar village partition; the service returned a JSON error, not a polygon. The same endpoint returned a positive polygon in its valid rural partition and is not globally treated as failed."
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/parcel_info"
+  },
+  {
+    "url": "https://ilrms.assam.gov.in/index"
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/assets/index-qVUqnX9k.js"
+  },
+  {
+    "url": "https://www.nic.gov.in/project/bhunaksha/"
+  }
+]

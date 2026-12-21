@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.jixi.gov.cn/jixi/c100076/202409/c06_306577.shtml"
+  },
+  {
+    "url": "https://www.jixi.gov.cn/jixi/c100004/202404/c06_295129.shtml"
+  },
+  {
+    "url": "https://www.jixi.gov.cn/jixi/c100004/202411/c06_315153.shtml"
+  },
+  {
+    "url": "https://www.jixi.gov.cn/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://jixi.gov.cn/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://zrzyj.jixi.gov.cn/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://map.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "502"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/home",
+    "reason": "404"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iserver/services",
+    "reason": "404"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/web-ui/config.js",
+    "reason": "404"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/gateway/catalog/search.json?resourceType=SERVICE&pageSize=100&currentPage=1&orderBy=VISITCOUNT&orderType=DESC&searchType=SEARCH",
+    "reason": "400"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_TDT/rest/maps/BIG_%E9%B8%A1%E8%A5%BF_%E7%9F%A2%E9%87%8F%E7%BA%BF%E5%88%92_2020_1520",
+    "reason": "TLS wrong-version handshake failure on the catalog-advertised HTTPS form; TLS verification was not disabled."
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_TDT/rest/maps/BIG_%E9%B8%A1%E8%A5%BF_%E7%9F%A2%E9%87%8F%E7%BA%BF%E5%88%92_2020_1520",
+    "reason": "HTTP 302 to /sso/login; login and access-control bypass were not attempted. This is a basemap access failure, not evidence of no cadastre."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services.json"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services.json?keywords=%E5%9C%B0%E7%B1%8D"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/jixi/web-ui/index.html"
+  },
+  {
+    "url": "https://www.jixi.gov.cn/jixi/c101238/202404/c06_294251.shtml"
+  },
+  {
+    "url": "https://zrzyt.hlj.gov.cn/zrzyt/c112206/202511/c00_31890208.shtml"
+  }
+]

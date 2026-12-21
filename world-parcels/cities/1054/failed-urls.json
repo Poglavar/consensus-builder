@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=48.19,16.35,48.21,16.37,EPSG:4326&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; attempted latitude/longitude bbox order did not return features."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=16.35,48.19,16.37,48.21&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; explicit bbox CRS suffix was required for the working request form."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=48.19,16.35,48.21,16.37&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; wrong axis/order form."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=16.1,48.1,16.6,48.4&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; broad bbox without explicit bbox CRS suffix did not return features."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=48.1,16.1,48.4,16.6&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; wrong axis/order form."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=48.1,16.1,48.4,16.6,EPSG:4326&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; wrong axis/order form."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=INTERSECTS(SHAPE%2CPOINT(16.3628692928117%2048.1999946432305))&propertyName=OBJECTID,SHAPE&maxFeatures=10",
+    "reason": "HTTP 200 empty collection for the exact WUP point; not evidence of citywide absence."
+  },
+  {
+    "url": "https://www.wien.gv.at/kultur/kulturgut-plaene-franziszeisch",
+    "reason": "Direct page fetch returned HTTP 500 in the web fetcher; official indexed search result and WFS/purpose evidence were used instead."
+  },
+  {
+    "url": "https://www.wien.gv.at/inhalt/viennagis-datenquellen",
+    "reason": "Direct page fetch returned HTTP 500 in the web fetcher; official indexed search result and current WFS capabilities were used instead."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=2283,340175,2286,340178,EPSG:31256&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection after a repaired native-CRS bbox probe; the layer is historical Franziszeischer Kataster, not a current parcel source."
+  },
+  {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:FRANZKATOGD&outputFormat=application/json&srsName=EPSG:4326&bbox=340175,2283,340178,2286,EPSG:31256&propertyName=OBJECTID,SHAPE&maxFeatures=3",
+    "reason": "HTTP 200 empty collection; swapped native CRS axis probe did not return features."
+  },
+  {
+    "url": "https://kataster.bev.gv.at/",
+    "reason": "TLS certificate verification failed in the research environment (unable to get local issuer certificate); no certificate exception was used."
+  },
+  {
+    "url": "http://kataster.bev.gv.at/tiles/kataster/16/35764/22380.pbf",
+    "reason": "HTTP 301 redirected to HTTPS; the redirected host could not be fetched with TLS verification."
+  },
+  {
+    "url": "https://kataster.bev.gv.at/tiles/kataster/16/35746/22726.pbf",
+    "reason": "The official live Vienna tile URL was not accessible through the web fetcher; direct local HTTPS validation also fails on the host certificate chain."
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/",
+    "reason": "HTTP 403 from Microsoft Azure Application Gateway; response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "HTTP 403; current direct response is the ANCFCC maintenance page, so no viewer/configuration or parcel endpoint could be followed."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "HTTP 403; current direct response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "HTTP 403; current direct response is the ANCFCC maintenance page. The indexed form is title-specific and requires personal/captcha/payment workflow, not anonymous polygons."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/produitsCartographie/",
+    "reason": "HTTP 403; current direct response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/nos-m%C3%A9tiers/cartographie/",
+    "reason": "HTTP 403; current direct response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf",
+    "reason": "HTTP 403 from the current official host; the indexed catalogue describes cartographic products, not an anonymous parcel-vector download."
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/",
+    "reason": "HTTP 403; no anonymous professional cadastral service or parcel layer was exposed."
+  },
+  {
+    "url": "http://aularache.ma/",
+    "reason": "DNS resolution failed. This is the Larache urban-agency URL listed by the official federation page."
+  },
+  {
+    "url": "https://aularache.ma/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.aularache.ma/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://www.aularache.ma/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://taamir.gov.ma/",
+    "reason": "Connection timed out; urban-planning portal unavailable to this bounded anonymous probe."
+  },
+  {
+    "url": "https://www.taamir.gov.ma/",
+    "reason": "Connection timed out; no portal response."
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "Connection timed out; no portal response."
+  },
+  {
+    "url": "https://www.communelarache.ma/map",
+    "reason": "Redirected to /ar/map, which returned HTTP 404; no municipal map/API route."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.federation-majal.ma/fr/reseau-aum"
+  },
+  {
+    "url": "https://www.communelarache.ma/fr"
+  },
+  {
+    "url": "https://www.communelarache.ma/ar"
+  },
+  {
+    "url": "https://aut.gov.ma/services/"
+  }
+]

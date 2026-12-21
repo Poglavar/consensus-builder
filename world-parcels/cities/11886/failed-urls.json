@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.cixi.gov.cn/"
+  },
+  {
+    "url": "https://qf.ningbo.gov.cn/cx",
+    "reason": "Prior queue evidence: unsuccessful Cixi local portal route; not retried because the retained failure was not a parcel-service route."
+  },
+  {
+    "url": "https://cixi.gov.cn/",
+    "reason": "Prior queue evidence: unsuccessful municipal root fetch; not retried because the retained failure was not a parcel-service route."
+  },
+  {
+    "url": "https://qf.ningbo.gov.cn/qfpt/cx/fwbk/sjfw/index.html",
+    "reason": "HTTP 403 on anonymous request; no access-control bypass attempted."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=%E6%B5%99%E6%B1%9F%E7%9C%81%E5%AE%81%E6%B3%A2%E5%B8%82%E6%85%88%E6%BA%AA%E5%B8%82",
+    "reason": "HTTP 401 未授权; this administrative lookup did not expose parcel data."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 from official provincial Tianditu map; repeated access stopped after the provider block."
+  },
+  {
+    "url": "https://databus.dataq.zgj.ningbo.gov.cn/NBS_GG_DB/GeoScene/ogc/server/rest/services/SYFBSJ/GTBGDC2022/MapServer?f=pjson",
+    "reason": "Anonymous metadata request timed out after 20 seconds and once after 30 seconds; no repeated probing."
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index",
+    "reason": "HTTP 418 from direct anonymous catalogue request; search-index evidence was available but did not identify a Cixi parcel service."
+  },
+  {
+    "url": "https://databus.dataq.zgj.ningbo.gov.cn/NBS_GG_DB/GeoScene/ogc/server/rest/services/SYFBSJ/GTBGDC2022/MapServer",
+    "reason": "Novel official endpoint configured by the viewer, but metadata timed out twice before layer purpose, CRS, fields or geometry could be inspected. Concrete retry action is to repeat one bounded metadata request when the host is available."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html",
+    "reason": "Novel official platform, but no Cixi parcel layer in the anonymous current site registry/developer documentation; service application is required for platform data services."
+  },
+  {
+    "url": "https://land.zgj.ningbo.gov.cn/qyzdyjs-map/"
+  },
+  {
+    "url": "https://land.zgj.ningbo.gov.cn/qyzdyjs-map/assets/index-VI-X4ZlR.js"
+  },
+  {
+    "url": "https://zgj.ningbo.gov.cn/module/download/downfile.jsp?classid=0&filename=db7786fd89ba4a1bb5ea95079a2bf2f8.pdf"
+  }
+]

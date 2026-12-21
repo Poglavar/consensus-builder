@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/",
+    "reason": "403"
+  },
+  {
+    "url": "https://services7.arcgis.com/zS9XJu9pHZz3Rf6V/arcgis/rest/services/Taourirt_PA_WGS84/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/",
+    "reason": "Official home page exposes service links but no anonymous parcel layer or geometry response."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "Official cadastral mandate page only; no public feature service or polygon response."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "Official product description only; cadastral-map purpose is documented but no public vector endpoint is exposed."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/",
+    "reason": "Official Taourirt office directory only; no parcel geometry or map service."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "Official Taourirt title-bound plan-order form only; no anonymous parcel polygons or geometry endpoint. Requires identity/contact data, title or requisition number, CAPTCHA, SMS, and payment."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/PlanCadastral",
+    "reason": "Service information page only; it links to the same order workflow and exposes no parcel layer."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/CartographiePage",
+    "reason": "Official cartography product-order page; city/topographic cartography is not an accessible cadastral parcel vector source."
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "Anonymous current route timed out; official descriptions identify it as urban-planning documents/zoning, not cadastral parcels."
+  },
+  {
+    "url": "https://www.data.gov.ma/data/fr/dataset/?q=cadastre",
+    "reason": "HTTP 200 catalog search returned no datasets for cadastre."
+  },
+  {
+    "url": "https://www.data.gov.ma/data/fr/dataset/?q=parcelle",
+    "reason": "HTTP 200 catalog search returned no datasets for parcelle."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Taourirt%20parcel&num=100&f=json",
+    "reason": "HTTP 200 ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Taourirt%20cadastre&num=100&f=json",
+    "reason": "HTTP 200 ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=parcelles%20Taourirt&num=100&f=json",
+    "reason": "HTTP 200 ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/18582e92ecc0497dad3b01c709685f5e/data?f=pjson",
+    "reason": "Readable web-map configuration contains planning, zoning, buildings, equipment, and parking layers, not cadastral parcels."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "TLS certificate verification failed; no narrow exception was authorized. The forest-administration service's cadastral purpose and Taourirt coverage were not established."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf",
+    "reason": "Official catalogue is cartographic/topographic product evidence, including a Taourirt city plan, not an accessible cadastral parcel vector dataset."
+  },
+  {
+    "url": "https://www.auo.org.ma/auoj.asp?codelangue=23&info=1456",
+    "reason": "Regional agency page and plan-document notices only; no cadastral parcel geometry or public vector endpoint."
+  },
+  {
+    "url": "https://www.auo.org.ma/auoj.asp?codelangue=23&info=1636&parent=1449",
+    "reason": "Urban-planning geoportal description only; no cadastral parcel layer."
+  },
+  {
+    "url": "https://communetaourirt.ma/ar",
+    "reason": "Official municipal site checked; no cadastral map, parcel API, WFS/OGC route, or polygon download exposed."
+  }
+]

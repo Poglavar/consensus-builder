@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://zwfw.hubei.gov.cn/webview/yslb/bdcdj/bdcdj_hs.html",
+    "reason": "Official Huangshi cadastral viewer timed out in the web fetch and ordinary curl after 20 seconds with 0 bytes; no page JavaScript/configuration or geometry response was obtained."
+  },
+  {
+    "url": "http://zwfw.hubei.gov.cn/webview/yslb/bdcdj/bdcdj_hs.html",
+    "reason": "HTTP redirected to the same HTTPS viewer, which then timed out; HTTP-to-HTTPS is not treated as a new source."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Official provincial Tianditu host failed to connect within the bounded timeout; no parcel layer or geometry response was observed."
+  },
+  {
+    "url": "http://hubei.tianditu.gov.cn/",
+    "reason": "Official provincial Tianditu HTTP host also failed to connect within the bounded timeout; no parcel layer or geometry response was observed."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "Official national catalog direct request returned HTTP 502 Bad Gateway; the accessible search/catalog description did not expose a Huangshi parcel polygon service."
+  },
+  {
+    "url": "http://www.webmap.cn/main.do?method=index2",
+    "reason": "HTTP redirected to the HTTPS national catalog, which returned HTTP 502; the protocol variant is not a new source."
+  },
+  {
+    "url": "http://data.huangshi.gov.cn/api-dataexchange/filemanage/portal/download/942/13304",
+    "reason": "Official public-data catalog download route returned HTTP 200 with JSON resp_code=1, Not Authenticated; it is a file-only land-supply resource, not observed parcel geometry."
+  },
+  {
+    "url": "http://data.huangshi.gov.cn/api-exchangeportal/homeCommonTree/homeCataAppliCommitInterface",
+    "reason": "Probe of the catalog interface route returned HTTP 400, Missing request header x-userid-head; no interface schema or geometry was exposed."
+  },
+  {
+    "url": "https://zrzy.huangshi.gov.cn/"
+  },
+  {
+    "url": "http://data.huangshi.gov.cn/portal/"
+  },
+  {
+    "url": "http://data.huangshi.gov.cn/api-exchangeportal/homeCommonTree/homeCataInfo"
+  }
+]

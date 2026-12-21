@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: public WFS service is disabled. The official static local-authority ZIP route succeeded and is the actionable route."
+  },
+  {
+    "url": "https://www.lichfielddc.gov.uk/planning-policy/interactive-local-plan-map",
+    "reason": "HTTP 200 but wrong purpose: planning policy polygons, not cadastral parcels."
+  },
+  {
+    "url": "https://gis.lichfielddc.gov.uk/arcgis/rest/services/PUBLIC/Elections_2015/MapServer/3",
+    "reason": "HTTP 200 but wrong purpose: Fazeley administrative parish boundary, not cadastral parcels."
+  }
+]

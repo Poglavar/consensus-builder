@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "held_unqualified_non_government_lead"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  }
+]

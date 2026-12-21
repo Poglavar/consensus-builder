@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "893",
+  "cityName": "San Salvador",
+  "sourceId": "sv-opamss-san-salvador-planimetria-31",
+  "candidateSha256": "b9becd6bcad68fb5d5121648c37f39cee763bd47393c7eeee290070499c8fa62",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 4
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 2,
+      "returnedCount": 2
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 2
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+      "featureCount": 2,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32616",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "7b435db6da8c550523f85c6b5f9521ae7d347dc808d9b3ad4211a793512dc8d5",
+  "featureCount": 2,
+  "sampleIds": [
+    "OPAMSS:cod_parcel:061405280130",
+    "OPAMSS:cod_parcel:061405280131"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:47.652Z",
+      "queryHash": "426724af992ff370dde7e74b3460deae4cd997c01006ac4caf86b42f399cc0a9",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 722
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:48.380Z",
+      "queryHash": "426724af992ff370dde7e74b3460deae4cd997c01006ac4caf86b42f399cc0a9",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 220
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:48.602Z",
+      "queryHash": "15e1ea620770ab7c570268e80baec45b12165fb1c434b63b5d90223cb598fd24",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 2,
+      "httpStatus": 200,
+      "elapsedMs": 199
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:48.806Z",
+      "queryHash": "426724af992ff370dde7e74b3460deae4cd997c01006ac4caf86b42f399cc0a9",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 223
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:49.031Z",
+      "queryHash": "426724af992ff370dde7e74b3460deae4cd997c01006ac4caf86b42f399cc0a9",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 207
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geovisor.opamss.org.sv",
+      "method": "GET",
+      "startedAt": "2026-10-20T18:36:49.242Z",
+      "queryHash": "15e1ea620770ab7c570268e80baec45b12165fb1c434b63b5d90223cb598fd24",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 2,
+      "httpStatus": 200,
+      "elapsedMs": 185
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

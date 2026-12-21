@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://volbti.ru/publichnaya-kadastrovaya-karta/",
+    "reason": "Supplied prior failed URL; not retried because no cause-fixing route was identified."
+  },
+  {
+    "url": "https://volbti.ru/",
+    "reason": "Supplied prior failed URL; not retried because no cause-fixing route was identified."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Supplied prior failed URL; not retried because the queue marks this national viewer as previously unsuccessful and no current cause-fixing route was available."
+  },
+  {
+    "url": "https://map.volgadmin.ru/",
+    "reason": "Official older municipal hostname timed out after bounded connect/read attempts; no polygon response."
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/WS/Map2008.asmx/GetLayers",
+    "reason": "Anonymous layer-tree request returned HTTP 200 with an empty array; no parcel layer or geometry."
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/WS/Map2008.asmx/GetState2",
+    "reason": "HTTP 500 ArgumentNullException in the viewer's configuration cache; no map state or projection returned."
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/WS/Map2008.asmx/Search",
+    "reason": "CadastralBlock search request returned HTTP 500 ArgumentNullException; no feature response."
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/WS/Map2008.asmx/GetObjectRect",
+    "reason": "Object lookup request returned HTTP 500 ArgumentNullException; no object bounds or geometry."
+  },
+  {
+    "url": "https://gic.volgadmin.ru/Program/Default.aspx?style=2"
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/"
+  },
+  {
+    "url": "https://volgmap.ru/vlg.map/WS/Map2008.asmx?WSDL"
+  }
+]

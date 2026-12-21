@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://makani.sharkia.gov.eg/login"
+  },
+  {
+    "url": "https://gopp.gov.eg/%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9/FeatureServer/0"
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.egypt.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/testmoc/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/testmoc/MapServer/1/query?f=pjson&geometry=31.5984131782602,30.647762716809&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID,NAME,E_NAME,CODE,code_new,loc_id&returnGeometry=false"
+  }
+]

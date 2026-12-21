@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.tangshan.gov.cn/zhuzhan/zw_sdzdxq_fengrun/index_5.html",
+    "reason": "405"
+  },
+  {
+    "url": "http://www.fengrun.gov.cn/",
+    "reason": "HTTP 403 from the Fengrun government portal; no parcel source or configuration was exposed."
+  },
+  {
+    "url": "https://www.fengrun.gov.cn/",
+    "reason": "Bounded HTTPS GET timed out; no parcel source was obtained and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://zrzyghj.tangshan.gov.cn/",
+    "reason": "Hostname did not resolve; no current Tangshan bureau endpoint was obtained from this guessed hostname."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/streetscape/",
+    "reason": "Direct hash-route request returned HTTP 418 Cloud-WAF response. The non-hash viewer route and current static configuration were accessible and inspected."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍区/queryResults.json?returnContent=true",
+    "reason": "Anonymous POST returned a JSON 400 geometry-format error; the corrected bounded-box probe succeeded and returned only cadastral-zone features."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/河北地籍子区/queryResults.geojson?returnContent=true",
+    "reason": "Anonymous bounded query returned JSON error code 500 with no features. No retry was made after the single provider error."
+  }
+]

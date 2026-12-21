@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://www.gaomi.gov.cn/",
+    "reason": "Existing queue failure retained as prior evidence; not retried."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13837&y=6650&shape=shape",
+    "reason": "HTTP 400, service code 308010 (request parameters invalid or missing); no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13837&y=6650",
+    "reason": "HTTP 400, service code 308010 (request parameters invalid or missing); no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13642&y=6412&shape=shape",
+    "reason": "HTTP 400, service code 308010 after using the WUP-point Web-Mercator tile; no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 400, service code 308010; no capabilities or geometry."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "HTTP 500 with an empty request; generic catalog call, not a parcel geometry response."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo",
+    "reason": "Initial request with an incorrect id-only payload returned HTTP 400/status 1 'information is empty'; corrected layerid/isshow metadata request succeeded."
+  },
+  {
+    "url": "https://ywtb.dnr.shandong.gov.cn:8085/loginType",
+    "reason": "TLS negotiation failed with OpenSSL wrong-version-number; the same service is reachable over HTTP on port 8085. No TLS verification was disabled."
+  },
+  {
+    "url": "https://zwfw.shandong.gov.cn/",
+    "reason": "TLS certificate hostname mismatch during provincial-service discovery; no parcel request was made."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/loginType"
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/cadastralmapnotice"
+  }
+]

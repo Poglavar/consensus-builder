@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://kot-samarinda.atrbpn.go.id/",
+    "reason": "Prior retained city setting recorded failure; not retried because the first-party GEOTAS route supplied a current local land-office alternative."
+  },
+  {
+    "url": "https://geoportal.samarindakota.go.id/satu-peta",
+    "reason": "Prior retained route recorded failure; not retried after the current GEOTAS WFS supplied an actionable first-party parcel source."
+  },
+  {
+    "url": "https://geoserver-geoportal.samarindakota.go.id/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Prior retained route failed; current municipal GeoServer was checked through the documented `/geoserver/ows` alternative instead."
+  },
+  {
+    "url": "https://geoserver-geoportal.samarindakota.go.id/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Prior retained route failed; current municipal GeoServer was checked through the documented `/geoserver/ows` alternative instead."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta",
+    "reason": "Prior retained Bhumi route failed; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter[default][_eq]=true&filter[status][_eq]=published&fields=*,fields.*",
+    "reason": "Prior retained Bhumi route failed; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/peta",
+    "reason": "Prior retained Bhumi route failed; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/unsur_peta",
+    "reason": "Prior retained Bhumi route failed; not retried."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://geoserver-geoportal.samarindakota.go.id/geoserver/web/",
+    "reason": "HTTP redirect loop/maximum redirects during current route check."
+  },
+  {
+    "url": "https://geoserver-geoportal.samarindakota.go.id/geoserver/rest/about/version",
+    "reason": "HTTP 401 during current route check; no credentials used."
+  },
+  {
+    "url": "https://asetpemkotsamarinda.id/",
+    "reason": "DNS resolution failure; no HTTP response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=Samarinda&rows=100",
+    "reason": "Bounded request timed out after 25 seconds with no response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/dataset/?q=Samarinda",
+    "reason": "HTTP 403 from the national CKAN HTML search route."
+  },
+  {
+    "url": "https://data.kaltimprov.go.id/api/3/action/package_search?q=Samarinda&rows=100",
+    "reason": "DNS resolution failure during bounded regional CKAN API check."
+  },
+  {
+    "url": "https://data.kaltimprov.go.id/dataset/data-kelas-ketersediaan-tanah-untuk-perkebunan-per-kab-kota-tahun-2022",
+    "reason": "DNS resolution timed out during bounded regional route check; search-indexed dataset was reviewed as non-polygon tabular data."
+  }
+]

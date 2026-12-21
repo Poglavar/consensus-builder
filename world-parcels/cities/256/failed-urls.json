@@ -1,0 +1,54 @@
+[
+  {
+    "url": "http://geoportal.uzn.me/apollo/ogc/wfs/parcele_i_objkti_utm?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://webmap.uzn.me/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://emapa.me/",
+    "reason": "403"
+  },
+  {
+    "url": "https://wis.gov.me/geoportal",
+    "reason": "Current request timed out after 8 seconds; no page body."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Current request timed out after 10 seconds."
+  },
+  {
+    "url": "http://wis.gov.me/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Current request timed out after 8 seconds."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=uzv%3Aparcele_v",
+    "reason": "Current request timed out after 8 seconds."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=uzv%3Aparcele_v&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=19.261%2C42.439%2C19.265%2C42.443%2CEPSG%3A4326&count=3&propertyName=geom%2Cid%2Cko%2Cbr_parcele%2Cnaziv_ko%2Cnaziv_po",
+    "reason": "Current bounded request timed out after 10 seconds; no geometry body."
+  },
+  {
+    "url": "https://geoportal.uzn.me/apollo/ogc/wfs/parcele_i_objkti_utm?service=WFS&request=GetCapabilities",
+    "reason": "TLS certificate validation failed; request was not retried with verification disabled."
+  },
+  {
+    "url": "https://geoportal.uzn.me/apollo/ogc/wms/parcele_i_objkti_utm?service=WMS&request=GetCapabilities",
+    "reason": "TLS certificate validation failed; no anonymous capabilities response."
+  },
+  {
+    "url": "https://wis.gov.me/geoserver/wfs"
+  },
+  {
+    "url": "https://geoportal.co.me/geoportal/geoportal.html"
+  },
+  {
+    "url": "https://geoportal.co.me/Geoportal01/"
+  },
+  {
+    "url": "https://webmap.uzn.me/geoportal01/Compositor.WebClient.ashx?p=%2fgeoportal01%2fFull.aspx&e=en-US.release.js"
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://deltastate.gov.ng/",
+    "reason": "HTTP 200 official home page, but no public cadastral parcel map/API/download was exposed."
+  },
+  {
+    "url": "https://deltastate.gov.ng/sabzz1/",
+    "reason": "HTTP 200 official service page, but it links only procedures/documents and no parcel polygons."
+  },
+  {
+    "url": "https://deltastate.gov.ng/wp-json/wp/v2/search?search=D%27LARMS%26per_page=100",
+    "reason": "HTTP 200 empty search result; no public D’LARMS service URL was found."
+  },
+  {
+    "url": "https://deltastate.gov.ng/wp-json/wp/v2/search?search=D%27LARMS&per_page=100",
+    "reason": "Correctly parameterized HTTP 200 empty search result; no public D’LARMS service URL was found."
+  },
+  {
+    "url": "https://deltastate.gov.ng/wp-content/uploads/2024/12/Approved-Delta-State-BERAP-2025.pdf",
+    "reason": "HTTP 200 reform document evidences future/ongoing digitization, not an accessible parcel dataset."
+  },
+  {
+    "url": "https://www.deltastate.gov.ng/wp-content/uploads/2024/07/Delta-State-2023-BERAP-Implementation-Progress-Report-1-1.pdf",
+    "reason": "HTTP 200 progress document reports automation/GIS as ongoing; no public polygon endpoint."
+  },
+  {
+    "url": "https://deltastate.gov.ng/wp-content/uploads/2024/12/process-for-obtaining-c-of-o-2.pdf",
+    "reason": "HTTP 200 procedure confirms registry and survey-plan workflow but provides no public parcel geometry."
+  },
+  {
+    "url": "https://deltastategov.com.ng/portfolio-item/ministry-of-lands-and-survey/",
+    "reason": "HTTP 403 Cloudflare challenge; no challenge bypass attempted."
+  },
+  {
+    "url": "https://deltairs.com/ground-rent-information/",
+    "reason": "HTTP 200 Zone Two land-fee schedule includes Abraka but exposes no parcel geometry."
+  },
+  {
+    "url": "https://viisaus.com/case-studies/delta-state-government/",
+    "reason": "HTTP 200 vendor case study describes a private implementation but exposes no public anonymous parcel endpoint and is not first-party parcel evidence."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "HTTP 200 national authority page exposes service descriptions only; no public Abraka parcel layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 cadastral mandate page; no anonymous parcel data route."
+  },
+  {
+    "url": "https://lands.fmhud.gov.ng/billing-portal",
+    "reason": "HTTP 200 federal billing portal; no parcel geometry service."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&page_size=100&search=parcel",
+    "reason": "HTTP 200 catalog search returned 30 non-parcel energy/infrastructure/boundary resources."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities listed no cadastral or parcel layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=se4allWS%3Anigeria_state_boundaries&resultType=hits&srsName=EPSG%3A4326&bbox=6.103,5.787,6.105,5.789,EPSG%3A4326",
+    "reason": "HTTP 200 bounded response was an administrative-boundary probe, not a parcel source; zero features is not a zero parcel result."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=1&bbox=6.103,5.787,6.105,5.789,EPSG%3A4326",
+    "reason": "HTTP 200 returned one administrative MultiPolygon, explicitly excluded from parcel research."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/"
+  }
+]

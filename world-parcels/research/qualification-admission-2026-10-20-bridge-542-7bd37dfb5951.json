@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "542",
+      "appCityId": "praha_prague",
+      "cityName": "Praha (Prague)",
+      "qualificationCityName": "Praha (Prague)",
+      "cityId": "wup2025:542",
+      "countryCode": "CZ",
+      "country": "Czechia",
+      "sourceId": "cz-praha-gspub-zakladni-mapa-parcely",
+      "appCenterLatLon": [
+        50.0728145508303,
+        14.4460466671753
+      ],
+      "wupPointLatLon": [
+        50.0728145508303,
+        14.4460466671753
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "481434a00dd9dbd679efe34bce06e52b3b1e8e0350966b90ec8da71a452a88b6",
+        "evidenceOriginalSha256": "481434a00dd9dbd679efe34bce06e52b3b1e8e0350966b90ec8da71a452a88b6",
+        "evidenceExportSha256": "481434a00dd9dbd679efe34bce06e52b3b1e8e0350966b90ec8da71a452a88b6"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "69647750cf7c6cca5bc0dd329a9bbbdae42f6cbca753e3a4ad93c1adb24d1ec8",
+        "evidenceExportSha256": "0c5cd51385e27189fe180d6884af5a67a3814e91e1fb205e7a56f83d94273432",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "481434a00dd9dbd679efe34bce06e52b3b1e8e0350966b90ec8da71a452a88b6",
+          "cacheSha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+          "qualificationSha256": "69647750cf7c6cca5bc0dd329a9bbbdae42f6cbca753e3a4ad93c1adb24d1ec8"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "CZ-PRAHA-ZAKLADNI-MAPA-7271642015920000",
+          "CZ-PRAHA-ZAKLADNI-MAPA-7270242002720000",
+          "CZ-PRAHA-ZAKLADNI-MAPA-7270242011480010"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "29b8eae5db43c5925aca72a53ee24067e64fc609929caf7fd9b059ce7b26b41e",
+        "evidenceExportSha256": "211a2c863043bfdd9b4e152ca7f0e7cf912bb051368a0982a9435651abd006c4",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32633",
+        "inputSha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+        "evidenceOriginalSha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+        "evidenceExportSha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-542-7bd37dfb5951/542/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "211a2c863043bfdd9b4e152ca7f0e7cf912bb051368a0982a9435651abd006c4",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "88bd3f62ec1362107b061af399e557f9f71200bab66a6e0d5f27e3bb932662cd",
+        "metricCrs": "EPSG:32633",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "cz-praha-gspub-zakladni-mapa-parcely",
+        "adapter": "arcgis",
+        "endpoint": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14",
+        "idField": "PARCKEY",
+        "idFields": null,
+        "idPrefix": "CZ-PRAHA-ZAKLADNI-MAPA-",
+        "metricSrid": 32633,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "http://www.basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.georepertoire.gouv.sn/",
+    "reason": "timeout after 15 seconds"
+  },
+  {
+    "url": "https://www.dgid.sn/contact"
+  },
+  {
+    "url": "https://www.dgid.sn/projets/presid"
+  },
+  {
+    "url": "https://www.dgid.sn/wp-content/uploads/2022/11/arrete_n_10012_du_14_juin_2017_portant_organisation_de_la_dgid_zip_0.pdf"
+  }
+]

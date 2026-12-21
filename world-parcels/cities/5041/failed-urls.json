@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/d27a63800cba4cc6a855a712b9d1380f?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/d27a63800cba4cc6a855a712b9d1380f/data?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/server/rest/services/Land_Information_Management/Polokwane_SDF/FeatureServer/14",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/dac7ea5addab4bf885bdde3eeaeb6861?f=pjson",
+    "reason": "HTTP 200 JSON error code 403/GWM_0003 when following current viewer web-map item metadata; viewer config and public layer endpoint remained usable."
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/dac7ea5addab4bf885bdde3eeaeb6861/data?f=pjson",
+    "reason": "HTTP 200 JSON error code 403/GWM_0003 when following current viewer web-map data; viewer config directly exposed the public layer URL."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/CSGSearch/MapServer?f=pjson",
+    "reason": "DNS resolution failed in this environment; no national CSG feature query was attempted through this host."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Web fetch timed out; official search result still documented the national CSG custodian."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Web fetch timed out; official search result documented national spatial/alphanumeric cadastral components and the Limpopo/Polokwane office."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "Web fetch timed out; official search result documented available cadastral spatial categories including erven and farm portions."
+  }
+]

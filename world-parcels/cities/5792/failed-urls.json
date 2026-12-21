@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://a.dgdn.dz/tebessa.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://wilaya-tebessa.dz/",
+    "reason": "connection-failed"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/2022_S2C.pdf"
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/ar/activites-ar/1914-2024-11-11-11-08-26"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=parcelle&num=100&f=json"
+  },
+  {
+    "url": "https://espace-citoyen.dgdn.gov.dz/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.anfu.dz/",
+    "reason": "HTTP 500 / blocked page"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/DOCUMENTS/Decret_n_76_63_du_25_mars_1976.pdf"
+  }
+]

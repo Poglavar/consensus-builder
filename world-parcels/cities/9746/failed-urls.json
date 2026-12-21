@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/jjbdcdj/bdckpzs/202505/t20250514_5650170.shtml"
+  },
+  {
+    "url": "https://news.cjn.cn/hbpd_19912/xy_19928/202307/t4619015.htm"
+  },
+  {
+    "url": "https://zrzygh.xiangyang.gov.cn/",
+    "reason": "TLS certificate validation failed: certificate subject did not match the requested host; request was not retried with verification disabled."
+  },
+  {
+    "url": "http://zrzygh.xiangyang.gov.cn/",
+    "reason": "HTTP 403 Forbidden from nginx."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Anonymous HTTPS request timed out within 25 seconds; no configuration or service schema was retrieved."
+  },
+  {
+    "url": "http://hubei.tianditu.gov.cn/",
+    "reason": "Anonymous HTTP request timed out without response headers."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/standardMap",
+    "reason": "Official link route timed out; standard-map content is not cadastral parcel geometry in any event."
+  },
+  {
+    "url": "http://hubei.tianditu.gov.cn/standardMap",
+    "reason": "Anonymous HTTP request timed out without response headers."
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/web/yslb/bdcdj/bdcdj.html",
+    "reason": "Anonymous HTTPS GET timed out within 22 seconds; official procedure evidence says authentication is required. No polygon response was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=5",
+    "reason": "National catalog vector-data route timed out; no Xiangyang cadastral parcel dataset was identified."
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202610/t20261012_6030779.shtml"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/kms/yw/201912/t20191230_1821768.shtml"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  }
+]

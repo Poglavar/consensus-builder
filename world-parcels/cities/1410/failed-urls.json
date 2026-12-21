@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.moj.gov.iq/contact_us.php",
+    "reason": "Historical failed URL supplied by the queue; not retried because it is prior evidence, not proof of absence."
+  },
+  {
+    "url": "https://moj.gov.iq/view.9289/",
+    "reason": "Historical failed URL supplied by the queue; the current www variant was checked successfully instead."
+  },
+  {
+    "url": "https://mnpcd.mop.gov.iq/GovernorateDetails.php?gov=4",
+    "reason": "Historical failed URL supplied by the queue; not retried."
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATA.aspx",
+    "reason": "Current fetch timed out; search result states spatial links/services are temporarily suspended."
+  },
+  {
+    "url": "https://www.iiir-mim.gov.iq/ar/",
+    "reason": "Current fetch returned HTTP 502; no parcel service was exposed."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "IGP state-land service link redirected to the IGP default page; the service is state-land ownership, not cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/256ef724595a4643ba0d59935446b493/data?f=json",
+    "reason": "IGP embedded map data returned HTTP 200 JSON error 403 Subscription is disabled / item not accessible; item purpose is informal settlements, not parcels."
+  },
+  {
+    "url": "https://atlasgis.maps.arcgis.com/sharing/rest/content/items/817e226bef05494b9ee8436e2081754a/data?f=json",
+    "reason": "Nineveh atlas application data returned HTTP 200 JSON error 403 Subscription is disabled / item not accessible."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/Parcels/FeatureServer?f=json",
+    "reason": "Anonymous service metadata returned HTTP 200 JSON error 499 Token Required; ArcGIS item-search extent is Baghdad, not Mosul."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/Mosul__map1/FeatureServer?f=json",
+    "reason": "Anonymous service metadata returned HTTP 200 JSON error 499 Token Required; item purpose and schema were not observable."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/mousal/FeatureServer?f=json",
+    "reason": "Anonymous service metadata returned HTTP 200 JSON error 499 Token Required; no parcel purpose or geometry observed."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/iraq_plan/FeatureServer?f=json",
+    "reason": "Anonymous service metadata returned HTTP 200 JSON error 499 Token Required; no parcel purpose or geometry observed."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/%D8%A7%D9%84%D8%A7%D8%B6%D8%A7%D8%A8%D9%8A%D8%B1/FeatureServer?f=json",
+    "reason": "Anonymous service metadata returned HTTP 200 JSON error 499 Token Required; possible land-record title did not establish cadastral purpose."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/fc5e74d7713b44e091e4bddb028fcd8?f=json",
+    "reason": "ArcGIS item metadata returned HTTP 400 Item does not exist or is inaccessible; item-search metadata still showed Baghdad-only extent."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/2beb1f6a36834c9b81a8975dcaf129da/data?f=json",
+    "reason": "Mosul__map1 web-map/service item data returned HTTP 200 JSON error 403 Subscription is disabled / item not accessible."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/10a1fb2c214549a084222a2ea7f295f7?f=json",
+    "reason": "Mosul-area Untitled122 item metadata returned HTTP 200 JSON error 403 Subscription is disabled / item not accessible; no parcel purpose established."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/Mosul__map1/FeatureServer"
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/Parcels/FeatureServer"
+  },
+  {
+    "url": "https://atlasgis.maps.arcgis.com/sharing/rest/content/items/817e226bef05494b9ee8436e2081754a/data"
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/%D8%A7%D9%84%D8%A7%D8%B6%D8%A7%D8%A8%D9%8A%D8%B1/FeatureServer"
+  }
+]

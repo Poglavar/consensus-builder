@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://webgis.ribeiraopreto.sp.gov.br/portal/apps/sites/",
+    "reason": "Initial direct curl failed TLS verification because the server omitted its DigiCert/Thawte intermediate; the route was later accessed through the official Portal REST API after adding the published intermediate to a source-specific trust bundle without disabling verification."
+  },
+  {
+    "url": "https://webgis.ribeiraopreto.sp.gov.br/server/rest/services/GeoPortal/Geoportal_UsoDoSolo/MapServer",
+    "reason": "Web search fetcher reported the URL inaccessible; this alternative service was not used as parcel evidence."
+  }
+]

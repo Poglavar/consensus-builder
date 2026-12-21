@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after bounded timeout; DNS resolved to 41.111.165.232 but TLS connection did not complete."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out before HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out before HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out before HTTP response."
+  },
+  {
+    "url": "https://a.dgdn.dz/biskra.html",
+    "reason": "Connection timed out before HTTP response."
+  },
+  {
+    "url": "https://wilayabiskra.dz/",
+    "reason": "502"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Local connection timed out after bounded timeout."
+  },
+  {
+    "url": "https://an-cadastre.dz/",
+    "reason": "DNS resolution timed out."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "Normal TLS request timed out before HTTP response."
+  },
+  {
+    "url": "https://a.dgdn.dz/%3C?php+echo++%24adresse+%3B+%3F%3E%2FWathikaCad.php=",
+    "reason": "timeout/unusable"
+  },
+  {
+    "url": "https://a.dgdn.dz/Document_cad.html",
+    "reason": "timeout/unusable"
+  },
+  {
+    "url": "https://a.dgdn.dz/doc_tarif.html",
+    "reason": "timeout/unusable"
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/JO-francais/1976/F1976030.pdf"
+  }
+]

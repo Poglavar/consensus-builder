@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS certificate-chain failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail-data/query-parcelle/query-parcelle/AllLots",
+    "reason": "TLS certificate-chain failure"
+  },
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles",
+    "reason": "DNS timeout"
+  },
+  {
+    "url": "https://www.opf.gouv.ci/annuaire-services-cadastre-pdf",
+    "reason": "indexed official result; direct DNS timeout"
+  },
+  {
+    "url": "https://idufci.gouv.ci/",
+    "reason": "indexed official result; direct TLS certificate-chain failure"
+  },
+  {
+    "url": "https://geoportail.afor.ci/"
+  },
+  {
+    "url": "https://dgi.gouv.ci/SITE_CADASTRE/index.php"
+  },
+  {
+    "url": "https://mairiebouafle.com/quartiers/"
+  },
+  {
+    "url": "https://caidp.ci/uploads/ebba92b04e33bae2a7997f01eb76d5e3.pdf"
+  },
+  {
+    "url": "https://anstat.ci/public/api"
+  },
+  {
+    "url": "https://anstat.ci/public/api and https://geoportail2.anstat.ci/cartotheques"
+  },
+  {
+    "url": "https://www.fiscalitelocale.dgi.gouv.ci/regions.php"
+  },
+  {
+    "url": "https://cadastrenational.dgi.gouv.ci/"
+  }
+]

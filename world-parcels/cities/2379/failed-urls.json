@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://app2.kitchener.ca/appdocs/GISImages/GIS_Web_External/GIS_Metadata_Open_Data/Land_Parcels.html",
+    "reason": "Prior failed route recorded by the queue. The current metadata page is now readable and documents the internal/licensed production parcel layer; this URL is metadata, not the anonymous public polygon endpoint used for the candidate."
+  },
+  {
+    "url": "https://services.arcgis.com/ExP11I9o3OS7Krz9/ArcGIS/rest/services/Property_Parcels/FeatureServer/0",
+    "reason": "Prior failed/obsolete Kitchener route recorded by the queue; current Kitchener Explorer configuration points to a different utility.arcgis.com MapServer and layer 9."
+  },
+  {
+    "url": "https://www.kitchener.ca/council-and-city-administration/data-and-maps/maps/",
+    "reason": "Prior failed route recorded by the queue. The current official open-data page is /council-and-city-administration/data-and-maps/open-data/."
+  },
+  {
+    "url": "https://utility.arcgis.com/usrsvcs/servers/6e4c002c74c34d04933946fa5c989eda/rest/services/OnPoint_Int_Ext/Map_Labels_and_Property/MapServer/9/query?where=1%3D1&geometry=-80.565%2C43.370%2C-80.545%2C43.390&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCELID%2CREGISTRY_PIN&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP response body was an empty FeatureCollection for the bounded southwest window. This is a local extent miss only, not evidence that Kitchener lacks cadastral coverage."
+  },
+  {
+    "url": "https://utility.arcgis.com/usrsvcs/servers/6e4c002c74c34d04933946fa5c989eda/rest/services/OnPoint_Int_Ext/Map_Labels_and_Property/MapServer/9/query?where=1%3D1&geometry=-80.510%2C43.490%2C-80.490%2C43.505&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCELID%2CREGISTRY_PIN&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400; response body was an empty FeatureCollection. The request behavior needs qualification and is not evidence of absence."
+  },
+  {
+    "url": "https://utility.arcgis.com/usrsvcs/servers/6e4c002c74c34d04933946fa5c989eda/rest/services/OnPoint_Int_Ext/Map_Labels_and_Property/MapServer/9/query?where=1%3D1&geometry=-80.420%2C43.430%2C-80.400%2C43.450&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCELID%2CREGISTRY_PIN&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "HTTP 200 ArcGIS error code 400 Invalid URL for this east-side bounded query. This is a service/request behavior to qualify, not evidence of absent cadastre."
+  }
+]

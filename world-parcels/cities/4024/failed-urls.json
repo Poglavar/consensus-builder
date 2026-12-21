@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Anonymous HTTPS GET timed out after 25 seconds before viewer/API inspection."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Web fetch failed; direct shell request to the same host also timed out."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "HTTP fallback timed out; no redirect or response body."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "Official form URL returned HTTP 503 to the live fetch; the indexed form is not a vector parcel source."
+  },
+  {
+    "url": "https://wilaya-djelfa.dz/wp-json/wp/v2/search?search=%D9%85%D8%B3%D8%AD%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A&per_page=10",
+    "reason": "HTTP 200 empty search result; no cadastral endpoint or geometry."
+  },
+  {
+    "url": "https://wilaya-djelfa.dz/wp-json/wp/v2/search?search=cadastre&per_page=10",
+    "reason": "HTTP 200 empty search result; no cadastral endpoint or geometry."
+  },
+  {
+    "url": "https://messaad.baladiya.dz/fr/demandes-urbanisme/certificat-de-conformite/",
+    "reason": "TLS certificate verification failed; no certificate exception was authorized."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO_500K/Default.aspx",
+    "reason": "Timed out; indexed/viewer metadata identifies geology and administrative/raster layers, not cadastral parcels."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Viewer exposes geology, relief, raster, wilaya and commune layers only; no cadastral parcel layer."
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php",
+    "reason": "Official urban-planning SIG exposes POS/PDAU data, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "Anonymous HTTPS GET timed out; no parcel-vector route was observed."
+  },
+  {
+    "url": "https://espace-citoyen.dgdn.gov.dz/",
+    "reason": "Hostname did not resolve; no alternate access or credentials were attempted."
+  },
+  {
+    "url": "https://wilaya-djelfa.dz/"
+  }
+]

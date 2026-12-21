@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://molhs.sk.gov.ng/sogis/"
+  },
+  {
+    "url": "https://sogis.org.ng/"
+  },
+  {
+    "url": "https://sogis.org.ng/app/"
+  },
+  {
+    "url": "https://sogis.org.ng/app/appointment/booking"
+  },
+  {
+    "url": "https://sogis.org.ng/wp-json/wp/v2/pages?search=map&per_page=100"
+  },
+  {
+    "url": "https://sogis.org.ng/wp-json/wp/v2/pages?search=parcel&per_page=100"
+  },
+  {
+    "url": "https://sokotostate.gov.ng/wp-content/uploads/2025/01/TOR-Terms-of-Reference-for-a-Digital-Archive-System-in-Sokoto-1.pdf"
+  },
+  {
+    "url": "https://mbep.sk.gov.ng/wp-content/uploads/2025/07/2025_Sokoto_State_Q2-BIRCN_CR.pdf"
+  },
+  {
+    "url": "https://sogis.org.ng/how-to-register-your-property/"
+  },
+  {
+    "url": "https://surpb.sk.gov.ng/",
+    "reason": "The read operation timed out"
+  }
+]

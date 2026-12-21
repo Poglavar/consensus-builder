@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "TLS verification failure in curl; no certificate exception used"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "TLS verification failure in curl; no certificate exception used"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.gov.za/about-government/contact-directory/fs-municipalities/maluti-phofung",
+    "reason": "404"
+  }
+]

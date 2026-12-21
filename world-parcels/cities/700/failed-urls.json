@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://lvivska.land.gov.ua/mapua/",
+    "reason": "Inherited prior failed route from the immutable queue evidence; current search only re-established official prose describing the national map, not a working parcel-vector endpoint."
+  },
+  {
+    "url": "https://land.gov.ua/faq/",
+    "reason": "Inherited prior failed route from the immutable queue evidence; current official prose was used only to confirm registry purpose, not as a parcel-vector source."
+  },
+  {
+    "url": "https://map.land.gov.ua/",
+    "reason": "Bounded HTTPS request timed out after 20 seconds; prior research also recorded this route as unsuccessful. No alternate access control was bypassed."
+  },
+  {
+    "url": "https://apl.loda.gov.ua/server/rest/services/Hosted/optimal_areas/FeatureServer/0/query?where=1%3D1&geometry=24.0242591668418%2C49.8325969216918&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=fid%2Cobjectid&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 403 Access Denied from the provider edge; no response features."
+  },
+  {
+    "url": "https://apl.loda.gov.ua/server/rest/services/Hosted/optimal_areas/FeatureServer/0?f=pjson",
+    "reason": "The direct anonymous layer JSON route was inaccessible to the fetcher; public service-directory metadata was available through indexed ArcGIS pages, but no direct JSON feature response was obtained."
+  },
+  {
+    "url": "https://apl.loda.gov.ua/server/rest/services/Hosted/Kadastre/FeatureServer",
+    "reason": "HTTP 403 Access Denied on the direct service request. Indexed metadata shows a separate limited extent west of the exact WUP point; no layer polygon response was obtained."
+  },
+  {
+    "url": "https://apl.loda.gov.ua/server/rest/services/Hosted/Kadastr_plots_Lviv/FeatureServer/0",
+    "reason": "The official layer metadata identifies esriGeometryPoint, not parcel polygons; excluded as unusable geometry rather than treated as a candidate."
+  },
+  {
+    "url": "https://map.city-adm.lviv.ua/map/land-cadastre",
+    "reason": "HTTP 403 Forbidden from the anonymous city-portal route; no viewer configuration or parcel geometry was accessible."
+  },
+  {
+    "url": "https://gis.loda.gov.ua/api/materials",
+    "reason": "Bounded HTTPS request timed out after 20 seconds; no API catalog response or parcel download was obtained."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api/geo/parcel?lat=49.8325969216918&lon=24.0242591668418",
+    "reason": "HTTP 403 JSON response: Access restricted: request not allowed. The official documentation says this route can return parcel geometry, but no response geometry was obtained."
+  },
+  {
+    "url": "https://nsdi.gov.ua/api-user/get_parcel_info?lat=49.8325969216918&lng=24.0242591668418",
+    "reason": "HTTP 404 on the legacy/commented viewer route; no parcel response."
+  },
+  {
+    "url": "https://data.gki.com.ua/api-user/rtile/parcels/ua/14/9285/5568.png",
+    "reason": "HTTP 403; the official kadastr.gov.ua configuration identifies this as a PNG raster tile, not an accessible polygon endpoint."
+  },
+  {
+    "url": "https://apl.loda.gov.ua/server/rest/services/Hosted/optimal_areas/FeatureServer/0"
+  }
+]

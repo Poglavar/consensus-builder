@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://sidama.mui.gov.et/?s=Leku+cadastral",
+    "reason": "Search returned HTTP 200 but no results; no parcel endpoint or geometry."
+  },
+  {
+    "url": "https://sidama.mui.gov.et/language/am/?s=%E1%88%8C%E1%8A%A9+%E1%8A%AB%E1%8B%B3%E1%88%B5%E1%89%B0%E1%88%AD",
+    "reason": "HTTP 301 misrouted the Amharic search to an unrelated Ambo path; no Leku result or parcel route."
+  },
+  {
+    "url": "https://imiset.gov.et/knowledge-management/folder/1289/",
+    "reason": "Official Leku town Woreda folder returned no documents and no parcel dataset."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Normal TLS verification failed with a self-signed certificate; certificate verification was not disabled."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Normal TLS verification failed before WFS capabilities, layers, CRS, fields, or extent could be read."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 302 redirected to the TLS-failing HTTPS route; no insecure data access was used."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Direct request failed local certificate-chain verification; indexed metadata identifies only an out-of-city Bishoftu sample."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel%20cadastre%20Leku",
+    "reason": "Normal TLS verification failed with unable-to-get-local-issuer-certificate; no API result was read."
+  },
+  {
+    "url": "https://data.gov.et/api/3/action/package_search?q=parcel%20cadastre%20Leku",
+    "reason": "Host resolution failed; indexed SSGI-WFS metadata did not expose a Leku layer."
+  },
+  {
+    "url": "https://sidamanrsps.gov.et/",
+    "reason": "Host resolution failed in this environment; no regional parcel service was exposed."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsname=EPSG:4326&propertyName=uniqueparcelid,geometry&bbox=38.44317155524684,6.8730325968107,38.44717155524684,6.8770325968107,EPSG:4326&maxFeatures=10"
+  }
+]

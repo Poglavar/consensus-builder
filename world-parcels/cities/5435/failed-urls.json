@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://opendata.hcmgis.vn/",
+    "reason": "TLS certificate hostname mismatch; connection not bypassed"
+  },
+  {
+    "url": "https://maps.hcmgis.vn/"
+  },
+  {
+    "url": "https://hcmgis-geoserver.hcmgis.vn/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gisapi.tphcm.gov.vn/Home/Help"
+  },
+  {
+    "url": "https://geoportal-stnmt.tphcm.gov.vn/geonetwork/geonetwork/api/records/9c155bdb-9346-46dc-bfbe-a95c4d99102c"
+  },
+  {
+    "url": "https://geodata-stnmt.tphcm.gov.vn/geoserver/tnmt/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geodata-stnmt.tphcm.gov.vn/geoserver/tnmt/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=tnmt:v_q2_binhan&srsName=EPSG:4326&outputFormat=application%2Fjson&bbox=106.690,10.825,106.700,10.835,EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://esb-stnmt.tphcm.gov.vn/"
+  },
+  {
+    "url": "https://geodata-stnmt.tphcm.gov.vn/geoserver/tnmt/wms"
+  },
+  {
+    "url": "https://geodata-stnmt.tphcm.gov.vn/geoserver/tnmt/wfs"
+  }
+]

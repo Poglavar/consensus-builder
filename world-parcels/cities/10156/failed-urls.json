@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://www.zwfw.hlj.gov.cn/jmopenpub/jmopen_files/webapp/html5/bdczq/index.html"
+  },
+  {
+    "url": "https://www.jms.gov.cn/"
+  },
+  {
+    "url": "http://www.jmsbdc.org.cn/estateplat-register/page/v2.1/login",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/tdtapi/yxwh/layer/list",
+    "reason": "rejected-as-parcel-source"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services.json",
+    "reason": "rejected-as-parcel-source"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 502 Bad Gateway from the national public resource-catalog route; no service metadata or geometry was obtained."
+  },
+  {
+    "url": "http://www.jmsbdc.org.cn/",
+    "reason": "Root redirects to the login wall at /estateplat-register/page/v2.1/login; no anonymous parcel geometry or public layer configuration was exposed."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/jiamusi/",
+    "reason": "HTTP 404; no current Jiamusi Tianditu node at this official provincial host."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/jms/",
+    "reason": "HTTP 404; no current Jiamusi Tianditu node at this official provincial host."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/tdtapi/geojson/list/tdtslgy_2025",
+    "reason": "GET returned HTTP 404; the current viewer configuration invokes this route with POST. The POST response was a non-parcel forest-point layer and was excluded."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/web-ui/config.js",
+    "reason": "HTTP 404 caused by the old root-relative static path; the current viewer uses /iportal/web-ui/config.js."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/web-ui/js/app.b8eb68a8.js",
+    "reason": "HTTP 404 caused by the old root-relative static path; the current viewer uses /iportal/web-ui/js/app.b8eb68a8.js."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web-ui/js/chunk-21263e8e.12c3dfa8.js",
+    "reason": "HTTP 404; the current webpack configuration uses the hashed chunk filename /iportal/web-ui/js/chunk-21263e8e-3b800203.js."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/tdtapi/geojson/list/",
+    "reason": "HTTP 404; the current endpoint requires a named configured layer and POST."
+  }
+]

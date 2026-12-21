@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "curl status 28: connection timed out after the bounded 8-second connect attempt; web-open also timed out"
+  },
+  {
+    "url": "https://www.igca.gov.ao/index.php",
+    "reason": "curl status 28: connection timed out after the bounded 8-second connect attempt"
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-servicos/81",
+    "reason": "curl status 28: connection timed out after the bounded 8-second connect attempt"
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-noticias/20",
+    "reason": "curl status 28: bounded request did not complete before the command deadline"
+  },
+  {
+    "url": "https://portaldocontribuinte.minfin.gov.ao/perguntas-frequentes/imposto-predial-urbano",
+    "reason": "curl status 60: TLS certificate validation failed in the local curl trust store; no certificate exception used"
+  },
+  {
+    "url": "https://ggpen-maps.onrender.com/api/embed-url",
+    "reason": "400"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao/"
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0"
+  }
+]

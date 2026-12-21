@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions",
+    "reason": "Custodian listing only; no public geometry."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Formal search workflow; no vector response."
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671",
+    "reason": "Paid register procedure; no polygon service."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/ressources/documents/projet-pilote-de-numerisation-du-cadastre",
+    "reason": "Digitization page, not a public vector service."
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "Advertised public service scope excludes Ituri/Mahagi."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key,config_value&is_active=eq.true",
+    "reason": "Current config lists only Nord-Kivu and Sud-Kivu."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,province,ville,commune,quartier,territoire,collectivite,groupement,village&or=(ville.ilike.*Mahagi*,commune.ilike.*Mahagi*,territoire.ilike.*Mahagi*,collectivite.ilike.*Mahagi*,groupement.ilike.*Mahagi*,village.ilike.*Mahagi*)&limit=100",
+    "reason": "The only matches were territory/name rows labeled Bunia; no Mahagi city polygon."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,parcel_sides,road_sides,area_sqm,province,ville,commune,quartier,territoire,collectivite,groupement,village,latitude,longitude,is_subdivided&territoire=eq.Mahagi&limit=100",
+    "reason": "Wrong-extent TEST-* rows near Bunia, not Mahagi city."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "No current parcel layer or vector endpoint."
+  },
+  {
+    "url": "https://amenagement.gouv.cd/carto.html",
+    "reason": "No map service or parcel data."
+  },
+  {
+    "url": "https://amenagement.gouv.cd/database.html",
+    "reason": "Reports/studies only."
+  },
+  {
+    "url": "https://amenagement.gouv.cd/sgat/assets/etudes/CapitalForestier_Atlas_Ituri.pdf",
+    "reason": "Forest/administrative atlas, not parcels."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-CRSN-DOC467",
+    "reason": "Historic administrative map, not parcels."
+  },
+  {
+    "url": "https://caid.cd/cartes/downloads/130.pdf",
+    "reason": "Administrative territory map, not parcels."
+  },
+  {
+    "url": "https://interieur.gouv.cd/ministere/territoires",
+    "reason": "Administrative reference, not cadastre."
+  },
+  {
+    "url": "https://ituri.gouv.cd/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,province,ville,commune,quartier,territoire,latitude,longitude&latitude=gte.2.28892120735103&latitude=lte.2.30892120735103&longitude=gte.30.9818128811922&longitude=lte.31.0018128811922&limit=100",
+    "reason": "WUP-center query empty; not absence evidence."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,province,ville,commune,quartier,territoire,latitude,longitude&latitude=gte.2.30&latitude=lte.2.32&longitude=gte.31.00&longitude=lte.31.02&limit=100",
+    "reason": "North-east query empty; not absence evidence."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,province,ville,commune,quartier,territoire,latitude,longitude&latitude=gte.2.28&latitude=lte.2.30&longitude=gte.30.96&longitude=lte.30.99&limit=100",
+    "reason": "West-south query empty; not absence evidence."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/ressources/documents"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://anat.gouv.cd/ressources"
+  }
+]

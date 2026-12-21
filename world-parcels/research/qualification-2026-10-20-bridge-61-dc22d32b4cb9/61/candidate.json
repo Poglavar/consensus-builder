@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "61",
+    "name": "Turin",
+    "country": "Italy",
+    "countryCode": "IT",
+    "point": [
+      7.64679680623837,
+      45.0659758665918
+    ],
+    "currency": {
+      "locale": "it-IT",
+      "code": "EUR"
+    }
+  },
+  "descriptor": {
+    "id": "it-comune-torino-catasto-urbano",
+    "name": "Comune di Torino Catasto Urbano 1:1500 cadastral polygons",
+    "adapter": "shapefile-snapshot",
+    "endpoint": "http://geoportale.comune.torino.it/sec/zip/catasto_urbano.zip",
+    "allowHttp": true,
+    "idPrefix": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|",
+    "idField": "CIT_PART",
+    "idFields": [
+      "CIT_PART"
+    ],
+    "idType": "integer",
+    "parcelNumberField": "CIT_PART",
+    "outFields": [
+      "CIT_PART"
+    ],
+    "sourceLayer": "catasto_urbano",
+    "sourceCrs": "EPSG:3003",
+    "responseCrs": "EPSG:4326",
+    "returnsWGS84": true,
+    "countryCode": "IT",
+    "metricSrid": 32632,
+    "snapshotScope": "archive",
+    "expectedSnapshotSha256": "1ae313dd9203f2a6c3e13e77efebdc7f1b9f56ef26327e32435be315699e98f1",
+    "expectedSnapshotFeatures": 67587,
+    "shapefileMembers": {
+      "shp": "catasto_urbano.shp",
+      "shx": "catasto_urbano.shx",
+      "dbf": "catasto_urbano.dbf",
+      "prj": "catasto_urbano.prj",
+      "cpg": "catasto_urbano.cpg"
+    },
+    "zipEncoding": "utf-8",
+    "dbfEncoding": "iso-8859-1",
+    "maxSnapshotBytes": 10000000,
+    "maxDecompressedBytes": 24000000,
+    "maxSnapshotFeatures": 70000,
+    "maxSnapshotPoints": 2000000,
+    "maxRecordPoints": 100000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 1,
+    "capabilities": {
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Comune di Torino Geoportale / Sistema Informativo Territoriale",
+    "attribution": "Comune di Torino Geoportale/SIT; Regione Piemonte metadata catalogue.",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+    "licenceNote": "Catalogue lists CC BY 4.0 and no limitations to public access; linked archive label says accesso riservato. Clarify publication/refresh wording in second-pass review.",
+    "scope": "Revision-pinned municipal urban cadastral archive. Initial samples do not establish complete city coverage, legal title, survey accuracy or currentness.",
+    "evidenceFile": "evidence/source-review.json"
+  },
+  "sampleIds": [
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687"
+  ],
+  "absentId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|999999999",
+  "metricEpsg": 32632,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-review.json",
+      "evidence/source-metadata.html"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-review.json",
+    "evidence/source-metadata.html",
+    "evidence/source-metadata.html.request-response.json",
+    "evidence/source-archive.zip",
+    "evidence/source-archive.zip.request-response.json",
+    "evidence/source-projection.prj",
+    "evidence/native-metadata.json",
+    "evidence/native-sample.json",
+    "evidence/currency-config-excerpt.js"
+  ],
+  "followUps": [
+    "Cross-refresh CIT_PART continuity unknown: exact reads bind to this archive revision.",
+    "DBF 2016-07-20; HTTP Last-Modified 2020-12-14; current versus historic record semantics unresolved.",
+    "Prior discovery reports 27 invalid geometries, 897 repeated sheet/parcel groups and a small genuine overlap. Preserve all source features; no repair, deduplication or overlap suppression.",
+    "EPSG operation 1660 is a published northern Italy operation with 4 m accuracy; publisher operation/grid/epoch and absolute survey accuracy are unverified.",
+    "No citywide completeness claim; deeper coverage, binding and quality review deferred.",
+    "Confirm publication wording, refresh policy and reuse notices."
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/native-alignment-evidence.json",
+    "sha256": "f6236882feab7a908ba30e3808cad7e5a7839906d0faf31bda9ec6e5bf4e24e2"
+  }
+}

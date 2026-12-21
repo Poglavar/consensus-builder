@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "DNS resolved to 41.111.165.232, but HTTPS connection timed out after 10 seconds; no HTML or service configuration returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "HTTPS request timed out after 20 seconds; no viewer HTML or JavaScript/configuration returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Web retrieval timed out; no portal HTML, viewer configuration or parcel response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTPS request timed out after 20 seconds; no capabilities XML, feature type, CRS, ID field or service extent returned."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "DNS resolved to 41.106.48.7, but HTTPS connection timed out after 15 seconds; no public parcel geometry or API schema."
+  },
+  {
+    "url": "https://www.cadastre.gov.dz/",
+    "reason": "The current web retrieval could not access the URL; no service metadata or parcel geometry was observed."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "HTTP 503; official DGDN maintenance page."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "Official document route returned HTTP 503 through the current retrieval; it is procedure evidence, not parcel geometry."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/fr/flash-infos/1915-2024-11-17-17-08-27"
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/ar/activites-ar/1914-2024-11-11-11-08-26"
+  },
+  {
+    "url": "https://a.dgdn.dz/tlemcen.html"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/"
+  }
+]

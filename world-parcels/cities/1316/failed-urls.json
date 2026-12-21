@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://mohup.gov.om/",
+    "reason": "Inherited queue failure retained as prior evidence. Current indexed Ministry pages confirm the custodian, but the home page is not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/SeebContract_MIL1/MapServer?f=pjson",
+    "reason": "Current anonymous request returned ArcGIS error 499 Token Required; no service metadata or geometry."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/SeebContract_MIL1/MapServer/11?f=pjson",
+    "reason": "Current anonymous request returned ArcGIS error 499 Token Required; no layer metadata or geometry."
+  },
+  {
+    "url": "https://gov.om/w/get-cadastral-drawing",
+    "reason": "Inherited route and current equivalent were checked. The current official page is a login-gated cadastral-plan procedure, not an anonymous parcel-vector source."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/AlignmentBoundariesWebLayer/MapServer",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/AlignmentBoundariesWebLayer/MapServer/layers",
+    "reason": "Current direct fetch returned HTTP 403 Forbidden; no current layer response."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/AlignmentBoundariesWebLayer/MapServer/1?f=pjson",
+    "reason": "Current anonymous request returned ArcGIS error 499 Token Required; no current schema response."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/AlignmentBoundariesWebLayer/MapServer/1/query",
+    "reason": "Current exact-point bounded query returned ArcGIS error 499 Token Required; no count or polygon."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/MM/EnglishWebsite_mmm12c/MapServer/6",
+    "reason": "Known existing Muscat source; current direct fetch returned HTTP 403. It was excluded from new-source consideration and not repackaged."
+  },
+  {
+    "url": "https://gis.mm.gov.om/",
+    "reason": "Current web fetch timed out; search indexing confirms a GIS site, but no current viewer configuration or parcel response was obtained."
+  },
+  {
+    "url": "https://gis.mm.gov.om/GIS115/WebPages/Landing/ExploreInteractiveMap.aspx",
+    "reason": "Current web fetch timed out; no viewer JavaScript/configuration or geometry response."
+  },
+  {
+    "url": "https://www.dg.gov.om/open_data",
+    "reason": "TLS certificate verification failed with the default verified client; no narrow certificate exception was authorized."
+  },
+  {
+    "url": "https://www.opendata.gov.om/ar/guide",
+    "reason": "Current web fetch entered a redirect loop; no open-data catalog response."
+  },
+  {
+    "url": "https://map.ncsi.gov.om/NCSIWebHelpar/start.htm",
+    "reason": "Reachable national portal help, but the inspected route exposed no cadastral parcel dataset or Seeb parcel endpoint."
+  },
+  {
+    "url": "https://opendata.gov.om/ar/datasets/10c3ca0d-ea26-4deb-a12f-64567c8942fe",
+    "reason": "Reachable official housing dataset is transaction TXT data, not parcel geometry; no actionable parcel source."
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/AlignmentBoundariesWebLayer/MapServer/1"
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/SeebContract_MIL1/MapServer/11"
+  },
+  {
+    "url": "https://geoportal.mm.gov.om/server/rest/services/Mutrah_Directorate_Map_Service_MIL1/MapServer/4"
+  },
+  {
+    "url": "https://gis.mm.gov.om/Help11.pdf"
+  },
+  {
+    "url": "https://gov.om/en/w/get-cadastral-drawing"
+  }
+]

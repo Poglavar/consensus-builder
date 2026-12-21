@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://www.huaian.gov.cn/col/13052_374664/art/16172064/1617948483048fTqD6cS5.html"
+  },
+  {
+    "url": "https://ssl.huaian.gov.cn/letterClientController/info.do?letterId=2c94938e93f91403019537d1696e7469&view=%2Fcms%2Fletter%2Fclient%2FletterInfo_haq.jsp",
+    "reason": "Supplied prior route; no parcel-vector service was exposed and it was not used as evidence of cadastral absence."
+  },
+  {
+    "url": "http://222.184.58.2:8011/estateplat-register/page/v2.1/login?url=http://222.184.58.2:8011/estateplat-register/page/v2.1/new_user_index",
+    "reason": "timeout after 8-second connect timeout"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/huaian/OnlineMap/",
+    "reason": "404"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://zrzyj.huaian.gov.cn/",
+    "reason": "DNS resolution failure in the bounded request; the current official huaian.gov.cn bureau page was used instead."
+  },
+  {
+    "url": "http://222.184.58.2:8011/estateplat-register/page/v2.1/login"
+  }
+]

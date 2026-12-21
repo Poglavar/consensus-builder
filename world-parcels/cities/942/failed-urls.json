@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.oeny.hu/hk-geoserver/hrsz/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://www.oeny.hu/hk-geoserver/hrsz/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://data.lechnerkozpont.hu/szolgaltatas/helyrajziszam-kereso",
+    "reason": "One web-open attempt timed out; the official page was subsequently fetched successfully through the first-party site and its current viewer was followed."
+  },
+  {
+    "url": "https://www.oeny.hu/hk-api/parcels/at",
+    "reason": "HTTP 400 because the deliberately incomplete direct probe omitted required x; the configured endpoint succeeded when called with x and y."
+  }
+]

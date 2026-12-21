@@ -1,0 +1,36 @@
+{
+  "sourceId": "hu-lechner-oeny-cadastral-parcels",
+  "endpoint": "https://www.oeny.hu/hk-api/parcels/at",
+  "nativeCrs": "EPSG:23700",
+  "nativeAxisOrder": "east-north",
+  "projection": "+proj=somerc +lat_0=47.14439372222222 +lon_0=19.04857177777778 +k_0=0.99993 +x_0=650000 +y_0=200000 +ellps=GRS67 +towgs84=52.17,-71.82,-14.9,0,0,0,0 +units=m +no_defs",
+  "metadataUrl": "https://www.oeny.hu/oeny/hrsz-kereso/chunk-KNYKTTLB.js",
+  "httpStatus": 200,
+  "fetchedAt": "2026-10-20T18:51:04.432479+00:00",
+  "responseSha256": "1efbf07f848de2b6e11585e9d3e75e813fb238567720f8631f3fe32acbc4e589",
+  "excerpts": [
+    {
+      "pattern": "/parcels/search",
+      "text": "ntService.selectedSettlement()===void 0?st([]):this.httpClient.get(`${ri.apiUrl}/parcels/search`,{params:{kshCode:this.settlementService.selectedSettlement().kshCode,lotNumber:t}}).pipe(nn(e=>{this.parcelSearchResults.set(e),e.length===0&&(this.parcelErrorMessage.set(\"Nem tal\\xE1lhat\\xF3 a keresett helyrajzi sz\\xE1m\"),this.isParcelError.set(!0))}),ks(e=>(this.parcelErrorMessage.set(e.error.detail),this.isParcelError.set(!0),To(()=>Ph))))}getParcelBoun"
+    },
+    {
+      "pattern": "/parcels/bounding-box",
+      "text": "(!0),To(()=>Ph))))}getParcelBounding(t){return this.httpClient.get(`${ri.apiUrl}/parcels/bounding-box`,{params:{id:t}}).pipe(nn(e=>(e.settlement.name===\"Budapest\"&&(e.settlement.kshCode=\"budap\"),this.areaService.selectedBoundingBox.set(e.boundingBox),this.areaService.selectedAreaResponse.set(e),e)))}getGeometryByCoordinates(t,e){return this.httpClient.get(`${ri.apiUrl}/parcels/at`,{params:{x:t,y:e}}).pipe(Nt(i=>(i.settlement.name===\"Budapest\"&&(i.settlement"
+    },
+    {
+      "pattern": "/parcels/at",
+      "text": "t(e),e)))}getGeometryByCoordinates(t,e){return this.httpClient.get(`${ri.apiUrl}/parcels/at`,{params:{x:t,y:e}}).pipe(Nt(i=>(i.settlement.name===\"Budapest\"&&(i.settlement.kshCode=\"budap\"),this.areaService.selectedBoundingBox.set(i.boundingBox),this.areaService.selectedAreaResponse.set(i),this.settlementService.selectedSettlement.set(Xt(I({},i.settlement),{name:i.settlement.name.split(/[ -]/)[0]})),i)))}static \\u0275fac=function(e){return new(e||n)"
+    },
+    {
+      "pattern": "+proj=somerc",
+      "text": "in:[426e3,363e3],resolutions:dN.map(n=>n*28e-5),matrixIds:hN,tileSize:512}),eM=\"+proj=somerc +lat_0=47.14439372222222 +lon_0=19.04857177777778 +k_0=0.99993 +x_0=650000 +y_0=200000 +ellps=GRS67 +towgs84=52.17,-71.82,-14.9,0,0,0,0 +units=m +no_defs\",nl=[1480,1120,560,280,140,55.99999999999999,27.999999999999996,13.999999999999998,6.999999999999999,2.8,1.4,.699999999999999,.5599999999999999,.27999999999999997],nM=[683e3,202500],iM=[426385.2,43768,9373"
+    },
+    {
+      "pattern": "Ay.defs(\"EPSG:23700\"",
+      "text": "Polygon(t):this.polygonSource.clear()})}ngAfterViewInit(){this.setInitialZoom(),Ay.defs(\"EPSG:23700\",eM),Rx(Ay),this.map=hM(\"map\",[this.ntaLayer,this.ortofotoLayer,_f,c_,lM,this.locationMarkerLayer,this.feliratLayer,this.polygonLayer],this.zoom),this.map.on(\"singleclick\",e=>{let i=this.map.getView().getZoom();if(i===void 0||i<9)return;let r=e.coordinate[0],s=e.coordinate[1];this.parcelService.getGeometryByCoordinates(r,s).subscribe(()=>{let o={type:3,x:r,y"
+    }
+  ],
+  "scope": "Point and exact native-ID parcel reads; no area enumeration or citywide coverage established.",
+  "attribution": "Lechner Tudásközpont / Lechner Nonprofit Kft.; OÉNY Helyrajziszám-kereső",
+  "licence": "Public free search verified; redistribution, application-scale reuse and rate terms remain unverified."
+}

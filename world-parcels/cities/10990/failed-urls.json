@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://stb.hfzrzy.com/portal.html"
+  },
+  {
+    "url": "http://sjzyj.hefei.gov.cn/"
+  },
+  {
+    "url": "http://61.190.58.227:5007/proof-server/mapplat"
+  },
+  {
+    "url": "http://61.190.58.227:5007/proof-server/static/mock/mockdata/tpl.json"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.hfzrzy.com/",
+    "reason": "HTTP 302 to the current login page; anonymous cadastral access is not available."
+  },
+  {
+    "url": "https://www.hfyaohai.gov.cn/zwdt/bmts/11148367.html"
+  },
+  {
+    "url": "https://zrzyt.ah.gov.cn/"
+  },
+  {
+    "url": "https://www.ahjx.gov.cn/OpennessContent/show/2567500.html"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://www.gov.cn/xinwen/2019-11/23/5454833/files/29f2c1b9186a4d798d677dfc2bc8021d.pdf"
+  },
+  {
+    "url": "https://hf.bendibao.com/live/20221227/88359.shtm"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer/1/query"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/hefei/",
+    "reason": "418"
+  },
+  {
+    "url": "https://zrzyhghj.hefei.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://server.mars3d.cn/arcgis/rest/services/mars/hefei/MapServer?f=pjson",
+    "reason": "HTTP 200 but wrong purpose: general POI/road/building/administrative map with no cadastral layer or parcel IDs."
+  },
+  {
+    "url": "https://www.hfzrzy.com/app-service/web-app/web/cxxx/getZdt"
+  },
+  {
+    "url": "https://www.hfyaohai.gov.cn/zwdt/bmts/11415497.html"
+  }
+]

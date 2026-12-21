@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://gis.daejeon.go.kr/",
+    "reason": "Retained failed-route history; current official search result and current viewer page now load successfully."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/introMapService.do",
+    "reason": "Retained failed-route history; current official search result now loads successfully."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/ispmap.do?menu_cde=menu008",
+    "reason": "Retained failed-route history for the old menu route; menu003 is the current successful viewer route."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/js/web/isp/layout/realMapService.js",
+    "reason": "Retained failed-route history; current viewer-linked request returned HTTP 200 during this attempt."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/lib/o2map/config/o2Config.js",
+    "reason": "Retained failed-route history; current viewer-linked request returned HTTP 200 during this attempt."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/o2map/services/wfs?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 on the direct internal O2Map path; the official viewer's documented proxy route succeeded and was used instead."
+  },
+  {
+    "url": "https://gis.daejeon.go.kr/proxy/proxy.jsp?url=o2map/services/wfs&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=LSMD_CONT_LDREG_2024&CQL_FILTER=PNU%3D3017010600100890005&SRSNAME=EPSG:4326&MAXFEATURES=1&OUTPUTFORMAT=application/json",
+    "reason": "HTTP 200 but CQL_FILTER was not honored: the response returned PNU 3011011800102720006 instead of the requested PNU. This semantic exact-ID attempt was discarded; the viewer's documented CQL parameter succeeded."
+  }
+]

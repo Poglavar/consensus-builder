@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4497",
+    "name": "Belém",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "iso2": "BR",
+    "iso3": "BRA",
+    "point": [
+      -48.4396741951685,
+      -1.38970580631718
+    ],
+    "currency": {
+      "locale": "pt-BR",
+      "code": "BRL"
+    }
+  },
+  "descriptor": {
+    "id": "br-pa-iterpa-sigef-brasil-pa-layer98",
+    "name": "ITERPA SICARF — SIGEF Brasil (PA)",
+    "adapter": "arcgis",
+    "endpoint": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98/query",
+    "idField": "globalid",
+    "idType": "string",
+    "idPattern": "^\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}$",
+    "objectIdField": "objectid_1",
+    "outFields": [
+      "globalid",
+      "objectid_1"
+    ],
+    "idPrefix": "BR-PA-ITERPA-SIGEF98-",
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 20000,
+    "maxConcurrentQueries": 1,
+    "countryCode": "BR",
+    "cityIds": [
+      "4497"
+    ],
+    "metricSrid": 32722,
+    "sourceCrs": "EPSG:4674",
+    "returnsWGS84": true,
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "Instituto de Terras do Pará (ITERPA), publishing SIGEF data",
+    "attribution": "ITERPA / SICARF · SIGEF Brasil (PA)",
+    "licenceNote": "Anonymous public queries observed; explicit geometry reuse licence and attribution terms remain unconfirmed. Public access is not a reuse grant.",
+    "scope": "Bounded/partial SIGEF cadastral and land-regularization parcel coverage in Belém. One observed parcel north of the unchanged queue point; municipal urban tax-cadastre and citywide completeness unestablished.",
+    "evidenceFile": "evidence/purpose-evidence.json"
+  },
+  "sampleIds": [
+    "BR-PA-ITERPA-SIGEF98-{A12704E0-D3BF-4565-9346-37C3F2C217F8}"
+  ],
+  "metricEpsg": 32722,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/purpose-evidence.json",
+      "evidence/source-metadata.json",
+      "https://www.gov.br/conecta/catalogo/apis/sigef-geo",
+      "https://sicarf.iterpa.pa.gov.br/informacoes/observacoes"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/purpose-evidence.json",
+    "evidence/source-metadata.json",
+    "evidence/source-metadata-request.json",
+    "evidence/discovery-bounded-safe.geojson",
+    "evidence/discovery-provenance.json",
+    "evidence/currency-evidence.json",
+    "evidence/exact-unordered-safe.geojson",
+    "evidence/exact-unordered-request.json",
+    "evidence/additional-bbox-timeout.json"
+  ],
+  "qualificationNotes": {
+    "identity": "Receipt source ID and query endpoint retained exactly. Queue latitude/longitude reversed only to the required candidate longitude/latitude order; point unchanged.",
+    "nativeIdentity": "Canonical ID is source namespace plus unchanged brace-wrapped GlobalID. objectid_1 is a safe native transport key, never canonical identity. GlobalID lifecycle across publisher rebuilds is unestablished.",
+    "geometry": "Request complete GeoJSON outSR=4326 geometry without precision, simplification, repair or offsets. Native CRS/axis/datum operation proof deferred to second pass; no alignment pack fabricated.",
+    "recordSemantics": "Current/historic validity and overlaps remain unestablished. No status filter inferred; do not suppress genuine overlaps.",
+    "coverage": "Only the retained positive bounded window is evidenced. Initial qualifier exact reads and any bounded sample cells cannot establish citywide completeness.",
+    "metricCrs": "EPSG:32722 is an analytic WGS84 UTM zone 22S working CRS for this sample, not a source CRS or survey-accuracy claim.",
+    "followUps": [
+      "GlobalID lifecycle and publisher updates",
+      "Current/historic record and overlap semantics",
+      "Wider urban and island coverage",
+      "Survey accuracy, datum operation/grid and wire-axis proof where still unresolved",
+      "Source/parcel-act binding",
+      "ITERPA geometry reuse licence and attribution terms"
+    ],
+    "transport": "Ordered offset exact reads timed out twice; same GlobalID predicate without ordering returned a full polygon in 0.826 seconds. Use count plus complete OID manifest and full-geometry OID reads; retain GlobalID as canonical identity."
+  }
+}

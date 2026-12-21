@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/DistrictSCLR/DistrictInfo?districtId=16",
+    "reason": "Supplied prior route was rechecked as official custodian evidence; it is a registry-information page and does not expose a new parcel polygon service."
+  },
+  {
+    "url": "https://jcmc.gov.in/",
+    "reason": "Supplied prior route was rechecked; municipal navigation and planning/tax material exposed no anonymous cadastral polygon endpoint."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/",
+    "reason": "Supplied prior route is the already-known Maharashtra BhuNaksha provider; the current viewer route was not a new source and direct inspection encountered redirect-loop behavior."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/{z}/{x}/{y}.pbf",
+    "reason": "Held: binding (12 parcels, 52 requests) {\"binding\":{\"errorType\":\"HttpError\",\"httpStatus\":400}}"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.jsp",
+    "reason": "Current indexed BhuNaksha viewer route returned a redirect loop in the web request. It is already-known and cannot qualify as a new source."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services?f=pjson",
+    "reason": "TLS certificate validation failed; TLS verification was not disabled, so the ArcGIS directory could not be inspected anonymously. No new parcel service was obtained."
+  },
+  {
+    "url": "https://mapservice.gov.in/mapserviceserv176/rest/services/Matribhoomi/Matribhoomi/MapServer",
+    "reason": "ArcGIS service-root request timed out. Existing catalog evidence on this host is for Bihar layers only; no Maharashtra/Jalgaon parcel layer was confirmed."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/MapDiditizaionDistrictList/27",
+    "reason": "Direct request returned 502; indexed content provides national map-digitization status, not public Jalgaon parcel geometry."
+  },
+  {
+    "url": "https://land.midcindia.org/LandBank/IndexforAllRecords",
+    "reason": "Direct request timed out; indexed content is an industrial offered-lot bank and not cadastral parcel geometry."
+  },
+  {
+    "url": "https://jalgaonmc.org/",
+    "reason": "The current property-tax portal was unavailable to the direct web request and exposes tax/property lookup requiring private identifiers or OTP; no cadastral polygon route was obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/rest/MapInfo/getPlotInfo"
+  },
+  {
+    "url": "https://gis.mhada.gov.in/"
+  },
+  {
+    "url": "https://jcmc.gov.in/index.html"
+  },
+  {
+    "url": "https://jcmc.gov.in/images/pdf/All_department_Citizen%20Charter.pdf"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://geoportal.irapuato.gob.mx/",
+    "reason": "curl connection timeout after 12 seconds in the shell network path"
+  },
+  {
+    "url": "https://geoportal.irapuato.gob.mx/sius/",
+    "reason": "curl connection timeout after 12 seconds in the shell network path"
+  },
+  {
+    "url": "https://vccc.irapuato.gob.mx/",
+    "reason": "provided prior route; no usable anonymous parcel-vector service was obtained"
+  },
+  {
+    "url": "https://www.irapuato.gob.mx/minegocio/",
+    "reason": "provided prior route; no usable anonymous parcel-vector service was obtained"
+  },
+  {
+    "url": "https://www.irapuato.gob.mx/2022/08/21/presenta-irapuato-avances-en-materia-catastral/",
+    "reason": "web fetch returned 502; search cache supplied the official page evidence"
+  },
+  {
+    "url": "https://www.irapuato.gob.mx/transparencia/files/b_gen/05311703.PDF",
+    "reason": "web fetch returned 502; search cache supplied the official cadastral-form evidence"
+  },
+  {
+    "url": "https://finanzas.guanajuato.gob.mx/doc/mrf/MP-DGRMSGyC-2025%20vf%202.pdf",
+    "reason": "web fetch returned 404; not used as parcel geometry evidence"
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map&service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403; stopped without retries or access-control bypass"
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "HTTP 403 from shell network path; the official RAN page was used only for discovery context"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "timed out after 20 seconds with no response; the advertised /geoserver/ows WFS route was used instead"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/rest/workspaces/geonode/datastores",
+    "reason": "HTTP 401 Unauthorized; administrative REST route not used and no credentials requested"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&resultType=results&outputSchema=http%3A%2F%2Fwww.opengis.net%2Fcat%2Fcsw%2F2.0.2&elementSetName=full&maxRecords=50&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25Parcelas%25%27",
+    "reason": "CSW returned MissingParameterValue for typenames"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&resultType=results&outputSchema=http%3A%2F%2Fwww.opengis.net%2Fcat%2Fcsw%2F2.0.2&elementSetName=full&maxRecords=50&typenames=csw%3ARecord&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25Parcelas%25%27",
+    "reason": "CSW returned Invalid Filter syntax; the GeoNode API title filter was used instead"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "timed out after 30 seconds with no response; DescribeFeatureType and GetFeature on the same OWS endpoint succeeded"
+  }
+]

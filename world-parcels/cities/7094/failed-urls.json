@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://planejamento.sorocaba.sp.gov.br/mapas-camadas-simples-consulta/",
+    "reason": "Rechecked HTTP 200, but the current page exposed no actual parcel download, WFS, ArcGIS, or other polygon endpoint; only generic download prose."
+  },
+  {
+    "url": "https://planejamento.sorocaba.sp.gov.br/loteamentos-e-areas-publicas/",
+    "reason": "HTTP 200 static planning/loteamento plans and files, not an individual parcel service or citywide cadastral layer."
+  },
+  {
+    "url": "https://sigat.sorocaba.sp.gov.br/",
+    "reason": "Official municipal map/tax route returned a login wall requiring credentials; no anonymous parcel geometry was requested or accessed."
+  },
+  {
+    "url": "https://recad.sorocaba.sp.gov.br/dsf_sod_gtm/rcd/loginrcdman.do",
+    "reason": "Official municipal recadastro route is a login wall; no anonymous parcel geometry was available."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer?f=pjson",
+    "reason": "HTTP 403 access-blocked security page; stopped without bypassing the block."
+  },
+  {
+    "url": "https://consultapublica.car.gov.br/publico/estados/downloads",
+    "reason": "Public CAR route entered an HTTP/HTTPS redirect loop and returned no parcel polygon."
+  },
+  {
+    "url": "https://consultapublica.car.gov.br/geoserver/sicar/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "WFS-looking route redirected to the public application instead of returning GetCapabilities or geometry."
+  },
+  {
+    "url": "https://services.arcgis.com/EA4X0gt40CjxB1hv/arcgis/rest/services/tmpp_nklnht/FeatureServer?f=pjson",
+    "reason": "AddressForAll search item route returned HTTP 499 token required; its item metadata also reported a disabled subscription. No access-control bypass was attempted."
+  },
+  {
+    "url": "https://services3.arcgis.com/KjwM1xptHuBxMVga/ArcGIS/rest/services/NEO_CPS_SID_Dados_Referenciais_Audiencia_Publica/FeatureServer/9/query?where=1%3D1&geometry=-47.4713792795384%2C-23.4928629003271&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 layer was SICAR reference data, but its published extent excludes Sorocaba and the point query returned zero features; wrong extent, not evidence of absence."
+  }
+]

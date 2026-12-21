@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://zrzyj.putian.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.xianyou.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.putian.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://fujian.tianditu.gov.cn/map",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://service.fjmap.net/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://service.fjmap.net/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ff.fjmap.net/Chcgzhfw/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.fjmap.gov.cn/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  }
+]

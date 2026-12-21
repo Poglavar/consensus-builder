@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://jamnagar.nic.in/service/land-records/"
+  },
+  {
+    "url": "https://gil.gujarat.gov.in/tendercms/TenderDocs/2015219155312878.pdf"
+  },
+  {
+    "url": "https://mcjamnagar.com/faq.aspx"
+  },
+  {
+    "url": "https://www.mcjamnagar.com/faqguj.aspx"
+  },
+  {
+    "url": "https://gisportal.ncscm.res.in/server/rest/services/CZMP_STATES/CZMP_Gujarat/MapServer/6",
+    "reason": "Held at binding: the selected whole plot has a 45.562 km² bounding box, exceeding the configured 25 km² query limit. Other qualification gates passed; geometry was not clipped."
+  },
+  {
+    "url": "http://210.212.136.5/GIS_JMC/",
+    "reason": "Official JMC GIS link timed out after 20 seconds; no HTML, viewer configuration or layer response was obtained."
+  },
+  {
+    "url": "https://bhunaksha.gujarat.gov.in/",
+    "reason": "Official Gujarat BhuNaksha HTTPS host timed out after 20 seconds; no viewer HTML or configuration was obtained."
+  },
+  {
+    "url": "http://bhunaksha.gujarat.gov.in/",
+    "reason": "Official Gujarat BhuNaksha HTTP host also timed out after 20 seconds; no redirect or viewer response was obtained."
+  },
+  {
+    "url": "https://anyror.gujarat.gov.in/",
+    "reason": "Official Gujarat ROR host timed out; district documentation identifies it as ROR/land-record access, not an observed parcel-polygon endpoint."
+  },
+  {
+    "url": "https://anyror.gujarat.gov.in/LandRecordRural.aspx",
+    "reason": "Official Gujarat ROR route timed out in the public web fetcher; no parcel geometry was observed."
+  },
+  {
+    "url": "https://revenuedepartment.gujarat.gov.in/maps",
+    "reason": "Official Revenue Department maps route timed out before page/configuration access."
+  },
+  {
+    "url": "https://revenuedepartment.gujarat.gov.in/village-map",
+    "reason": "Official Revenue Department village-map route returned the site's not-found page; no current vector download or service endpoint was exposed."
+  },
+  {
+    "url": "https://landrecords.gujarat.gov.in/",
+    "reason": "Official Settlement Commissioner/Land Records host timed out before service discovery."
+  },
+  {
+    "url": "https://ssnnlgis.gujarat.gov.in/portal/sharing/rest/portals/self?f=pjson",
+    "reason": "Official Gujarat SSNNL ArcGIS Enterprise self endpoint timed out after 25 seconds."
+  },
+  {
+    "url": "https://ssnnlgis.gujarat.gov.in/portal/sharing/rest/search?q=Jamnagar%20OR%20cadastral%20OR%20parcel&num=100&f=json",
+    "reason": "Official Gujarat SSNNL ArcGIS Portal search endpoint timed out after 20 seconds."
+  },
+  {
+    "url": "https://ssnnlgis.gujarat.gov.in/server/rest/services?f=pjson",
+    "reason": "Official Gujarat SSNNL ArcGIS services directory was inaccessible through the public fetcher; no service list was observed."
+  },
+  {
+    "url": "https://gujarat.ncog.gov.in/indextb/admin/gisModulePublic",
+    "reason": "Official-looking Gujarat NCoG public GIS route timed out after 20 seconds; parcel purpose and configuration were not established."
+  },
+  {
+    "url": "https://ssnnlgis.gujarat.gov.in/portal/sharing/rest/portals/self"
+  }
+]

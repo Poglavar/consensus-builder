@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.msm.gov.ar/guia-tramites/catastro/",
+    "reason": "Wrong municipality: San Miguel, Buenos Aires; not San Miguel de Tucumán and no target-city parcel source."
+  },
+  {
+    "url": "https://mapas.catastrotucuman.gov.ar/geoserver/dgct/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dgct%3APARCELASRUBE&count=3&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&propertyName=GEOMETRY&bbox=-65.21642%2C-26.82536%2C-65.21617%2C-26.82508%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84",
+    "reason": "Prior carried-forward route returned no usable response; the official DGC page documents a different live IP WFS endpoint."
+  },
+  {
+    "url": "https://mapas.catastrotucuman.gov.ar/geoserver/dgct/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dgct%3APARCELASRUBE&count=3&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&propertyName=GEOMETRY&bbox=7033437%2C3577883%2C7033487%2C3577933%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A5345"
+  },
+  {
+    "url": "https://mapas.catastrotucuman.gov.ar/geoserver/dgct/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dgct%3APARCELASRUBE&count=3&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&bbox=-65.21642%2C-26.82536%2C-65.21617%2C-26.82508%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&propertyName=GEOMETRY",
+    "reason": "Prior failed route carried forward from the queue; not retried because the official DGC page documents a different live IP WFS endpoint."
+  },
+  {
+    "url": "https://mapas.catastrotucuman.gov.ar/geoserver/dgct/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dgct%3APARCELASRUBE&count=3&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A5345&bbox=7033437%2C3577883%2C7033487%2C3577933%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A5345&propertyName=GEOMETRY",
+    "reason": "Prior failed route carried forward from the queue; not retried."
+  },
+  {
+    "url": "https://servicios.catastrotucuman.gov.ar/acceso-seguro/login_gis.html",
+    "reason": "GIS access route presents a login wall; no credentials used and no access control bypass attempted."
+  },
+  {
+    "url": "http://200.49.89.203/geoserver/dgct/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=dgct%3Aparcelas&count=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=GEOMETRY%2CENTITYID%2CKEY%2CNAME%2CNOMENCLATURA%2CPADRON&bbox=2198292%2C5234901%2C2198392%2C5235001%2CEPSG%3A5345",
+    "reason": "HTTP 200 but zero features; this was a CRS/axis-alignment probe against dgct:parcelas, not evidence of absent cadastre."
+  },
+  {
+    "url": "http://200.49.89.203/geoserver/dgct/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=dgct%3APARCELASRUBEP&count=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=GEOMETRY%2CENTITYID%2CKEY%2CNAME%2CNOMENCLATURA%2CPADRON&bbox=2198292%2C5234901%2C2198392%2C5235001%2CEPSG%3A5345",
+    "reason": "HTTP 200 with OWS InvalidParameterValue: ENTITYID is not a field in PARCELASRUBEP; corrected after DescribeFeatureType."
+  },
+  {
+    "url": "http://200.49.89.203/geoserver/dgct/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=dgct%3APARCELASRUBEP&count=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=GEOMETRY%2CKEY%2CDESCRIP&bbox=2198292%2C5234901%2C5235001%2C2198392%2CEPSG%3A5345",
+    "reason": "HTTP 200 but zero features; projected bbox axis/order experiment before using CRS84, not evidence of absent cadastre."
+  },
+  {
+    "url": "http://200.49.89.203/geoserver/dgct/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=dgct%3APARCELASRUBEP&count=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=GEOMETRY%2CKEY%2CDESCRIP&bbox=-26.826%2C-65.217%2C-26.824%2C-65.215%2CEPSG%3A4326",
+    "reason": "HTTP 200 with zero features; EPSG:4326 axis-order experiment before using CRS84, not evidence of absent cadastre."
+  },
+  {
+    "url": "http://200.49.89.203/geoserver/dgct/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=dgct%3APARCELASRUBEP&count=3&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&propertyName=GEOMETRY%2CKEY%2CDESCRIP&bbox=-65.217%2C-26.826%2C-65.215%2C-26.824%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84",
+    "reason": "HTTP 200 with zero features in a very small exact-point neighbourhood; the following larger WUP-centered window was positive."
+  }
+]

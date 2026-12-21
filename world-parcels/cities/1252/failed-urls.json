@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://maps.pamgis.com/pam_server/read_data_table.php?country=Sierra%20Leone&district=Kono&type=Land",
+    "reason": "HTTP 200 but JSON returned NO_DATA; no Koidu/Kono land polygons or IDs."
+  },
+  {
+    "url": "https://www.nlc.gov.sl/digital-portal",
+    "reason": "HTTP 200 official page says the Digital Land Portal is Coming Soon and the LMIS pilot is under development; no public parcel service."
+  },
+  {
+    "url": "https://app.molhcp.gov.sl/surveys.aspx",
+    "reason": "HTTP 404; current portal has no such route."
+  },
+  {
+    "url": "https://app.molhcp.gov.sl/services.aspx",
+    "reason": "HTTP 200 service description only; cadastral-survey workflow and approved plans are not an anonymous parcel-vector dataset."
+  },
+  {
+    "url": "https://knscc.gov.sl/",
+    "reason": "Official city site reachable but no cadastral viewer, parcel layer or map API exposed."
+  },
+  {
+    "url": "https://www.nma.gov.sl/mining-cadastre-office/",
+    "reason": "Official mining-cadastre page; source class is mineral-rights polygons, not land parcels."
+  },
+  {
+    "url": "https://experience.arcgis.com/experience/320614fbf4814f5d811b4a7736dbbcc3/",
+    "reason": "Public CoDMIS/MCAS viewer traced successfully, but its configured sources are mining licences/projects/payments rather than land parcels."
+  },
+  {
+    "url": "https://sierraleone.revenuedev.org/map",
+    "reason": "Public NMA mining-repository map, not a land-parcel service."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/map/geojson/ws/-1?active=true&entity=application",
+    "reason": "HTTP 200 empty FeatureCollection; public mining application query, not land parcels."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/block/geojson/SL",
+    "reason": "HTTP 200 empty FeatureCollection; no parcel evidence."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/settings/privacy/SL",
+    "reason": "HTTP 403 missing token; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/settings/data-privacy/SL",
+    "reason": "HTTP 403 missing token; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/country/SL",
+    "reason": "HTTP 403 missing token; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/map/geojson/SL",
+    "reason": "HTTP 403 missing token; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://repo-prod.revenuedev.org/api/geodata/geojson/SL",
+    "reason": "HTTP 403 missing token; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://www.statistics.sl/index.php/infographics.html",
+    "reason": "Official GIS portal description only; no current public Koidu parcel endpoint exposed."
+  },
+  {
+    "url": "https://maps.pamgis.com/"
+  },
+  {
+    "url": "https://maps.pamgis.com/pam_2dmaps.html"
+  },
+  {
+    "url": "https://maps.pamgis.com/main.js"
+  },
+  {
+    "url": "https://app.molhcp.gov.sl/"
+  },
+  {
+    "url": "https://knscc.gov.sl/index.php/history/"
+  }
+]

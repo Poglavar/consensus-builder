@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "0317c93b65bc9c0e3bc77dabdf66108739d24b3e868729b74c6f544b1beb52b5",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32643",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 3,
+  "validFeatureCount": 0,
+  "perFeature": [
+    {
+      "id": "Revenue_1.6128",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "Revenue_1.6161",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "Revenue_1.6172",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "invalidCount": 3,
+  "invalid": [
+    {
+      "id": "Revenue_1.6128",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "Revenue_1.6161",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "Revenue_1.6172",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": false
+}

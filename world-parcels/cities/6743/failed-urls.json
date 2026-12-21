@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://vqrcggcqngkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cparcel_type%2Cis_subdivided&ville=ilike.*Kasumbalesa*&limit=3"
+  },
+  {
+    "url": "https://vqrcggcqngkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cparcel_type%2Cis_subdivided&province=eq.Haut-Katanga&limit=3&order=id"
+  },
+  {
+    "url": "https://vqrcggcqngkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude&latitude=gte.-12.2397387896047&latitude=lte.-12.2397387896047&longitude=gte.27.7918320446892&longitude=lte.27.7918320446892&limit=3"
+  },
+  {
+    "url": "https://vqrcggcqngkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  }
+]

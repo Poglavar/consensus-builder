@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.herat-m.gov.af/node/389",
+    "reason": "Prior city evidence marks this route unsuccessful; not retried because the current municipal pages provided the same registry context."
+  },
+  {
+    "url": "https://mudh.gov.af/dr/categories/%D9%87%D8%B1%D8%A7%D8%AA%C2%A0",
+    "reason": "Prior city evidence marks this route unsuccessful; not retried because current MUDL/Ministry material was available."
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/en/over-30k-jeribs-land-register-herat",
+    "reason": "Prior city evidence marks this route unsuccessful; province/state-land report is not a parcel geometry route."
+  },
+  {
+    "url": "https://herat-m.gov.af/map",
+    "reason": "Prior route failed as a parcel source; current page now loads only a static JPEG map, with no parcel geometry endpoint."
+  },
+  {
+    "url": "https://herat-m.gov.af/node/973",
+    "reason": "Prior route failed as a parcel source; current planning notice exposes procedure text, not parcel geometry."
+  },
+  {
+    "url": "https://herat-m.gov.af/index.php/dr/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%86%D9%88%D8%A7%D8%AD%DB%8C",
+    "reason": "Current page loads, but its 15 linked downloads are presentations and not parcel geometry datasets."
+  },
+  {
+    "url": "https://www.herat-m.gov.af/index.php/ps/node/949",
+    "reason": "Current Pashto page loads, but it concerns building-plan permits and has no parcel geometry."
+  },
+  {
+    "url": "http://old.herat-m.gov.af/Content/files/%d9%be%d8%b1%db%8c%d8%b2%db%8c%d9%86%d8%aa%db%8c%d8%b4%d9%86%20%d9%86%d8%a7%d8%ad%db%8c%d9%87%20%d8%a7%d9%88%d9%84.pdf",
+    "reason": "Timed out after 15 seconds while following the municipality's current first-nahiya presentation link; no geometry response obtained."
+  },
+  {
+    "url": "http://mmis.dmm.gov.af/CMS/",
+    "reason": "DNS resolution failed; no service response. The link appears in the municipality site navigation but no parcel endpoint was established."
+  },
+  {
+    "url": "https://promis.km.gov.af/login",
+    "reason": "DNS resolution failed in the request environment; search result identifies a Kabul Municipality property-information login, not a Herat service, and no anonymous geometry was established."
+  },
+  {
+    "url": "https://www.herat-m.gov.af/information-nawahi-boundaries/"
+  },
+  {
+    "url": "https://www.herat-m.gov.af/dr/node/973"
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/en/institutional-development-programme-land-administration-idpl"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Herat_GA_UN/FeatureServer/0"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Herat_CDC_IDGL_CCAP/FeatureServer/0"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Herat_GA_IDLGs/FeatureServer/0"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Herat_District_Boundary/FeatureServer/0"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4b2f8d013e064693bf276a0ac1eea680?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4b2f8d013e064693bf276a0ac1eea680/data?f=pjson"
+  },
+  {
+    "url": "https://herat-m.gov.af/sites/default/files/inline-images/Herat%20City%20Map.jpg"
+  }
+]

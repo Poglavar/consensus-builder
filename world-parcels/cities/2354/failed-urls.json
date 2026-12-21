@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://geo-shym.kz/map/",
+    "reason": "Prior retained failed route; not repeated because the current root and NIPD-published workspace supplied a working route."
+  },
+  {
+    "url": "https://geo-shym.kz/map/main.js",
+    "reason": "Prior retained failed route; current root served hashed Angular bundles instead."
+  },
+  {
+    "url": "https://openmap.geo-shym.kz/",
+    "reason": "TLS certificate verification failed in the default verified client; no certificate bypass was attempted."
+  },
+  {
+    "url": "https://geo-shym.kz/geoserver/atyrau/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 404 stale Atyrau workspace route; not a Shymkent parcel endpoint."
+  },
+  {
+    "url": "https://geo-shym.kz/geoserver/gis_shymkent/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gis_shymkent%3Aaisgzk_shymkent_merge1&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=3&bbox=42.3319%2C69.5942%2C42.3419%2C69.6042%2CEPSG%3A4326",
+    "reason": "HTTP 200 zero-feature response from an incorrect WFS 1.1.0 axis/order BBOX experiment; subsequent native-coordinate probe was positive, so this is not a coverage conclusion."
+  },
+  {
+    "url": "https://geo-shym.kz/geoserver/gis_shymkent/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "The web retrieval wrapper reported this URL as inaccessible; a subsequent ordinary verified HTTPS GET returned HTTP 200 and the full capabilities document."
+  },
+  {
+    "url": "https://geo-shym.kz/geoserver/gis_shymkent/ows?service=WFS&version=1.1.0&request=DescribeFeatureType&typeName=gis_shymkent%3Aaisgzk_shymkent_merge1",
+    "reason": "The web retrieval wrapper reported this URL as inaccessible; a subsequent ordinary verified HTTPS GET returned HTTP 200 and the schema."
+  },
+  {
+    "url": "https://geo-shym.kz/geoserver/gis_shymkent/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gis_shymkent%3Aaisgzk_shymkent_merge1&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geom%2Ccad_number&maxFeatures=3&bbox=549111.841%2C4687109.642%2C549611.841%2C4687609.642%2CEPSG%3A32642",
+    "reason": "The web retrieval wrapper reported this URL as inaccessible; a subsequent ordinary verified HTTPS GET returned HTTP 200 with 3 parcel geometries."
+  }
+]

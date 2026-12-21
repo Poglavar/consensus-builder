@@ -1,29 +1,76 @@
+import { createMapGuideBrowserSource } from './mapguide-selectfeatures-source.js';
+import { createSanJuanDgcSource } from './sanjuan-dgc-source.js';
+import { createBhuvanTgCadSource } from './bhuvan-tg-cad-source.js';
+import { createSakaryaSbbSource } from './sakarya-sbb-source.js';
+import { createGeopixelBrowserSource } from './geopixel-source.js';
+import { createArcgisHubParcelSource } from './arcgis-hub-source.js';
+import { createHuaibeiParcelSource } from './huaibei-source.js';
+import { createGeogeoEmapSource } from './geogeo-emap-source.js';
+import { createChanghuaBrowserParcelSource } from './changhua-source.js';
+import { createTatarstanCadastreSource } from './tatarstan-cadastre-source.js';
+import { createReestr54Source } from './reestr54-source.js';
+import { createRuCadastralReportSource } from './ru-cadastral-report-source.js';
+import { createNetgisParcelSource } from './netgis-runxml-source.js';
+import { createSaltilloVisorSource } from './saltillo-visor-source.js';
+import { createMersinBrowserSource } from './mersin-eimar-source.js';
+import { createDiyarbakirBrowserSource } from './diyarbakir-eimar-source.js';
+import { createSisgranWmsSource } from './sisgran-wms-source.js';
+import { createTijuanaImplanBrowserSource } from './tijuana-implan-source.js';
+import { createToscanaCatastoSource } from './toscana-catasto-source.js';
+import { createCorrientesBrowserSource } from './corrientes-wms-source.js';
+import { createKadastrParcelSource } from './ua-kadastr-source.js';
+import { createShapefileRangeBrowserSource } from './shapefile-range-source.js';
+import { createKartverketParcelSource } from './kartverket-source.js';
+import { createInterpiSigefParcelSource } from './interpi-sigef-source.js';
+import { createGlisParcelSource } from './pk-glis-source.js';
+import { createSantosBrowserSource } from './santos-lotes-source.js';
+import { createHuainanMapshineParcelSource } from './huainan-mapshine-source.js';
+import { createGeojsonRangeBrowserSource } from './geojson-range-source.js';
+import { createDncSnigParcelSource } from './uy-dnc-snig-source.js';
+import { createCadgisParcelSource } from './be-cadgis-source.js';
+import { createGwangjuJijukParcelSource } from './gwangju-jijuk-source.js';
+import { createCheongjuMapmoaParcelSource } from './cheongju-mapmoa-source.js';
+import { createKmlKmzParcelSource } from './kml-kmz-source.js';
+import { createAsigWmsKmlParcelSource } from './asig-wms-kml-source.js';
+import { createMojMapXmlParcelSource } from './moj-mapxml-source.js';
 // Runs the existing complete-source adapters in a worker, preferring provider fetch over a byte relay.
 import catalog from './source-catalog.json' with { type: 'json' };
+import { createSupermapParcelSource } from './supermap-source.js';
 import { createArcgisParcelSource } from './arcgis-source.js';
 import { createWfsParcelSource } from './wfs-source.js';
 import { createOgcApiParcelSource } from './ogc-api-source.js';
 import { createSocrataParcelSource } from './socrata-source.js';
+import { createOpendatasoftParcelSource } from './opendatasoft-source.js';
 import { createDdaParcelSource } from './dda-source.js';
 import { createPulsePublicParcelSource } from './pulse-public-source.js';
+import { createBfDgiParcelSource } from './bf-dgi-source.js';
+import { createDivoEcommunesSource } from './divo-ecommunes-source.js';
+import { createTaichungBrowserParcelSource } from './taichung-source.js';
 import { createShenzhenLandCertainSource } from './shenzhen-source.js';
 import { createDguParcelSource } from './dgu-source.js';
 import { createGeojsonSnapshotParcelSource } from './geojson-snapshot-source.js';
+import { createArcgisWebmapParcelSource } from './arcgis-webmap-source.js';
 import { createShapefileSnapshotParcelSource } from './shapefile-snapshot-source.js';
 import { createGmlSnapshotParcelSource } from './gml-snapshot-source.js';
 import { createGmlWfsParcelSource } from './gml-wfs-source.js';
+import { createSofiaBrowserParcelSource } from './sofia-isofmap-source.js';
 import { createCatastroWfsParcelSource } from './catastro-wfs-source.js';
 import { createFrankfurtWfsParcelSource } from './frankfurt-wfs-source.js';
 import { createHamburgAlkisParcelSource } from './hamburg-alkis-source.js';
 import { createBevTileParcelSource } from './bev-tile-source.js';
 import { createVectorTileParcelSource } from './vector-tile-source.js';
 import { createDlrsSheetParcelSource } from './dlrs-sheet-source.js';
+import { createBhumiNakshaParcelSource } from './bd-bhumi-naksha-source.js';
 import { createKeralaParcelSource } from './kerala-source.js';
+import { createUgnlisBrowserParcelSource } from './ugnlis-source.js';
 import { createNairobiOutlineSource } from './nairobi-outline-source.js';
 import { createKazakhstanPkkSource } from './kazakhstan-pkk-source.js';
+import { createRomaQgisWmsSource } from './roma-qgis-wms-source.js';
+import { createGisarWmsParcelSource } from './kg-gisar-wms-source.js';
 import { createMsdaPointSource } from './msda-point-source.js';
 import { createTkgmPointSource } from './tkgm-point-source.js';
 import { createUldkPointSource } from './pl-uldk-point-source.js';
+import { createOenyParcelSource } from './hu-oeny-source.js';
 import { knownLimitFor, upstreamError } from './source-contract.js';
 import { withSourceControls } from './source-controls.js';
 
@@ -34,21 +81,59 @@ function expectedEtagForUrl(descriptor, url) {
         && typeof resource.endpoint === 'string' && new URL(resource.endpoint).href === requested)?.expectedEtag;
 }
 
-export const browserParcelFactories = Object.freeze({
+export const browserParcelFactories = Object.freeze({ 'sanjuan-dgc': createSanJuanDgcSource, 'arcgis-hub': createArcgisHubParcelSource, 'huaibei-cadastre': createHuaibeiParcelSource, 'geogeo-emap': createGeogeoEmapSource,
+    'hu-oeny': createOenyParcelSource,
+    'changhua-urbangis': createChanghuaBrowserParcelSource,
+    'sakarya-sbb-bounded': createSakaryaSbbSource,
+    'tatarstan-cadastre-bounded': createTatarstanCadastreSource,
+    'reestr54-bounded': createReestr54Source,
+    'ru-cadastral-report': createRuCadastralReportSource,
+    'diyarbakir-eimar': createDiyarbakirBrowserSource,
+    'netgis-runxml': createNetgisParcelSource,
+        'mersin-eimar': createMersinBrowserSource,
+    'bhuvan-tg-cad': createBhuvanTgCadSource, 'sisgran-wms': createSisgranWmsSource,
+    'tijuana-implan-wms': createTijuanaImplanBrowserSource,
+        'toscana-catasto': createToscanaCatastoSource,
+    'corrientes-wms': createCorrientesBrowserSource,
+    'ua-kadastr-landuse': createKadastrParcelSource,
+    'kartverket-eiendom': createKartverketParcelSource,
+    'interpi-sigef': createInterpiSigefParcelSource,
+    'pk-glis': createGlisParcelSource,
+    'huainan-mapshine': createHuainanMapshineParcelSource,
+    'santos-lotes': createSantosBrowserSource,
+    'flatgeobuf-range': createGeojsonRangeBrowserSource,
+    'geojson-range': createGeojsonRangeBrowserSource,
+    'shapefile-range': createShapefileRangeBrowserSource,
+    'uy-dnc-snig': createDncSnigParcelSource,
+    'kg-gisar-wms': createGisarWmsParcelSource,
+    'be-cadgis': createCadgisParcelSource,
+    'cheongju-mapmoa': createCheongjuMapmoaParcelSource, 'gwangju-jijuk': createGwangjuJijukParcelSource, 'ugnlis-parcel-search': createUgnlisBrowserParcelSource,
+    'supermap-map': createSupermapParcelSource,
     'hmlr-browser': async (descriptor, options) => (await import('./hmlr-browser-source.js')).createHmlrBrowserParcelSource(descriptor, options), arcgis: createArcgisParcelSource, wfs: createWfsParcelSource,
-    'ogc-api': createOgcApiParcelSource, socrata: createSocrataParcelSource,
+    'ogc-api': createOgcApiParcelSource, socrata: createSocrataParcelSource, opendatasoft: createOpendatasoftParcelSource,
     'dda-public-plots': createDdaParcelSource, 'pulse-public': createPulsePublicParcelSource,
+    'ecommunes-xml': createDivoEcommunesSource,
+    'bf-dgi-geojson': createBfDgiParcelSource, 'divo-ecommunes-xml': createDivoEcommunesSource, 'taichung-gismap': createTaichungBrowserParcelSource,
     'shenzhen-land-certain': (_descriptor, options) => createShenzhenLandCertainSource(options),
     'dgu-wfs': createDguParcelSource,
+    'arcgis-webmap': createArcgisWebmapParcelSource,
+        'kml-kmz': createKmlKmzParcelSource,
+        'asig-wms-kml': createAsigWmsKmlParcelSource,
     'geojson-snapshot': (descriptor, options) => descriptor.snapshotFormat === 'shapefile-zip'
         ? createShapefileSnapshotParcelSource(descriptor, options) : createGeojsonSnapshotParcelSource(descriptor, options),
     'shapefile-snapshot': createShapefileSnapshotParcelSource, 'shapefile-zip': createShapefileSnapshotParcelSource,
+    'moj-mapxml': (descriptor, options) => descriptor.archiveAccess === 'selected-range-v1'
+        ? createGeojsonRangeBrowserSource(descriptor, options) : createMojMapXmlParcelSource(descriptor, options),
     'gml-snapshot': createGmlSnapshotParcelSource, 'gml-wfs': createGmlWfsParcelSource,
+    'mapguide-selectfeatures': createMapGuideBrowserSource,
+        'sofia-isofmap': createSofiaBrowserParcelSource,
+    'saltillo-visor': createSaltilloVisorSource,
     'catastro-wfs': createCatastroWfsParcelSource, 'frankfurt-wfs': createFrankfurtWfsParcelSource,
     'hamburg-alkis-wfs': createHamburgAlkisParcelSource, 'bev-tiles': createBevTileParcelSource, 'vector-tiles': createVectorTileParcelSource,
     'dlrs-sheet': createDlrsSheetParcelSource, 'kerala-entebhoomi': createKeralaParcelSource,
+    'bd-bhumi-naksha': createBhumiNakshaParcelSource,
     'nairobi-outlines': createNairobiOutlineSource, 'kazakhstan-pkk': createKazakhstanPkkSource,
-    'msda-point': createMsdaPointSource, 'tkgm-point': createTkgmPointSource, 'pl-uldk-point': createUldkPointSource });
+    'roma-qgis-wms': createRomaQgisWmsSource, 'msda-point': createMsdaPointSource, 'geopixel': createGeopixelBrowserSource, 'tkgm-point': createTkgmPointSource, 'pl-uldk-point': createUldkPointSource });
 
 // A provider that ignores some networks can leave the direct connection hanging rather than
 // failing it, which would spend the adapter's whole timeout and never reach the relay.
@@ -63,7 +148,12 @@ export function createBrowserProviderFetch(descriptor, { fetchImpl = globalThis.
     // A provider that lets no other site read its answers (no CORS) is never tried directly: the
     // attempt fails for every visitor, so it would only delay the relay and say nothing about them.
     const relayOnly = descriptor.browserTransport === 'relay';
+    // TNGIS's public snapshot can return gateway failures in Chromium while the same
+    // tile is available through the fixed-source relay. Keep denials and quotas terminal.
+    const tngisGateway = descriptor.id === 'in-tn-tngis-tiles' && descriptor.adapter === 'vector-tiles'
+        && descriptor.endpoint === 'https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/{z}/{x}/{y}.pbf';
     const needsSession = descriptor.adapter === 'kerala-entebhoomi'
+        || descriptor.adapter === 'bd-bhumi-naksha'
         || descriptor.adapter === 'dgu-wfs'
         || (descriptor.adapter === 'gml-snapshot' && new URL(descriptor.endpoint).hostname === 'use-land-property-data.service.gov.uk');
     async function relay(url, options) {
@@ -115,6 +205,12 @@ export function createBrowserProviderFetch(descriptor, { fetchImpl = globalThis.
             return relay(url, options);
         } finally {
             clearTimeout(timer);
+        }
+        if (tngisGateway && relayBase && [502, 503, 504].includes(response.status)) {
+            await response.body?.cancel();
+            const relayed = await relay(url, options);
+            if (relayed.ok) blocked.set(origin, now() + 5 * 60 * 1000);
+            return relayed;
         }
         if (response.ok && expectedEtagForUrl(descriptor, url) !== undefined && response.headers.get('etag') === null) {
             await response.body?.cancel();

@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://aclrmrc.rangpur.gov.bd/",
+    "reason": "Supplied prior failed local cadastral route; not retried because the prior artifact records unsuccessful access and a different official route was investigated."
+  },
+  {
+    "url": "https://settlement.gov.bd/",
+    "reason": "Supplied prior unsuccessful national route and known provider; excluded by the new-source-only policy and not repackaged."
+  },
+  {
+    "url": "https://settlement.gov.bd/map/mapsearch",
+    "reason": "Supplied prior unsuccessful map route; known provider excluded by policy and not retried."
+  },
+  {
+    "url": "https://settlement.gov.bd/Home/MapSearch",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 503 on two bounded attempts; no WMS capabilities, layer schema or raster response was available."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 503; no WFS capabilities or live schema."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Amouza&bbox=89.20%2C25.70%2C89.30%2C25.80&maxFeatures=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "reason": "HTTP 503 on the bounded Rangpur city window; repeated service failure stopped further requests."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Amouza&bbox=89.20%2C25.70%2C89.30%2C25.80&maxFeatures=3&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "reason": "HTTP 503 on the viewer-configured HTTP route; HTTP/HTTPS variant is the same normalized host/path and was not treated as a new source."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "HTTP 200 but exact WUP point response was an empty array; this is a point miss and not evidence of citywide absence."
+  },
+  {
+    "url": "https://rpcc.gov.bd/pages/files/6922da4f933eb65569e03934",
+    "reason": "Official Rangpur City Map file is an image/PDF-style map artifact, not an observed parcel polygon dataset."
+  },
+  {
+    "url": "https://zso.rangpur.gov.bd/pages/static-pages/69774cb4c4774958d7c18f13",
+    "reason": "Official local procedure page establishes cadastral survey custody but no public parcel geometry endpoint; web fetch timed out during direct page opening."
+  },
+  {
+    "url": "https://mouza.bd/en/about",
+    "reason": "Private reference archive explicitly describes scanned government mouza sheets, not vector parcel polygons; excluded from candidate qualification."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wsDMMS/ows"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows"
+  }
+]

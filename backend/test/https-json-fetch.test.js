@@ -3,8 +3,13 @@ import { EventEmitter } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { rootCertificates } from 'node:tls';
-import { describe, expect, it, vi } from 'vitest';
+import assert from 'node:assert/strict';
+import { mock } from 'node:test';
 import { createHttpsJsonFetch } from '../parcels/https-json-fetch.js';
+
+// The city verifier uses node:test; the backend suite uses Vitest. Share assertions
+// and fixtures while registering each test with the runner that actually launched it.
+const { describe, it } = await import(process.env.NODE_TEST_CONTEXT ? 'node:test' : 'vitest');
 
 const extraCa = readFileSync(new URL('../parcels/certificates/geotrust-ev-rsa-ca-g2.pem', import.meta.url), 'utf8');
 
@@ -15,7 +20,7 @@ function readableResponse(chunks, statusCode = 200) {
 }
 
 function respondingGet(response, onCall = () => {}) {
-    return vi.fn((url, options, callback) => {
+    return mock.fn((url, options, callback) => {
         onCall(url, options);
         const request = new EventEmitter();
         queueMicrotask(() => callback(response));
@@ -39,28 +44,31 @@ describe('createHttpsJsonFetch', () => {
             headers: { Accept: 'application/geo+json' }, signal: controller.signal
         });
 
-        expect(requestUrl).toBe('https://sig.car.gov.co/arcgis/query?f=geojson');
-        expect(requestOptions.headers).toEqual({ Accept: 'application/geo+json' });
-        expect(requestOptions.signal).toBe(controller.signal);
-        expect(requestOptions.agent.options).toMatchObject({ rejectUnauthorized: true, keepAlive: true, maxSockets: 6 });
-        expect(requestOptions.agent.options.ca).toEqual([...rootCertificates, extraCa]);
-        expect(result).toMatchObject({ ok: true, status: 200 });
-        await expect(result.json()).resolves.toEqual({ type: 'FeatureCollection', features: [] });
+        assert.equal(requestUrl, 'https://sig.car.gov.co/arcgis/query?f=geojson');
+        assert.deepEqual(requestOptions.headers, { Accept: 'application/geo+json' });
+        assert.equal(requestOptions.signal, controller.signal);
+        assert.equal(requestOptions.agent.options.rejectUnauthorized, true);
+        assert.equal(requestOptions.agent.options.keepAlive, true);
+        assert.equal(requestOptions.agent.options.maxSockets, 6);
+        assert.deepEqual(requestOptions.agent.options.ca, [...rootCertificates, extraCa]);
+        assert.equal(result.ok, true);
+        assert.equal(result.status, 200);
+        assert.deepEqual(await result.json(), { type: 'FeatureCollection', features: [] });
         requestOptions.agent.destroy();
     });
 
     it('propagates request errors', async () => {
         const failure = new Error('socket failed');
         let request;
-        const getImpl = vi.fn(() => {
+        const getImpl = mock.fn(() => {
             request = new EventEmitter();
             queueMicrotask(() => request.emit('error', failure));
             return request;
         });
         const fetchJson = createHttpsJsonFetch(extraCa, { getImpl });
 
-        await expect(fetchJson('https://sig.car.gov.co/arcgis/query')).rejects.toBe(failure);
-        getImpl.mock.calls[0][1].agent.destroy();
+        await assert.rejects(fetchJson('https://sig.car.gov.co/arcgis/query'), error => error === failure);
+        getImpl.mock.calls[0].arguments[1].agent.destroy();
     });
 
     it('sends long ArcGIS queries as POST bodies and exposes provider retry headers', async () => {
@@ -68,23 +76,23 @@ describe('createHttpsJsonFetch', () => {
         response.headers = { 'retry-after': '60' };
         let request;
         const requestImpl = respondingGet(response);
-        requestImpl.mockImplementation((url, options, callback) => {
+        requestImpl.mock.mockImplementation((url, options, callback) => {
             request = new EventEmitter();
-            request.end = vi.fn(() => queueMicrotask(() => callback(response)));
+            request.end = mock.fn(() => queueMicrotask(() => callback(response)));
             return request;
         });
-        const getImpl = vi.fn();
+        const getImpl = mock.fn();
         const fetchJson = createHttpsJsonFetch(extraCa, { getImpl, requestImpl });
         const body = 'where=' + 'x'.repeat(2000);
         const result = await fetchJson('https://gis.cmpdd.org/arcgis/query', {
             method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
         });
-        expect(getImpl).not.toHaveBeenCalled();
-        expect(requestImpl.mock.calls[0][1]).toMatchObject({ method: 'POST' });
-        expect(request.end).toHaveBeenCalledWith(body);
-        expect(result.headers.get('retry-after')).toBe('60');
-        await expect(result.json()).resolves.toEqual({ features: [] });
-        requestImpl.mock.calls[0][1].agent.destroy();
+        assert.equal(getImpl.mock.callCount(), 0);
+        assert.equal(requestImpl.mock.calls[0].arguments[1].method, 'POST');
+        assert.deepEqual(request.end.mock.calls[0].arguments, [body]);
+        assert.equal(result.headers.get('retry-after'), '60');
+        assert.deepEqual(await result.json(), { features: [] });
+        requestImpl.mock.calls[0].arguments[1].agent.destroy();
     });
 
     it('rejects a streamed response that exceeds the byte limit', async () => {
@@ -94,18 +102,20 @@ describe('createHttpsJsonFetch', () => {
         });
         const result = await fetchJson('https://sig.car.gov.co/arcgis/query');
 
-        await expect(result.json()).rejects.toThrow('Parcel provider response exceeds the byte limit.');
+        await assert.rejects(result.json(), /Parcel provider response exceeds the byte limit\./);
     });
 
     it('drains non-success responses and reports their status', async () => {
         const response = readableResponse(['error body'], 503);
-        const resume = vi.spyOn(response, 'resume');
+        const resume = mock.method(response, 'resume');
         const fetchJson = createHttpsJsonFetch(extraCa, { getImpl: respondingGet(response) });
 
         const result = await fetchJson('https://sig.car.gov.co/arcgis/query');
 
-        expect(result).toMatchObject({ ok: false, status: 503 });
-        expect(resume).toHaveBeenCalledOnce();
+        assert.equal(result.ok, false);
+        assert.equal(result.status, 503);
+        assert.equal(resume.mock.callCount(), 1);
+        resume.mock.restore();
     });
 
     it('exposes the same bounded bytes through a standard response body', async () => {
@@ -119,8 +129,8 @@ describe('createHttpsJsonFetch', () => {
             if (done) break;
             chunks.push(Buffer.from(value));
         }
-        expect(Buffer.concat(chunks).toString('utf8')).toBe('{"features":[]}');
-        expect(result.bodyUsed).toBe(true);
+        assert.equal(Buffer.concat(chunks).toString('utf8'), '{"features":[]}');
+        assert.equal(result.bodyUsed, true);
     });
 
     it('enforces the shared byte limit when an adapter consumes the body directly', async () => {
@@ -128,9 +138,9 @@ describe('createHttpsJsonFetch', () => {
         const fetchJson = createHttpsJsonFetch(extraCa, { getImpl: respondingGet(response), maxBytes: 5 });
         const result = await fetchJson('https://map.gov4c.kz/geoserver/wfs');
         const reader = result.body.getReader();
-        await expect((async () => {
+        await assert.rejects((async () => {
             while (!(await reader.read()).done) { /* Drain until the transport rejects. */ }
-        })()).rejects.toThrow('Parcel provider response exceeds the byte limit.');
-        expect(response.destroyed).toBe(true);
+        })(), /Parcel provider response exceeds the byte limit\./);
+        assert.equal(response.destroyed, true);
     });
 });

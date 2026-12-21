@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/about"
+  },
+  {
+    "url": "https://kangis.gov.ng/sltr.html"
+  },
+  {
+    "url": "https://kanostate.gov.ng/wp-content/uploads/2023/12/KANGIS-BILL-docx.pdf"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Beacon/FeatureServer"
+  }
+]

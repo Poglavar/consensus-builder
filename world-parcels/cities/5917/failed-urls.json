@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://novohamburgo.rs.gov.br/smmadu/diretoria-desenvolvimento-urbano",
+    "reason": "Current direct HTTPS request returned HTTP 403 with a JSON error body; search evidence still established the municipal cadastral custodian and map procedure."
+  },
+  {
+    "url": "https://www.novohamburgo.rs.gov.br/smmadu/diretoria-desenvolvimento-urbano",
+    "reason": "Current direct HTTPS request returned HTTP 403; no parcel endpoint or viewer configuration was exposed."
+  },
+  {
+    "url": "https://novohamburgo.atende.net/autoatendimento/servicos/e-espelho-do-cadastro-imobiliario",
+    "reason": "The official service page returned HTTP 200 but explicitly required login; no anonymous geometry or service endpoint was exposed."
+  },
+  {
+    "url": "https://novohamburgo.ctmgeo.com.br/",
+    "reason": "The identified municipal map host returned an HTML notice that the Novo Hamburgo system is deactivated; no map service or geometry was exposed."
+  },
+  {
+    "url": "https://novohamburgo.ctmgeo.com.br/geo-view/index.ctm",
+    "reason": "The public map entrypoint returned HTTP 302 to municipios.ctm; following redirects hit the same index/municipios loop and stopped after curl's 50-redirect limit. No viewer JavaScript, service configuration, or geometry was returned."
+  },
+  {
+    "url": "https://novohamburgo.ctmgeo.com.br/geo-view/municipios.ctm",
+    "reason": "The public map route returned HTTP 302 back to index.ctm, confirming the deactivated/looping service state; no parcel response."
+  },
+  {
+    "url": "https://iede.rs.gov.br/server/rest/services/METROPLAN/Glebas_e_projetos_de_parcelamento_do_solo/FeatureServer/0/query?where=municipio%3D%27Novo%20Hamburgo%27&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "HTTP succeeded and returned 844 polygons, but the first-party layer purpose is subdivision-project/gleba perimeters, not cadastral parcels; excluded as wrong dataset and no sample retained."
+  },
+  {
+    "url": "https://iede.rs.gov.br/server/rest/services/SPGG_usucapiao/imoveis_RS/FeatureServer/0",
+    "reason": "HTTP succeeded for metadata, but the layer geometry type is point and the purpose is usucapião case/property locations, not parcel polygons."
+  },
+  {
+    "url": "https://iede.rs.gov.br/server/rest/services/METROPLAN/Glebas_e_projetos_de_parcelamento_do_solo/FeatureServer/0"
+  }
+]

@@ -1,0 +1,109 @@
+[
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoportal/api/v2/datasets/?limit=1000",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoportal/api/v1/categories-contributors/",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoportal/api/datasets-detail",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoportal/api/v1/countries",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoportal/api/v1/about",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 200 OGC ServiceException: Cannot open JPA/ JDBC connection."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 200 OGC ServiceException: Cannot open JPA/ JDBC connection."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/rest/workspaces/geonode/layers.json",
+    "reason": "HTTP 500: database connection error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/rest/layers.json",
+    "reason": "HTTP 500: database connection error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/rest/workspaces/GIID/layers.json",
+    "reason": "HTTP 500: database connection error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/rest/workspaces/Bheemdatta/layers.json",
+    "reason": "HTTP 500: database connection error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/rest/workspaces/Dastaa/layers.json",
+    "reason": "HTTP 500: database connection error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/data.json",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/catalogue/csw?service=CSW&request=GetCapabilities",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/catalogue/opensearch",
+    "reason": "HTTP 500: server/database error."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/cadastral/",
+    "reason": "HTTP 500: server error; no cadastral service exposed."
+  },
+  {
+    "url": "https://geonepal.info/api/layers/?page=1&page_size=100",
+    "reason": "HTTP 500 GeoNode application error."
+  },
+  {
+    "url": "https://geonepal.info/api/layers/?page=1&page_size=100&keyword=cadastral",
+    "reason": "HTTP 500 GeoNode application error."
+  },
+  {
+    "url": "https://geonepal.info/layers/",
+    "reason": "HTTP 500 GeoNode application error."
+  },
+  {
+    "url": "https://geonepal.info/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden; no anonymous WFS capabilities."
+  },
+  {
+    "url": "https://geonepal.info/geoserver/rest/workspaces/geonode/datastores/geonode_data/featuretypes/Landcover.json",
+    "reason": "GeoServer reported that a database connection could not be obtained; the layer is land cover, not cadastral parcels."
+  },
+  {
+    "url": "https://geonep.com.np/kathmandu/",
+    "reason": "Redirect loop/private WebGIS route; no anonymous parcel response."
+  },
+  {
+    "url": "https://geonep.com.np/kathmandu/plugins/pmauth/auth.phtml",
+    "reason": "Login route did not yield an anonymous public parcel service; request timed out/no usable payload."
+  },
+  {
+    "url": "https://www.geonep.com.np/kathmandu/",
+    "reason": "Redirected to the KVWSMB application rather than an anonymous KMC parcel service."
+  },
+  {
+    "url": "https://merokitta.dos.gov.np/api/load/wards/vdcwise/30608",
+    "reason": "HTTP 200 empty response for an incorrect local-level probe; not evidence of absent cadastral coverage."
+  },
+  {
+    "url": "https://merokitta.dos.gov.np/api/load/mapsheets/30608/1",
+    "reason": "HTTP 200 empty response for an incorrect local-level probe; not evidence of absent cadastral coverage."
+  },
+  {
+    "url": "https://admin.nationalgeoportal.gov.np/geoserver/ows"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.catastrocbba.com/",
+    "reason": "403"
+  },
+  {
+    "url": "https://mapadigital.cochabamba.bo/public/generado2",
+    "reason": "Current HTTPS recheck failed to connect; municipal JavaScript still referenced this host."
+  },
+  {
+    "url": "http://mapadigital.cochabamba.bo/public/generado2",
+    "reason": "Prior queue evidence recorded this HTTP route unsuccessful; no bypass attempted."
+  },
+  {
+    "url": "https://servicio1.catastrocochabamba.com/STCService.svc/BUSQUEDATRAMITENRO/",
+    "reason": "404; trámite-number lookup, not parcel polygons."
+  },
+  {
+    "url": "https://sinacar.inra.gob.bo/geovisor",
+    "reason": "Direct request 404 while root/API/configuration routes worked."
+  },
+  {
+    "url": "https://geo.gob.bo/geoserver/inra/wfs",
+    "reason": "DNS/unresolvable during recheck."
+  },
+  {
+    "url": "https://geo.inra.gob.bo/geoserver/ows",
+    "reason": "DNS returned no address during recheck."
+  },
+  {
+    "url": "https://geonode.planificacion.gob.bo/",
+    "reason": "502 Bad Gateway during recheck."
+  },
+  {
+    "url": "https://geobolivia.planificacion.gob.bo/",
+    "reason": "502 Bad Gateway during recheck."
+  },
+  {
+    "url": "https://www.gobernaciondecochabamba.bo/",
+    "reason": "Regional homepage was inaccessible through the web reader; no distinct regional parcel endpoint was found."
+  },
+  {
+    "url": "https://sinacar.inra.gob.bo/geovisor/wmslayers",
+    "reason": "404; current JavaScript showed the API base is /api, and the corrected /api/geovisor/wmslayers route responded."
+  }
+]

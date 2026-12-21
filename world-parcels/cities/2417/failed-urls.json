@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://mara.go.tz/"
+  },
+  {
+    "url": "https://services3.arcgis.com/kUatCIwPzByJQvIx/ArcGIS/rest/services/TZ_Lands_WFL1/FeatureServer"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "rejected_wrong_extent_for_musoma"
+  },
+  {
+    "url": "https://musomamc.go.tz/storage/app/uploads/public/58f/306/8d8/58f3068d8d2ac337558976.pdf"
+  }
+]

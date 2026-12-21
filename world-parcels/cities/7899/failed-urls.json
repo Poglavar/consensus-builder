@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://gis.katsinastate.gov.ng/services/digital-mapping",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/api/public-settings",
+    "reason": "404"
+  },
+  {
+    "url": "https://dutsinmalga.kts-ng.org/",
+    "reason": "DNS failure"
+  }
+]

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "5923",
+      "appCityId": "kazan",
+      "cityName": "Kazan",
+      "qualificationCityName": "Kazan",
+      "cityId": "wup2025:5923",
+      "countryCode": "RU",
+      "country": "Russia",
+      "sourceId": "ru-tatarstan-karta-cadastre-2011",
+      "appCenterLatLon": [
+        55.798632491807,
+        49.1497492505748
+      ],
+      "wupPointLatLon": [
+        55.798632491807,
+        49.1497492505748
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d3350c5c93b88ddb03d8d92feea18bcc764579abf5b07bc969d30136430f8664",
+        "evidenceOriginalSha256": "d3350c5c93b88ddb03d8d92feea18bcc764579abf5b07bc969d30136430f8664",
+        "evidenceExportSha256": "d3350c5c93b88ddb03d8d92feea18bcc764579abf5b07bc969d30136430f8664"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "a8407ce8b4e398984b46ff544afee204fcfd0f5a81e9f525588adfecee9c19d3",
+        "evidenceExportSha256": "200411113fcece7811c94598c9d8ac8a8103cfff85b726275240e5cfd47bc0a9",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "native CRS must be a published EPSG code"
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "native CRS must be a published EPSG code"
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "d3350c5c93b88ddb03d8d92feea18bcc764579abf5b07bc969d30136430f8664",
+          "cacheSha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+          "qualificationSha256": "a8407ce8b4e398984b46ff544afee204fcfd0f5a81e9f525588adfecee9c19d3"
+        },
+        "featureCount": 1,
+        "sampleIds": [
+          "ru-tatarstan-karta-cadastre-2011:geometry-sha256:1699c3a1577598de142b6ce1d1176c537f251d7927e5fbfeb79116789e286300~1700053"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy.",
+          "Area enumeration is unsupported by descriptor; point/exact-ID checks do not imply area completeness."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "c68f992e9df4b21a2f9a705be2072745d11c5e0a60a58e7ac27fce2341d3637c",
+        "evidenceExportSha256": "13f88ea60af93b0a3714d046b3d9fb753f4502053f6707b12e55d68829e5b34c",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32639",
+        "inputSha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+        "featureCount": 1,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+        "evidenceOriginalSha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+        "evidenceExportSha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+        "featureCount": 1
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-5923-9ecd02200086/5923/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "evidenceExportSha256": "0499b8a78ad2384a87e79a882d2e07c0b76c1a53d34af8a983e38706797a75c9",
+        "followUp": "native CRS must be a published EPSG code"
+      },
+      "independentMetricAudit": {
+        "sha256": "13f88ea60af93b0a3714d046b3d9fb753f4502053f6707b12e55d68829e5b34c",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "862665eef34f1faa73d2a7cc43f31c830e9fe903596e6e8241ab6f499c1a9ab3",
+        "metricCrs": "EPSG:32639",
+        "featureCount": 1,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ru-tatarstan-karta-cadastre-2011",
+        "adapter": "tatarstan-cadastre",
+        "endpoint": "https://karta.tatar.ru/GIS/AJAX/CadastreGeom",
+        "idField": null,
+        "idFields": null,
+        "idPrefix": "ru-tatarstan-karta-cadastre-2011:geometry-sha256:",
+        "metricSrid": 32639,
+        "queryContract": {
+          "identityKind": "geometry-sha256-v1",
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

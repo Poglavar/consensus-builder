@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://www.sdcourt.gov.cn/wfzy/resource/cms/article/442628/39665025/2025051916451337038.pdf",
+    "reason": "Supplied historical failed URL retained and not retried: it is an official document/procedure route, not an anonymous parcel service, and no cause-specific fix was available."
+  },
+  {
+    "url": "https://www.weifang.gov.cn/",
+    "reason": "Supplied failed URL was rechecked and currently failed DNS; no municipal parcel route was obtained."
+  },
+  {
+    "url": "https://www.anqiu.gov.cn/",
+    "reason": "Official local root timed out after 12 seconds; no viewer, service configuration or parcel endpoint was obtained. This does not establish absence of a registry."
+  },
+  {
+    "url": "https://zrzyj.weifang.gov.cn/",
+    "reason": "DNS resolution failed; no bureau viewer or parcel endpoint was obtained. This does not establish absence of a registry."
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index",
+    "reason": "Official national catalog direct request returned HTTP 502; no parcel record or polygon download."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Official advertised cadastral-subdivision WFS route returned HTTP 400; no schema or geometry. It is not individual-parcel evidence."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wfs",
+    "reason": "Official advertised WFS route returned HTTP 400; no anonymous feature response."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wms&service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Official advertised WMS route returned HTTP 400; no capabilities or geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13617&y=6409&shape=shape",
+    "reason": "Official advertised vector-tile route for the tile containing the unchanged WUP point returned HTTP 400; this is a service failure, not evidence of zero city coverage."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z={z}&x={x}&y={y}"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z={z}&x={x}&y={y}&shape=shape"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/map.html"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/resourceCenter.html"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/getResourceOver"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  },
+  {
+    "url": "https://weifang.bandao.cn/a/1703141748549713.html"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  }
+]

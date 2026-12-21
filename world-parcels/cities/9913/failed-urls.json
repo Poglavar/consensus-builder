@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://dharani.telangana.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://data.telangana.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://tsgis.telangana.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://www.ghmc.gov.in/",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.telangana.gov.in/ ; https://tsgis.telangana.gov.in/ ; https://bhunaksha.telangana.gov.in/ ; https://gis.ghmc.gov.in/ ; https://hmda.gov.in/ ; https://landrecords.gov.in/ ; https://bhoomi.telangana.gov.in/"
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0",
+    "reason": "Saved prior attempt failed; current retry and query routes returned HTTP 200."
+  },
+  {
+    "url": "https://www.tgrac.telangana.gov.in/trac/webgis.php",
+    "reason": "Saved prior attempt failed; current retry returned HTTP 200."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services?f=pjson",
+    "reason": "Saved prior attempt failed; current retry returned HTTP 200."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder?f=pjson",
+    "reason": "Saved prior attempt failed; current retry returned HTTP 200."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0?f=pjson",
+    "reason": "Saved prior attempt failed; current retry returned HTTP 200."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?geometry=78.4763701379343,17.4165008146067&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_12,Parcel_num,DMV_Code,V_Name,M_Name,D_Name,Remarks,Feature_Co&returnGeometry=true&outSR=4326&f=json",
+    "reason": "Saved prior attempt failed; current safe-field retry returned one blank-number polygon."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?where=Parcel_num%20IS%20NOT%20NULL%20AND%20Parcel_num%20%3C%3E%20%27%20%27&geometry=78.4600,17.4000,78.4650,17.4050&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&returnGeometry=false&f=json",
+    "reason": "Saved prior attempt failed; current retry returned count 6."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?where=Parcel_num%20IS%20NOT%20NULL%20AND%20Parcel_num%20%3C%3E%20%27%20%27&geometry=78.4600,17.4000,78.4650,17.4050&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+    "reason": "Saved prior attempt failed; current retry returned six native IDs."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?objectIds=9285,9286,9288&outFields=OBJECTID_12,Parcel_num,DMV_Code,V_Name,M_Name,D_Name,Remarks,Feature_Co&returnGeometry=true&outSR=4326&f=json"
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?where=Parcel_num%20IS%20NOT%20NULL%20AND%20Parcel_num%20%3C%3E%20%27%20%27&geometry=78.4400,17.3800,78.4450,17.3850&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&returnGeometry=false&f=json",
+    "reason": "Saved prior attempt failed; current retry returned count 31."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?where=Parcel_num%20IS%20NOT%20NULL%20AND%20Parcel_num%20%3C%3E%20%27%20%27&geometry=78.5600,17.4200,78.5650,17.4250&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&returnGeometry=false&f=json",
+    "reason": "Saved prior attempt failed; current retry returned count 5."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Hydra_Folder/Fourth_Window/MapServer/0/query?where=1%3D1&returnExtentOnly=true&outSR=4326&f=json"
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/"
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/ghmcdockets/ghmc/default.aspx",
+    "reason": "Saved prior attempt unsuccessful; no cadastral polygon response retained."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/GHMCDockets_Folder?f=pjson",
+    "reason": "Saved prior attempt unsuccessful; no cadastral polygon response retained."
+  },
+  {
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/GHMCDockets_Folder/GHMC_Dockets/MapServer?f=pjson",
+    "reason": "Saved prior attempt unsuccessful; no cadastral polygon response retained."
+  },
+  {
+    "url": "https://bhunaksha.telangana.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://gis.ghmc.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://hmda.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://landrecords.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  },
+  {
+    "url": "https://bhoomi.telangana.gov.in/",
+    "reason": "Saved prior attempt unsuccessful; no current polygon response retained."
+  }
+]

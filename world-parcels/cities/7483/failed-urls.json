@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?limit=2&province=eq.Tanganyika&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?limit=1000&province=eq.Tanganyika&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?limit=2&province=eq.Tanganyika&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type&ville=eq.Moba"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?limit=2&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type&ville=eq.Moba"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?latitude=gte.-7.10,lt.-7.05&limit=2&longitude=gte.29.72,lt.29.75&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?latitude=gte.-7.10,lt.-7.05&limit=2&longitude=gte.29.75,lt.29.77&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?latitude=gte.-7.10,lt.-7.05&limit=2&longitude=gte.29.70,lt.29.72&select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Carea_sqm%2Cis_subdivided%2Cproperty_title_type"
+  },
+  {
+    "url": "https://amenagement.gouv.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?is_active=eq.true&select=config_key%2Cconfig_value%2Cis_active"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates&limit=3&and=%28latitude.gte.-7.10%2Clatitude.lt.-7.05%2Clongitude.gte.29.70%2Clongitude.lt.29.77%29",
+    "reason": "401"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://tanganyika.gouv.cd/",
+    "reason": "connection failure"
+  }
+]

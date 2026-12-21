@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/amlak.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://portal.esa.gov.eg/Portal"
+  },
+  {
+    "url": "http://sohag.gov.eg/default.aspx"
+  },
+  {
+    "url": "https://sohag.gov.eg/"
+  },
+  {
+    "url": "http://sohag.gov.eg/gov2/area/map/default.aspx"
+  },
+  {
+    "url": "http://sohag.gov.eg/gov2/area/2026/%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%87.pdf"
+  },
+  {
+    "url": "https://moj.gov.eg/"
+  },
+  {
+    "url": "https://www.alamiria.com/Sec/TashTxt?id=w2%2Bkg4dtC1Y%3D"
+  },
+  {
+    "url": "http://www.alamiria.com/Sec/TashTxt?id=w2%2Bkg4dtC1Y%3D"
+  },
+  {
+    "url": "https://egis.idsc.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg//"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  }
+]

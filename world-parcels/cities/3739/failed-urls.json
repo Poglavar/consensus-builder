@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.city.matsuyama.ehime.jp/kurashi/download/shimin/rizaibu/shisanzei/eturannsinnseisyo.html",
+    "reason": "The official parcel-map viewing/copy procedure was reachable, but no public machine-readable parcel polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/aigid-moj-38201",
+    "reason": "The web fetch route returned HTTP 403 in the research reader; the official CKAN API and direct public resource endpoint were used successfully instead."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2026-1-1635",
+    "reason": "The official 2026 Matsuyama MOJ XML catalogue page returned HTTP 403 in the research reader; its catalogue existence was corroborated by search results, while the AIGID converted polygon package supplied the usable source."
+  },
+  {
+    "url": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/38/aigid-moj-38201/38201_%E6%9D%BE%E5%B1%B1%E5%B8%82_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%994%E7%B3%BB_%E7%AD%86R_2026.shp.zip",
+    "reason": "The selected first-party publication is genuinely cadastral and supports small exact reads, but both advertised formats lack server-side spatial filtering. The ZIP stores every parcel geometry in one DEFLATE member (41,112,965 compressed bytes; 95,081,312 expanded bytes), without a spatial index. A complete geometry scan therefore requires 136,194,277 download/extraction bytes, exceeding the mandated aggregate 67,108,864-byte cap. Its companion GeoJSON is a 323,280,872-byte static object; live b"
+  }
+]

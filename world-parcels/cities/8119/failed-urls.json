@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://pakpattan.punjab.gov.pk/administration",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDivisionsList",
+    "reason": "401"
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDistrictsList/1",
+    "reason": "401"
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDistrictsList/2",
+    "reason": "401"
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Door_To_Door_Survey/DoorToDoor_V_25_07_2025/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://pakpattan.punjab.gov.pk/",
+    "reason": "Direct HTTPS request timed out after a bounded attempt; this is not evidence of absent local cadastre."
+  }
+]

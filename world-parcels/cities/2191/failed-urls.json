@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/",
+    "reason": "HTTP 404 API root; no browsable public API index."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/",
+    "reason": "HTTP 404 collection base; the current JS exposes only the parcel_details route, not a public collection/bbox route."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=&srid=4326",
+    "reason": "HTTP 403 authentication required; no credentials or access-control bypass attempted."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/acl/api/v1/resources/public-resources?filter=&page=1&search=",
+    "reason": "HTTP 403 authentication required; not a parcel geometry route and no credentials used."
+  },
+  {
+    "url": "https://www.kajiado.go.ke/ministries/lands-physical-planning/",
+    "reason": "Direct anonymous curl returned HTTP 403. Web-indexed official content was used for the stated county responsibilities; no alternate private route was pursued."
+  },
+  {
+    "url": "https://www.kajiado.go.ke/kajiado-shines-at-devolution-conference/",
+    "reason": "Direct anonymous curl returned HTTP 403. Web-indexed official content was used for the GIS-lab claim; no access control was bypassed."
+  },
+  {
+    "url": "https://lands.go.ke/services-0",
+    "reason": "Direct curl failed TLS verification because the host presented a self-signed certificate in the chain; no TLS verification disablement or exception was used. The page was separately available through web discovery."
+  },
+  {
+    "url": "https://nairobimaps.com/wfs.php?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 401 missing API key; no key was requested or bypassed."
+  },
+  {
+    "url": "https://nairobimaps.com/wfs.php?service=WFS&version=2.0.0&request=GetFeature&typeNames=nm%3Aparcels&bbox=36.7395%2C-1.4026%2C36.7595%2C-1.3826&outputFormat=application%2Fgeo%2Bjson",
+    "reason": "HTTP 401 missing API key for the bounded parcel request; no geometry was returned."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number={safe-parcel-number}&srid={output-srid}"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/kajiado00/FeatureServer/0/query?where=1%3D1&geometry=4089941.144750463%2C-155600.347403497%2C4091941.144750463%2C-154486.347403497&geometryType=esriGeometryEnvelope&inSR=102100&spatialRel=esriSpatialRelIntersects&outFields=FID%2CADM1_EN%2CADM1_PCODE%2CADM0_EN%2CADM0_PCODE%2Cdate%2CvalidOn%2CvalidTo%2CPopulation&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/home/faqs"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/main.99a0bb621364a37d.js"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/kajiado00/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/kajiado00/FeatureServer/0/query"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/kajiado01/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/kajiado01/FeatureServer/0/query"
+  },
+  {
+    "url": "https://services2.arcgis.com/hUPR9iC6qnMcwWsa/ArcGIS/rest/services/Property_Map_Kenya_WFL1/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services2.arcgis.com/hUPR9iC6qnMcwWsa/ArcGIS/rest/services/Property_Map_Kenya_WFL1/FeatureServer/2/query"
+  },
+  {
+    "url": "https://nairobimaps.com/gis-data/nairobi-parcels-cadastre.html"
+  },
+  {
+    "url": "https://services2.arcgis.com/hUPR9iC6qnMcwWsa/ArcGIS/rest/services/Property_Map_Kenya_WFL1/FeatureServer/2"
+  },
+  {
+    "url": "https://nairobimaps.com/api/get_parcels.php"
+  }
+]

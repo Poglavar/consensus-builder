@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/gzdt/sxxx/202504/t20250414_33640405.html",
+    "reason": "Inherited queue failure; current official page was reachable and used as registry-purpose evidence, but it exposed no public parcel geometry."
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/gzdt/sxxx/202410/t20241023_33483464.html",
+    "reason": "Inherited queue failure; current official page was reachable and used as cadastral-procedure evidence, but it exposed no public parcel geometry."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/index.jsp?areacode=431301000000&main=1&type=xndtfr",
+    "reason": "Inherited queue failure; current bounded GET returned HTTP 200, but the service shell exposed only registration procedures and no public parcel geometry. No unsafe query was submitted."
+  },
+  {
+    "url": "https://zrzyj.hnloudi.gov.cn/",
+    "reason": "HTTP route redirected to HTTPS; HTTPS returned HTTP 503 from the current municipal portal, so no current site map or viewer configuration could be inspected."
+  },
+  {
+    "url": "https://zrzyj.hnloudi.gov.cn/ldghj/hdjl/hdjlpt.shtml",
+    "reason": "HTTP route redirected to HTTPS; HTTPS returned HTTP 503, so the municipal portal's linked public-service configuration could not be inspected."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/LOUDI/portal/resources/index.html",
+    "reason": "Direct TLS curl timed out after 20 seconds; current indexed official content was nevertheless available through the web reader and showed only common basemap/POI/road services."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/LOUDI/portal/map/index.html",
+    "reason": "Direct TLS curl timed out; current web-reader open was inaccessible. No viewer configuration or parcel layer was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/LOUDI/portal/resources/index.html",
+    "reason": "The alternate provincial-node route was inaccessible in the current web reader and direct request; no resource metadata or parcel layer was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/LOUDI/portal/map/index.html",
+    "reason": "The alternate provincial-node map route was inaccessible in the current web reader and direct request; no viewer configuration or parcel layer was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/LOUDI/portal/index.html",
+    "reason": "The Loudi node root was not accessible in the bounded direct request; no current viewer configuration or parcel service was exposed."
+  },
+  {
+    "url": "https://www.loudi.gov.cn/",
+    "reason": "Current web open was inaccessible; no municipal site map or parcel service route was obtained."
+  },
+  {
+    "url": "https://zrzyj.loudi.gov.cn/",
+    "reason": "Current web open was inaccessible; no municipal natural-resources site or parcel service route was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/zt/td/bdcdj/"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=result25W"
+  }
+]

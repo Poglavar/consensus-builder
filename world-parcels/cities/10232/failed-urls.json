@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://www.ln.gov.cn/web/ywdt/qsgd/ass_2_1/2026080510504412373/index.shtml",
+    "reason": "Inherited queue failure; current web/open route succeeded and supplied official registry evidence, so not a current source failure."
+  },
+  {
+    "url": "https://www.ln.gov.cn/web/zwgkx/zfxxgk1/zc/gz/BAB483B6C4744841816D3C3CB40676F2/index.shtml",
+    "reason": "Inherited queue failure; no retry because current official Liaoning regulation supplied registration context."
+  },
+  {
+    "url": "https://www.lyszfgjj.com/bmyjs/index.jhtml",
+    "reason": "Inherited queue failure; housing-fund page is not a parcel-vector source and was not retried."
+  },
+  {
+    "url": "https://www.liaoyang.gov.cn/",
+    "reason": "Current bounded anonymous HTTPS connection failed before HTML or service configuration."
+  },
+  {
+    "url": "https://www.liaoyang.gov.cn/zwgk/",
+    "reason": "Current bounded anonymous HTTPS connection failed before HTML or service configuration."
+  },
+  {
+    "url": "https://zrzyj.liaoyang.gov.cn/",
+    "reason": "Current bounded anonymous HTTPS connection failed before HTML or service configuration."
+  },
+  {
+    "url": "https://zrzyj.liaoyang.gov.cn/zwgk/",
+    "reason": "Current bounded anonymous HTTPS connection failed before HTML or service configuration."
+  },
+  {
+    "url": "https://zrzyj.liaoyang.gov.cn/zwgk/xxgkml/",
+    "reason": "Current bounded anonymous HTTPS connection failed before HTML or service configuration."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/",
+    "reason": "TLS certificate expired under normal verification; no exception was authorized or used."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/liaoyang/",
+    "reason": "TLS certificate expired under normal verification; no viewer configuration or parcel response could be inspected."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "TLS certificate expired under normal verification; no ArcGIS metadata could be inspected."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "TLS certificate expired under normal verification; no viewer configuration could be inspected."
+  },
+  {
+    "url": "https://lnzwfw.gov.cn/",
+    "reason": "TLS negotiation failed with unsafe legacy renegotiation disabled; no credentials or bypass used."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF block; no retry or access-control bypass."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 418 CloudWAF block; no retry or access-control bypass."
+  },
+  {
+    "url": "https://www.rerc.com.cn/",
+    "reason": "Bounded anonymous request timed out; search-indexed directory evidence was reviewed instead."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/zt/td/bdcdj/",
+    "reason": "DNS resolution timed out; no parcel endpoint obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services"
+  },
+  {
+    "url": "https://www.lnzwfw.gov.cn/yjs/"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do"
+  }
+]

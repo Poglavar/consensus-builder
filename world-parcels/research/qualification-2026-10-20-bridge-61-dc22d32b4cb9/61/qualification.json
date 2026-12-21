@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "61",
+  "cityName": "Turin",
+  "sourceId": "it-comune-torino-catasto-urbano",
+  "candidateSha256": "01b09f103632d61c48a325757ad86ba595c51bb0c2e4463ac0a68217d1a1547b",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 2
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32632",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "it-comune-torino-catasto-urbano",
+      "cityCode": "61",
+      "contractSha256": "f2ec50045eed139a10f84220e22015fc84a1b367b2f47258ad2e2731ae14c527",
+      "evidenceSha256": "5d8f467e678b846a307154b392cbf1db53f27690d05ca7d0e52764bb5ed0655d",
+      "metadataSha256": "135e6fb766a726289b7f763f6e5a26c13bb86fed7e05e6ada496d9e1b2971698",
+      "nativeSha256": "dcc4a0c23f29d1005acaff2b9cce7dcae077c5a3a27cead4fd4799e8f63304d6",
+      "cacheSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+      "nativeCrs": "EPSG:3003",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "Inverse of Italy zone 1 + Monte Mario to WGS 84 (4) + axis order change (2D)",
+      "operationPipeline": "proj=pipeline step inv proj=tmerc lat_0=0 lon_0=9 k=0.9996 x_0=1500000 y_0=0 ellps=intl step proj=push v_3 step proj=cart ellps=intl step proj=helmert x=-104.1 y=-49.1 z=-9.9 rx=0.971 ry=-2.917 rz=0.714 s=-11.68 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+      "operationAccuracyM": 4,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 2.478200626621141e-9,
+      "featureCount": 3,
+      "samples": [
+        {
+          "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+          "nativeVertexCount": 6,
+          "adapterVertexCount": 6,
+          "maxVertexDifferenceM": 2.125393604158202e-9,
+          "maxBoundaryDifferenceM": 2.4767461036187267e-9
+        },
+        {
+          "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+          "nativeVertexCount": 26,
+          "adapterVertexCount": 26,
+          "maxVertexDifferenceM": 2.478200626621141e-9,
+          "maxBoundaryDifferenceM": 2.791823473778365e-9
+        },
+        {
+          "parcelId": "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687",
+          "nativeVertexCount": 5,
+          "adapterVertexCount": 5,
+          "maxVertexDifferenceM": 2.1391666442119674e-9,
+          "maxBoundaryDifferenceM": 1.8516500941389081e-9
+        }
+      ],
+      "maxBoundaryDifferenceM": 2.791823473778365e-9,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "8173225c778d18990f244b38cf1a0cb4d18d32fd360dcf6dccab4d167fccd821",
+  "featureCount": 3,
+  "sampleIds": [
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|95158",
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|81065",
+    "IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|110687"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geoportale.comune.torino.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:30:16.730Z",
+      "queryHash": "ebbbde703fc877548bd31829be08f730c67fe17e11d5c2e181769edda091396f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 318
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geoportale.comune.torino.it",
+      "method": "GET",
+      "startedAt": "2026-10-20T22:30:20.959Z",
+      "queryHash": "ebbbde703fc877548bd31829be08f730c67fe17e11d5c2e181769edda091396f",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 192
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

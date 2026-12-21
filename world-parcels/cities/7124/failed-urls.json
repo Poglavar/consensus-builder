@@ -1,0 +1,28 @@
+[
+  {
+    "url": "http://geoportal.capmas.gov.eg//",
+    "reason": "timeout_20s"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx",
+    "reason": "wrong_or_unavailable_product_not_parcel_source"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/heyaza.aspx"
+  }
+]

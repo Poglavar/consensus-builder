@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://jxlzw.jiexi.gov.cn/article?article=9b1f2254-b273-4560-9581-639b1b2c3e15",
+    "reason": "HTTP 200 article page, but it contains no cadastral dataset, service endpoint, or parcel polygon."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/geostar/DMDZ/geocoding?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj/gdzwfwwbdczt/index.html",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/portal/v2/branch-hall?orgCode=MB2D24497",
+    "reason": "Empty reply before a usable branch-hall page or parcel-service link was returned."
+  },
+  {
+    "url": "http://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "HTTP/transport failure on the HTTP variant; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://search.gd.gov.cn/api/search/site"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/server/biaohui/wfs"
+  }
+]

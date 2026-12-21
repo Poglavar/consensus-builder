@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Adigrat&rows=50",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows",
+    "reason": "200 or timeout depending on window"
+  },
+  {
+    "url": "https://tigrayaoc.gov.et/"
+  },
+  {
+    "url": "https://www.tigrayaoc.gov.et/m_economic.php"
+  },
+  {
+    "url": "https://www.tigrayaoc.gov.et/3economic_infrastructrue.php"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/contacts.json"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs:v_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://data.moa.gov.et/"
+  },
+  {
+    "url": "https://nrlais.gov.et/"
+  }
+]

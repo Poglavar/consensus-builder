@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "Official urban-land parcel portal route was returned by search, but local TLS certificate verification failed in the anonymous request; web retrieval also timed out. No login or TLS bypass was attempted."
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "Official SIGFU portal route failed local TLS certificate verification; no certificate exception or access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "Official ANSTAT geoportal returned HTTP 403 to the anonymous web request; no bypass was attempted. Search description showed administrative/infrastructure layers, not a parcel-vector layer."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "Official ANSTAT cartothèque route returned HTTP 403 to the anonymous request; no bypass was attempted. Search content showed place/administrative catalog entries but no exposed parcel geometry endpoint."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels?department=MEAGUI&page=1&pageSize=3",
+    "reason": "HTTP 200 but unusable for safe parcel discovery because the response included unsafe applicant/holder fields; response evidence was deleted and the route was not used for geometry or identity."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map",
+    "reason": "inputs changed during qualification"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/",
+    "reason": "Fresh anonymous request timed out after 30 seconds."
+  },
+  {
+    "url": "http://api.geoportail.afor.ci/",
+    "reason": "Fresh anonymous HTTP request timed out after 20 seconds."
+  },
+  {
+    "url": "https://publications.afor.ci/",
+    "reason": "Fresh anonymous curl timed out after 30 seconds; indexed page was available only as search content."
+  },
+  {
+    "url": "https://cadastrenational.dgi.gouv.ci/",
+    "reason": "TLS verification failed due to a self-signed certificate in the chain and the web fetch timed out; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "http://cadastrenational.dgi.gouv.ci/",
+    "reason": "HTTP route redirected to the same HTTPS viewer, whose anonymous fetch timed out; no TLS bypass was used."
+  },
+  {
+    "url": "https://meagui.ecommunes.ci/Accueil",
+    "reason": "DNS resolution failed; no municipal parcel service was available at this tested hostname."
+  },
+  {
+    "url": "https://meaguiville.ecommunes.ci/Accueil",
+    "reason": "DNS resolution failed; no municipal parcel service was available at this tested hostname."
+  },
+  {
+    "url": "https://cntig.net/applicationsgeo"
+  },
+  {
+    "url": "https://www.fiscalitelocale.dgi.gouv.ci/regions.php"
+  },
+  {
+    "url": "https://opf.gouv.ci/annuaire-services-cadastre"
+  },
+  {
+    "url": "https://www.afor.ci/public/storage/other-document/679b8dd33fe6e_PRESENTATION_PRESFOR_VF-compressed.pdf"
+  },
+  {
+    "url": "https://www.dgi.gouv.ci/"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels"
+  }
+]

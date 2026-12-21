@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "419"
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "timeout/partial"
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "Supplied prior record had no reason; current GET recheck returned HTTP 200 and exposed the current viewer."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Supplied prior route had no reason; current discovery only used it as official map-search context, not as the candidate polygon endpoint."
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/CHITTAGONG/chandpur/",
+    "reason": "Supplied prior route had no reason and was not retried; it was not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Two initial anonymous POST attempts returned HTTP 419 CSRF mismatch because the page token/session pairing was stale; a fresh page token and session then returned HTTP 200 administrative lists."
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  }
+]

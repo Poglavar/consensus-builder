@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://mbarara.go.ug/services/land-management-and-registration"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%22Mbarara%22+Uganda+%28parcel+OR+cadastral+OR+cadastre%29+type%3A%22Feature%20Service%22&f=json&num=3&start=1"
+  },
+  {
+    "url": "https://data.nextgis.com/en/region/UG-410/overture/"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities&namespace=portal",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "500"
+  },
+  {
+    "url": "https://mbararacity.go.ug/department/physical-planning-and-housing"
+  },
+  {
+    "url": "https://www.mbarara.go.ug/services/land-management-and-registration"
+  },
+  {
+    "url": "https://www.mbarara.go.ug/"
+  },
+  {
+    "url": "https://mlhud.go.ug/ugnlis/"
+  },
+  {
+    "url": "https://mlhud.go.ug/mbarara/"
+  },
+  {
+    "url": "https://mlhud.go.ug/lands-managment/department-of-surveys-and-mapping/"
+  },
+  {
+    "url": "https://ugnsdigeoportal.com/district/Mbarara/shapefiles"
+  },
+  {
+    "url": "https://ugnsdigeoportal.com/shapefiles-list"
+  }
+]

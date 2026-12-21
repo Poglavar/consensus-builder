@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://hubei.greatmap.com.cn/",
+    "reason": "Bounded anonymous GET timed out after 15 seconds; no retry with credentials, CAPTCHA bypass, or TLS weakening was attempted."
+  },
+  {
+    "url": "http://122.189.154.5:8089/docViewer/",
+    "reason": "The legacy URL was identified in an official 2020 notice but was not used for parcel retrieval; no safe public geometry response was retained."
+  },
+  {
+    "url": "https://zrzyhghj.ezhou.gov.cn/"
+  },
+  {
+    "url": "http://bdcwt.ezrerc.com/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "418"
+  },
+  {
+    "url": "https://bdcwt.ezrerc.com/",
+    "reason": "HTTP 200 returned an Nginx UOS test page instead of the documented Ezhou cadastral service."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Bounded HTTPS request timed out after 20 seconds; no parcel layer or geometry response."
+  },
+  {
+    "url": "http://hubei.tianditu.gov.cn/",
+    "reason": "Bounded HTTP request timed out after 15 seconds; no parcel layer or geometry response."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/standardMap",
+    "reason": "Bounded HTTPS request timed out after 20 seconds; no parcel layer or geometry response."
+  },
+  {
+    "url": "http://hubei.tianditu.gov.cn/standardMap",
+    "reason": "Bounded HTTP request timed out after 15 seconds; no parcel layer or geometry response."
+  },
+  {
+    "url": "https://www.ezhou.gov.cn/sjkfn/sjj/ztfl/dlkj/",
+    "reason": "Official catalog returned five geospatial records but no cadastral parcel dataset or polygon endpoint."
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/dataopen/",
+    "reason": "Official provincial data-open page returned four general datasets/APIs but no cadastral parcel dataset or polygon endpoint."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.baoding.gov.cn/zwgknr-1762-395207.html"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA/queryResults.json",
+    "reason": "400"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA/queryResults/5687bb57b5454cba9ae36c938ca3379a_3ebbb320c0ce47b5b78358f2f23de084.json",
+    "reason": "400"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/appwebframe/biz/httpproxy/httpproxy.jsp?url=http%3A%2F%2F110.249.157.238%3A8481%2Fgeoesb%2Fproxy%2Fservices%2Fmaps%2Frest%2Fb30193e67672418ea976984205df6b1d%2F886e60bb7e014f22a707de23e6f6505d",
+    "reason": "500"
+  },
+  {
+    "url": "https://zrgh.baoding.gov.cn/",
+    "reason": "Official municipal natural-resources host timed out before returning a response; no current site configuration could be inspected."
+  },
+  {
+    "url": "https://zrgh.baoding.gov.cn/bdzrzy/zwgk/",
+    "reason": "Official municipal information-publication route timed out before returning a response."
+  },
+  {
+    "url": "http://110.249.157.238:8481/geoesb/proxy/services/maps/rest/b30193e67672418ea976984205df6b1d/886e60bb7e014f22a707de23e6f6505d",
+    "reason": "Exact endpoint advertised by current official JavaScript timed out twice at the bounded 10-second timeout."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D7%2526storeId%253D1093%2526storeName%253D%2525E4%2525BF%25259D%2525E5%2525AE%25259A%2525E5%25225B8%252582%2525E8%2522585%2525E7%252584%2525E8%2525B5%252584%2525E6%2525BA%252259%252592%25258E%2525E8%2525A7%252584%2525E5%252588%252252%2525E5%2525B1%252580&method=forw",
+    "reason": "National catalog returned only general vector-map/provider information and no parcel layer or polygon download."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/dataapply/",
+    "reason": "Official application is for remote-sensing imagery resources, not cadastral parcels."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/singlepageapp/",
+    "reason": "Generic single-sign-on application shell did not expose an anonymous parcel route; no login was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D7%2526storeId%253D1093%2526storeName%253D%2525E4%2525BF%25259D%2525E5%25225B8%252582%2525E8%2522585%2525E7%252584%2525E8%2525B5%252584%2525E6%2525BA%252259%252592%25258E%2525E8%2525A7%25258E%2525E5%252588%252252%2525E5%2525B1%252580&method=forw",
+    "reason": "Catalog-only response; no parcel layer or polygon download."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-mongodb3/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA"
+  }
+]

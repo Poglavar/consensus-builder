@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://gombegis.ng/map/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/viewer/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/gis/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/portal/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/api/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/property-search/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/land-search/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.ng/cadastral/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gombegis.org/ and https://www.gombegis.org/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.mof.gm.gov.ng/property-registration/ and https://mof.gm.gov.ng/property-registration/",
+    "reason": "DNS resolution timeout"
+  },
+  {
+    "url": "https://gombegis.ng/home/"
+  },
+  {
+    "url": "https://www.mof.gm.gov.ng/property-registration/?tax%5Bwpdmcategory%5D=eodb"
+  },
+  {
+    "url": "https://mof.gm.gov.ng/wp-content/uploads/2022/12/GOMBE-STATE-CofO-GUIDELINE.pdf"
+  },
+  {
+    "url": "https://mof.gm.gov.ng/wp-content/uploads/2022/12/terms-of-reference-tor-for-the-gombe-state-geographic-information-systems-gogis-project/?refresh=6703514d6ccc21728270669&wpdmdl=2620"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://sites.google.com/view/bagisbauchistategovng/home"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/maps/"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/layouts-visible/?in_bbox=10.27,11.15,10.30,11.18&limit=60"
+  },
+  {
+    "url": "https://baugis.vercel.app/public-maps"
+  }
+]

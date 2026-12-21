@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.tijuana.gob.mx/dependencias/sdue/dmc/tramites_cartografia.aspx",
+    "reason": "Retained prior route failure; current official page is readable and documents municipal cartography procedures, but it is not a public polygon service."
+  },
+  {
+    "url": "https://gemelodigital.implantijuana.gob.mx/geoserver-local-proxy/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://geoserver.implantijuana.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=catastro_pub:predios-211126_Predios",
+    "reason": "HTTP 200 OWS exception; direct WFS did not expose the requested catastro_pub type under its default workspace."
+  },
+  {
+    "url": "https://geoserver.implantijuana.gob.mx/geoserver/catastro_pub/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404; workspace-specific WFS route unavailable."
+  },
+  {
+    "url": "https://geoserver.implantijuana.gob.mx/geoserver/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=catastro_pub:predios-211126_Predios&QUERY_LAYERS=catastro_pub:predios-211126_Predios&INFO_FORMAT=application/json&CRS=CRS:84&BBOX=-116.960,32.490,-116.950,32.500&WIDTH=101&HEIGHT=101&I=50&J=50&FEATURE_COUNT=5",
+    "reason": "HTTP 200 service exception LayerNotDefined; direct WMS route did not expose the layer. The official viewer proxy is the working route."
+  },
+  {
+    "url": "https://implan.tijuana.gob.mx/servicios/cartografia/mapa.aspx",
+    "reason": "One direct curl attempt timed out after 20 seconds; the same official page was later fetched successfully and linked to a public ArcGIS planning web map."
+  },
+  {
+    "url": "https://plataforma.tijuana.gob.mx/sistemas/sig/consultas/consulta-x-clave-catastral-impresion-con-mapa.php",
+    "reason": "Official search result opened with HTTP 401; no login or unsafe parcel/account lookup was attempted."
+  },
+  {
+    "url": "https://www.tijuana.gob.mx/dependencias/sdue/dmc/",
+    "reason": "Direct curl attempt on 2026-10-21 timed out after 25 seconds; first-party indexed content was readable and establishes the municipal Catastro custodian."
+  },
+  {
+    "url": "https://implan.tijuana.gob.mx/servicios/cartografia/gemelo-digital.aspx",
+    "reason": "Direct curl attempt on 2026-10-21 timed out after 25 seconds; first-party indexed content identifies the official Gemelo Digital viewer, whose public WMS proxy was separately reachable."
+  }
+]

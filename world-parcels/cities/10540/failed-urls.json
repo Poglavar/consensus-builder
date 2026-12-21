@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/gzdt/sxxx/202412/t20241230_33548116.html",
+    "reason": "Direct request timed out; indexed official article was inspected and was registry-platform prose, not parcel geometry."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/serviceguideck.jsp?approve_id=DDAFBB5D0A15ED97E053681515AC6AF3&cscjwt=&dghy=&type=xndtbm",
+    "reason": "Direct request timed out; indexed official service page requires identity/purpose materials and exposes no anonymous parcel vector."
+  },
+  {
+    "url": "https://www.yzcity.gov.cn/cnyz/msfw/201812/caed8b16c3644be6a60fc0d5346ddf5b.shtml",
+    "reason": "Retained prior unsuccessful route; not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://yzcity.gov.cn/",
+    "reason": "Retained prior unsuccessful root route; the www municipal homepage was rechecked successfully, but no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/home",
+    "reason": "Retained prior unsuccessful portal route; no current anonymous parcel-vector route was established."
+  },
+  {
+    "url": "https://gtzy.yzcity.gov.cn/",
+    "reason": "Prior retained failure; current recheck returned HTTP 200, but the public homepage exposed no anonymous parcel feature service."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=7",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "418"
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.yzcity.gov.cn/cnyz/msfw/201812/71fe9b77f41e42e8948730261cea405e.shtml",
+    "reason": "Current recheck returned HTTP 200; official page confirms cadastral-survey procedure only and exposes no parcel geometry."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/XIANGXI/portal/map/index.html",
+    "reason": "Direct request timed out; indexed viewer page exposed no cadastral parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/subApp/resources/index.html",
+    "reason": "Direct request timed out; indexed public resources list exposed no cadastral parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-tdt/rest/maps/vec",
+    "reason": "Direct request timed out; published route is a base-map service, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-HNPOI/rest/maps/HNPOI",
+    "reason": "Direct request timed out; published route is a POI service and has the wrong source purpose."
+  },
+  {
+    "url": "https://www.yzcity.gov.cn/cnyz/yzyw/202409/93549f7691f94a458cbbd13dca7a8f9c.shtml",
+    "reason": "Official indexed route describes an offered-land/land-supermarket inventory, not cadastral parcel coverage; excluded by source-purpose policy."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  }
+]

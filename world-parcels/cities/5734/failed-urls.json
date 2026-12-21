@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.land.gov.bd/nagorik-subidha?lang=bn",
+    "reason": "403"
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "Prior queue failure retained for history; current recheck returned HTTP 200 and the viewer configuration was inspected."
+  },
+  {
+    "url": "https://settlement.gov.bd/home/",
+    "reason": "Queue-provided prior unsuccessful route retained; current map.settlement.gov.bd route was used instead."
+  },
+  {
+    "url": "https://acl.kalihati.tangail.gov.bd/pages/static-pages/6995c36b35ce18e1c06d1d1a",
+    "reason": "Queue-provided prior unsuccessful local route retained; current official Kalihati/Tangail search evidence exposed no parcel API."
+  },
+  {
+    "url": "https://zso.tangail.gov.bd/pages/static-pages/6995e30835ce18e1c07b27e2",
+    "reason": "Queue-provided prior unsuccessful local route retained; current official Zonal Settlement Office search evidence exposed no parcel API."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "promising-but-blocked; no positive Elenga polygon observed; not a qualification candidate"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-gpkg-union/rest/data/datasources/name/GeoPackage/datasets.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/mouzas?division=%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE&district=%E0%A6%9F%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%87%E0%A6%B2&upazila=%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%9F%E0%A7%80&search=%E0%A6%8F%E0%A6%B2%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE",
+    "reason": "HTTP 200 empty catalogue result; no Elenga-named mouza, geometry, CRS or parcel identity. This is not evidence of cadastre absence."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "HTTP 200 but the live selector returned no Tangail upazilas for official district code 3093; no Kalihati mouza/plot request could be formed."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "Exact unchanged WUP-point forPlot POST returned HTTP 200 with an empty array; a zero point hit is not citywide absence."
+  }
+]

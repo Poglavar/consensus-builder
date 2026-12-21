@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.esa.gov.eg/zemam_maps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/towards%20Land%20Administration%20%28Piece%20by%20Piece%29.pdf"
+  },
+  {
+    "url": "https://www.fayoum.gov.eg/"
+  },
+  {
+    "url": "https://www.fayoum.gov.eg/Documents/arseef9.pdf"
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/"
+  }
+]

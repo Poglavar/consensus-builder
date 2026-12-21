@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "345",
+      "appCityId": "managua",
+      "cityName": "Managua",
+      "qualificationCityName": "Managua",
+      "cityId": "wup2025:345",
+      "countryCode": "NI",
+      "country": "Nicaragua",
+      "sourceId": "ni-ineter-dgcf-nc-managua-wfs",
+      "appCenterLatLon": [
+        12.1262758109836,
+        -86.2552053666942
+      ],
+      "wupPointLatLon": [
+        12.1262758109836,
+        -86.2552053666942
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "c20ce676c117e9218187a3530d50129adfdb6954cbf4882454127f310cf34cd1",
+        "evidenceOriginalSha256": "c20ce676c117e9218187a3530d50129adfdb6954cbf4882454127f310cf34cd1",
+        "evidenceExportSha256": "c20ce676c117e9218187a3530d50129adfdb6954cbf4882454127f310cf34cd1"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "4b7d8692eb58c6e807f4ea4b63f238a79095ced608aa3b5093c0feb80e1688c0",
+        "evidenceExportSha256": "ffd6d816f92f5f275a5de704b63d1cc2da509baf65c2ed986c267fd3089c8367",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "c20ce676c117e9218187a3530d50129adfdb6954cbf4882454127f310cf34cd1",
+          "cacheSha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+          "qualificationSha256": "4b7d8692eb58c6e807f4ea4b63f238a79095ced608aa3b5093c0feb80e1688c0"
+        },
+        "featureCount": 4,
+        "sampleIds": [
+          "NI-INETER-NC-53841006371517",
+          "NI-INETER-NC-53842220562118",
+          "NI-INETER-NC-53843312144016",
+          "NI-INETER-NC-53736910753415"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "8fe33da5c1bc597fd2300fb282c65a3517f27254ec14a49035171e3a9f03cfad",
+        "evidenceExportSha256": "aa52ff78b9a1f6c2d9209aa0ce8c93df03bbbe9fbfa1757e35e6b8ae5aeb4ee9",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32616",
+        "inputSha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+        "featureCount": 4,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+        "evidenceOriginalSha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+        "evidenceExportSha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+        "featureCount": 4
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-345-c1e22604c020/345/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "aa52ff78b9a1f6c2d9209aa0ce8c93df03bbbe9fbfa1757e35e6b8ae5aeb4ee9",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "bbc06ff789595ae3d984c1e0dbc4b10b9be903b6ac239d55b37ec8ff30580ec8",
+        "metricCrs": "EPSG:32616",
+        "featureCount": 4,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ni-ineter-dgcf-nc-managua-wfs",
+        "adapter": "wfs",
+        "endpoint": "https://mapserveride.ineter.gob.ni/geoserver/wfs",
+        "idField": "nc",
+        "idFields": null,
+        "idPrefix": "NI-INETER-NC-",
+        "metricSrid": 32616,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "wsINETER-DGCF:nc-managua",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=cadastre2D%3Acadastre",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.dgi.impots.gov.bf/",
+    "reason": "Prior saved route was unreachable; current official DGI evidence is available at dgi.bf and ecadastre.dgi.bf."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  },
+  {
+    "url": "https://sif.bf/site",
+    "reason": "Current anonymous GET timed out after 25 seconds in this environment; the indexed official page describes parcel search but did not yield a refreshed API response."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Current anonymous GetCapabilities request timed out after 30 seconds; this raster map route is not required for the successful GeoJSON polygon source."
+  }
+]

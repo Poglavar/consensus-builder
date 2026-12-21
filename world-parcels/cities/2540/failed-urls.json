@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://www.wilaya-tiaret.dz/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Connection timed out after 8 seconds; DNS resolved 41.111.165.232 but TLS connection did not complete."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://a.dgdn.dz/tiaret.html",
+    "reason": "Connection timed out after 8 seconds in the terminal environment."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/portals/info?f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?f=json&num=100&q=owner%3A*%20AND%20%28cadastre%20OR%20cadastral%20OR%20%D9%85%D8%B3%D8%AD%29"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://a.dgdn.dz/DOCUMENTS/loi_91-11.pdf"
+  },
+  {
+    "url": "https://mapcarta.com/N4663404298"
+  }
+]

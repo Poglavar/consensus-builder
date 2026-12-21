@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Bounded web fetch timed out; official search result identified the CSG portal, and the current csggis viewer/API route was used instead."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Bounded web fetch timed out; official search result identified the data page, and the current csggis viewer/API route was used instead."
+  },
+  {
+    "url": "https://www.tshwane.gov.za/?page_id=36408",
+    "reason": "Bounded web fetch timed out after the official search result listed the municipal Land Parcel catalog; the e-gis003 endpoint was separately attempted and failed TLS verification."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson",
+    "reason": "TLS certificate could not be verified; no TLS bypass used."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer/0?f=pjson",
+    "reason": "TLS certificate could not be verified; no TLS bypass used."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer/1?f=pjson",
+    "reason": "TLS certificate could not be verified; no TLS bypass used."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer/2?f=pjson",
+    "reason": "TLS certificate could not be verified; no TLS bypass used."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Viewer",
+    "reason": "Bounded web fetch timed out; no usable folder metadata recovered."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query?f=geojson&where=1%3D1&geometry=-25.6124894237392%2C27.9590664592921%2C-25.5924894237392%2C27.9790664592921&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&resultRecordCount=2000",
+    "reason": "Returned zero features because the initial probe used latitude,longitude in the ArcGIS envelope instead of the required xmin,ymin,xmax,ymax longitude,latitude order; corrected query returned 1597 polygons."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query?f=json&where=1%3D1&geometry=27.961%2C-25.586%2C27.969%2C-25.578&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+    "reason": "Returned an empty ID list in a far-north window; this is a bounded extent miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query?f=json&where=1%3D1&geometry=27.965%2C-25.627%2C27.973%2C-25.619&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+    "reason": "Returned an empty ID list in a far-south window; this is a bounded extent miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson&where=1%3D1&geometry=27.9650664592921%2C-25.6064894237392%2C27.9730664592921%2C-25.5984894237392&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&resultRecordCount=50",
+    "reason": "Returned JSON error code 400 for this GeoJSON bbox request; retry with source CRS EPSG:4148 and ID-only mode succeeded."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson&objectIds=6259267%2C6263681%2C6263682&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326",
+    "reason": "Returned JSON error code 400 for a three-object-ID GeoJSON request; a single-ID esri-json geometry read succeeded, so this is an adapter/query-shape follow-up rather than source rejection."
+  }
+]

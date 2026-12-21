@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://my.gov.sa/en/services/272590",
+    "reason": "The web fetch route returned HTTP 403 during direct opening; search indexing still exposed the official Al-Ahsa Municipality GIS service description. It was not used as the polygon endpoint."
+  },
+  {
+    "url": "https://geoportal.rega.gov.sa/",
+    "reason": "The official REGA Geospatial Real Estate Portal target timed out from this environment; no parcel service was inferred from the timeout."
+  },
+  {
+    "url": "https://gisapps.momra.gov.sa/LandFence/index.html",
+    "reason": "Official Ministry search result identified the route, but the host failed DNS resolution from this environment. It was not treated as Al-Ahsa parcel evidence and the known umaps.momah.gov.sa source was not retried."
+  },
+  {
+    "url": "https://gis-2025.alhasa.gov.sa/server/rest/services/AlhasaGeographicalExplorer/AlhasaSubDivisionParcelS/MapServer/0/query?where=1%3D1&geometry=49.5928211795765%2C25.3777109762729%2C49.6028211795765%2C25.3877109762729&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPARCEL_ID%2CSUBDIVISIONPLAN_ID%2CCITY_ID%2CGLOBALID&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=50",
+    "reason": "ArcGIS returned HTTP 400 with Pagination is not supported. The same bounded query without resultRecordCount succeeded and was retained as the positive probe."
+  }
+]

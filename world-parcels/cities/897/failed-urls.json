@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.gob.pe/institucion/munichiclayo/organizacion",
+    "reason": "Prior queue evidence marked route unsuccessful; current page exposes custodian information but no anonymous parcel endpoint."
+  },
+  {
+    "url": "https://www.gob.pe/institucion/munichiclayo/normas-legales/5432521-0190-2024-mpch-a",
+    "reason": "Prior queue evidence marked route unsuccessful for source access; document is project/sectorization evidence, not a parcel service."
+  },
+  {
+    "url": "https://www.gob.pe/institucion/munichiclayo/noticias/937991-el-martes-16-de-abril-se-realiza-el-lanzamiento-del-levantamiento-catastral-de-chiclayo",
+    "reason": "Prior queue evidence marked route unsuccessful; article documents project but exposes no parcel geometry."
+  },
+  {
+    "url": "https://www.gob.pe/institucion/munichiclayo/serviciosonline/",
+    "reason": "Prior queue evidence marked route unsuccessful; no public parcel-polygon service established."
+  },
+  {
+    "url": "https://geo2.vivienda.gob.pe/mvcs/oun/visor?id_tarjeta=1",
+    "reason": "Prior queue evidence marked viewer route unsuccessful; not retried, because the current COFOPRI ArcGIS route was available."
+  },
+  {
+    "url": "https://catastro.cofopri.gob.pe/geollaqta/",
+    "reason": "Anonymous GET timed out after bounded retries; no viewer configuration obtained. Retry action: inspect current public configuration when reachable, without bypassing access controls."
+  },
+  {
+    "url": "https://sicun.ue003cofopri.gob.pe/",
+    "reason": "Official page presents a username/password login wall; no anonymous polygon request. Retry only if COFOPRI publishes a documented anonymous endpoint."
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://wh.ahzwfw.gov.cn/bog-bsdt/static/workProcess/departmentHoem.html?cityCode=340200000000&cityName=%E8%8A%9C%E6%B9%96%E5%B8%82&deptCode=34020010260000000000",
+    "reason": "Previously recorded failed route; the path contains departmentHoem and is not a current parcel endpoint."
+  },
+  {
+    "url": "https://zrzyhghj.wuhu.gov.cn/xwzx/tzgg/8600847.html"
+  },
+  {
+    "url": "https://www.whfdcjy.cn/homeNav/",
+    "reason": "Official Tianditu portal link; HTTPS connection timed out after 20 seconds with zero response bytes, so no viewer/API or polygon could be inspected."
+  },
+  {
+    "url": "http://www.whfdcjy.cn/homeNav/",
+    "reason": "HTTP fallback timed out after 8 seconds with no response."
+  },
+  {
+    "url": "https://whfdcjy.cn/",
+    "reason": "Apex host DNS resolution failed."
+  },
+  {
+    "url": "http://whfdcjy.cn/",
+    "reason": "Apex host DNS resolution failed."
+  },
+  {
+    "url": "http://60.167.58.198:8082/",
+    "reason": "Public-IP mirror referenced by the official Wuhu viewer timed out after 8 seconds with no response."
+  },
+  {
+    "url": "http://60.167.58.198:8082/special/",
+    "reason": "Public-IP special-service mirror timed out after 8 seconds with no response."
+  },
+  {
+    "url": "https://wh.ahzwfw.gov.cn/bog-bsdt/static/workProcess/departmentHome.html?cityCode=340200000000&cityName=%E8%8A%9C%E6%B9%96%E5%B8%82&deptCode=34020010260000000000",
+    "reason": "Corrected spelling probe returned HTTP 404; no current department/parcel page was exposed."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/wuhu/geoesbmengine/services/service/all.json",
+    "reason": "Viewer-config-derived service-catalog route returned HTTP 404."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/wuhu/geoesbmengine/services/service/4f0a714a3aef4ec0a942068aa686278a",
+    "reason": "Viewer-config-derived special-service metadata route returned HTTP 404."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/wuhu/geoesbmengine/services/servicanalysis/SMRESTMAP/capality.json",
+    "reason": "Viewer-config-derived REST-map capability route returned HTTP 404."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/wuhu/geoesbmengine/services/servicanalysis/WMTS100/capality.json",
+    "reason": "Viewer-config-derived WMTS capability route returned HTTP 404."
+  },
+  {
+    "url": "https://zrzyhghj.wuhu.gov.cn/xwzx/tzgg/8925741.html"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/wuhu/"
+  }
+]

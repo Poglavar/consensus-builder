@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://ptjkb.kelantan.gov.my/",
+    "reason": "HTTP 403"
+  },
+  {
+    "url": "https://spgis.mbsp.gov.my/geoportal/rest/services/Kadaster/KADASTER/MapServer/3/query?geometry=102.262854032837,6.11825961704686&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID,LOT,MUKIM,DAERAH,DAERAH_ID,MUKIM_ID,SEKSYEN_ID,upi&returnGeometry=true&outSR=4326&f=pjson",
+    "reason": "curl timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.jupem.gov.my/orang-awam/kadaster",
+    "reason": "TLS certificate verification failed in this environment"
+  },
+  {
+    "url": "https://ptg.kelantan.gov.my/index.php/ms/",
+    "reason": "Inherited failed route; no concrete anonymous parcel-vector service was established, so it was not retried."
+  },
+  {
+    "url": "https://spgis.mbsp.gov.my/geoportal/rest/services/Kadaster/KADASTER/MapServer",
+    "reason": "Inherited failed route; prior service-level timeout, not retried."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/EGP_TESTING/Kelantan_egp/MapServer/43?f=pjson",
+    "reason": "Current request failed TLS certificate verification before metadata; no certificate-verification bypass attempted. Concrete retry action: retry with the host's valid certificate chain or an official alternate route."
+  },
+  {
+    "url": "https://kelgis.kelantan.gov.my/portal/sharing/rest/search?q=lot%20kadaster&f=json",
+    "reason": "Initial request failed DNS resolution; subsequent portal searches on the same host succeeded, so this is a transient route lookup failure rather than evidence of absence."
+  },
+  {
+    "url": "https://iplan.planmalaysia.gov.my/geoserver/iplan/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=iplan%3Alot_kadaster&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=102.24%2C6.10%2C102.28%2C6.14%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Anonymous WFS returned ServiceException InvalidParameterValue: Feature type iplan:lot_kadaster unknown. The current viewer supplies an Authorization header, but credentials/tokens were not used; use the anonymous ArcGIS LOT_03 route for qualification."
+  }
+]
