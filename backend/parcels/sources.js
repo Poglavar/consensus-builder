@@ -16,6 +16,7 @@ import { createKeralaParcelSource } from './kerala-source.js';
 import { createNairobiOutlineSource } from './nairobi-outline-source.js';
 import { createKazakhstanPkkSource } from './kazakhstan-pkk-source.js';
 import { createMsdaPointSource } from './msda-point-source.js';
+import { createKgeopPointSource } from './kgeop-point-source.js';
 import { createTkgmPointSource } from './tkgm-point-source.js';
 import { createUldkPointSource } from './pl-uldk-point-source.js';
 import { createBevTileParcelSource } from './bev-tile-source.js';
@@ -80,6 +81,7 @@ export function createParcelSource(descriptor, options = {}) {
         'nairobi-outlines': createNairobiOutlineSource,
         'kazakhstan-pkk': createKazakhstanPkkSource,
         'msda-point': createMsdaPointSource,
+        'kgeop-point': createKgeopPointSource,
         'tkgm-point': createTkgmPointSource,
         'pl-uldk-point': createUldkPointSource,
         'bev-tiles': createBevTileParcelSource,

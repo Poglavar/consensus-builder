@@ -61,6 +61,32 @@ class CityStorageTests(unittest.TestCase):
         self.assertTrue(self.packet.exists())
         self.assertNotIn("storageComplete", self.row)
 
+    def test_integration_refusal_reason_survives_compaction_and_cleanup(self):
+        self.packet.write_text(json.dumps({
+            "status": "complete",
+            "source": {"endpoint": "https://example.test/parcel-service"},
+        }))
+        refusal = "integration refused: browser adapter contract failed"
+        self.row.update(
+            status="reviewed-candidate",
+            discoveryDecision="candidate",
+            qualification={
+                "status": "integration-blocked",
+                "summary": "Technical qualification succeeded.",
+                "admission": {"status": "failed", "summary": refusal},
+            },
+            admission={"status": "failed", "summary": refusal},
+        )
+
+        self.assertTrue(storage.finish_city(self.runner, self.city, self.cohort))
+        saved = json.loads((self.root / "world-parcels/cities/123/failed-urls.json").read_text())
+        self.assertEqual(saved, [{"url": "https://example.test/parcel-service", "reason": refusal}])
+        self.assertTrue(self.row["storageComplete"])
+        self.assertFalse(self.packet.exists())
+        self.assertFalse(self.review.exists())
+        self.assertFalse(self.receipt.exists())
+        self.assertLess(len(json.dumps(self.row)), 500)
+
     def test_success_can_rebuild_from_settings_after_evidence_deleted(self):
         for directory in ("scripts/lib", "frontend/js", "backend/parcels", "world-parcels/report"):
             (self.root / directory).mkdir(parents=True, exist_ok=True)
@@ -76,6 +102,20 @@ class CityStorageTests(unittest.TestCase):
         self.assertFalse(self.packet.exists())
         catalog = json.loads((self.root / "backend/parcels/source-catalog.json").read_text())
         self.assertNotIn("evidenceFile", catalog["sources"][0])
+
+    def test_failed_candidate_with_null_packet_source_keeps_reviewed_url(self):
+        self.packet.write_text(json.dumps({"source": None}))
+        endpoint = "https://example.test/reviewed-parcels"
+        self.receipt.write_text(json.dumps({"source": {"endpoint": endpoint}}))
+        self.row.update(status="reviewed-candidate", discoveryDecision="candidate",
+                        qualification={"status": "failed", "summary": "qualification interrupted"})
+
+        self.assertTrue(storage.finish_city(self.runner, self.city, self.cohort))
+        saved = json.loads((self.root / "world-parcels/cities/123/failed-urls.json").read_text())
+        self.assertEqual(saved, [{"url": endpoint, "reason": "qualification interrupted"}])
+        self.assertTrue(self.row["storageComplete"])
+        self.assertFalse(self.packet.exists())
+        self.assertFalse(self.receipt.exists())
 
     def _qualified_artifact(self, *, complete=True):
         # Exercise the real recovery CLI and its hash/check guards in an isolated project root.
