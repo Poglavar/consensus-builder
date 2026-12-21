@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://lands.osunstate.gov.ng/",
+    "reason": "TLS verification failed because the host certificate is expired; no certificate exception was used."
+  },
+  {
+    "url": "http://lands.osunstate.gov.ng/",
+    "reason": "HTTP returned a generic /cgi-sys/defaultwebpage.cgi hosting page, not a land portal or parcel service."
+  },
+  {
+    "url": "https://geoinfotech.ng/project/osun-state-project/",
+    "reason": "Anonymous retrieval returned an anti-bot verification page; no vector download or API endpoint was exposed."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/parcels/FeatureServer?f=pjson",
+    "reason": "Returned polygon-service metadata, but the published extent is Ghana and does not cover Ede/Osun."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Ede%20Osun%20parcel&num=100&f=json",
+    "reason": "Anonymous ArcGIS Online search returned total=0."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Osun%20parcels&num=100&f=json",
+    "reason": "Anonymous ArcGIS Online search returned total=0."
+  },
+  {
+    "url": "https://www.cofo.osunstate.gov.ng/",
+    "reason": "Official verification application returned no public parcel polygon layer or geometry response."
+  },
+  {
+    "url": "https://miranet.nignet.net/",
+    "reason": "OSGoF-linked service is a GNSS station portal with login, not cadastral parcel geometry."
+  }
+]

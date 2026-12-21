@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://mpwr.gov.so/",
+    "reason": "403"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Abaardheere_potential_highergroundssuitablefor&outputFormat=application%2Fjson&bbox=42.23%2C2.28%2C42.45%2C2.42%2CEPSG%3A4326&propertyName=the_geom",
+    "reason": "400"
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/33/query?where=1%3D1%26geometry=42.32797379479658%2C2.23797379479658%2C42.33797379479658%2C2.28797379479658&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.mopwhjss.so/baardheere-strategic-urban-plan-durable-solutions-for-sustainable-development/",
+    "reason": "Official planning page exposes a report, not a cadastral parcel service or download."
+  },
+  {
+    "url": "https://www.mopwhjss.so/wp-content/uploads/2025/03/Baardheere_Strategic_Plan_Report_Final.pdf",
+    "reason": "Official report contains land-use/urban-block/building planning outputs, not cadastral parcel polygons with parcel IDs."
+  },
+  {
+    "url": "https://www.jubalandstate.so/president-of-jubaland-signs-three-key-laws-into-effect/",
+    "reason": "Confirms an urban-land-law amendment but exposes no parcel data route."
+  },
+  {
+    "url": "https://med.mop.gov.so/regions/6",
+    "reason": "Gedo/Baardheere administrative page exposes boundaries and project metadata, not cadastral parcels."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/",
+    "reason": "Official Somalia geospatial portal has no exposed cadastral parcel theme."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "WFS capabilities returned 269 non-cadastral feature types and no parcel layer/type."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Abaardheere_potential_highergroundssuitablefor&outputFormat=application%2Fjson&bbox=42.23%2C2.28%2C42.45%2C2.42%2CEPSG%3A4326",
+    "reason": "Returned 38 MultiPolygons from a flood-evacuation suitability layer, not cadastral parcels."
+  },
+  {
+    "url": "https://sodma-dev.okfn.org/dataset/cod-ab-som",
+    "reason": "Administrative level 0-2 and operational-zone boundaries only."
+  },
+  {
+    "url": "https://sodma-dev.okfn.org/dataset/somalia-landuse-system-20071",
+    "reason": "Land-use classification only; no parcel identities or cadastral geometry."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer?f=pjson",
+    "reason": "Generic service description, but Somalia layers are administrative boundaries and no parcel layer is listed."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/33?f=pjson",
+    "reason": "Layer 33 is explicitly Somalia DIVA-GIS admin2 boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/33/query?where=1%3D1&geometry=42.32797379479658%2C2.23797379479658%2C42.33797379479658%2C2.28797379479658&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "Returned one administrative district Polygon for Baar-Dheere/Gedo, not a cadastral parcel."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/33/query?where=1%3D1&geometry=42.27397379479658%2C2.32797379479658%2C42.29397379479658%2C2.34797379479658&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "Corrected exact-WUP-point query returned one Gedo/Baar-Dheere administrative district Polygon, not a cadastral parcel."
+  },
+  {
+    "url": "https://unhabitat.org/baardheere-strategic-urban-plan-for-durable-solutions-to-displacement",
+    "reason": "Official UN-Habitat report page exposes planning/report evidence only; no parcel service or parcel download."
+  }
+]

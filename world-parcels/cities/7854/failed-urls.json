@@ -1,11 +1,90 @@
 [
   {
-    "url": "https://bhumi.atrbpn.go.id/"
+    "url": "https://bhumi.atrbpn.go.id/",
+    "reason": "Prior retained failure; not retried because it is a known failed route and the distinct ATLAS/GISTARU route was investigated."
   },
   {
-    "url": "https://konsolbhumi.atrbpn.go.id/"
+    "url": "https://konsolbhumi.atrbpn.go.id/",
+    "reason": "Prior retained failure; not retried."
   },
   {
-    "url": "https://kot-probolinggo.atrbpn.go.id/"
+    "url": "https://kot-probolinggo.atrbpn.go.id/",
+    "reason": "Prior retained failure; current local BPN pages were used instead."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gistaru%3Apersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=113.208754%2C-7.779164%2C113.210754%2C-7.777164%2CEPSG%3A4326&maxFeatures=3&propertyName=NIB%2CPENGGUNAAN%2CTIPEHAK%2CLUAS%2CLUASPETA",
+    "reason": "404"
+  },
+  {
+    "url": "https://kta-cors-proxy.ms-ruang-imajinasi.workers.dev/?url=https%3A%2F%2Fatlas.atrbpn.go.id%2Fgeoserver%2Fgistaru%2Fows%3Fservice%3DWFS%26version%3D1.1.0%26request%3DGetFeature%26typeName%3Dgistaru%253Apersil%26outputFormat%3Dapplication%252Fjson%26srsName%3DEPSG%253A4326%26bbox%3D113.208754%252C-7.779164%252C113.210754%252C-7.777164%252CEPSG%253A4326%26maxFeatures%3D3%26propertyName%3DNIB%252CPENGGUNAAN%252CTIPEHAK%252CLUAS%252CLUASPETA",
+    "reason": "404"
+  },
+  {
+    "url": "https://petatematik.probolinggokota.go.id/",
+    "reason": "Cloudflare HTTP 403 block; no viewer JavaScript or public parcel API could be inspected."
+  },
+  {
+    "url": "https://simpatipro.probolinggokota.go.id/auth",
+    "reason": "Cloudflare HTTP 403 block; indexed page is an authenticated login/CAPTCHA wall and no bypass was attempted."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Alternate WFS path returned HTTP 404 Forbidden."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gistaru%3Apersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=113.208754%2C-7.779164%2C113.210754%2C-7.777164%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Bounded anonymous GetFeature returned HTTP 404 Forbidden."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gistaru%3Apersil&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=113.208754%2C-7.779164%2C113.210754%2C-7.777164%2CCRS%3A84&maxFeatures=3",
+    "reason": "Alternate CRS:84 bounded anonymous GetFeature returned HTTP 404 Forbidden."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geoserver/gistaru/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=gistaru%3Apersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=3",
+    "reason": "Unbounded anonymous GetFeature returned HTTP 404 Forbidden."
+  },
+  {
+    "url": "http://geoportal.jatimprov.go.id:8080/geoserver/web",
+    "reason": "HTTP 403 with an HTML 404 page; historical route is not an actionable regional parcel service."
+  },
+  {
+    "url": "https://geoportal.jatimprov.go.id:8080/geoserver/web",
+    "reason": "TLS wrong-version error on the HTTPS form of the HTTP-only historical route."
+  },
+  {
+    "url": "http://geoportal.jatimprov.go.id:8080/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403 with an HTML 404 page; no WFS capabilities."
+  },
+  {
+    "url": "https://geoportal.jatimprov.go.id:8080/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS wrong-version error."
+  },
+  {
+    "url": "https://api.satudatadev.jatimprov.go.id/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://api.satudatadev.jatimprov.go.id/api/3/action/package_search?q=tanah&rows=20",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Connection timeout after bounded 8-second connect timeout; no retry storm."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/web/",
+    "reason": "Connection timeout after bounded 8-second connect timeout."
+  },
+  {
+    "url": "https://gistaru.atrbpn.go.id/arcgis/rest/services",
+    "reason": "Connection timeout after bounded 8-second connect timeout."
   }
 ]

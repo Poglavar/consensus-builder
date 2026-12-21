@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/",
+    "reason": "Current public root is a maintenance page; no parcel-vector service or viewer configuration was available."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "HTTP 403 maintenance response; indexed service is a title/cadastre document-request workflow, not an observed anonymous parcel polygon endpoint."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "Official cadastral-purpose page, but no machine-readable parcel geometry endpoint or download was exposed."
+  },
+  {
+    "url": "https://www.augon.gov.ma/fr/portail-geographique-de-lagence-urbaine-de-guelmim-oued-noun",
+    "reason": "Urban-planning document portal; no cadastral parcel layer, service URL or polygon response."
+  },
+  {
+    "url": "https://www.augon.gov.ma/fr/product/1020",
+    "reason": "Paid cadastral-subdivision sheet product with paper/calc support; no vector geometry or safe parcel IDs."
+  },
+  {
+    "url": "https://www.augon.gov.ma/fr/product/1021",
+    "reason": "Paid digital raster sheet product; raster is not usable parcel polygons."
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "HTTPS and HTTP connections failed; official linked urban-planning portal could not be inspected."
+  },
+  {
+    "url": "https://communeguelmim.ma/",
+    "reason": "HTTP 500; no city GIS/cadastre content available."
+  },
+  {
+    "url": "https://rgon.ma/province-de-guelmim/",
+    "reason": "Regional council page contains presentation content, not parcel polygons or a GIS service."
+  },
+  {
+    "url": "https://geohub.ma/",
+    "reason": "Current site is a maintenance page with no map/API; not a first-party cadastral custodian."
+  },
+  {
+    "url": "https://www.geohub.ma/",
+    "reason": "TLS certificate hostname mismatch; TLS verification was not disabled and no request was made."
+  },
+  {
+    "url": "https://www.alomrane.gov.ma/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8/%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9/%D9%88%D8%A7%D8%AF-%D9%86%D9%88%D9%86",
+    "reason": "Advertised development lot/real-estate product, not cadastral registry parcel geometry."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.augon.gov.ma/fr/vente_des_documents"
+  }
+]

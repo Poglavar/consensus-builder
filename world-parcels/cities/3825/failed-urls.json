@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/map-mouzas/jl-numbers",
+    "reason": "400 validation error because required district/upazila BBS parameters were absent; parameterized Lalpur request later returned 200 with zero rows."
+  },
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/mouzas/jl-numbers",
+    "reason": "400 validation error because required district/upazila BBS parameters were absent; parameterized Lalpur request later returned 200 with 210 metadata rows."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "503 Service Unavailable"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wms?service=WMS&request=GetCapabilities",
+    "reason": "503 Service Unavailable"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wfs?service=WFS&request=GetCapabilities",
+    "reason": "503 Service Unavailable"
+  },
+  {
+    "url": "https://lmap.minland.gov.bd/",
+    "reason": "TLS certificate verification failure; web fetch also returned 502"
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks?neighborhood_id=12",
+    "reason": "404"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "Official NIC-linked spatial portal hostname did not resolve locally and the web fetch timed out; no viewer/configuration or WMS/WFS capabilities could be inspected."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "No-www HTTPS hostname did not resolve."
+  },
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "No-www HTTP fallback also did not resolve."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots"
+  }
+]

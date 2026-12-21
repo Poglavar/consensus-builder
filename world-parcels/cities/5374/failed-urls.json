@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://esup.qom.ir/",
+    "reason": "Connect timeout; no anonymous response."
+  },
+  {
+    "url": "http://esup.qom.ir/",
+    "reason": "Connect timeout; no anonymous response."
+  },
+  {
+    "url": "http://www.esup.qom.ir/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "http://map.qom.ir/",
+    "reason": "Connect timeout; no map viewer or parcel API response."
+  },
+  {
+    "url": "https://map.qom.ir/",
+    "reason": "Connect timeout; no map viewer or parcel API response."
+  },
+  {
+    "url": "https://shahr.qom.ir/",
+    "reason": "Connect timeout; no urban-planning parcel response."
+  },
+  {
+    "url": "https://my.qom.ir/service/estateServices",
+    "reason": "Connect timeout; no municipal property-service response."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "Expired TLS certificate; verification failed and no exception was used."
+  },
+  {
+    "url": "http://ncc.gov.ir/",
+    "reason": "HTTP 403 access denial."
+  },
+  {
+    "url": "https://iransdi.ir/",
+    "reason": "Redirected to iransdi.ncc.gov.ir and failed TLS verification because the certificate is expired."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver",
+    "reason": "HTTP 403 access denial; no GeoServer schema or geometry."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/ows",
+    "reason": "HTTP 403 access denial; no OGC capabilities."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 access denial; no WMS layer schema or geometry."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver",
+    "reason": "Public web fetch inaccessible; no layer schema or geometry."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Connect timeout; public evidence describes an authorized-user surveying workflow, not anonymous parcel polygons."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "Connect timeout."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "Connect timeout; mining-cadastre route is not the land-parcel cadastre sought."
+  }
+]

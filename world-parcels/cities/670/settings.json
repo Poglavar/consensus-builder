@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "670",
+  "name": "Aplahoué",
+  "countryCode": "BJ",
+  "point": [
+    6.94683964645383,
+    1.71108546167032
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "bj-andf-efoncier-geoserver",
+      "name": "ANDF e-Foncier cadastral parcels — Aplahoué",
+      "adapter": "wfs",
+      "endpoint": "https://geoserver.andf.bj/geoserver/efb/wfs",
+      "featureType": "efb:efb_parcel",
+      "version": "2.0.0",
+      "geometryField": "boundary",
+      "requestProperties": true,
+      "idField": "nup",
+      "idType": "string",
+      "idPrefix": "BJ-ANDF-",
+      "idPattern": "^[0-9]+$",
+      "outFields": [
+        "nup"
+      ],
+      "parcelNumberField": "nup",
+      "pageSize": 100,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "metricSrid": 32631,
+      "countryCode": "BJ",
+      "cityIds": [
+        "670"
+      ],
+      "scope": "Bounded Aplahoué native-NUP parcel samples near the immutable queue point. No citywide or commune-wide completeness is established.",
+      "licenceNote": "ANDF describes public consultation and duplication except personal or confidential information, with conditions and possible fees for online/private access. Fees NONE and AccessConstraints NONE do not establish a reuse licence; reuse permission remains unverified.",
+      "licenceUrl": "https://andf.bj/cadastre/",
+      "catalogueUrl": "https://cadastre.andf.bj/",
+      "attribution": "ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; source-provided WGS84 output. Bounded Aplahoué samples only."
+    }
+  ]
+}

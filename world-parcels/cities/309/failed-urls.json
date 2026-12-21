@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://esris.abudhabi.ae/pubdmt/rest/services/SmartMakani_Default/Planning_Municipalities4_1/MapServer/13?f=pjson",
+    "reason": "Official MyLand JavaScript-configured plot display route, but the host was NXDOMAIN/unresolvable from the research environment; no direct metadata response."
+  },
+  {
+    "url": "https://geosmart.dmt.gov.ae/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden. This alternate DMT GeoServer route did not expose a usable anonymous parcel response."
+  },
+  {
+    "url": "https://geosmart.dmt.gov.ae/proxy/proxy.ashx?https://esris.abudhabi.ae/pubdmt/rest/services/SmartMakani_Default/Planning_Municipalities4_1/MapServer/13?f=pjson",
+    "reason": "HTTP 403 Forbidden from the proxy; no parcel metadata response."
+  },
+  {
+    "url": "https://myland.dmt.gov.ae/proxy.ashx?https://esris.abudhabi.ae/pubdmt/rest/services/SmartMakani_Default/Planning_Municipalities4_1/MapServer/13?f=pjson",
+    "reason": "HTTP 403 Forbidden from the proxy; no parcel metadata response."
+  },
+  {
+    "url": "https://gisapps.dmt.gov.ae/proxy/proxy.ashx?https://esris.abudhabi.ae/pubdmt/rest/services/SmartMakani_Default/Planning_Municipalities4_1/MapServer/13?f=pjson",
+    "reason": "Host DNS resolution failed in the research environment; no parcel metadata response."
+  },
+  {
+    "url": "https://geosmart.dmt.gov.ae/proxy/proxy.ashx?https%3A%2F%2Fesris.abudhabi.ae%2Fpubdmt%2Frest%2Fservices%2FSmartMakani_Default%2FPlanning_Municipalities4_1%2FMapServer%2F13%3Ff%3Dpjson",
+    "reason": "HTTP 403 Forbidden from the proxy; URL-encoded retry did not create a usable new route."
+  }
+]

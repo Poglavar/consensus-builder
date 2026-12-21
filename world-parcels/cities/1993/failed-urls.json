@@ -3,10 +3,12 @@
     "url": "https://app.dgcsantiago.gob.ar/index.html"
   },
   {
-    "url": "https://app.dgcsantiago.gob.ar/page.construccion.html"
+    "url": "https://app.dgcsantiago.gob.ar/page.construccion.html",
+    "reason": "HTTP 200 under-construction placeholder; no GIS service or parcel geometry."
   },
   {
-    "url": "http://dgcsantiago.gob.ar/Ing/login.aspx"
+    "url": "http://dgcsantiago.gob.ar/Ing/login.aspx",
+    "reason": "Current host returned HTTP 404 page-not-found; the old login route is not a usable public parcel service."
   },
   {
     "url": "https://www.idesantiago.gob.ar/argenmap/"
@@ -15,15 +17,35 @@
     "url": "https://www.idesantiago.gob.ar/argenmap/src/config/default/data.json"
   },
   {
-    "url": "https://wms.ign.gob.ar/geoserver/asentamientos_humanos/wms?service=WMS&request=GetCapabilities"
+    "url": "https://wms.ign.gob.ar/geoserver/asentamientos_humanos/wms?service=WMS&request=GetCapabilities",
+    "reason": "Prior carried-forward route failed; current IDE configuration identifies this as thematic IGN WMS, not a cadastral parcel service, so it was not retried as a parcel source."
   },
   {
-    "url": "https://wms.ign.gob.ar/geoserver/industria-servicios/wms?service=WMS&request=GetCapabilities"
+    "url": "https://wms.ign.gob.ar/geoserver/industria-servicios/wms?service=WMS&request=GetCapabilities",
+    "reason": "Prior carried-forward route failed; current IDE configuration identifies this as thematic IGN WMS, not a cadastral parcel service, so it was not retried as a parcel source."
   },
   {
-    "url": "http://dgcconsultasweb.sgis.com.ar/"
+    "url": "http://dgcconsultasweb.sgis.com.ar/",
+    "reason": "Prior carried-forward route failed; no current first-party parcel service was discovered and the route was not retried without a changed access path."
   },
   {
-    "url": "http://www.catastro-se.gov.ar/"
+    "url": "http://www.catastro-se.gov.ar/",
+    "reason": "Prior carried-forward route failed; no current first-party parcel service was discovered and the route was not retried without a changed access path."
+  },
+  {
+    "url": "https://geointa.inta.gov.ar/geosantiago/wfs?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failure; the indexed 81-layer inventory also contained no cadastral parcel layer."
+  },
+  {
+    "url": "http://geointa.inta.gov.ar/geosantiago/wfs?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failure; no current WFS response or parcel schema."
+  },
+  {
+    "url": "https://demo-ide.arsat.com.ar/ide-santiago/",
+    "reason": "Connection refused; no public viewer or parcel service response."
+  },
+  {
+    "url": "http://demo-ide.arsat.com.ar/ide-santiago/",
+    "reason": "Connection refused; no public viewer or parcel service response."
   }
 ]

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax",
+    "reason": "Anonymous catalog search returned HTTP 200 plain-text database/subscription error for parcel-related English and Arabic queries; direct WFS metadata routes were checked separately."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/rest/workspaces/LSDI/featuretypes.json",
+    "reason": "HTTP 401 Basic-auth wall on GeoServer administrative REST; no credentials were used. The public WFS capabilities route was used instead."
+  },
+  {
+    "url": "https://reril.ly/2023/07/14/%D9%81%D8%B1%D8%B9-%D8%A7%D9%84%D9%85%D8%B5%D9%84%D8%AD%D8%A9-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%AE%D9%85%D8%B3/",
+    "reason": "Current anonymous direct request returned HTTP 404/406 despite a search-indexed official branch result; no geometry or service configuration was exposed."
+  },
+  {
+    "url": "https://reril.ly/2023/07/14/%D9%81%D8%B1%D8%B9-%D8%A7%D9%84%D9%85%D8%B5%D9%84%D8%AD%D8%A9-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D9%85%D8%B5%D8%B1%D8%A7%D8%AA%D8%A9/",
+    "reason": "Current anonymous direct request returned HTTP 404; the official branch route exposed no parcel geometry."
+  },
+  {
+    "url": "https://www.reril.ly/en/",
+    "reason": "HTTP 404 language route; the Arabic official homepage was available and inspected."
+  },
+  {
+    "url": "https://www.reril.ly/ar/",
+    "reason": "HTTP 404 language route; the Arabic official homepage was available and inspected."
+  },
+  {
+    "url": "https://services8.arcgis.com/EuGBO8yZgb4p4fO2/arcgis/rest/services/Libya_WFL1/FeatureServer",
+    "reason": "HTTP 499 Token Required on the user-published Libya feature service; no token or access-control bypass was attempted."
+  },
+  {
+    "url": "https://services8.arcgis.com/EuGBO8yZgb4p4fO2/arcgis/rest/services/Libya_WFL1/FeatureServer/0/query",
+    "reason": "HTTP 499 Token Required; no bounded parcel response was available."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/54c41925433142aab15417d67767a94e/data?f=json",
+    "reason": "HTTP 403 subscription disabled for the public-looking ALJMAIL Cadastrial Audit item; no app configuration or geometry could be inspected."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows"
+  }
+]

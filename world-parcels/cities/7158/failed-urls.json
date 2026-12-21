@@ -1,8 +1,49 @@
 [
   {
-    "url": "https://pajak.surakarta.go.id/smartgis/"
+    "url": "https://pajak.surakarta.go.id/smartgis/",
+    "reason": "Retained prior route: official PBB-P2 tax-object map; previous direct transport timed out and the visible UI exposes taxpayer/address fields. No safe parcel geometry request was made."
   },
   {
-    "url": "https://kot-surakarta.atrbpn.go.id/"
+    "url": "https://kot-surakarta.atrbpn.go.id/",
+    "reason": "Retained prior route: official local ATR/BPN service shell, but no anonymous parcel-map endpoint was exposed in the reviewed page."
+  },
+  {
+    "url": "https://disperumkimtan.surakarta.go.id/pertanahan-v3/peta/peta_aset_point",
+    "reason": "Successful public GeoJSON response, but all 985 returned features were Points for municipal land assets, not parcel polygons."
+  },
+  {
+    "url": "https://disperumkimtan.surakarta.go.id/pertanahan-v3/peta/batas_kecamatan_tanah",
+    "reason": "Successful public GeoJSON response, but it returned five large kecamatan boundary polygons, not cadastral parcels."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000",
+    "reason": "Successful official catalog response, but no Surakarta parcel resource was present; parcel-like resources were for Pekalongan and Bekasi."
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/database-pertanahan",
+    "reason": "Successful official dataset page, but its only resource is an XLSX municipal asset database, not polygon geometry."
+  },
+  {
+    "url": "https://solodata.surakarta.go.id/opendata/detail_package/2793",
+    "reason": "Official source link returned HTTP 502 during the bounded check; data.go.id metadata independently identified the resource as XLSX, so no polygon route was available."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "Unexpected token < in JSON at position 0"
+  },
+  {
+    "url": "https://disperumkimtan.surakarta.go.id/pertanahan-v3/peta"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/"
+  },
+  {
+    "url": "https://pajak.surakarta.go.id/smartgis/peta"
+  },
+  {
+    "url": "https://journal.ugm.ac.id/jgise/article/download/75657/35593"
+  },
+  {
+    "url": "https://repository.stpn.ac.id/4256/1/RIO%20ALDI%20PRASETYO_20293521_1.pdf"
   }
 ]

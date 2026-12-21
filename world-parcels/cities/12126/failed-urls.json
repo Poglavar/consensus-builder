@@ -1,5 +1,18 @@
 [
   {
-    "url": "https://giscloud.taichung.gov.tw/dashboard/getSummary.cfm?type=WMS"
+    "url": "https://giscloud.taichung.gov.tw/dashboard/getSummary.cfm?type=WMS",
+    "reason": "The page was reachable and identified the public cadastral WMS layer, but WMS is raster map imagery/metadata and did not provide a parcel polygon response; it is not used as the candidate geometry endpoint."
+  },
+  {
+    "url": "https://lohas.taichung.gov.tw/webgis/index.html",
+    "reason": "Anonymous fetch timed out after 20 seconds before viewer configuration could be inspected; the alternate gismap.taichung.gov.tw viewer was reachable."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetCapabilities",
+    "reason": "Direct anonymous probe failed DNS resolution for wfs.nlsc.gov.tw; no WFS response was observed. Official NLSC documentation indicates cadastral WFS access may require application."
+  },
+  {
+    "url": "https://gismap.taichung.gov.tw/address/CFM/locate_land.cfm",
+    "reason": "The exact-ID test payload key_no=08113500010000 returned HTTP 200 with an empty FeatureCollection. The same endpoint returned positive parcel polygons for four other Taichung section keys, so this is an ID-level miss, not an endpoint failure."
   }
 ]

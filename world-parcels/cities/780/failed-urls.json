@@ -1,5 +1,14 @@
 [
   {
-    "url": "https://mapas.laserena.cl/"
+    "url": "https://mapas.laserena.cl/",
+    "reason": "Retained prior failed URL from the queue. The current official Geoportal was checked through current indexed content, but no cadastral parcel-vector endpoint was exposed there; this is not evidence that La Serena lacks a cadastre."
+  },
+  {
+    "url": "https://www.ciren.cl/productos/propiedades-rurales/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ide.minagri.gob.cl/geonetwork/srv/api/records/%7BFAE2DCFC-FB88-4760-82B7-B0F8D221EB4F%7D_100184_es",
+    "reason": "HTTP 406 for the anonymous metadata API request; the public Geoportal HTML metadata record was usable, and the working parcel-vector route was obtained from the official CIREN/IDE service catalogue instead."
   }
 ]

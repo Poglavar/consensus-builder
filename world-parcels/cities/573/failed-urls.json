@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?f=geojson&where=1%3D1&geometry=26.3946184624536%2C-12.179874493285&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SDE.Lots.OBJECTID%2CSDE.Lots.UPID&returnGeometry=true&outSR=4326&resultRecordCount=20",
+    "reason": "HTTP 200 JSON error code 400: Pagination is not supported; the source route was not used for positive geometry."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?f=pjson&where=1%3D1&geometry=434141.610%2C8653482.659&geometryType=esriGeometryPoint&inSR=32735&spatialRel=esriSpatialRelIntersects&outFields=SDE.Lots.OBJECTID%2CSDE.Lots.UPID&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 JSON error code 400: Failed to execute query."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?f=pjson&where=1%3D1&geometry=%7B%22x%22%3A434141.610%2C%22y%22%3A8653482.659%2C%22spatialReference%22%3A%7B%22wkid%22%3A32735%7D%7D&geometryType=esriGeometryPoint&inSR=32735&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 JSON error code 400: Failed to execute query."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?f=pjson&where=1%3D1&returnCountOnly=true",
+    "reason": "HTTP 200 JSON error code 400: Failed to execute query; national ArcGIS query route remained unusable for this discovery."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gn%3AParcels&outputFormat=application%2Fjson&count=10&srsName=CRS%3A84&propertyName=the_geom%2CUPID&bbox=26.39460%2C-12.17989%2C26.39464%2C-12.17985%2CCRS%3A84",
+    "reason": "HTTP 200 empty FeatureCollection (numberMatched=0) for the exact WUP centre micro-window; this is a centre-point miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows",
+    "reason": "inputs changed during qualification"
+  }
+]

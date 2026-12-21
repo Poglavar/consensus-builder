@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://geoportal.cpas.gov.eg/",
+    "reason": "DNS resolution failed; old Egy-GeoInfo/CPAS route unavailable."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Connection timed out after bounded retries; no service response."
+  },
+  {
+    "url": "http://www.portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed; legacy ESA portal route unavailable."
+  },
+  {
+    "url": "https://www.minia.gov.eg/",
+    "reason": "Connection timed out after bounded retries; no local-government response."
+  },
+  {
+    "url": "https://www.alamiria.com/Sec/TashTxt?id=CA863Noo0y4%3D",
+    "reason": "TLS certificate was self-signed; verification was not disabled and no source payload was used."
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/ApplicationSteps.aspx",
+    "reason": "TLS certificate verification failed; no source payload was used and no exception was authorized."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "HTTP 200 but wrong source purpose: agricultural/statistical polygon layer, not cadastral parcels; exact and bounded Hour queries returned zero."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0",
+    "reason": "HTTP 200 but wrong source purpose: governorate administrative boundary, not cadastral parcels."
+  },
+  {
+    "url": "https://magic.minya.gov.eg/Mundc/Home/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted"
+  }
+]

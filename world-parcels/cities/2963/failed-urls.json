@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "blocked-before-polygon-observation"
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "Current bounded anonymous GET timed out after 20 seconds; prior packet records two additional bounded timeouts."
+  },
+  {
+    "url": "https://portal.ngis.uz/portal/sharing/rest/search?q=Jizzax&num=100&f=json",
+    "reason": "Prior bounded anonymous request timed out after 20 seconds; not blindly retried."
+  },
+  {
+    "url": "https://portal.ngis.uz/portal/sharing/rest/portals/0123456789ABCDEF?f=pjson",
+    "reason": "Current web fetch was a cache miss; prior endpoint metadata was retained only as infrastructure evidence."
+  },
+  {
+    "url": "https://gis.kadastr.uz/",
+    "reason": "Search-discovered official route was not accessible through the current web fetch; no service configuration or polygon response was obtained."
+  },
+  {
+    "url": "https://dshk.uz/",
+    "reason": "HTTP 403; no public viewer configuration or parcel response."
+  },
+  {
+    "url": "https://api.dshk.uz/",
+    "reason": "HTTP 403; no public API schema or parcel response."
+  }
+]

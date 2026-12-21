@@ -7,5 +7,33 @@
   },
   {
     "url": "https://zrzyt.hlj.gov.cn/zrzyt/c112207/202603/c00_31921585.shtml"
+  },
+  {
+    "url": "http://111.41.199.246:88/emap/system/zwmap",
+    "reason": "Official Daqing government-map link timed out after 25 seconds; no retry or access-control bypass."
+  },
+  {
+    "url": "http://202.97.194.108:7008/idCard/bdx/",
+    "reason": "Official registration-guide link timed out after 25 seconds; no retry or login."
+  },
+  {
+    "url": "http://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed; no national one-window parcel geometry was observed."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF response; no bypass attempted."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF response; no bypass attempted."
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "Anonymous request redirected to /sso/login; HTTPS follow-up returned 404. This was a generic vector map, not a demonstrated parcel layer."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/maps.json?orderBy=UPDATETIME&orderType=DESC&currentPage=1&pageSize=20",
+    "reason": "HTTP 400 because the iPortal maps endpoint requires JSON orderBy syntax; corrected catalog request succeeded and returned no cadastral layer."
   }
 ]

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2214",
+  "name": "Daejeon",
+  "countryCode": "KR",
+  "point": [
+    36.3461964380978,
+    127.39195575042
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "kr-daejeon-daejeon-gis-lsmd-cont-ldreg-2024",
+      "name": "Daejeon Spatial Information Portal continuous cadastral map 2024",
+      "adapter": "wfs",
+      "wfsProfile": "o2map-pnu-v1",
+      "endpoint": "https://gis.daejeon.go.kr/proxy/proxy.jsp?url=o2map/services/wfs",
+      "version": "1.1.0",
+      "featureType": "LSMD_CONT_LDREG_2024",
+      "geometryField": "THE_GEOM",
+      "idField": "PNU",
+      "idType": "string",
+      "idPattern": "^[0-9]{19}$",
+      "idPrefix": "KR-DAEJEON-PNU-",
+      "parcelNumberField": "PNU",
+      "outFields": [
+        "PNU",
+        "GID"
+      ],
+      "requestProperties": true,
+      "sourceCrs": "EPSG:5186",
+      "metricSrid": 32652,
+      "countryCode": "KR",
+      "cityIds": [
+        "2214"
+      ],
+      "metricSridByCity": {
+        "2214": 32652
+      },
+      "operator": "Daejeon Metropolitan City",
+      "attribution": "Daejeon Metropolitan City Spatial Information Portal; layer LSMD_CONT_LDREG_2024",
+      "licenceNote": "Source-specific reuse licence unverified; retain municipal attribution. National data.go.kr catalogue terms do not establish this municipal proxy licence.",
+      "scope": "Bounded central and eastern Daejeon parcel observations around the unchanged city identity. The advertised service extent is not proof of municipal completeness or present-day cadastral currentness.",
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "maxConcurrentQueries": 1,
+      "minRequestIntervalMs": 600,
+      "pageSize": 100,
+      "idBatchSize": 20,
+      "maxFeatures": 1000,
+      "maxPages": 100,
+      "maxBboxKm2": 1,
+      "maxResponseBytes": 2097152
+    }
+  ]
+}

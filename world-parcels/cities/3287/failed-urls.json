@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://sigs.comune.fi.it/",
+    "reason": "Anonymous curl retrieval timed out after 30 seconds; no viewer JavaScript/configuration was obtained. Search evidence still showed the official Catasto-Particelle layer."
+  },
+  {
+    "url": "https://www502.regione.toscana.it/ows_catasto/com.rt.wms.RTmap/ows?map=owscatasto&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=rt_cat.idcatpart.rt&query_layers=rt_cat.idcatpart.rt&styles=&crs=EPSG:4326&bbox=43.7685%2C11.2520%2C43.7715%2C11.2550&width=301&height=301&i=150&j=150&info_format=text%2Fgml&feature_count=10",
+    "reason": "HTTP 200 GML FeatureCollection with zero parcel features for the bounded central Florence click probe; this is an empty probe, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://www502.regione.toscana.it/ows_catasto/com.rt.wms.RTmap/ows?map=owscatasto&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=rt_cat.idcatpart.rt&query_layers=rt_cat.idcatpart.rt&styles=&crs=EPSG:4326&bbox=43.7985%2C11.2370%2C43.8015%2C11.2400&width=301&height=301&i=150&j=150&info_format=text%2Fgml&feature_count=10",
+    "reason": "HTTP 200 GML FeatureCollection with zero parcel features for the bounded north-Fl Florence click probe; this is an empty probe, not evidence of absent cadastre."
+  }
+]

@@ -1,11 +1,18 @@
 [
   {
-    "url": "https://www.city.kumamoto.jp/kiji0031849/index.html"
+    "url": "https://www.city.kumamoto.jp/kiji0031849/index.html",
+    "reason": "Prior failed route retained from the queue record; the current page was checked as authority evidence but does not itself provide a polygon download endpoint."
   },
   {
-    "url": "https://www.city.kumamoto.jp/kiji00312383/index.html"
+    "url": "https://www.city.kumamoto.jp/kiji00312383/index.html",
+    "reason": "Prior failed route retained from the queue record; the current page describes the municipal map viewer and listed layers but no anonymous parcel polygon API was established there."
   },
   {
-    "url": "https://www.sonicweb-asp.jp/kumamoto/"
+    "url": "https://www.sonicweb-asp.jp/kumamoto/",
+    "reason": "Prior failed viewer route retained from the queue record; it was not bypassed or repackaged. The current city page points to the viewer for general municipal map information, while the usable parcel polygons came from the BODIK download."
+  },
+  {
+    "url": "https://odm.bodik.jp/api/3/action/package_show?id=040001_chibansankouzu",
+    "reason": "Current anonymous API request could not connect to odm.bodik.jp; the equivalent current CKAN API on data.bodik.jp succeeded and was used instead."
   }
 ]

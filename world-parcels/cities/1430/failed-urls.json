@@ -1,14 +1,45 @@
 [
   {
-    "url": "https://dlrs.portal.gov.bd/"
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Direct current request failed TLS verification with a self-signed certificate; no TLS bypass was used. The official search result and other DLRS pages were used instead."
   },
   {
-    "url": "https://settlement.gov.bd/"
+    "url": "https://settlement.gov.bd/",
+    "reason": "Provided prior failed/known-provider route; not retried or repackaged under the frozen-source exclusion."
   },
   {
     "url": "https://map.land.gov.bd/"
   },
   {
-    "url": "https://tiles.settlement.gov.bd/catalog"
+    "url": "https://tiles.settlement.gov.bd/catalog",
+    "reason": "Provided prior failed route; not retried because the known settlement provider is excluded and the unresolved Dinajpur lead was investigated through the current official viewer/catalogue alternatives."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Current viewer-configured replacement host returned HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wms?service=WMS&request=GetCapabilities",
+    "reason": "Current viewer-configured replacement host returned HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=wsDMMS:global_search&outputFormat=application/json",
+    "reason": "HTTP 200 WFS ServiceExceptionReport: provider dmms PostgreSQL connection rejected by pg_hba.conf; exact schema was unavailable."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Aglobal_search&BBOX=88.60,25.60,88.68,25.66,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "HTTP 200 ServiceExceptionReport before feature return: dmms PostgreSQL pg_hba.conf rejection; no polygon or ID."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Aglobal_search&BBOX=88.55,25.55,88.72,25.72,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "Second bounded Dinajpur request returned the same provider database rejection; repeated failure stopped."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Direct Dinajpur district/upazila and Dinajpur Sadar mouza enumeration returned HTTP 200 empty arrays in the current Smart Bhumi selector; no plot table or parcel response was exposed."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search",
+    "reason": "An underconstrained Dinajpur request returned HTTP 200 Missing required search parameters; the valid catalogue routes were then checked and returned map documents only, not parcel geometry."
   }
 ]

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.0519bdc.com/estateplat-register/page/v2.1/login?url=https%3A%2F%2Fwww.0519bdc.com%2F",
+    "reason": "Direct curl could not resolve the host; web-indexed first-party page is a login/identity wall and no anonymous geometry route was attempted."
+  },
+  {
+    "url": "https://0519bdc.com/estateplat-register/page/v2.1/login?url=https%3A%2F%2F0519bdc.com%2F",
+    "reason": "Direct curl could not resolve the host; no credentials, CAPTCHA or private route was used."
+  },
+  {
+    "url": "http://lbs.tianditu.gov.cn/home.html",
+    "reason": "HTTP request timed out after 20 seconds; the indexed page is developer/API documentation rather than a parcel service."
+  },
+  {
+    "url": "https://lbs.tianditu.gov.cn/home.html",
+    "reason": "HTTPS request timed out after 20 seconds; no API or geometry response was obtained."
+  },
+  {
+    "url": "https://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services?f=pjson",
+    "reason": "TLS certificate chain could not be verified; TLS verification was not disabled and no service metadata was accepted."
+  },
+  {
+    "url": "http://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 400 from DBAppWAF/2.1.1; the service requires the HTTPS route, which is blocked by certificate verification."
+  },
+  {
+    "url": "http://arcgis-waf.qj-xc.cn:6443/arcgis/rest/services/ZTCG/TDTZTFW2025/MapServer/70?f=pjson",
+    "reason": "HTTP 400 from DBAppWAF/2.1.1; no layer metadata or polygon response. The public viewer labels this thematic layer as wetland parks, not cadastral parcels."
+  }
+]

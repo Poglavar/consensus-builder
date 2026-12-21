@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Initial anonymous POST returned HTTP 419 CSRF mismatch; a fresh first-party page session made the route usable. The final Kushtia requests returned no Kushtia Sadar enumeration."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "The current Kushtia request returned one Kushtia Sadar administrative MULTIPOLYGON, not a parcel feature or parcel ID."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search",
+    "reason": "HTTP 200 returned two Kushtia map-product records but no parcel geometry, CRS, parcel layer or parcel identity."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps/715703028484726000",
+    "reason": "HTTP 200 returned map-sheet metadata only; no public vector download or polygon response."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps/884271364221964000",
+    "reason": "HTTP 200 returned map-sheet metadata only; no public vector download or polygon response."
+  },
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/map-mouzas/jl-numbers?DISTRICT_BBS_CODE=50&UPAZILA_BBS_CODE=79&SURVEY_ID=1&ROW_STATUS=1",
+    "reason": "HTTP 200 returned an empty map-mouza array for Kushtia Sadar; no parcel geometry was exposed."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/divisions",
+    "reason": "Production DLRMS API host failed TLS negotiation with OpenSSL internal-error responses; no certificate bypass was used."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/districts?DIVISION_BBS_CODE=40",
+    "reason": "Production DLRMS API host failed TLS negotiation with OpenSSL internal-error responses; no certificate bypass was used."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/upazilas?DISTRICT_BBS_CODE=50",
+    "reason": "Production DLRMS API host failed TLS negotiation with OpenSSL internal-error responses; no certificate bypass was used."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/surveys?UPAZILA_BBS_CODE=79",
+    "reason": "Production DLRMS API host failed TLS negotiation with OpenSSL internal-error responses; no certificate bypass was used."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/map-mouzas/jl-numbers?DISTRICT_BBS_CODE=50&UPAZILA_BBS_CODE=79&SURVEY_ID=1",
+    "reason": "Production DLRMS API host failed TLS negotiation with OpenSSL internal-error responses; no certificate bypass was used."
+  },
+  {
+    "url": "https://gateway.dlrms.land.gov.bd/core-api/api/public/divisions",
+    "reason": "Current production gateway returned HTTP 401 requiring a Bearer access token; no login or private token was used."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/districts?division=Khulna",
+    "reason": "English-name location query returned an empty list; the localized division value was then used successfully."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/upazilas?district=Kushtia",
+    "reason": "HTTP 400 because the portal requires both localized division and district parameters; the corrected localized request was then used."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/survey-types",
+    "reason": "HTTP 400 because the portal requires a division parameter; the corrected localized request was then used."
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-2/wfs200?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404; the NSDI data-arcgis-2 service does not expose this WFS route."
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/ViewMap.aspx",
+    "reason": "The official page is a raster district/upazila/road map downloader, not an accessible cadastral parcel dataset."
+  }
+]

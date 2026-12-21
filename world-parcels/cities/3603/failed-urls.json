@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Anonymous HTTPS request timed out before an HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Anonymous HTTPS request timed out; web fetch independently reported timeout."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Anonymous HTTPS request timed out; no current Arabic portal HTML or configuration was obtained."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Official public cadastral-document route timed out before returning HTML or a service configuration."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "HTTP 503 maintenance page; no live official site navigation was available."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "HTTP 503 maintenance response instead of the official PDF."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "Anonymous access was blocked by HTTP 403 on one attempt and timed out on a later bounded attempt; no parcel geometry route was used."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Anonymous map request timed out; indexed page describes 1:200,000 cartography rather than a parcel layer."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=parcel%20OR%20cadastre%20OR%20cadastral&num=100&f=json",
+    "reason": "HTTP 200 search returned only generic attachment-viewer applications; no cadastral parcel item."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=owner%3Aesri_ar&num=100&f=json",
+    "reason": "HTTP 200 catalog search exposed no public parcel/cadastre feature service among the owner items inspected."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson",
+    "reason": "HTTP 200 directory contained no cadastral parcel service; listed services were environmental or Setif-specific."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Forage/FeatureServer/0/query",
+    "reason": "HTTP 200 but the layer is non-parcel point data, its extent excludes Aïn Oussara, and the exact city bbox returned zero features."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/MapSetif_MIL1/MapServer?f=pjson",
+    "reason": "HTTP 200 but layers are Setif accidents, routes and an administrative boundary, not Aïn Oussara cadastral parcels."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Forage/FeatureServer/0?f=pjson"
+  }
+]

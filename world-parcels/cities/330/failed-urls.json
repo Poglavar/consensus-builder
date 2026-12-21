@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://catalogue.data.wa.gov.au/dataset/cadastre-no-attributes-lgate-001",
+    "reason": "The official WA catalogue page timed out in the research client. The same catalogue entry was independently identified by search, and the current first-party SLIP REST directory and layer metadata were reachable and used for the source probe."
+  },
+  {
+    "url": "https://data.gov.au/data/en/dataset/c6b9be34-d22a-45d7-bc33-66944a83a0e4",
+    "reason": "The catalogue page fetch returned an internal client error during direct opening. Search metadata and the WA first-party service were available; this was a catalogue-route failure, not a failure of the cadastral service."
+  }
+]

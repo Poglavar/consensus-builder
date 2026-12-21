@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://kwgis.org/",
+    "reason": "Official KWGIS home page identifies the state GIS/land custodian but exposes no public parcel viewer, WFS, ArcGIS service, GeoJSON or Shapefile route."
+  },
+  {
+    "url": "https://kwgis.org/map-shop/",
+    "reason": "Official Map Shop page returned 200 but contained no downloadable parcel dataset or public map service."
+  },
+  {
+    "url": "https://kwgis.org/survey/",
+    "reason": "Official Survey page returned 200 but contained no parcel polygon service or viewer configuration."
+  },
+  {
+    "url": "https://kwgis.org/services/",
+    "reason": "Official Services page returned 200 but exposed no anonymous parcel geometry route."
+  },
+  {
+    "url": "https://kwgis.org/land-registration-guide/",
+    "reason": "Official registration guide is procedural and image/prose based; no parcel polygon download or spatial API was exposed."
+  },
+  {
+    "url": "https://kwgis.org/property-registration/",
+    "reason": "Official property-registration page returned 200 but exposed no public parcel layer or geometry endpoint."
+  },
+  {
+    "url": "https://kwgis.org/apply-online/",
+    "reason": "Official application page links to the Merlin online-form host; it does not expose a parcel viewer or polygon download."
+  },
+  {
+    "url": "https://merlin.kwgis.net/merlinweb/",
+    "reason": "Base KWGIS land system redirected to the Merlin login page. No credentials were used and no access control was bypassed."
+  },
+  {
+    "url": "https://merlin.kwgis.net/merlinweb/onlineform",
+    "reason": "Anonymous online-form page is accessible, but it is an application workflow with no map, layer, polygon, parcel ID or geometry response."
+  },
+  {
+    "url": "https://merlin.kwgis.net/merlinweb/OnlineForm/getRequestTypeDetails",
+    "reason": "Anonymous POST for request type 130 returned land-application form fields only; no spatial response or parcel geometry was returned. No form was submitted."
+  },
+  {
+    "url": "https://kwarastate.gov.ng/online_services/register-for-your-land-titles/",
+    "reason": "Official Kwara procedure page documents plot-by-plot/perimeter survey and land-registration custodians, but provides no public parcel polygons or spatial service."
+  },
+  {
+    "url": "https://kwarastate.gov.ng/press_releases/cofo-ready-in-30-days-as-kwara-governor-launches-digital-land-administration/",
+    "reason": "Official 2025 launch notice is first-party evidence of digital parcel mapping/querying and digitized plots, but exposes no public endpoint, layer name, schema, CRS or parcel response."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Capabilities returned 25 current layers, including boundaries, towns/villages, electricity and night-light data, but no parcel/cadastral feature type; it cannot establish a parcel source for Omu-Aran."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/layers/?search=parcel",
+    "reason": "Attempted official GeoNode layer-search route returned HTTP 404; the live WFS capabilities route was used instead and contained no parcel layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw?request=GetRecords&service=CSW&version=2.0.2&typenames=csw:Record&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25parcel%25%27&resulttype=results&elementsetname=brief&maxrecords=100",
+    "reason": "Official CSW route responded with Invalid Filter syntax; no catalog result was used. The WFS layer list was inspected directly."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "Official national Surveyor-General services page advertises large-scale/cadastral maps and survey requests, but provides no anonymous parcel polygon endpoint or city download."
+  }
+]

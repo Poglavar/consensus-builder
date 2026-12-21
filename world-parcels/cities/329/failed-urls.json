@@ -1,1 +1,49 @@
-[]
+[
+  {
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Land_Parcel/FeatureServer/0",
+    "reason": "Public polygons were found, but the item metadata identifies this as a 2019 Geography Unit / Ministry of Education copy of the known SLA Cadastral Land Parcel dataset; original lot numbers were removed, so it is both a known-provider repackaging and unsuitable as a new stable-ID source."
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=LandLot&STYLES=&SRS=EPSG:4326&BBOX=103.8090,1.4382,103.8106,1.4398&WIDTH=800&HEIGHT=800&X=400&Y=400&QUERY_LAYERS=LandLot&INFO_FORMAT=application/json&FEATURE_COUNT=10",
+    "reason": "HTTP 500. The JSON GetFeatureInfo format was not supported for the LandLot raster layer; subsequent text/plain attempts explicitly reported that LandLot is not queryable."
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=LandLot&STYLES=&CRS=EPSG:4326&BBOX=1.4382,103.8090,1.4398,103.8106&WIDTH=800&HEIGHT=800&I=400&J=400&QUERY_LAYERS=LandLot&INFO_FORMAT=text/plain&FEATURE_COUNT=10",
+    "reason": "HTTP 500: layer LandLot is not queryable; WMS is raster-only for this purpose and returned no parcel geometry."
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=LandLot&STYLES=&SRS=EPSG:4326&BBOX=103.8090,1.4382,103.8106,1.4398&WIDTH=800&HEIGHT=800&X=400&Y=400&QUERY_LAYERS=LandLot&INFO_FORMAT=text/plain&FEATURE_COUNT=10",
+    "reason": "HTTP 500: layer LandLot is not queryable; retry with the alternate WMS version did not produce vector geometry."
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasinlis/6/query",
+    "reason": "The apparent standard ArcGIS query route returned an XML SOAP Client Error for anonymous requests; the working official viewer route is gaasbasemaplandlot/0/query/, which is the same known SLA product."
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasinlis/MapServer/6/query",
+    "reason": "HTTP 403 Missing Authentication Token on the standard MapServer path; no access control was bypassed."
+  },
+  {
+    "url": "https://sla-apigw.sla2.gov.sg/sladc/gaas/gaasbasemaplandlot?f=pjson",
+    "reason": "DNS resolution failed for the production API-gateway hostname exposed in the current viewer JavaScript; the app.sla.gov.sg route was used instead."
+  },
+  {
+    "url": "https://www.sla.gov.sg/regulatory/property-boundaries/survey-maps-and-plans/",
+    "reason": "Direct curl received HTTP 403 from CloudFront; the page was independently discoverable in first-party web search and confirms cadastral maps/INLIS, but this access failure did not affect the anonymous viewer probe."
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/"
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasbasemaplandlot/0/query/"
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?REQUEST=GetCapabilities&SERVICE=WMS"
+  },
+  {
+    "url": "https://www.ura.gov.sg/"
+  },
+  {
+    "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_e7395d743076a2bcc487b0d12b9bf33b/poll-download"
+  }
+]

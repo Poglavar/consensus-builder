@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://services3.arcgis.com/HYSV1qDd8orXmE4l/arcgis/rest/services/Al_Behira_2020_WFL1/FeatureServer",
+    "reason": "499"
+  },
+  {
+    "url": "https://portal.esa.gov.eg/portal/",
+    "reason": "DNS resolution failed; historical ESA portal could not be inspected."
+  },
+  {
+    "url": "http://portal.esa.gov.eg/portal/",
+    "reason": "DNS resolution failed; historical ESA portal could not be inspected."
+  },
+  {
+    "url": "https://www.portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed for the www historical portal alternate."
+  },
+  {
+    "url": "https://www.egn.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egyptian Geography Network host."
+  },
+  {
+    "url": "http://www.egn.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egyptian Geography Network host."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Connection timed out after 12 seconds before any portal/layer response."
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "Initial bounded probe did not complete before the command timeout; no response was accepted."
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/",
+    "reason": "TLS certificate verification failed; TLS verification was not disabled."
+  },
+  {
+    "url": "https://beheira.gov.eg/",
+    "reason": "DNS resolution failed for the likely official Beheira Governorate route."
+  },
+  {
+    "url": "https://www.beheira.gov.eg/",
+    "reason": "www alternate was not reachable/resolvable during the bounded request."
+  },
+  {
+    "url": "https://mped.gov.eg/singlenews?id=833&lang=ar"
+  }
+]

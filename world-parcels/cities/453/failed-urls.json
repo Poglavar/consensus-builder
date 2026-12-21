@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://emlak.gov.az/mapmodule",
+    "reason": "New official-backed lead, blocked before viewer/API inspection; not a candidate because no parcel polygon was observed."
+  },
+  {
+    "url": "https://unvanportali.az/",
+    "reason": "New first-party address/parcel-view lead, blocked by host timeout; first-party purpose text says parcels/boundaries are viewable, but no vector response was observed."
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Cadastral/MapServer?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Cadastral/MapServer/layers?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Cadastral/MapServer?f=html",
+    "reason": "403"
+  },
+  {
+    "url": "https://dedkr.gov.az/az/services",
+    "reason": "Anonymous GET timed out during a bounded probe; no public parcel-vector endpoint was observed."
+  },
+  {
+    "url": "https://www.emlak.gov.az/mapmodule",
+    "reason": "Anonymous GET timed out after 10 seconds; www access diagnostic only."
+  },
+  {
+    "url": "http://emlak.gov.az/mapmodule",
+    "reason": "Anonymous GET timed out after 10 seconds; HTTP access diagnostic only and not a novel endpoint."
+  },
+  {
+    "url": "https://www.unvanportali.az/",
+    "reason": "Anonymous GET timed out after 8 seconds; www access diagnostic only."
+  },
+  {
+    "url": "https://uris.gov.az/",
+    "reason": "Anonymous GET timed out after 8 seconds; no public parcel service response."
+  },
+  {
+    "url": "https://geoportal.gov.az/",
+    "reason": "Anonymous GET timed out during the bounded probe; no parcel service response."
+  }
+]

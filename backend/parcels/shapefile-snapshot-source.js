@@ -17,7 +17,9 @@ export function createShapefileSnapshotParcelSource(input, { fetchImpl = fetch, 
     const descriptor = { ...defaults, ...input }, { id, idPrefix, idFields, outFields, shapefileMembers } = descriptor;
     let url; try { url = new URL(descriptor.endpoint); } catch { /* Validated below. */ }
     const members = shapefileMembers && Object.entries(shapefileMembers);
-    const required = ['shp', 'shx', 'dbf', 'prj'];
+    const publisherCrs = descriptor.projectionMetadata === 'publisher';
+    const shapeIdentity = descriptor.nativeRecordIdentity === 'cadastral-shape-sha256-v1';
+    const required = publisherCrs ? ['shp', 'shx', 'dbf'] : ['shp', 'shx', 'dbf', 'prj'];
     const caps = { maxSnapshotBytes: 80 * 1024 * 1024, maxDecompressedBytes: 512 * 1024 * 1024,
         maxSnapshotFeatures: 600000, maxFeatures: 10000, maxRecordPoints: 1000000, maxSnapshotPoints: 30000000 };
     const field = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -30,6 +32,14 @@ export function createShapefileSnapshotParcelSource(input, { fetchImpl = fetch, 
         || outFields.length !== idFields.length || outFields.some(name => !idFields.includes(name))
         || (descriptor.idField !== undefined && !idFields.includes(descriptor.idField))
         || ![undefined, 'integer', 'string'].includes(descriptor.idType)
+        || (publisherCrs && (!shapeIdentity || descriptor.sourceCrs !== 'EPSG:3003'
+            || descriptor.sourceCrsEvidenceUrl !== 'https://dati.lombardia.it/api/views/68w7-gci9' || shapefileMembers?.prj))
+        || (shapeIdentity && !publisherCrs)
+        || (descriptor.dbfEof !== undefined && (!shapeIdentity || descriptor.dbfEof !== 'null'))
+        || (descriptor.integerDecimalFields !== undefined && (!shapeIdentity || !Array.isArray(descriptor.integerDecimalFields)
+            || descriptor.integerDecimalFields.some(field => !idFields.includes(field))))
+        || (descriptor.attributeFilters !== undefined && (!shapeIdentity || Object.entries(descriptor.attributeFilters).some(([field, value]) =>
+            !idFields.includes(field) || typeof value !== 'string' || !value)))
         || !members || !required.every(kind => typeof shapefileMembers[kind] === 'string')
         || members.some(([kind, name]) => ![...required, 'cpg'].includes(kind) || typeof name !== 'string'
             || !name.endsWith(`.${kind}`) || name.length > 1024 || /[\\\x00-\x1f]/.test(name)
@@ -92,7 +102,7 @@ export function createShapefileSnapshotParcelSource(input, { fetchImpl = fetch, 
     }
     function canonical(index, row) {
         const feature = index.feature(row);
-        return canonicalParcelFeature(descriptor, feature, encodeSnapshotNativeId(idFields.map(field => feature.properties[field])));
+        return canonicalParcelFeature(descriptor, feature, index.nativeId ? index.nativeId(row) : encodeSnapshotNativeId(idFields.map(field => feature.properties[field])));
     }
     function collection(features, extra = {}) {
         if (features.length > descriptor.maxFeatures) throw upstreamError('Parcel snapshot query exceeds feature limit.');
@@ -109,7 +119,7 @@ export function createShapefileSnapshotParcelSource(input, { fetchImpl = fetch, 
                 if (features.length > descriptor.maxFeatures) throw upstreamError('Parcel snapshot query exceeds feature limit.');
             }
         } catch (error) { if (error.status) throw error; throw upstreamError('Parcel snapshot intersection failed.'); }
-        return collection(features);
+        return collection(features, index.statistics ? { snapshotStatistics: index.statistics } : {});
     }
     function queryBounds(bounds) {
         validateBounds(bounds, descriptor.maxBboxKm2 ?? 25, descriptor);
@@ -120,13 +130,14 @@ export function createShapefileSnapshotParcelSource(input, { fetchImpl = fetch, 
         const unique = [...new Set(ids)];
         const natives = unique.map(value => {
             if (typeof value !== 'string' || !value.startsWith(idPrefix)) throw new HttpError(400, 'Parcel ID belongs to a different source.');
-            const native = value.slice(idPrefix.length), parts = decodeSnapshotNativeId(native, idFields.length);
+            const native = value.slice(idPrefix.length), parts = decodeSnapshotNativeId(native, idFields.length + (shapeIdentity ? 1 : 0));
+            if (shapeIdentity && !/^[a-f0-9]{64}$/.test(parts.at(-1))) throw new HttpError(400, 'Invalid native shape reference.');
             if (descriptor.idType === 'integer' && parts.some(part => !/^(0|[1-9]\d*)$/.test(part) || !Number.isSafeInteger(Number(part)))) throw new HttpError(400, 'Invalid integer parcel ID.');
             return native;
         });
         const index = await snapshot(), features = [], absentIds = [];
         natives.forEach((native, i) => { if (index.byId.has(native)) features.push(canonical(index, index.byId.get(native))); else absentIds.push(unique[i]); });
-        return collection(features, { absentIds });
+        return collection(features, { absentIds, ...(index.statistics ? { snapshotStatistics: index.statistics } : {}) });
     }
     function queryGeometry(geometry) {
         if (!validateGeometry(geometry)) throw new HttpError(400, 'Provide valid WGS84 polygon geometry.');

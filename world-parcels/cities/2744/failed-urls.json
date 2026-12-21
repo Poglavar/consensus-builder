@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.dgi.impots.gov.bf/",
+    "reason": "TLS certificate hostname mismatch; verification was not bypassed."
+  },
+  {
+    "url": "https://sif.bf/api/public/parcelles/autocomplete?search=FADA",
+    "reason": "HTTP 400 BAD_REQUEST; broad public parcel autocomplete did not return geometry."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/recuperer_features?workspace=cadastrebf&nomCouche=plan_cadastre_parcelles&srsName=EPSG:4326&filtre=BBOX%28geom%2C0.355356804438271%2C12.0494982749947%2C0.375356804438271%2C12.0694982749947%29",
+    "reason": "HTTP 200 but zero features for the diagnostic BBOX filter; the full commune response was positive, so this is an endpoint/filter limitation rather than evidence of absence."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities response contained zero FeatureType entries; no actionable Fada WFS layer."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=12.0594982749947&minY=0.365356804438271&maxX=12.0594982749947&maxY=0.365356804438271",
+    "reason": "Diagnostic reversed latitude/longitude order returned zero features; queue point was preserved and not shifted."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.355356804438271&minY=12.0494982749947&maxX=0.375356804438271&maxY=12.0694982749947&paging=false",
+    "reason": "Old eCadastre conventional-order central bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.365356804438271&minY=12.0594982749947&maxX=0.365356804438271&maxY=12.0594982749947",
+    "reason": "Old eCadastre exact-point request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.375356804438271&minY=12.0694982749947&maxX=0.355356804438271&maxY=12.0494982749947&paging=false",
+    "reason": "Old eCadastre central bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.415356804438271&minY=12.1094982749947&maxX=0.315356804438271&maxY=12.0094982749947&paging=false",
+    "reason": "Old eCadastre wider bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/recuperer_features",
+    "reason": "inputs changed during qualification"
+  }
+]

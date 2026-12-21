@@ -31,11 +31,18 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
     if (descriptor.publicTokenUrl !== undefined) fetchImpl = createAkwaGisPublicFetch(fetchImpl, descriptor);
     const { id, endpoint, idField, objectIdField, idPrefix, outFields } = descriptor;
     // Discovery receipts can bind the query operation itself rather than its parent layer.
-    const layerEndpoint = endpoint.replace(/\/$/, '');
+    const serviceEndpoint = endpoint.replace(/\/$/, '');
+    // Keep a discovery-bound service URL intact while selecting one explicit layer.
+    if (descriptor.layerId !== undefined && (!Number.isSafeInteger(descriptor.layerId)
+        || descriptor.layerId < 0 || !/\/(?:MapServer|FeatureServer)$/.test(serviceEndpoint))) {
+        throw new Error('Invalid ArcGIS parcel layer selector.');
+    }
+    const layerEndpoint = descriptor.layerId === undefined ? serviceEndpoint : `${serviceEndpoint}/${descriptor.layerId}`;
     const queryEndpoint = layerEndpoint.endsWith('/query') ? layerEndpoint : `${layerEndpoint}/query`;
     const pageSize = descriptor.pageSize || 2000;
     const maxFeatures = descriptor.maxFeatures || 10000;
     const maxBboxKm2 = descriptor.maxBboxKm2 || 25;
+    const timeoutMs = descriptor.timeoutMs ?? 15000;
     const idBatchSize = descriptor.idBatchSize ?? (descriptor.idsQueryMode === 'single-equality' ? 1 : 80);
     const idType = descriptor.idType || 'integer';
     const idPattern = descriptor.idPattern ? new RegExp(descriptor.idPattern) : null;
@@ -47,6 +54,11 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
         && /^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){0,7}$/.test(value);
     const idFields = descriptor.idFields;
     const composite = idFields !== undefined;
+    // Some published source contracts use literal section/parcel keys. Restrict
+    // those components to safe native characters so the separator stays unambiguous.
+    const compositeSeparator = descriptor.compositeIdSeparator ?? '~';
+    const safeCompositePart = value => /^[A-Za-z0-9_-]+$/.test(String(value));
+    const encodeComposite = values => compositeSeparator === '/' ? values.join('/') : encodeArcgisCompositeId(values);
     const responseSrid = descriptor.responseSrid;
     const geometryPrecision = descriptor.geometryPrecision;
     // A layer whose labels do not identify one polygon gets references derived from each outline.
@@ -79,10 +91,13 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
             || !descriptor.idFieldTypes || Object.keys(descriptor.idFieldTypes).length !== idFields.length
             || idFields.some(field => !['integer', 'string'].includes(descriptor.idFieldTypes[field]))
             || idField !== undefined || descriptor.idType !== undefined || idPattern || idQueryBraces))
-        || (!composite && descriptor.idFieldTypes !== undefined)
+        || (!composite && (descriptor.idFieldTypes !== undefined || descriptor.compositeIdSeparator !== undefined))
+        || !['~', '/'].includes(compositeSeparator)
         || (descriptor.parcelNumberField && (!columnName(descriptor.parcelNumberField) || !outFields.includes(descriptor.parcelNumberField)))
         || !['integer', 'string'].includes(idType)
         || !Number.isInteger(idBatchSize) || idBatchSize < 1 || idBatchSize > 80
+        || (descriptor.timeoutMs !== undefined && (!Number.isSafeInteger(descriptor.timeoutMs)
+            || timeoutMs < 1000 || timeoutMs > 45000))
         || (descriptor.idQueryBraces !== undefined && typeof descriptor.idQueryBraces !== 'boolean')
         || (idQueryBraces && idType !== 'string')
         || ![undefined, 'offset', 'object-ids', 'distinct-ids'].includes(descriptor.boundsQueryMode)
@@ -146,10 +161,11 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
 
     function decodeCompositeId(value) {
         if (typeof value !== 'string' || value.length > 4096) throw new Error('Invalid composite parcel ID.');
-        const parts = splitArcgisCompositeId(value);
+        const parts = compositeSeparator === '/' ? value.split('/') : splitArcgisCompositeId(value);
         if (parts.length !== idFields.length || parts.some((part, index) =>
-            !validNativeId(part, descriptor.idFieldTypes[idFields[index]]))
-            || encodeArcgisCompositeId(parts) !== value) throw new Error('Invalid composite parcel ID.');
+            !validNativeId(part, descriptor.idFieldTypes[idFields[index]])
+            || (compositeSeparator === '/' && !safeCompositePart(part)))
+            || encodeComposite(parts) !== value) throw new Error('Invalid composite parcel ID.');
         return parts;
     }
 
@@ -164,7 +180,7 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
             throw upstreamError('Parcel provider returned a missing or invalid native parcel ID.');
         }
         try {
-            const encoded = encodeArcgisCompositeId(values);
+            const encoded = encodeComposite(values);
             decodeCompositeId(encoded);
             return encoded;
         }
@@ -195,7 +211,7 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
     const baseWhere = attributeFilter.where || '1=1';
 
     async function request(search) {
-        const signal = AbortSignal.timeout(15000);
+        const signal = AbortSignal.timeout(timeoutMs);
         let payload;
         try {
             // ArcGIS supports form POST; avoid intermediary URL limits for long OID/GUID batches.
@@ -261,6 +277,9 @@ export function createArcgisParcelSource(descriptor, { fetchImpl = globalThis.fe
                 const hash = nativeGeometryIdentity ? nativeGeometryHash(geometry) : null;
                 const canonical = canonicalParcelFeature(descriptor, { ...feature, geometry },
                     nativeGeometryIdentity ? `${nativeId}-${hash}` : nativeId);
+                if (compositeSeparator === '/' && byId.has(canonical.id)) {
+                    throw upstreamError('Parcel provider returned a duplicate native section/parcel key.');
+                }
                 if (nativeGeometryIdentity) {
                     canonical.properties.sourceNativeParcelId = String(nativeId);
                     canonical.properties.parcelNumber = String(nativeId);

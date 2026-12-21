@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://maps-server.oysglands.com/",
+    "reason": "HTTP 200 empty response with Refresh to the OYOGSIS landing page; no anonymous parcel/map payload."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/api",
+    "reason": "HTTP 403 with JSON error Invalid API key; no credentials or private token was requested."
+  },
+  {
+    "url": "https://las.oysglands.com/search/survey-search",
+    "reason": "HTTP 403 Cloudflare access block; public survey-plan search route did not return."
+  },
+  {
+    "url": "https://las.oysglands.com/search/property-search",
+    "reason": "HTTP 403 Cloudflare access block; public property search route did not return."
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/survey-search.html"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=3.4203175940%2C7.5293932162%2C3.4403175940%2C7.5493932162%2CCRS%3A84&count=3"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atowns_villages&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=3.4203175940%2C7.5293932162%2C3.4403175940%2C7.5493932162%2CCRS%3A84&count=3"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/oyo-giss.html"
+  },
+  {
+    "url": "https://osgof.gov.ng/mission-vision/"
+  },
+  {
+    "url": "https://oyogsis.oysglands.com/"
+  },
+  {
+    "url": "https://maps-server.oysglands.com/auth/login"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/datasets/?limit=100"
+  },
+  {
+    "url": "https://dspr.oysglands.com/"
+  }
+]

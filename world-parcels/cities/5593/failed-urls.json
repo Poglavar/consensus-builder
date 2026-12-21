@@ -1,1 +1,6 @@
-[]
+[
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/908edd07-4618-4631-a69d-c70dc6fbf520/resource/2eeff73b-3b0e-45d6-81a2-6c06a7c73b18/download/04102-3700-2025.zip",
+    "reason": "Initial bounded request without redirect following returned HTTP 302 HTML instead of the ZIP; the same stable URL was retried with redirect following and returned HTTP 200 with the ZIP payload. This was an access-method issue, not a source failure."
+  }
+]

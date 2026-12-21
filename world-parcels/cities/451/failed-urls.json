@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://maparmenia.am/",
+    "reason": "Anonymous HTTPS GET timed out after the bounded 8-second connection timeout; no viewer HTML or service configuration was observed. This is a temporary access failure, not evidence that Armenia or Yerevan lacks cadastre. The national route was not retried repeatedly because the municipal ArcGIS route supplied a positive candidate."
+  },
+  {
+    "url": "http://maparmenia.am/",
+    "reason": "Anonymous HTTP GET also timed out after the bounded 8-second connection timeout; no response body. HTTP was only an alternative reachability check for the same official viewer host, not a new source."
+  },
+  {
+    "url": "https://geoportal.am/search",
+    "reason": "The official metadata catalog was reachable (HTTP 200), but the Armenian cadastral/land-plot search returned zero records and did not expose a concrete parcel layer endpoint. An initial POST without the session cookie returned HTTP 419; a corrected GET-plus-cookie POST returned HTTP 200 with zero records. This is an unproductive metadata route, not a claim that the catalog has no cadastral data."
+  },
+  {
+    "url": "https://www.e-cadastre.am/map",
+    "reason": "HTTP 302 redirected to /customer/login/map/1. Anonymous map access is a login wall; no credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "https://map.astat.am/",
+    "reason": "Anonymous GET returned HTTP 403 with a Cloudflare challenge; stopped after the first access-control failure and no bypass was attempted."
+  },
+  {
+    "url": "https://chapar.am/",
+    "reason": "Anonymous GET returned HTTP 403/Cloudflare error page; this is an unofficial viewer route, not a first-party cadastre endpoint, and was not retried or bypassed."
+  },
+  {
+    "url": "https://gis.yerevan.am/server/rest/services/%D5%80%D5%B8%D5%B2%D5%A1%D5%B4%D5%A1%D5%BD_search/FeatureServer/1/query?where=1%3D1%26geometry=44.50%2C40.175%2C44.51%2C40.185%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%2Ccadastre_code%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3%26orderByFields=objectid%20ASC",
+    "reason": "Malformed first point-window attempt encoded query separators inside the where parameter and returned HTTP 403; corrected with a single bounded retry, which returned HTTP 200 and three polygons."
+  }
+]

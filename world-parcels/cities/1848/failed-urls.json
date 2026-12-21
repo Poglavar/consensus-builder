@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://gisportal.comune.milano.it/federated/rest/services/I1G/Catasto_Impresa1Giorno/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required. This is the municipal private source referenced by the public Portal item; the Portal description identifies Agenzia delle Entrate as the data owner, so it is an access-blocked known-provider route, not a new candidate. No access controls were bypassed."
+  },
+  {
+    "url": "https://api.us.socrata.com/api/catalog/v1?q=catasto&search_context=dati.lombardia.it",
+    "reason": "HTTP 404 from the generic Socrata catalog route; rerouted to the first-party dati.lombardia.it catalog API."
+  },
+  {
+    "url": "https://dati.lombardia.it/api/views/metadata/v1?search=catasto",
+    "reason": "Timed out after 20 seconds with no response; the first-party dataset and metadata APIs were available through /api/views/{id} and the dataset page."
+  },
+  {
+    "url": "https://gisportal.comune.milano.it/federated/rest/services/I1G/Catasto_Impresa1Giorno/MapServer",
+    "reason": "HTTP 499 Token Required. The Portal item identifies this as a private municipal proxy to the known Agenzia delle Entrate provider; no access controls were bypassed and it is not a candidate."
+  }
+]

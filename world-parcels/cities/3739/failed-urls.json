@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "url": "https://www.city.matsuyama.ehime.jp/kurashi/download/shimin/rizaibu/shisanzei/eturannsinnseisyo.html",
+    "reason": "The official parcel-map viewing/copy procedure was reachable, but no public machine-readable parcel polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/aigid-moj-38201",
+    "reason": "The web fetch route returned HTTP 403 in the research reader; the official CKAN API and direct public resource endpoint were used successfully instead."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2026-1-1635",
+    "reason": "The official 2026 Matsuyama MOJ XML catalogue page returned HTTP 403 in the research reader; its catalogue existence was corroborated by search results, while the AIGID converted polygon package supplied the usable source."
+  }
+]

@@ -1,8 +1,36 @@
 [
   {
-    "url": "https://latakia.gov.sy/services"
+    "url": "https://latakia.gov.sy/services",
+    "reason": "Historical queue failure was not reproduced: the current 2026-10-21 route returned HTTP 200, but it is a service catalogue with no parcel geometry endpoint."
   },
   {
-    "url": "https://sana.sy/locals/2407294/"
+    "url": "https://sana.sy/locals/2407294/",
+    "reason": "Supplied historical failed URL was not retried; the current official Sana Latakia report route was checked instead and returned HTTP 200 without a parcel polygon service."
+  },
+  {
+    "url": "https://www.syria-map.net/api/auth/me",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.syria-map.net/api/layers",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.syria-map.net/api/layer_groups",
+    "reason": "401"
+  },
+  {
+    "url": "https://api.opensyria.org/api/v1/geography/localities",
+    "reason": "HTTP 200 response was a locality reference dataset with centroids, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/LatakiaGovernorate_Project/FeatureServer/0",
+    "reason": "HTTP 200 response was an ADM1 administrative boundary layer, not cadastral parcels."
+  },
+  {
+    "url": "https://al-diwan.app/ar"
+  },
+  {
+    "url": "https://cad-atlas.com/city/latakia-syria/"
   }
 ]

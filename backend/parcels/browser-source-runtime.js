@@ -20,6 +20,7 @@ import { createHamburgAlkisParcelSource } from './hamburg-alkis-source.js';
 import { createBevTileParcelSource } from './bev-tile-source.js';
 import { createVectorTileParcelSource } from './vector-tile-source.js';
 import { createDlrsSheetParcelSource } from './dlrs-sheet-source.js';
+import { createBhumiNakshaParcelSource } from './bd-bhumi-naksha-source.js';
 import { createKeralaParcelSource } from './kerala-source.js';
 import { createNairobiOutlineSource } from './nairobi-outline-source.js';
 import { createKazakhstanPkkSource } from './kazakhstan-pkk-source.js';
@@ -50,6 +51,7 @@ export const browserParcelFactories = Object.freeze({
     'catastro-wfs': createCatastroWfsParcelSource, 'frankfurt-wfs': createFrankfurtWfsParcelSource,
     'hamburg-alkis-wfs': createHamburgAlkisParcelSource, 'bev-tiles': createBevTileParcelSource, 'vector-tiles': createVectorTileParcelSource,
     'dlrs-sheet': createDlrsSheetParcelSource, 'kerala-entebhoomi': createKeralaParcelSource,
+    'bd-bhumi-naksha': createBhumiNakshaParcelSource,
     'nairobi-outlines': createNairobiOutlineSource, 'kazakhstan-pkk': createKazakhstanPkkSource,
     'msda-point': createMsdaPointSource, 'tkgm-point': createTkgmPointSource, 'pl-uldk-point': createUldkPointSource });
 
@@ -67,6 +69,7 @@ export function createBrowserProviderFetch(descriptor, { fetchImpl = globalThis.
     // attempt fails for every visitor, so it would only delay the relay and say nothing about them.
     const relayOnly = descriptor.browserTransport === 'relay';
     const needsSession = descriptor.adapter === 'kerala-entebhoomi'
+        || descriptor.adapter === 'bd-bhumi-naksha'
         || descriptor.adapter === 'dgu-wfs'
         || (descriptor.adapter === 'gml-snapshot' && new URL(descriptor.endpoint).hostname === 'use-land-property-data.service.gov.uk');
     async function relay(url, options) {

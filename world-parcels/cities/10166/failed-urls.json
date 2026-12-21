@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://data.nanning.gov.cn/"
+    "url": "https://data.nanning.gov.cn/",
+    "reason": "Prior queue evidence records the city data portal as unsuccessful; not retried because no cause-fixing route was available."
   },
   {
-    "url": "https://zrzyj.nanning.gov.cn/"
+    "url": "https://zrzyj.nanning.gov.cn/",
+    "reason": "Current web request timed out; the old queue evidence also records this route as unsuccessful. This is not evidence that Nanning lacks a registry."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
@@ -11,5 +13,47 @@
   },
   {
     "url": "https://www.mnr.gov.cn/ and https://data.gov.cn/"
+  },
+  {
+    "url": "https://yed.nnbdc.cn/home/mapquery",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.mapgx.com/ime-server/rest/tdtgx_vec/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://bdc.nngeo.com/home/mapquery",
+    "reason": "HTTP 302 anonymous login redirect to /Account/Login on the legacy host; current homepage says the service moved to yed.nnbdc.cn."
+  },
+  {
+    "url": "https://nn.data.gxzf.gov.cn/",
+    "reason": "Direct HTTPS request timed out; the host was identified by a catalog result as the Nanning public-data portal, but no parcel endpoint was recovered."
+  },
+  {
+    "url": "https://dnr.gxzf.gov.cn/",
+    "reason": "Direct root request timed out in this environment; official indexed subpages were reachable and were used for regional discovery."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/",
+    "reason": "Official Guangxi TianDiTu link timed out in the web access route; no parcel layer was exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=statisticsQuery",
+    "reason": "Direct request returned HTTP 502 from the catalog host; the official catalog was still inspected through indexed results and did not expose a parcel feature response."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior queue evidence records the national portal route as unsuccessful; no actionable Nanning parcel endpoint was recovered."
+  },
+  {
+    "url": "https://data.gov.cn/",
+    "reason": "Prior queue evidence records the national data-portal route as unsuccessful; no actionable Nanning parcel endpoint was recovered."
+  },
+  {
+    "url": "https://dnr.gxzf.gov.cn/sjcx/index_32.shtml"
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=79"
   }
 ]

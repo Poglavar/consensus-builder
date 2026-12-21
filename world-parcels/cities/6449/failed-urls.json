@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions",
+    "reason": "Official page succeeded but exposed only jurisdiction prose/listing, not an Ankoro parcel polygon source."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Official request form requires identity/documents and exposes no anonymous parcel-vector response; no request was submitted."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "Official OpenData/Geoportail description has a placeholder action and no public parcel endpoint."
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie",
+    "reason": "Official SIG page is marked bientôt disponible and exposes no cadastral parcel geometry."
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "Public cadastral platform advertises Nord-Kivu/Sud-Kivu availability; no Ankoro/Tanganyika city coverage was shown."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/rpc/search_parcels_public",
+    "reason": "Anonymous Ankoro parcel search returned an empty array."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?ville=eq.Ankoro",
+    "reason": "Initial malformed public-key request returned Invalid API key; corrected repeat with the exact public client key returned 200 and zero records."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?ville=eq.Manono",
+    "reason": "Initial malformed public-key request returned Invalid API key; corrected repeat with the exact public client key returned 200 and zero records."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?province=eq.Tanganyika&ville=not.ilike.Kalemie",
+    "reason": "Initial malformed public-key request returned Invalid API key; corrected repeat with the exact public client key returned 200 and zero records."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/"
+  },
+  {
+    "url": "https://bic.cd/cadastral-map"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://bic.cd/assets/CadastralMap-CVNYyCaG.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?province=eq.Tanganyika&limit=3"
+  }
+]

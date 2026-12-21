@@ -13,5 +13,33 @@
   },
   {
     "url": "https://xinjiang.tianditu.gov.cn/map/index.js"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/servicelist/list",
+    "reason": "Current viewer-derived service-catalog route returned HTTP 404 application shell; no service record or parcel geometry was returned."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/platformmaintenance/servicelist/list",
+    "reason": "Current viewer-derived platform service-catalog route returned HTTP 404 JSON (No message available)."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjectlayer/subjec/layercatalogweb/collect/getLayerItems",
+    "reason": "Incorrect subjectlayer-prefixed version of the viewer API returned HTTP 404 Tomcat; the current bundle uses the root /subjec path instead."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjectlayer/subjec/basicweb/sysbasegroup/listByFilter",
+    "reason": "Incorrect subjectlayer-prefixed version of the viewer API returned HTTP 404 Tomcat."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjec/layercatalogweb/collect/getLayerItems",
+    "reason": "Empty POST body returned HTTP 200 with application code 501 and data=null; the viewer's filter payload was then replayed successfully at the same endpoint."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapboxstyleweb/zrzy_zjd/style.json",
+    "reason": "Catalog-listed 宅基地 style route returned HTTP 404; no parcel geometry or usable service schema was returned."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National TianDiTu root returned HTTP 418 and exposed no parcel service configuration."
   }
 ]

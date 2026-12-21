@@ -22,5 +22,59 @@
   },
   {
     "url": "https://svamitva.nic.in/"
+  },
+  {
+    "url": "https://emaps.kerala.gov.in/bhunaksha/kl/homenew.html",
+    "reason": "TLS certificate expired; verification failed. No certificate exception was used, and no polygon was retained."
+  },
+  {
+    "url": "http://emaps.kerala.gov.in/bhunaksha/kl/homenew.html",
+    "reason": "HTTP 307 redirected to the same HTTPS URL, which failed certificate verification."
+  },
+  {
+    "url": "https://opensdi.kerala.gov.in/",
+    "reason": "Connection failed before an HTTP response; no public configuration or parcel layer was obtained."
+  },
+  {
+    "url": "https://gis.townplanning.kerala.gov.in/tcp/",
+    "reason": "TLS certificate key was too weak; verification was not bypassed. Search evidence describes planning survey/block boundaries and land use, not cadastral parcels."
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0?f=pjson",
+    "reason": "Reachable polygon service, but its first-party purpose is building permits/licensee plots and zoning, not cadastral parcels; excluded rather than promoted."
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/",
+    "reason": "Reachable official land-resource viewer, but its configured layers are land-use/resource WMS layers rather than cadastral parcel polygons."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_kl_32_43/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 JSON error code 500: the referenced MapServer was not started."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_kl_32_43/MapServer?f=pjson",
+    "reason": "HTTP 200 JSON error code 499: Token Required. No token or access control was bypassed."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_kl_32_43/FeatureServer/0/query",
+    "reason": "The unchanged exact WUP-point query returned HTTP 500 on the initial request and two bounded retries because the service was not started."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/server/rest/services/dolr_urbansurvey/Naksha_Plots/MapServer?f=pjson",
+    "reason": "HTTP 404; the public legacy/global route was not available."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/server/rest/services/dolr_urbansurvey/Naksha_Plots/FeatureServer?f=pjson",
+    "reason": "HTTP 404; the public legacy/global FeatureServer route was not available."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/boundary/Survey_Boundary_kl_32_43/MapServer?f=pjson",
+    "reason": "HTTP 200 JSON error code 499: Token Required; this is a boundary alternative, not a parcel layer."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_kl_32_43/FeatureServer/0"
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortal/chunk-MQQ2L6E4.js"
   }
 ]

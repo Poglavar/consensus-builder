@@ -1,5 +1,38 @@
 [
   {
-    "url": "https://zrzyj.anshun.gov.cn/"
+    "url": "https://zrzyj.anshun.gov.cn/",
+    "reason": "Supplied prior failure; current recheck returned HTTP 200, but public pages exposed no parcel-vector route."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=Search",
+    "reason": "rejected"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/config/thematic_production.json",
+    "reason": "rejected"
+  },
+  {
+    "url": "https://zrzyj.anshun.gov.cn/ztzl/yshjbdcdj/index.html"
+  },
+  {
+    "url": "https://zrzyj.anshun.gov.cn/zwgk/zfxxgk/xxgkml/czxx/bmczjsjsgjf/202407/P020241011359873265702.pdf"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/config.js"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/data/geojson/dlxx/dlxx.geojson"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/data/geojson/gtkjgh/gtkjgh.geojson"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/zrzy/config/about.json"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?datasfdafd=%253Fmethod%253Dforw%2526resType%253D5%2526storeId%253D1468%2526storeName%253D%2525E5%2525AE%252589%2525E9%2525A1%2525BA%2525E5%2525B8%252582%2525E8%252587%2525AA%2525E7%252584%2525B6%2525E8%2525B5%252584%2525E6%2525BA%252590%2525E5%2525B1%252580&method=forw"
+  },
+  {
+    "url": "https://www.webmap.cn/order.do?method=getAllDataTypeAttr"
   }
 ]

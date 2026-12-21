@@ -1,0 +1,97 @@
+[
+  {
+    "url": "https://www.cdig.td/",
+    "reason": "Official CDIG landing page and Geoportail link only; no public parcel geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/",
+    "reason": "Viewer configuration exposed current service routes, but no public Biltine parcel layer."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100",
+    "reason": "Catalog returned 53 documents only; no vector parcel dataset."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=parcel",
+    "reason": "HTTP 200, total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=parcelle",
+    "reason": "HTTP 200, total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=cadastral",
+    "reason": "HTTP 200, total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=Biltine",
+    "reason": "HTTP 200, total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?page_size=100&filter%7Bresource_type.in%7D=dataset",
+    "reason": "HTTP 200, total=0; no public dataset resource."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Capabilities exposed no feature types, schemas or parcel layer."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Capabilities exposed zero feature types."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Capabilities exposed no named layers."
+  },
+  {
+    "url": "https://amenagement.gouv.td/",
+    "reason": "Official ministry site only; no public parcel endpoint."
+  },
+  {
+    "url": "https://amenagement.gouv.td/index.php/wp-json/wp/v2/search?search=cadastre&per_page=100",
+    "reason": "Search returned generic/legacy ministry content, not parcel geometry."
+  },
+  {
+    "url": "https://www.anats.td/",
+    "reason": "Biltine service centre is listed, but no public cadastral geometry route."
+  },
+  {
+    "url": "https://www.anats.td/static/js/main.257a64ae.js",
+    "reason": "Current frontend exposed no public parcel API, WFS or geometry route."
+  },
+  {
+    "url": "https://e-tchad.com/",
+    "reason": "Anonymous DNS failure; land-title procedure result had no inspectable parcel service."
+  },
+  {
+    "url": "https://e-tchad.td/",
+    "reason": "Anonymous DNS failure; no public route inspected."
+  },
+  {
+    "url": "https://connect.gouv.td/",
+    "reason": "Generic government app shell; no anonymous cadastral parcel service."
+  },
+  {
+    "url": "https://sweddchad.org/wp-content/uploads/2022/10/TCHAD-PASET-Rapport-PARA-version-finale25_10_2022.pdf",
+    "reason": "Static project PDF confirms a local cadastral-plan reference but contains no machine-readable parcel polygons or safe feature IDs."
+  },
+  {
+    "url": "https://www.afdb.org/sites/default/files/documents/environmental-and-social-assessments/tchad_paset_rapport_eies_version_finale_approuvee_27.10.2022.pdf",
+    "reason": "Direct retrieval returned HTTP 403; search result only describes a static cadastral-plan reference."
+  },
+  {
+    "url": "https://www.kadaster.com/our-projects/chad",
+    "reason": "Land-administration project description only; no public Biltine parcel dataset."
+  },
+  {
+    "url": "https://www.cdig.td/network-project/phase-2-renforcement-de-capacites/",
+    "reason": "Hydrogeological mapping project, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://mines.gouv.td/documents/zoning-maps-2/",
+    "reason": "Zoning/planning material, not cadastral parcels."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows"
+  }
+]

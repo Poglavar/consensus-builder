@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.kgeop.go.kr/rmp/main.do",
+    "reason": "999"
+  },
+  {
+    "url": "https://www.naenara.com.kp/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.kcna.kp/",
+    "reason": "TLS/protocol failure"
+  },
+  {
+    "url": "https://www.ngii.go.kr/nlsc/service/datause3",
+    "reason": "Official page fetch returned a web-tool HTTP 400; indexed page describes a North Korea map book, not a parcel feature service."
+  },
+  {
+    "url": "https://molit.go.kr/portal/common/download/DownloadMltm2.jsp?FileName=%2819-08%29+2019%EB%85%84%EB%8F%84+%EA%B5%AD%EA%B0%80%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%A0%95%EC%B1%85+%EC%97%B0%EC%B0%A8%EB%B3%B4%EA%B3%A0%EC%84%9C%28%EC%B5%9C%EC%A2%85%29.pdf&FilePath=portal%2FDextUpload%2F201909%2F20190919_093344_599.pdf",
+    "reason": "Official MOLIT report download followed a redirect loop in the web fetch; the same report was available through the official CODIL mirror/search index."
+  }
+]

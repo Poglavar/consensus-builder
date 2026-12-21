@@ -4,5 +4,12 @@
   },
   {
     "url": "https://www.zhanjiang.gov.cn/nr/gkmlpt/content/2/2127/post_2127745.html"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/geoscene/rest/services/YTCF/DJQ/MapServer?f=pjson",
+    "reason": "HTTP 200 response body was an XML error with code 900 and NoLoginException; anonymous REST metadata and geometry are unavailable without login."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/geoscene/rest/services/YTCF/DJQ/MapServer"
   }
 ]

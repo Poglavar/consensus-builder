@@ -1,20 +1,54 @@
 [
   {
-    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasitelnoi-komissii-po-voprosu-soglasovaniia-mestopolozeniia-granic-zemelnyx-ucastkov-na-territorii-goroda-maxackaly"
+    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasitelnoi-komissii-po-voprosu-soglasovaniia-mestopolozeniia-granic-zemelnyx-ucastkov-na-territorii-goroda-maxackaly",
+    "reason": "Prior supplied failed URL; official notice was available in search, but it is procedure/document evidence rather than a parcel API."
   },
   {
-    "url": "https://lkkadastr.ru/respublika-dagestan/"
+    "url": "https://lkkadastr.ru/respublika-dagestan/",
+    "reason": "Prior supplied failed URL; not retried because it is a known unsuccessful route and not a first-party custodian."
   },
   {
-    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasovatelnoi-komissii-po-voprosu-soglasovaniia-mestopolozeniia-granic-zemelnyx-ucastkov-pri-vypolnenii-kkr-v-gorode-buinaksk"
+    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasovatelnoi-komissii-po-voprosu-soglasovaniia-mestopolozeniia-granic-zemelnyx-ucastkov-pri-vypolnenii-kkr-v-gorode-buinaksk",
+    "reason": "Prior supplied failed URL; neighboring-city notice, not a Makhachkala parcel service."
   },
   {
-    "url": "https://riadagestan.ru/news/economy/aktualizirovany_granitsy_makhachkaly"
+    "url": "https://riadagestan.ru/news/economy/aktualizirovany_granitsy_makhachkaly",
+    "reason": "Prior supplied failed URL; regional news confirms boundary update but does not expose parcel polygons."
   },
   {
-    "url": "https://nspd.gov.ru/map"
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Prior supplied failed URL; viewer route was not used as geometry evidence; current service API also timed out."
   },
   {
-    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasovatelnoi-komissii-po-voprosu-soglasovaniia-mestopolozheniia-granic-zemelnyx-ucastkov-na-territorii-goroda-maxackaly"
+    "url": "https://estate-rd.ru/news/izveshhenie-o-provedenii-zasedaniia-soglasovatelnoi-komissii-po-voprosu-soglasovaniia-mestopolozheniia-granic-zemelnyx-ucastkov-na-territorii-goroda-maxackaly",
+    "reason": "Prior supplied duplicate failed URL; no retry."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms",
+    "reason": "Official land-plot WMS GetFeatureInfo timed out after bounded timeout and one transient retry."
+  },
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Official NSPD root timed out after bounded timeout and one transient retry."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer/21",
+    "reason": "Legacy official ArcGIS layer metadata request timed out after bounded timeout and one transient retry."
+  },
+  {
+    "url": "https://gisogd.e-dag.ru/",
+    "reason": "Official regional public GIS host presented an expired TLS certificate; certificate verification was not disabled."
+  },
+  {
+    "url": "https://gisogd-app.e-dag.ru/",
+    "reason": "Official GISOGD application host did not resolve DNS."
+  },
+  {
+    "url": "https://dagzemfond.estate.e-dag.ru/",
+    "reason": "Official Dagestan land-fund portal host did not resolve DNS."
+  },
+  {
+    "url": "http://dagzemfond.estate.e-dag.ru/",
+    "reason": "Officially advertised HTTP route also failed through the web fetcher with HTTP 502; no polygon response."
   }
 ]

@@ -1,8 +1,45 @@
 [
   {
-    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=510300000000&deptCode=11510200MB11012173&itemCode=512B0102600003-510300000000-000-11510200MB1877947H-1-00&taskType=20"
+    "url": "https://www.sczwfw.gov.cn/jiq/front/transition/ywTransToDetail?areaCode=510300000000&deptCode=11510200MB11012173&itemCode=512B0102600003-510300000000-000-11510200MB1877947H-1-00&taskType=20",
+    "reason": "Queue-supplied prior unsuccessful route; not retried because it is a procedure page rather than a current parcel feature endpoint."
   },
   {
-    "url": "https://www.zigong.gov.cn/"
+    "url": "https://www.zigong.gov.cn/",
+    "reason": "Queue-supplied prior unsuccessful root URL; the current official agency path on www.zg.gov.cn was used instead."
+  },
+  {
+    "url": "https://www.yijuzg.com/",
+    "reason": "TLS certificate hostname mismatch for the HTTPS real-estate/registration portal; no certificate exception or access-control bypass used."
+  },
+  {
+    "url": "https://www.yijuzg.com/wssq/sqdzbzszm.html",
+    "reason": "TLS certificate hostname mismatch; the HTTP page was reachable but is a registration workflow and exposes no parcel geometry."
+  },
+  {
+    "url": "https://yijuzg.com/news/bdcdjyssq.html",
+    "reason": "TLS certificate hostname mismatch; the HTTP page was reachable but is a registration workflow and exposes no parcel geometry."
+  },
+  {
+    "url": "https://www.scgis.net/services/zigong_dlg",
+    "reason": "Current first-party Zigong service catalog identifies this as a 2024 vector tile map, not cadastral parcels; anonymous HTTPS request timed out during DNS/connection."
+  },
+  {
+    "url": "https://www.scgis.net/services/zigong_namesearch",
+    "reason": "Current first-party Zigong service catalog identifies this as a place-name search service, not cadastral parcels; anonymous HTTPS request timed out during DNS/connection."
+  },
+  {
+    "url": "https://www.scgis.net/services/zigong_dom",
+    "reason": "Current first-party Zigong service catalog identifies this as a 2024 imagery tile map, not cadastral parcels; anonymous HTTPS request timed out during connection."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF response from the national catalog route; no bypass attempted and no parcel record observed."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/?source=156510000",
+    "reason": "HTTP 418 CloudWAF response; normalized host/path is the same national catalog endpoint as the root, so this query variant was not treated as novel."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/zigong/portal/api/public/service/list"
   }
 ]

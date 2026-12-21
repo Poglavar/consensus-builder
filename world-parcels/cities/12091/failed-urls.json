@@ -1,5 +1,42 @@
 [
   {
-    "url": "http://www.fqghj.net:9002/Portal/index.html"
+    "url": "http://www.fqghj.net:9002/Portal/index.html",
+    "reason": "Retained prior failed URL; not retried because the current first-party planner description identifies the route as planning, not an observed parcel-vector service."
+  },
+  {
+    "url": "https://www.fuqing.gov.cn/xjwz/zwgk/jigzn/zfgzbm/fqszrzyhghj/202501/t20250114_4961650.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://fzbdcj.cn/fzbdcdj-map/",
+    "reason": "404"
+  },
+  {
+    "url": "https://fzbdcj.cn/gtserver/",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.fqghj.net/column.aspx?tid=62",
+    "reason": "Current HTTPS request timed out after 12 seconds; indexed first-party content describes planning/public-service layers, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.fqghj.net/",
+    "reason": "Current HTTPS root request timed out after 12 seconds."
+  },
+  {
+    "url": "http://202.101.128.22/webgis/webgis_sl.aspx",
+    "reason": "Indexed local-planner route timed out after a bounded request; no parcel layer was established."
+  },
+  {
+    "url": "http://120.40.102.234:9210/fzbdcdj-map/",
+    "reason": "Published official cadastral-map viewer failed TCP connection on port 9210; retry from a network path where the service responds."
+  },
+  {
+    "url": "http://fzbdcj.cn/fzbdcdj-map/",
+    "reason": "Official-host HTTP alternative timed out."
+  },
+  {
+    "url": "https://fzbdcj.cn/fzbdcdj-map/index.html",
+    "reason": "Returned only an unusable JavaScript redirect shell, with no map assets or API."
   }
 ]

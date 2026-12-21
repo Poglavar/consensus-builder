@@ -4,12 +4,63 @@
     "reason": "403"
   },
   {
-    "url": "https://bagoregion.gov.mm/bago-tsp-news/"
+    "url": "https://bagoregion.gov.mm/bago-tsp-news/",
+    "reason": "Prior recorded attempt failed without a preserved HTTP reason; not retried. Current indexed content is administrative/map context only."
   },
   {
-    "url": "https://services5.arcgis.com/2ukn26wMEzoCxUbs/ArcGIS/rest/services"
+    "url": "https://services5.arcgis.com/2ukn26wMEzoCxUbs/ArcGIS/rest/services",
+    "reason": "Prior recorded ArcGIS services-folder attempt failed; not retried because no Bago parcel layer was evidenced."
   },
   {
-    "url": "https://maprint.dpsmap.com/"
+    "url": "https://maprint.dpsmap.com/",
+    "reason": "Prior recorded route failed as a source probe; current page is an upload-only shapefile viewer with zero preloaded layers, not a published parcel source."
+  },
+  {
+    "url": "https://geonode.themimu.info/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://geonode.themimu.info/api/layers/?limit=100",
+    "reason": "403"
+  },
+  {
+    "url": "https://slrd.gov.mm/en/about-us",
+    "reason": "403"
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/",
+    "reason": "Connection timeout after bounded request; no response or public map service."
+  },
+  {
+    "url": "https://www.onemap-geoportal.gov.mm/",
+    "reason": "Connection timeout after bounded request; no response or public map service."
+  },
+  {
+    "url": "http://onemap-geoportal.gov.mm/",
+    "reason": "Connection timeout after bounded request; HTTP variant is not a new endpoint."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/portal/",
+    "reason": "Connection timeout; no portal response."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/portal/home",
+    "reason": "Connection timeout; no portal response."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/arcgis/",
+    "reason": "Connection timeout; no public ArcGIS root response."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/server/rest/services",
+    "reason": "Connection timeout; no service folder or layer list."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/server/rest/info?f=pjson",
+    "reason": "Connection timeout; no server metadata."
+  },
+  {
+    "url": "https://onemap-geoportal.gov.mm/portal/sharing/rest/content/items?f=json",
+    "reason": "Connection timeout; no portal item catalogue."
   }
 ]

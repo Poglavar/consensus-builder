@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://ayan.arak.ir/",
+    "reason": "TLS certificate validation failed: unable to get local issuer certificate; no anonymous map response was accepted."
+  },
+  {
+    "url": "http://ayan.arak.ir/",
+    "reason": "Connection timed out after 20 seconds."
+  },
+  {
+    "url": "https://ayan.arak.ir/shahrsazi/user_guide.php",
+    "reason": "TLS certificate validation failed: unable to get local issuer certificate; this is the municipality-linked property-regulations route."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS certificate expired (notAfter 2026-10-07); strict TLS was retained and no certificate bypass was used."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden with sl-session cookie; no WFS capabilities or geometry returned."
+  },
+  {
+    "url": "https://my.arak.ir/",
+    "reason": "Officially referenced municipal property-document submission route timed out after 12 seconds; no parcel service response observed."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "National registration portal timed out after 12 seconds; no public parcel geometry endpoint observed."
+  },
+  {
+    "url": "https://my.ssaa.ir/",
+    "reason": "National registration service timed out after 12 seconds; no public parcel geometry endpoint observed."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "No bounded anonymous response was obtained within the request timeout; the service is described as a survey-positioning workflow, not an observed parcel polygon service."
+  }
+]

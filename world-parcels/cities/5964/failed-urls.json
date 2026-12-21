@@ -1,0 +1,99 @@
+[
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=wfs&request=GetCapabilities",
+    "reason": "TLS certificate validation failed with self-signed certificate; no certificate bypass used."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "HTTPS certificate validation failed with self-signed certificate; official HTTP route redirects to HTTPS."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Normal HTTPS fetch failed certificate validation; official indexed catalogue metadata shows the parcel sample is Bishoftu-only, outside Yirga Cheffe."
+  },
+  {
+    "url": "http://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "HTTP 301 redirects to HTTPS; the HTTPS destination failed normal TLS verification."
+  },
+  {
+    "url": "https://southethiopiaportal.gov.et/",
+    "reason": "Official regional portal search result was not fetchable in the current request path; no parcel endpoint was exposed by the indexed result."
+  },
+  {
+    "url": "https://www.southethiopiarspo.gov.et/",
+    "reason": "Official regional site returned HTTP 403 with a Cloudflare challenge; access controls were not bypassed and no parcel service was exposed in the public page reviewed by the search index."
+  },
+  {
+    "url": "https://www.yirgacheffe.gov.et/",
+    "reason": "Hostname did not resolve; no official city parcel service was established."
+  },
+  {
+    "url": "https://yirgacheffe.gov.et/",
+    "reason": "Hostname did not resolve; no official city parcel service was established."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Official e-Land portal is for Adama City; its successful page is outside Yirga Cheffe and exposes no target-city parcel scope."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official e-Land portal is for Addis Ababa; its successful page and WFS are outside Yirga Cheffe."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Live official WFS capabilities are Addis-specific; the published parcel extent excludes Yirga Cheffe."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&propertyName=geometry,uniqueparcelid&bbox=38.202,6.160,38.2036,6.1617,EPSG:4326&maxFeatures=25",
+    "reason": "HTTP 200 returned zero features because the official Addis-only layer does not cover the Yirga Cheffe window; wrong geographic scope, not evidence of citywide absence."
+  },
+  {
+    "url": "https://lsc-hub.org.et/geoportal",
+    "reason": "Official viewer is a soil/crop/environmental portal; its configured GeoServer has no cadastral parcel layer."
+  },
+  {
+    "url": "https://lsc-hub.eiar.gov.et/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities list soil/crop/environmental layers and no parcel/cadastral layer."
+  },
+  {
+    "url": "https://lsc-hub.eiar.gov.et/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities contained environmental/soil layers but no cadastral parcel or plot layer."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services?f=pjson",
+    "reason": "Official ArcGIS root exposes mining services only; no cadastral parcel service."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services/SSRSMaps_SOE/MapServer?f=pjson",
+    "reason": "Map service root exposes only a Towns point layer; no parcel polygon layer."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services/SSRSMaps_SOE/MapServer/0?f=pjson",
+    "reason": "HTTP 200 metadata identified a point Towns layer, not parcel polygons."
+  },
+  {
+    "url": "https://www.google.com/search?q=Yirga+Cheffe+town+administration+official+website+land+office"
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services"
+  },
+  {
+    "url": "https://www.google.com/search?q=Ethiopia+national+cadastral+geospatial+portal+parcel+data+WFS+official"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&propertyName=geometry,uniqueparcelid&bbox=38.7400,8.9980,38.7470,9.0130,EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://www.google.com/search?q=Yirga+Cheffe+Ethiopia+cadastral+parcel+map+land+registry+official"
+  },
+  {
+    "url": "https://www.google.com/search?q=%E1%8B%AD%E1%88%AD%E1%8B%AB+%E1%8C%A8%E1%8D%8C+%E1%8A%AB%E1%8B%B3%E1%88%B5%E1%89%B0%E1%88%AD+%E1%8B%A8%E1%88%98%E1%88%AC%E1%89%B5+%E1%88%9D%E1%8B%9D%E1%8C%88%E1%89%A3+%E1%8A%AB%E1%88%AD%E1%89%B3"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/ and https://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=wfs&request=GetCapabilities"
+  }
+]

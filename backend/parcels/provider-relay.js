@@ -202,7 +202,8 @@ function relayRequestHeaders(input, descriptor, target, method) {
     const special = descriptor.adapter;
     const permitted = new Set(shared);
     if (isHmlr(descriptor) && target.origin === HMLR) permitted.add('if-match');
-    if (special === 'dlrs-sheet') permitted.add('referer');
+    if (special === 'dlrs-sheet' || special === 'bd-bhumi-naksha') permitted.add('referer');
+    if (special === 'bd-bhumi-naksha') permitted.add('cookie');
     if (['dda-public-plots', 'pulse-public', 'shenzhen-land-certain', 'kerala-entebhoomi'].includes(special)) {
         permitted.add('referer'); permitted.add('origin');
     }
@@ -219,6 +220,7 @@ function relayRequestHeaders(input, descriptor, target, method) {
                 : special === 'pulse-public' ? value === 'https://lis.pulse.gop.pk/'
                 : special === 'shenzhen-land-certain' ? value === SHENZHEN_VIEWER
                 : special === 'dlrs-sheet' ? value === 'https://settlement.gov.bd/'
+                : special === 'bd-bhumi-naksha' ? value === 'https://map.land.gov.bd/'
                 : special === 'kerala-entebhoomi' ? keralaReferrers.has(value) : false;
             if (!valid || referrer.protocol !== 'https:') throw relayError(400);
         }
@@ -228,7 +230,9 @@ function relayRequestHeaders(input, descriptor, target, method) {
             if (!valid) throw relayError(400);
         }
         if (key === 'x-openapi-subscriptiontoken' && special !== 'shenzhen-land-certain') throw relayError(400);
-        if ((key === 'cookie' || key === 'x-csrf-token') && special !== 'kerala-entebhoomi') throw relayError(400);
+        if (key === 'x-csrf-token' && special !== 'kerala-entebhoomi') throw relayError(400);
+        if (key === 'cookie' && special !== 'kerala-entebhoomi' && special !== 'bd-bhumi-naksha') throw relayError(400);
+        if (key === 'cookie' && special === 'bd-bhumi-naksha' && target.origin !== 'https://map.land.gov.bd') throw relayError(400);
         headers.set(key, value);
     }
     const contentType = headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
@@ -260,7 +264,8 @@ export function validateParcelProviderRelayRequest(sourceId, input, { sources = 
     return { sourceId, descriptor, target, method, headers, body: body ?? undefined, redirect: input.redirect,
         hmlr: isHmlr(descriptor) && target.origin === HMLR, custom: sourceId.startsWith('custom.'),
         maxResponseBytes: responseByteLimit(descriptor, target),
-        timeoutMs: isHmlr(descriptor) || descriptor.snapshotFormat === 'shapefile-zip' ? 60000 : 15000 };
+        timeoutMs: isHmlr(descriptor) || descriptor.snapshotFormat === 'shapefile-zip' ? 60000
+            : descriptor.adapter === 'bd-bhumi-naksha' ? 45000 : 15000 };
 }
 
 function responseByteLimit(descriptor, target) {

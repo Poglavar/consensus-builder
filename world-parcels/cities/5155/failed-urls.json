@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip",
+    "reason": "The web fetcher returned HTTP 400 because it cannot consume the application/zip response; this was a tool-format failure, not evidence that the official URL is unavailable. The GeoJSON ZIP route was used successfully instead."
+  },
+  {
+    "url": "https://www.city.nara.lg.jp/uploaded/attachment/208252.zip",
+    "reason": "HTTP 200 ZIP, but archive contained only 3-1地番/地番.dbf and no polygon geometry files; unusable as a standalone parcel source."
+  },
+  {
+    "url": "https://naracity.geocloud.jp/",
+    "reason": "Anonymous map-viewer root returned HTTP 403; no viewer configuration or public API was accessed."
+  }
+]

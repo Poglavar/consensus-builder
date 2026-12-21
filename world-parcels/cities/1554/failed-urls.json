@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://geoportal.cl/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Official GeoServer returned an XML exception stating No workspace specified; no workspace-independent parcel service could be used."
+  }
+]

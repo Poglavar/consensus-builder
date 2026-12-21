@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2381",
+  "name": "Cordoba",
+  "countryCode": "AR",
+  "point": [
+    -31.3991858994118,
+    -64.2065456865464
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "ar-cordoba-prov-idecor-parcelas-wfs",
+      "name": "IDECOR provincial cadastral parcels (idecor:parcelas)",
+      "adapter": "wfs",
+      "endpoint": "https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs",
+      "version": "1.1.0",
+      "featureType": "idecor:parcelas",
+      "geometryField": "geom",
+      "idField": "entityid",
+      "idType": "integer",
+      "idPrefix": "AR-CORDOBA-PROV-IDECOR-",
+      "outFields": [
+        "entityid"
+      ],
+      "requestProperties": true,
+      "cqlBboxCrs": "EPSG:4326",
+      "pageSize": 100,
+      "idBatchSize": 40,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 2,
+      "maxConcurrentQueries": 1,
+      "minRequestIntervalMs": 250,
+      "countryCode": "AR",
+      "cityIds": [
+        "cordoba"
+      ],
+      "metricSrid": 32720,
+      "nativeSrid": 22174,
+      "operator": "Gobierno de la Provincia de Córdoba / Dirección General de Catastro, via IDECOR / Mapas Córdoba",
+      "attribution": "IDECOR / Mapas Córdoba; Dirección General de Catastro de la Provincia de Córdoba",
+      "licenseUrl": "https://www.idecor.gob.ar/terminos-y-condiciones/",
+      "licenceNote": "IDECOR-produced open data use CC BY-SA 4.0; third-party producer conditions remain applicable. Parcel-layer producer terms require second-pass confirmation before activation. Indicative cadastral data, not legal survey/title proof.",
+      "scope": "Provincial cadastral parcel service; initial qualification is limited to three full polygons from the exact Córdoba queue-point window. Citywide and provincial completeness are unverified.",
+      "capabilities": {
+        "exactId": true,
+        "bbox": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      }
+    }
+  ]
+}

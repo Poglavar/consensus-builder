@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax?txtSearch=cadastral&page=1&pol=",
+    "reason": "Official metadata search returned database/subscription error."
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax?txtSearch=%D8%A7%D9%84%D8%B3%D8%AC%D9%84%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A&page=1&pol=",
+    "reason": "Arabic metadata search returned the same database/subscription error."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LSDI:aoi_survey&bbox=23.8492746383807,31.9836809717359,24.0492746383807,32.1836809717359,EPSG:4326&outputFormat=application/json&maxFeatures=2000",
+    "reason": "Official SDL layer failed because database survey_lsdi does not exist; provider failure, not cadastral absence."
+  },
+  {
+    "url": "https://services1.arcgis.com/mXcAeT0UDsfz3dM1/arcgis/rest/services/Where_GICHD_works/FeatureServer/0/query?where=1%3D1&geometry=23.8492746383807,31.9836809717359,24.0492746383807,32.1836809717359&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID,CNTRY_NAME,Where_GICH&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Positive polygon is GICHD work coverage, not a cadastral parcel."
+  },
+  {
+    "url": "https://services2.arcgis.com/fxB2C8mQfjMb1848/arcgis/rest/services/ParcelDrafter/FeatureServer/1/query?where=1%3D1&geometry=23.8492746383807,31.9836809717359,24.0492746383807,32.1836809717359&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID,GlobalID,PlanName,Name,DocumentType&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Actual polygon parcel layer returned zero features in the exact Tubruq window."
+  },
+  {
+    "url": "https://services2.arcgis.com/fxB2C8mQfjMb1848/arcgis/rest/services/ParcelDrafter/FeatureServer/1/query?where=1%3D1&geometry=23.6492746383807,31.7836809717359,24.2492746383807,32.3836809717359&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID,GlobalID,PlanName,Name,DocumentType&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Actual polygon parcel layer returned zero features in the wider Tubruq window."
+  },
+  {
+    "url": "https://services2.arcgis.com/fxB2C8mQfjMb1848/arcgis/rest/services/ParcelDrafter/FeatureServer/1/query?where=1%3D1&geometry=12.036097543311328,32.83410630714167,12.086651818823954,32.88017820729928&geometryType=esriGeometryEnvelope&inSR=4326&outFields=OBJECTID,GlobalID,PlanName,Name,DocumentType&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Actual polygon parcel layer returned zero features in the related Aljmail diagnostic window."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/54c41925433142aab15417d67767a94e/data?f=pjson",
+    "reason": "ALJMAIL app configuration returned subscription disabled."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Tobruk%20parcel",
+    "reason": "Public ArcGIS search returned no Tubruq parcel item."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Libya%20cadastral",
+    "reason": "Public ArcGIS search returned no Libya cadastral item."
+  },
+  {
+    "url": "https://opendata.gia.gov.ly/index.html",
+    "reason": "Direct TLS verification failed due to expired certificate; no bypass used."
+  },
+  {
+    "url": "https://web.geodata.ly/",
+    "reason": "Direct DNS resolution failed; no bypass used."
+  }
+]

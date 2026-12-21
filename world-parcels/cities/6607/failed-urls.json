@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.datacentral.com.ng/",
+    "reason": "DNS resolution failure/timeout"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Approved_Parcels.zip",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcels.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcels.htm",
+    "reason": "Alternate root-relative resolution of the official metadata entry returned HTTP 404."
+  },
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/addresspoint.htm",
+    "reason": "Alternate root-relative resolution of the related approved-cadastre metadata route returned HTTP 404."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/",
+    "reason": "Approved-cadastre metadata directory route returned HTTP 404."
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/addresspoint.htm",
+    "reason": "Related approved-cadastre metadata route returned HTTP 404; it did not expose a usable parcel service or schema."
+  },
+  {
+    "url": "https://kogis.com.ng/files/Approved_Parcels.zip",
+    "reason": "Alternative direct KOGIS file route returned HTTP 404."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Live national WFS capabilities contained no cadastral, parcel, plot, property or land feature type; it is not an actionable Kabba parcel source."
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/",
+    "reason": "National cadastral-mandate page exposed no anonymous Kogi/Kabba parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "National cadastral-services page exposed procedures/services only, not a public Kogi/Kabba polygon layer."
+  },
+  {
+    "url": "https://kogistate.gov.ng/download/kabba-bunu/",
+    "reason": "Official Kabba/Bunu page was administrative and its download record was 0.00 KB; no parcel geometry or service was exposed."
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failed; the official NIC-linked spatial portal could not be reached for capabilities or parcel probes."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "HTTP route redirected to the HTTPS geoportal host, which did not resolve."
+  },
+  {
+    "url": "https://www.nic.gov.sd/public/projectDetails/3",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "HTTP 200 but the service returned no land record and no geometry; this is not a Gereida parcel endpoint."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots"
+  }
+]

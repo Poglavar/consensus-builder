@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www2.wagmap.jp/himeji/PositionSelect?mid=5&nm=%E5%9C%B0%E7%95%AA%E5%8F%82%E8%80%83%E5%9B%B3&ctnm=%E5%9F%BA%E6%9C%AC%E5%9C%B0%E5%BD%A2%E5%9B%B3%E3%83%BB%E5%9C%B0%E7%95%AA%E5%8F%82%E8%80%83%E5%9B%B3",
+    "reason": "HTTP 302 to the current agreement page and then HTTP 200; the layer is a municipal tax-reference map with no anonymous polygon download/API exposed in the current viewer configuration. Its own text says shapes may differ from actual boundaries."
+  },
+  {
+    "url": "https://www.city.himeji.lg.jp/kurashi/0000000536.html",
+    "reason": "HTTP 200 first-party tax guidance; it links to 地番参考図 but exposes no parcel geometry endpoint itself."
+  },
+  {
+    "url": "https://www.city.himeji.lg.jp/shisei/0000005035.html",
+    "reason": "HTTP 200 first-party public-GIS landing page; it describes the Web Map but does not provide a parcel polygon download."
+  },
+  {
+    "url": "https://www.city.himeji.lg.jp/sangyo/0000011356.html",
+    "reason": "HTTP 200 first-party basic-topographic-map page; the published basic-map data are not cadastral parcel boundaries and the page explicitly disclaims land-boundary use."
+  },
+  {
+    "url": "https://download.fude.maff.go.jp/",
+    "reason": "HTTP 200 agricultural 筆ポリゴン download page; it is not a Himeji cadastral registry source and exposed no relevant cadastral parcel dataset for this search."
+  }
+]

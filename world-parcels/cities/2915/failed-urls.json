@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.vworld.kr/",
+    "reason": "National VWorld portal root returned a 502 during web discovery; no polygon request was made and the official data.go.kr catalog page remained reachable. This did not block the independent Daegu municipal WFS candidate."
+  },
+  {
+    "url": "https://gis.go.kr/dggisMap.jsp",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://gis.go.kr/geoserver/dg/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG%3A5187&typeName=dg%3ALSMD_CONT_LDREG&outputFormat=application%2Fjson&CQL_FILTER=DWITHIN%28geom%2CPOINT%28163280.407%20362468.843%29%2C1%2Cmeters%29",
+    "reason": "HTTP 200 but zero features for this ordinary CQL exact-point variant. The successful BBOX request around the same native point returned three full MultiPolygons, one of which covers the point; treat the CQL syntax/route behavior as a qualification transport question, not absence."
+  }
+]

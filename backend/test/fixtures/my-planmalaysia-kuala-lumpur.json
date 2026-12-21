@@ -1,0 +1,159 @@
+{
+  "description": "PLANMalaysia iPLAN Lot WP Kuala Lumpur: safe native UPI and OBJECTID only; unchanged northern sample geometry. Bounded discovery response is truncated; tests construct complete exact object-ID replies.",
+  "descriptor": {
+    "id": "my-planmalaysia-iplan-lot-wp-kuala-lumpur",
+    "name": "PLANMalaysia iPLAN Lot WP Kuala Lumpur",
+    "adapter": "arcgis",
+    "endpoint": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_14/MapServer/0",
+    "idField": "UPI",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[0-9A-Za-z]+$",
+    "idPrefix": "MY-PLANMALAYSIA-IPLAN-UPI-",
+    "outFields": [
+      "OBJECTID",
+      "UPI"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 1,
+    "timeoutMs": 40000,
+    "countryCode": "MY",
+    "metricSrid": 32647,
+    "cityIds": [],
+    "sourceCrs": "EPSG:4742",
+    "operator": "PLANMalaysia; cadastral lots referenced to JUPEM",
+    "catalogueUrl": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_14/MapServer/0?f=pjson",
+    "attribution": "PLANMalaysia iPLAN; JUPEM cadastral lots",
+    "licenceNote": "Anonymous public query observed. No explicit reuse or redistribution licence established; retain attribution. Terms require second-pass confirmation.",
+    "scope": "Lot WP Kuala Lumpur. Live northern inner Kuala Lumpur sample; citywide completeness, currentness and historic validity unproven."
+  },
+  "response": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": 101,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                101.70454869900004,
+                3.1763441280000393
+              ],
+              [
+                101.70415163500007,
+                3.1764138740000476
+              ],
+              [
+                101.70406955700008,
+                3.175942034000059
+              ],
+              [
+                101.70447786200003,
+                3.175936828000033
+              ],
+              [
+                101.70454869900004,
+                3.1763441280000393
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 101,
+          "UPI": "14004486A10"
+        }
+      },
+      {
+        "type": "Feature",
+        "id": 102,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                101.70440088100008,
+                3.17549426100004
+              ],
+              [
+                101.70447786200003,
+                3.175936828000033
+              ],
+              [
+                101.70406955700008,
+                3.175942034000059
+              ],
+              [
+                101.70383533300009,
+                3.17594501800005
+              ],
+              [
+                101.70388224700008,
+                3.1754451460000723
+              ],
+              [
+                101.70440088100008,
+                3.17549426100004
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 102,
+          "UPI": "14004486A11"
+        }
+      },
+      {
+        "type": "Feature",
+        "id": 103,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                101.70306988600004,
+                3.1761252900000727
+              ],
+              [
+                101.70330180700006,
+                3.1761223340000697
+              ],
+              [
+                101.70330648300006,
+                3.1764944220000757
+              ],
+              [
+                101.70288122000005,
+                3.176499740000054
+              ],
+              [
+                101.70283970000008,
+                3.1764589620000265
+              ],
+              [
+                101.70283554400004,
+                3.1761282830000255
+              ],
+              [
+                101.70306988600004,
+                3.1761252900000727
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 103,
+          "UPI": "14004486A6"
+        }
+      }
+    ],
+    "exceededTransferLimit": true
+  }
+}

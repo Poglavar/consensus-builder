@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://lxcadastro.cm-lisboa.pt/",
+    "reason": "Direct anonymous HTTPS request returned HTTP 403 with a Cloudflare challenge. The official search result says the application is reserved for internal municipal users and cadastral information requires authorization. No bypass or retry was attempted."
+  },
+  {
+    "url": "https://ogcapi.dgterritorio.gov.pt/collections/cadastro/items?bbox=-9.2,38.715,-9.18,38.735&limit=1&f=json",
+    "reason": "HTTP 200 but numberMatched=0 and numberReturned=0 in the bounded west/south Lisbon-area probe; this is a scope observation, not proof of absent cadastre."
+  },
+  {
+    "url": "https://ogcapi.dgterritorio.gov.pt/collections/cadastro/items?bbox=-9.14,38.7,-9.12,38.72&limit=1&f=json",
+    "reason": "HTTP 200 but numberMatched=0 and numberReturned=0 in the bounded east/south Lisbon-area probe; this is a scope observation, not proof of absent cadastre."
+  },
+  {
+    "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/LisboaInterativa/map",
+    "reason": "Anonymous request returned HTTP 500; other official configurations were readable."
+  },
+  {
+    "url": "https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure?f=pjson",
+    "reason": "ArcGIS REST returned code 499 Token Required; no token requested or bypass attempted."
+  },
+  {
+    "url": "https://gisbase.cm-lisboa.pt/arcgis/rest/services/MuniSIG_Secure?f=pjson",
+    "reason": "ArcGIS REST returned code 499 Token Required; no token requested or bypass attempted."
+  },
+  {
+    "url": "https://dadosabertos.cm-lisboa.pt/api/3/action/package_search?q=cadastro&rows=100",
+    "reason": "Official municipal catalog API returned HTTP 403 Cloudflare challenge; public pages and CML portal search used instead."
+  },
+  {
+    "url": "https://geo.bupi.gov.pt/gisbupi/services/opendata/RGG_DadosGovPT/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=RGG_DadosGovPT:Dados_Abertos_-_RGG_Continente&bbox=-9.22,38.75,-9.21,38.76,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=geojson&count=1",
+    "reason": "HTTP 200 empty FeatureCollection in Lisbon west-central window; no positive city polygon."
+  },
+  {
+    "url": "https://geo.bupi.gov.pt/gisbupi/services/opendata/RGG_DadosGovPT/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=RGG_DadosGovPT:Dados_Abertos_-_RGG_Continente&bbox=-9.15,38.70,-9.13,38.72,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=geojson&count=1",
+    "reason": "HTTP 200 empty FeatureCollection in Lisbon east-south window; no positive city polygon."
+  },
+  {
+    "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/LisboaInterativaTestes/map/layerlist",
+    "reason": "HTTP 200 layer list exposed cadastral folder nodes but no child parcel layer or polygon response."
+  },
+  {
+    "url": "https://geo.bupi.gov.pt/gisbupi/services/opendata/RGG_DadosGovPT/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=RGG_DadosGovPT:Dados_Abertos_-_RGG_Continente&bbox=-9.27,39.15,-9.25,39.17,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=geojson&count=1",
+    "reason": "HTTP 200 empty FeatureCollection outside Lisbon; no positive polygon at this bounded scope probe."
+  },
+  {
+    "url": "https://geo.bupi.gov.pt/gisbupi/services/opendata/RGG_DadosGovPT/MapServer/WFSServer"
+  },
+  {
+    "url": "https://websig.cm-lisboa.pt/MuniSIG/REST/sites/ZEsriTrab_LisboaInterativa"
+  }
+]

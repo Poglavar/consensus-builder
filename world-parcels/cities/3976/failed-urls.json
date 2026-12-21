@@ -8,15 +8,59 @@
     "reason": "ConnectTimeout"
   },
   {
-    "url": "https://transparencia.maringa.pr.gov.br/portaltransparencia/1/publicacoes"
+    "url": "https://transparencia.maringa.pr.gov.br/portaltransparencia/1/publicacoes",
+    "reason": "403 Forbidden on direct request"
   },
   {
-    "url": "https://paranainterativo.pr.gov.br/portal/apps/webappviewer/index.html"
+    "url": "https://paranainterativo.pr.gov.br/portal/apps/webappviewer/index.html",
+    "reason": "Prior viewer route failed; current REST service route was used instead"
   },
   {
-    "url": "https://maringa.oxy.elotech.com.br/portaltransparencia-api/api/files/arquivo/145041"
+    "url": "https://maringa.oxy.elotech.com.br/portaltransparencia-api/api/files/arquivo/145041",
+    "reason": "Prior direct fetch failed; indexed official guidance was available"
   },
   {
-    "url": "https://geoproc.maringa.pr.gov.br/arcgis/rest/services/SIGMARINGA/CONSULTAS/MapServer/13"
+    "url": "https://geoproc.maringa.pr.gov.br/arcgis/rest/services/SIGMARINGA/CONSULTAS/MapServer/13",
+    "reason": "ConnectTimeout (prior evidence; not retried unchanged)"
+  },
+  {
+    "url": "https://www.maringa.pr.gov.br/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://maringa.pr.gov.br/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://www.maringa.pr.gov.br/site/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://www.maringa.pr.gov.br/portal/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://www.maringa.pr.gov.br/portaltransparencia/",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://transparencia.maringa.pr.gov.br/portaltransparencia/",
+    "reason": "403 Forbidden on direct request"
+  },
+  {
+    "url": "http://geoproc.maringa.pr.gov.br:8090/SIGMARINGA/",
+    "reason": "ConnectTimeout on the documented public viewer port"
+  },
+  {
+    "url": "http://geoproc.maringa.pr.gov.br:8090/SIGMARINGA/?itemid=521b7a4b03004a8288d36067faec885b",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "http://geoproc.maringa.pr.gov.br:8090/arcgis/rest/services/SIGMARINGA/CONSULTAS/MapServer/13?f=pjson",
+    "reason": "ConnectTimeout"
+  },
+  {
+    "url": "https://geoproc.maringa.pr.gov.br:8090/SIGMARINGA/",
+    "reason": "Command timed out before response"
   }
 ]

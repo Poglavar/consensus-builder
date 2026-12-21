@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?service=WFS&request=GetCapabilities&version=1.0.0&tk=7eb93a0aa23e344bb537e03027ed269d",
+    "reason": "HTTP 403 with no browser-context headers; response was not used as proof of absent service."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?type=wfs&service=wfs&request=getfeature&tk=7eb93a0aa23e344bb537e03027ed269d&version=1.0.0&srsname=EPSG%3A4490&typeName=wsqd_zd%3ADLk_FJlbUUYKWhyvHFZTmM&outputFormat=application%2Fjson&CQL_FILTER=INTERSECTS(shape%2CPOINT(120.028600652066%2036.2925260574482))",
+    "reason": "HTTP 403 code 301012 (browser-client permission required) when requested without the viewer's normal Origin/Referer headers. The same public request succeeded with those ordinary browser-context headers."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn:8091/arcgis/rest/services/DJ/sd_qdzd/MapServer?f=pjson",
+    "reason": "Connection timed out after 25 seconds; the WFS route on the standard service host was used instead."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?type=wfs&service=wfs&request=getfeature&tk=7eb93a0aa23e344bb537e03027ed269d&version=1.0.0&srsname=EPSG%3A4490&typeName=wsqd_zd%3ADLk_FJlbUUYKWhyvHFZTmM&outputFormat=application%2Fjson&propertyName=bdcdyh%2ClotId&bbox=119.98%2C36.25%2C120.08%2C36.34%2CEPSG%3A4490",
+    "reason": "HTTP 200 XML ServiceException: requested property lotId is not available. The response enumerated the actual safe schema fields; the corrected request retained only bdcdyh and shape."
+  }
+]

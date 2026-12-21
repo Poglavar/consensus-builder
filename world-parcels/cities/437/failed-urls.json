@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3908715756392%2C-4.23111195505818%2C30.3908715756392%2C-4.23111195505818%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 at the exact WUP point; this is an exact-point miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3808715756392%2C-4.24111195505818%2C30.4008715756392%2C-4.22111195505818%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in a 0.02-degree WUP-centered bounded window."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3708715756392%2C-4.25111195505818%2C30.4108715756392%2C-4.21111195505818%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in a larger 0.04-degree WUP-centered bounded window."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3761%2C-4.2289%2C30.4161%2C-4.1889%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in a bounded window around the independently located Mumigunga locality."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Acurrent_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3761%2C-4.2289%2C30.4161%2C-4.1889%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in the alternate current_tp_spatial_units layer around Mumigunga; no positive parcel geometry."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aregularization_scheme_parcels&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=30.3761%2C-4.2289%2C30.4161%2C-4.1889%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "HTTP 200 valid GeoJSON FeatureCollection with totalFeatures=0 in the alternate regularization_scheme_parcels layer around Mumigunga; no positive parcel geometry."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs"
+  }
+]

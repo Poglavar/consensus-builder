@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "8616",
+  "name": "Pune, India",
+  "point": [
+    18.5340124107567,
+    73.8646449028678
+  ],
+  "bindings": [
+    {
+      "appCityId": "pune",
+      "runtimeConfig": {
+        "id": "pune",
+        "wupCityCode": "8616",
+        "label": "Pune, India",
+        "currency": {
+          "locale": "en-IN",
+          "code": "INR"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            18.5340124107567,
+            73.8646449028678
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            18.5340124107567,
+            73.8646449028678
+          ],
+          "fallbackDataset": [
+            73.8646449028678,
+            18.5340124107567
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "in-pune-pmc-revenue-survey",
+          "idPrefix": "in-pune-pmc-revenue-survey:",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Pune Municipal Corporation · Revenue survey polygons (AutoDCR:Revenue_1) · bounded initial qualification; currentness and reuse terms unverified"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "in-pune-pmc-revenue-survey",
+      "name": "Pune Municipal Corporation revenue survey parcels",
+      "operator": "Pune Municipal Corporation (PMC)",
+      "adapter": "wfs",
+      "endpoint": "https://iwmsgis.pmc.gov.in/geoserver/ows",
+      "version": "2.0.0",
+      "featureType": "AutoDCR:Revenue_1",
+      "geometryField": "geom",
+      "nativeIdMode": "feature-id",
+      "featureIdParameter": "resourceId",
+      "idField": null,
+      "idType": "string",
+      "idPrefix": "in-pune-pmc-revenue-survey:",
+      "idPattern": "^Revenue_1\\.[0-9]+$",
+      "outFields": [],
+      "requestProperties": true,
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxResponseBytes": 8388608,
+      "minRequestIntervalMs": 250,
+      "countryCode": "IN",
+      "cityIds": [
+        "pune"
+      ],
+      "defaultForCity": true,
+      "metricSrid": 32643,
+      "responseCrs": "CRS:84",
+      "coordinateOrder": "longitude,latitude",
+      "returnsWGS84": true,
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      },
+      "attribution": "Pune Municipal Corporation · Revenue survey polygons (AutoDCR:Revenue_1) · bounded initial qualification; currentness and reuse terms unverified",
+      "licenceNote": "Anonymous public WFS; no explicit geometry redistribution licence verified.",
+      "scope": "Municipal systematic revenue survey/plot polygons used for village/survey plot identification. Initial evidence is bounded around Pune; citywide completeness, currentness, title and survey accuracy are unverified.",
+      "discovery": {
+        "jurisdiction": {
+          "basis": "PMC first-party AutoDCR viewer identifies village and survey plots using the Revenue_1 layer, separately from planning overlays."
+        }
+      }
+    }
+  ]
+}

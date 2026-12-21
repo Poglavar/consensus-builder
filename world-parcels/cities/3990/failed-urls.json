@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://ngigeoportal.dlrrd.gov.za/cdngiportal/",
+    "reason": "viewer error"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=27.9184867189866%2C-26.0388280462056&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE%2CLSTATUS%2CWSTATUS%2CDATE_STAMP%2CPROVINCE%2CPARCEL_NO%2CPORTION%2CID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 transport with JSON ArcGIS error code 400; no polygon response."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=27.9184867189866%2C-26.0388280462056&geometryType=esriGeometryPoint&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE%2CLSTATUS%2CWSTATUS%2CDATE_STAMP%2CPROVINCE%2CPARCEL_NO%2CPORTION%2CID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 transport with the same ArcGIS 400 query error using native EPSG:4148 input; no polygon response."
+  },
+  {
+    "url": "https://eservices.joburg.org.za/onlinemaps/Pages/MapTest.aspx",
+    "reason": "Official legacy viewer warned of obsolete Internet Explorer compatibility; current ArcGIS REST route was available separately."
+  }
+]

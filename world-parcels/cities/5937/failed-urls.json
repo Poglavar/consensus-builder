@@ -1,11 +1,25 @@
 [
   {
-    "url": "https://valparaisodegoias.go.gov.br/secretaria/secretaria-de-financas-e-planejamento/superintendencia-de-receita-tributaria/diretoria-de-arrecadacao-cadastro-imobiliario-e-iptu/"
+    "url": "https://valparaisodegoias.go.gov.br/secretaria/secretaria-de-financas-e-planejamento/superintendencia-de-receita-tributaria/diretoria-de-arrecadacao-cadastro-imobiliario-e-iptu/",
+    "reason": "Inherited failed municipal registry route from the queue; no current parcel endpoint was obtained from this URL. The municipal NFE portal was checked as the current alternative."
   },
   {
-    "url": "https://nfe.valparaisodegoias.go.gov.br/Certidao_Inscricao_Index.aspx?Origem=Menu"
+    "url": "https://nfe.valparaisodegoias.go.gov.br/Certidao_Inscricao_Index.aspx?Origem=Menu",
+    "reason": "Inherited failed/unsuccessful tax-registration route; no public polygon service was obtained. The current Consulta_Unica page exposed only Cadastro Imobiliário/IPTU inputs and CAPTCHA."
   },
   {
     "url": "https://goias.gov.br/imb/geoservicos/"
+  },
+  {
+    "url": "https://gestaovalparaisodegoias.com.br/sig/",
+    "reason": "HTTP 200 login/CAPTCHA/security wall. No anonymous cadastral geometry was exposed and no access controls were bypassed."
+  },
+  {
+    "url": "https://consultapublica.car.gov.br/publico/imoveis/index",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://dados.sieg.go.gov.br/Sieg/rgg/geoservicos/geoservicos.zip",
+    "reason": "Official IMB-linked SIEG package host failed DNS resolution; no package or parcel layer could be inspected."
   }
 ]

@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://southsudan.opendataforafrica.org/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ssnbss.org/home/geographical-information-system/",
+    "reason": "Official GIS catalogue/prose route exposed no public cadastral parcel geometry or endpoint."
+  },
+  {
+    "url": "https://www.nbs.gov.ss/about-us/Organizational_Structure.php",
+    "reason": "Current NBS GIS/National Land Maps & Surveys page exposed functions only, not a parcel layer or service."
+  },
+  {
+    "url": "https://www.nbs.gov.ss/resources/Data_Portal.php",
+    "reason": "Official portal directory exposed statistical/open-data portals but no cadastral parcel collection."
+  },
+  {
+    "url": "https://www.nbs.gov.ss/services/Data_Requests.php",
+    "reason": "Generic request-only route; no anonymous parcel dataset and no request submitted."
+  },
+  {
+    "url": "https://www.nbs.gov.ss/resources/Research_Tools.php",
+    "reason": "GIS tools page lists QGIS/ArcGIS and research tools, not South Sudan parcel data."
+  },
+  {
+    "url": "https://beta.nbs.gov.ss/Data_Portal/",
+    "reason": "Current beta hostname failed ordinary access: DNS resolution and certificate hostname verification were inconsistent; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://beta.nbs.gov.ss/organization_structure/",
+    "reason": "Current beta hostname failed ordinary access with DNS/certificate hostname problems; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://southsudan.opendataforafrica.org/search?query=Yambio",
+    "reason": "403 Cloudflare managed challenge; no public catalogue response or parcel layer."
+  },
+  {
+    "url": "https://southsudan.opendataforafrica.org/search?query=land",
+    "reason": "403 Cloudflare managed challenge; no public catalogue response or parcel layer."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=South%20Sudan%20(cadastral%20OR%20parcel%20OR%20land%20registry)",
+    "reason": "Public ArcGIS search returned zero South Sudan cadastral/parcel/land-registry items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Yambio%20parcel",
+    "reason": "Public ArcGIS search returned zero Yambio parcel items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Yambio%20land",
+    "reason": "Public ArcGIS search returned zero Yambio land items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8931847f2b6c4626982104e77b541992/data?f=json",
+    "reason": "Yambio web map contains imagery/reference layers only and no operational cadastral layer."
+  },
+  {
+    "url": "https://geoportal.icpac.net/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Regional WFS is accessible but advertises no South Sudan/Yambio parcel or cadastral feature type."
+  },
+  {
+    "url": "https://geoportal.icpac.net/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Assd_adm2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=28.37%2C4.54%2C28.42%2C4.60%2CEPSG%3A4326",
+    "reason": "Bounded response is one Yambio administrative MultiPolygon, not a parcel source; no parcel polygon or parcel ID returned."
+  },
+  {
+    "url": "https://www.gadm.org/maps/SSD/westequatoria/yambio_3.html",
+    "reason": "GADM page is an administrative subdivision boundary, not cadastral parcels."
+  },
+  {
+    "url": "https://openadmindata.org/ss/counties/yambio/",
+    "reason": "Open administrative-data page is county/payam boundary context, not parcel geometry."
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9_%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A",
+    "reason": "Arabic result is Sudan's land-registration judiciary, not South Sudan/Yambio and no parcel API was exposed."
+  },
+  {
+    "url": "https://landscope-c78e.whacka.app/index.html",
+    "reason": "Arabic search result is an unrelated Sudan-branded/third-party land portal, not an evidenced South Sudan/Yambio source."
+  },
+  {
+    "url": "https://land.igad.int/index.php/documents-1/countries/south-sudan/rural-development-5/1058-land-administration-challenges-in-the-post-conflict-south-sudan/file"
+  },
+  {
+    "url": "https://www.jica.go.jp/project/english/south_sudan/009/materials/c8h0vm0000c43r5l-att/idmp_annex1_annex2.pdf"
+  }
+]

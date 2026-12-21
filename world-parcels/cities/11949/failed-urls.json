@@ -1,8 +1,22 @@
 [
   {
-    "url": "https://gistcp.assam.gov.in/geoportal/index.aspx"
+    "url": "https://gistcp.assam.gov.in/geoportal/index.aspx",
+    "reason": "Historical failed URL supplied in the queue context; not retried because the current official Assam page supplied the working Bhunaksha parcel route and the prior failure cause was unresolved."
   },
   {
-    "url": "https://bhunaksha.assam.gov.in/"
+    "url": "https://bhunaksha.assam.gov.in/",
+    "reason": "Historical failed attempt supplied in queue context; current recheck on 2026-10-20 succeeded with HTTP 200 and is recorded in requestOutcomes."
+  },
+  {
+    "url": "https://dharitree.assam.gov.in/",
+    "reason": "Direct HTTPS GET timed out after 20 seconds during this run; the official ILRMS route and new Bhunaksha route were used instead."
+  },
+  {
+    "url": "https://onemapdepts.gmda.gov.in/server/rest/services/onemap/Boundary_GMDA/MapServer/27?f=pjson",
+    "reason": "Direct curl failed with an unsafe legacy-renegotiation TLS error. Web metadata was separately readable, but the published extent is west of Guwahati and was excluded as wrong extent."
+  },
+  {
+    "url": "https://onemapdepts.gmda.gov.in/server/rest/services/onemap/Boundary_GMDA/MapServer/27/query",
+    "reason": "Anonymous query fetch returned an internal tool error and no feature response was obtained; the readable layer metadata showed a non-Guwahati extent, so no retry was made."
   }
 ]

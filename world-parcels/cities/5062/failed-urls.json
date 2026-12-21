@@ -6,5 +6,93 @@
   {
     "url": "https://denr.gov.ph/",
     "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms",
+    "reason": "rejected-as-city-source"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2",
+    "reason": "blocked-service-unavailable"
+  },
+  {
+    "url": "https://www.cebucity.gov.ph/city-services/",
+    "reason": "Direct fetch timed out after 20 seconds; indexed official result was available and records the GIS-map procedure."
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/cebu-city-clup-cdp-and-cadastral/",
+    "reason": "Web retrieval returned HTTP 503 Service Unavailable during this run; indexed result records the successful LMB response but no machine-readable parcel endpoint."
+  },
+  {
+    "url": "https://www.foi.gov.ph/agencies/denrlmb/gis-shapefile-of-cebu-city-and-its-barangays/",
+    "reason": "Web retrieval returned HTTP 503 Service Unavailable during this run; the result concerns barangay GIS shapefiles, not an observed parcel polygon service."
+  },
+  {
+    "url": "https://www.foi.gov.ph/documents/294517/20230801140.pdf",
+    "reason": "Attachment route redirected to /documentview/view/None/ and returned a 404 page; no downloadable parcel vector was obtained."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 401 Unauthorized. The viewer config exposes WMS, but no anonymous WFS capabilities were available."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=geoportal:denr_parcel_data",
+    "reason": "HTTP 401 Unauthorized; no vector schema was obtained."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/7/lot-search/count?regionId=7&provinceId=722",
+    "reason": "HTTP 401 Authorization has been denied for the anonymous Region VII parcel-count request."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/7/lot-search?regionId=7&provinceId=722&ipp=10&page=1",
+    "reason": "HTTP 401 Authorization has been denied for the anonymous Region VII parcel-page request."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/regions/7/link-status",
+    "reason": "HTTP 401 Authorization has been denied for the portal link-status request."
+  },
+  {
+    "url": "http://112.198.193.3:54125/api/municipalities?regionId=7&provinceId=722",
+    "reason": "HTTP 401 Authorization has been denied by the advertised Region VII backend."
+  },
+  {
+    "url": "http://112.198.193.3:54125/api/regions/7/link-status",
+    "reason": "HTTP 404 on the guessed regional link-status path; the parcel backend remained separately blocked by HTTP 401."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS Web Adaptor application error: could not access any server machines."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2?f=pjson",
+    "reason": "HTTP 200 ArcGIS Web Adaptor application error: could not access any server machines."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS_ARCHIVE/MapServer/2?f=pjson",
+    "reason": "HTTP 200 ArcGIS Web Adaptor application error: could not access any server machines."
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/rgn/7/lot-search"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/fetchlayers"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=denr_parcel_data&QUERY_LAYERS=denr_parcel_data&INFO_FORMAT=application/json&CRS=CRS:84&BBOX=123.900285354455,10.3063811931247,123.902285354455,10.3083811931247&WIDTH=200&HEIGHT=200&I=100&J=100&FEATURE_COUNT=10"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/regions"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/provinces?regionId=7"
+  },
+  {
+    "url": "https://ulap-nga.georisk.gov.ph/arcgis/rest/services?f=pjson"
   }
 ]

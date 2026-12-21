@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "334",
+  "name": "Sapporo",
+  "countryCode": "JP",
+  "point": [
+    43.0693433603804,
+    141.369701152661
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "jp-sapporo-city-chibanzu-2026",
+      "name": "Sapporo City 地番図データ (2026-01-01)",
+      "adapter": "shapefile-snapshot",
+      "endpoint": "https://ckan.pf-sapporo.jp/dataset/chibanzu/resource/4bc3c404-54da-4b0d-861b-6166104621e6/download/sapporoshi_chiban_20260101.zip",
+      "idPrefix": "jp-sapporo-city-chibanzu-2026:geometry-sha256-v1:",
+      "idFields": [
+        "chiban"
+      ],
+      "outFields": [],
+      "identityKind": "geometry-sha256-v1",
+      "sourceLayer": "ipitu",
+      "sourceCrs": "EPSG:2454",
+      "returnsWGS84": true,
+      "expectedSnapshotSha256": "0da37e8eff6d0bc6257a1307cd51b6e3798f11b871c02da85711a39c24602d8d",
+      "expectedSnapshotFeatures": 846528,
+      "snapshotScope": "archive",
+      "shapefileMembers": {
+        "shp": "ipitu.shp",
+        "shx": "ipitu.shx",
+        "dbf": "ipitu.dbf",
+        "prj": "ipitu.prj",
+        "cpg": "ipitu.cpg"
+      },
+      "maxSnapshotBytes": 80000000,
+      "maxDecompressedBytes": 300000000,
+      "maxSnapshotFeatures": 900000,
+      "maxRecordPoints": 1000000,
+      "maxSnapshotPoints": 15000000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "zipEncoding": "shift_jis",
+      "dbfEncoding": "shift_jis",
+      "country": "Japan",
+      "countryCode": "JP",
+      "coverage": "Sapporo urban planning area; bounded qualification only",
+      "sourceDate": "2026-01-01",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "札幌市 (Sapporo City), 地番図データ; converted from EPSG:2454 to WGS84. Reference-only; does not certify boundaries or rights.",
+      "attributionUrl": "https://ckan.pf-sapporo.jp/dataset/chibanzu",
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "geometry": "full-wgs84",
+        "areaEnumeration": true
+      },
+      "bbox": [
+        141.06,
+        42.84,
+        141.52,
+        43.2
+      ],
+      "dbfStringDecoding": "ogr-shift-jis",
+      "cityIds": [
+        "sapporo"
+      ],
+      "operator": "Sapporo City Finance Bureau Tax Administration Department Fixed Asset Tax Division",
+      "metricSrid": 32654,
+      "scope": "City parcel-number map for the Sapporo urban planning area (都市計画区域). Initial qualification retains three bounded sample polygons; municipal completeness is unverified.",
+      "licenceNote": "CC BY-SA 4.0. Attribute Sapporo City, link dataset/licence, and disclose EPSG:2454 to WGS84 conversion. Reference-only; does not certify boundaries, rights, parcel-number presence or positional accuracy.",
+      "nativeAxisOrder": "east-north",
+      "maxConcurrentQueries": 1
+    }
+  ]
+}

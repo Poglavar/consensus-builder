@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "Concrete configured service root timed out before any HTTP response; no metadata or polygon response."
+  },
+  {
+    "url": "https://yzlt.hniplan.com/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "Current viewer host returned HTTP 404; it is not an ArcGIS proxy for the configured service."
+  },
+  {
+    "url": "https://yzlt.hniplan.com/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer/0?f=pjson",
+    "reason": "Current viewer host returned HTTP 404; no parcel layer metadata."
+  },
+  {
+    "url": "https://yzltapp.hniplan.com/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "App host returned HTTP 401 Unauthorized; no login or token was attempted."
+  },
+  {
+    "url": "http://59.212.226.90/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "Alternate port 80 timed out; no HTTP response."
+  },
+  {
+    "url": "https://59.212.226.90:6443/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "Alternate HTTPS ArcGIS port 6443 timed out before a response; no certificate or service metadata was obtained."
+  }
+]

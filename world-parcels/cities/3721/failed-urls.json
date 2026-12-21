@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://mtwara.go.tz/",
+    "reason": "HTTP 200 generic GWF CORE application shell; no municipal parcel endpoint or cadastral geometry was exposed."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,uid,geom&bbox=40.1296,-10.2669,40.1496,-10.2469,EPSG:4326&maxFeatures=3",
+    "reason": "Timed out at the bounded request timeout before a response was received; a later maxFeatures=1 retry completed with zero features."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,uid,geom&bbox=40.1296,-10.2669,40.1496,-10.2469,EPSG:4326&maxFeatures=1",
+    "reason": "HTTP 200 with numberMatched=0 and numberReturned=0 in the northwest comparison window."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,uid,geom&bbox=40.1896,-10.3269,40.2096,-10.3069,EPSG:4326&maxFeatures=1",
+    "reason": "HTTP 200 with numberMatched=0 and numberReturned=0 in the southeast comparison window."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,uid,geom&bbox=40.1795412441869,-10.2870187959648,40.1797412441869,-10.2868187959648,EPSG:4326&maxFeatures=1",
+    "reason": "HTTP 200 with numberMatched=0 at the exact WUP point micro-window; this is a local probe result, not evidence of citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

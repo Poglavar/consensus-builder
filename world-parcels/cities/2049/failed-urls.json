@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.nationalgeoportal.gov.np/",
+    "reason": "Connection timed out while checking the official portal root."
+  },
+  {
+    "url": "https://nationalgeoportal.gov.np/",
+    "reason": "Connection timed out while checking the official portal root."
+  },
+  {
+    "url": "https://nationalgeoportal.gov.np/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Connection timed out before receiving WFS capabilities; no retry beyond the bounded transient-failure budget."
+  },
+  {
+    "url": "http://nationalgeoportal.gov.np/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Plain-HTTP connection also timed out; HTTP was not treated as a new endpoint."
+  },
+  {
+    "url": "https://palikagis.com/",
+    "reason": "HTTP 502 Bad Gateway from the public landing site."
+  },
+  {
+    "url": "https://www.palikagis.com/",
+    "reason": "HTTP 502 Bad Gateway from the public landing site."
+  },
+  {
+    "url": "https://palikagis.com/robots.txt",
+    "reason": "HTTP 502 Bad Gateway; no public route metadata."
+  },
+  {
+    "url": "https://www.palikagis.com/robots.txt",
+    "reason": "HTTP 502 Bad Gateway; no public route metadata."
+  },
+  {
+    "url": "https://palikagis.com/sitemap.xml",
+    "reason": "HTTP 502 Bad Gateway; no public route metadata."
+  },
+  {
+    "url": "https://morang.dos.gov.np/",
+    "reason": "Official Morang Survey Office route timed out on the current recheck."
+  },
+  {
+    "url": "https://biratnagarmun.gov.np/en/gis-images",
+    "reason": "Official municipal GIS image route timed out on the current recheck; search-indexed page describes thematic images, not a parcel API."
+  },
+  {
+    "url": "https://biratnagar.dolma.gov.np/office/biratnagar",
+    "reason": "Official Biratnagar land-administration office route timed out on the current recheck."
+  }
+]

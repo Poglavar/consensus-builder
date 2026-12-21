@@ -1,0 +1,189 @@
+[
+  {
+    "url": "https://assiutt.gov.eg/",
+    "reason": "DNS resolution failed during bounded GET; the official Asyut Governorate site could not be inspected."
+  },
+  {
+    "url": "https://www.assiutt.gov.eg/",
+    "reason": "DNS resolution failed; no alternate www host response."
+  },
+  {
+    "url": "https://gis.assiutt.gov.eg/",
+    "reason": "DNS resolution failed; no public Asyut GIS host response."
+  },
+  {
+    "url": "https://geoportal.assiutt.gov.eg/",
+    "reason": "DNS resolution failed; no public Asyut geoportal host response."
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/ApplicationSteps.aspx",
+    "reason": "TLS certificate validation failed in the direct request; no certificate exception was used. The working indexed platform page describes a regularization workflow, not a parcel publication."
+  },
+  {
+    "url": "https://www.egygeoinfo.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egy-GeoInfo hostname."
+  },
+  {
+    "url": "https://egygeoinfo.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egy-GeoInfo hostname."
+  },
+  {
+    "url": "http://www.egygeoinfo.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egy-GeoInfo hostname."
+  },
+  {
+    "url": "http://egygeoinfo.gov.eg/",
+    "reason": "DNS resolution failed for the historical Egy-GeoInfo hostname."
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/",
+    "reason": "Official Aswan portal, geographically inapplicable to Asyut; bounded request timed out."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Drain?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/DRAIN_2025_F?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GroundWaterSector?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/group_11_3?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GWS_Publisher?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP_110?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Irr_St_attach?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Ismalia_Suez_PortSaid?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Lakes?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Masaqi?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Mobile_apps?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NewFolder?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Nile_plant?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NRIPS?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/RGBS?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Rice_Culvation?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Test?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/tst_15_1?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/UIPMS?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Utilities?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/الاسماعيلية?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/مساحات_الغمر?f=pjson",
+    "reason": "ArcGIS code 499 Token Required; no folder service listing or parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/asyut_network.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/naze3_2022_10.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/"
+  },
+  {
+    "url": "https://www.eip.gov.eg/IDSC/Default.aspx"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Services_MIL1/MapServer/0"
+  }
+]

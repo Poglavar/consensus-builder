@@ -1,8 +1,29 @@
 [
   {
-    "url": "https://lbm.basrabaladya.gov.iq/"
+    "url": "https://lbm.basrabaladya.gov.iq/",
+    "reason": "Prior queue failure retained as context; not retried because the frozen record supplied it as an unsuccessful route."
   },
   {
-    "url": "https://www.moj.gov.iq/view.8135/"
+    "url": "https://www.moj.gov.iq/view.8135/",
+    "reason": "Prior queue failure retained as context; not retried because the frozen record supplied it as an unsuccessful route."
+  },
+  {
+    "url": "https://map.basra.gov.iq/",
+    "reason": "HTTP 403; Cloudflare challenge response (cf-mitigated: challenge). No public map JavaScript or parcel API could be inspected anonymously."
+  },
+  {
+    "url": "https://atlsmap.com/api/map_data.php?governorate_id=1&zoom=18&static=0&parcels=1&device=desktop&north=30.5187&east=47.7997&south=30.5167&west=47.7977&center_lat=30.5177062063329&center_lng=47.7986500003805",
+    "reason": "HTTP 422 JSON error district_required; the endpoint requires a selected district and returned no polygons. This is not evidence of absence at the WUP point."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirect to /Default.aspx; the linked state-land ownership service did not expose an anonymous map or parcel-polygon response."
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/customer/applyService/10360",
+    "reason": "Official Ur property deed/map service is a login-required owner-request workflow; no anonymous polygon endpoint was exposed and the public procedure page states current electronic availability is Baghdad."
+  },
+  {
+    "url": "https://atlsmap.com/api/map_data.php"
   }
 ]

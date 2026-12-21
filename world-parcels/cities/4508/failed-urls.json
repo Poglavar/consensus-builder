@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://kbs.antalya.bel.tr/portal/gisapi/query/get?Name=PARSEL.pys_parsel&sessionid=",
+    "reason": "HTTP 401 Bearer; generic municipal Netigma API requires authentication."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/portal/gisapi/query/GeoJSON?QueryName=PARSEL.pys_parsel&sessionid=&filter=parsel.parsel%3D%271%27",
+    "reason": "HTTP 401 Bearer; no anonymous geometry response."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/portal/gisapi/query/GeoJSON?QueryName=geoilceler.pys_ilceler&sessionid=",
+    "reason": "HTTP 401 Bearer; no anonymous response."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=parsel&parselid=1",
+    "reason": "HTTP 200 empty array; no parcel geometry for this guessed ID."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=mahalle&ilceid=6",
+    "reason": "First request reset the connection; a bounded retry succeeded and returned 55 Muratpaşa administrative neighborhoods."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=205042",
+    "reason": "HTTP 200 empty array; no exact 1/1 match in DÜDENBAŞI."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=203359",
+    "reason": "HTTP 200 empty array; no exact 1/1 match in DÜDEN."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=203353",
+    "reason": "HTTP 200 empty array; no exact 1/1 match in KEPEZ."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=205044",
+    "reason": "HTTP 200 empty array; no exact 1/1 match in GÖKSU."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=205046",
+    "reason": "HTTP 200 empty array; no exact 1/1 match in GÜNEŞ."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1%2F1&tmahalle=205049",
+    "reason": "First request reset the connection; later bounded retry succeeded with KANAL polygons."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1&tmahalle=203354&tamKelimeAra=1",
+    "reason": "Connection reset before a response was retained for KÜLTÜR."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1&tmahalle=134477&tamKelimeAra=1",
+    "reason": "Request timed out/no response while probing DUACI/DUACILAR; no geometry was used."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=1&tmahalle=205042&tamKelimeAra=1",
+    "reason": "Fresh bounded retry on 2026-10-20 returned HTTP 403 with an empty body; at most two transient retries were allowed and no access control was bypassed."
+  },
+  {
+    "url": "https://keos.kepez-bld.gov.tr/imardurumu/service/imarsvc.aspx?type=idariilce",
+    "reason": "Fresh anonymous request returned HTTP 403 with an empty body, both without cookies and after a normal public page-cookie/AJAX retry; no geometry was used."
+  },
+  {
+    "url": "https://kbs.antalya.bel.tr/imardurumu/service/imarsvc.aspx",
+    "reason": "Later anonymous public neighborhood request returned HTTP 403 with zero-byte body despite an earlier 610-polygon response. Separate Kepez route was also 403; generic Netigma API requires authentication."
+  }
+]

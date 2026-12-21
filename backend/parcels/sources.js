@@ -12,10 +12,12 @@ import { officialArchiveFetch, createGmlSnapshotParcelSource } from './gml-snaps
 import { createShapefileSnapshotParcelSource } from './shapefile-snapshot-source.js';
 import { createCatastroWfsParcelSource } from './catastro-wfs-source.js';
 import { createDlrsSheetParcelSource } from './dlrs-sheet-source.js';
+import { createBhumiNakshaParcelSource } from './bd-bhumi-naksha-source.js';
 import { createKeralaParcelSource } from './kerala-source.js';
 import { createNairobiOutlineSource } from './nairobi-outline-source.js';
 import { createKazakhstanPkkSource } from './kazakhstan-pkk-source.js';
 import { createMsdaPointSource } from './msda-point-source.js';
+import { createKgeopPointSource } from './kgeop-point-source.js';
 import { createTkgmPointSource } from './tkgm-point-source.js';
 import { createUldkPointSource } from './pl-uldk-point-source.js';
 import { createBevTileParcelSource } from './bev-tile-source.js';
@@ -76,10 +78,12 @@ export function createParcelSource(descriptor, options = {}) {
             return Object.fromEntries(['queryBounds', 'queryIds', 'queryGeometry'].map(method => [method, async (...args) => (await get())[method](...args)]));
         },
         'catastro-wfs': createCatastroWfsParcelSource, 'dlrs-sheet': createDlrsSheetParcelSource,
+        'bd-bhumi-naksha': createBhumiNakshaParcelSource,
         'kerala-entebhoomi': createKeralaParcelSource,
         'nairobi-outlines': createNairobiOutlineSource,
         'kazakhstan-pkk': createKazakhstanPkkSource,
         'msda-point': createMsdaPointSource,
+        'kgeop-point': createKgeopPointSource,
         'tkgm-point': createTkgmPointSource,
         'pl-uldk-point': createUldkPointSource,
         'bev-tiles': createBevTileParcelSource,

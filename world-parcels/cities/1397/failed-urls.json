@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official page is reachable but exposes no anonymous cadastral parcel layer, API, viewer configuration or vector download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official digital-map route is a request/purchase workflow requiring location, scale, layers and format; no public parcel response."
+  },
+  {
+    "url": "http://behira.gov.eg/Public/Centers.aspx",
+    "reason": "Official Beheira page exposes administrative-center markers only; no parcel polygons or cadastral endpoint."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson",
+    "reason": "Public service contains Building, CITY, CENTER and STATE layers, but no cadastral parcel layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0?f=pjson",
+    "reason": "Public survey layer is point geometry, not parcel polygons."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Bounded request timed out; no public geoportal service could be inspected."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=طلب بيان مساحي عن قطعة الأرض",
+    "reason": "TLS certificate was expired; verification was not bypassed, so no response or parcel vector was observed."
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services?f=pjson",
+    "reason": "Neighboring Kafr El-Sheikh service catalog requests timed out; route is not applicable to Delingat and no parcel layer was observed."
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Services_MIL1/MapServer/0?f=pjson",
+    "reason": "Concrete route timed out; indexed metadata identifies a Requests/state-property polygon layer in Kafr El-Sheikh, not a cadastral parcel layer covering Delingat."
+  },
+  {
+    "url": "https://greater-egypt-gis-greateregypt.hub.arcgis.com/api/search/v1/collections/dataset/items?limit=100&q=parcel",
+    "reason": "Catalog returned zero parcel matches; Arabic cadastral/land/plot variants also returned zero."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26305562c456f8cab04076b9eb100/data?f=pjson",
+    "reason": "Personal-account Parcels_Egypt item returned HTTP 403 because the subscription was expired; no geometry or source provenance could be inspected."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d183e33aadc543118ba769aa05cf5c0d/data?f=pjson",
+    "reason": "Personal-account Parcels_Egypt application data returned HTTP 403 because the subscription was expired; no underlying layer URL or geometry could be inspected."
+  },
+  {
+    "url": "https://www.cedejcarto.org/Search/Advanced",
+    "reason": "Map-library search route is not a first-party Egyptian cadastral vector service and exposed no usable Delingat parcel endpoint."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/2/query?where=1%3D1&geometry=30.539%2C30.825%2C30.549%2C30.835&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CNAME%2CGOV%2CLOC_CODE%2CLOC_ID%2CCenterCODE%2CCenter_ID%2CID&returnGeometry=true&outSR=4326&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query?where=1%3D1&geometry=30.539%2C30.825%2C30.549%2C30.835&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CNAME%2CGOV_NAME%2CMARKAZ_NM%2CLOC_CODE&returnGeometry=true&outSR=4326&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/2/query?where=1%3D1&geometry=30.80%2C30.50%2C30.88%2C30.58&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NAME%2CGOV%2CLOC_CODE%2CLOC_ID%2CCenterCODE%2CCenter_ID%2CID&returnGeometry=false&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query?where=1%3D1&geometry=30.539%2C30.825%2C30.549%2C30.835&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID%2CName_A%2CName_E&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query?where=1%3D1&geometry=30.80%2C30.50%2C30.88%2C30.58&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Egypt%20parcels&num=100&f=json"
+  }
+]

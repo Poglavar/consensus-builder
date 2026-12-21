@@ -1,8 +1,58 @@
 [
   {
-    "url": "https://ghhzy.yq.gov.cn/yqgtbdc/"
+    "url": "https://ghhzy.yq.gov.cn/yqgtbdc/",
+    "reason": "HTTP 200 official page was reachable, but it exposed no current public parcel-vector endpoint in its HTML; this URL is retained as route-discovery evidence rather than a geometry source."
   },
   {
-    "url": "http://yqbdcdj.yqctc.cn:801/"
+    "url": "http://yqbdcdj.yqctc.cn:801/",
+    "reason": "Supplied failed URL was rechecked; connection timed out after 6 seconds with no response."
+  },
+  {
+    "url": "http://yqbdcdj.yqctc.cn:801/QueryApiPublic/PublicRealEstateInfoView",
+    "reason": "blocked"
+  },
+  {
+    "url": "http://yqbdcdj.yqctc.cn:801/QueryApiPublic/PublicRealEstateInfoAllView",
+    "reason": "Official notice link; connection timed out after 6 seconds with no response."
+  },
+  {
+    "url": "https://yqbdcdj.yqctc.cn/",
+    "reason": "HTTPS default-port fallback timed out after 5 seconds; no service configuration or geometry."
+  },
+  {
+    "url": "https://yqbdcdj.yqctc.cn:801/QueryApiPublic/PublicRealEstateInfoView",
+    "reason": "HTTPS on the official service port timed out after 5 seconds; TLS was not bypassed."
+  },
+  {
+    "url": "http://124.166.230.78:802/",
+    "reason": "Official current portal link; connection timed out after 6 seconds with no response."
+  },
+  {
+    "url": "https://124.166.230.78:802/",
+    "reason": "HTTPS fallback to the official linked map host timed out after 5 seconds; no TLS bypass was attempted."
+  },
+  {
+    "url": "https://gtj.yq.gov.cn/",
+    "reason": "Legacy official domain referenced by the municipal page; DNS resolution failed in the bounded request."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Regional official root timed out after 6 seconds; no parcel service metadata was returned."
+  },
+  {
+    "url": "https://shanxi.tianditu.gov.cn/mapResources/index_zyzx.html",
+    "reason": "Regional TianDiTu resource page timed out after 8 seconds; no current service configuration was returned."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF interception reporting suspected attack behavior; no bypass attempted and no parcel route exposed."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution timed out after 6 seconds; no national registration service response or parcel geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=Search",
+    "reason": "HTTP 502 Bad Gateway with no catalog metadata or Yangquan parcel route."
   }
 ]

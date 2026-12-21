@@ -2,5 +2,53 @@
   {
     "url": "https://www.sxbb.gov.cn/site-sxdjgl/yearlyReport_view/218176",
     "reason": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://zyj.xianyang.gov.cn/wzdt/",
+    "reason": "Official bureau site-map route returned HTTP 404; no parcel service link was obtained from that route."
+  },
+  {
+    "url": "https://bdc.sxrer.cn/",
+    "reason": "Official Xianyang registration workflow target timed out after 20 seconds; no viewer, API, layer schema or polygon response."
+  },
+  {
+    "url": "http://bdc.sxrer.cn/",
+    "reason": "HTTP counterpart timed out after 12 seconds; no viewer, API, layer schema or polygon response."
+  },
+  {
+    "url": "https://www.xysbdc.com/running/index",
+    "reason": "Official Xianyang registration workflow target timed out after 20 seconds; no viewer, API, layer schema or polygon response."
+  },
+  {
+    "url": "http://www.xysbdc.com/running/index",
+    "reason": "HTTP counterpart timed out after 12 seconds; no viewer, API, layer schema or polygon response."
+  },
+  {
+    "url": "https://sfrz.shaanxi.gov.cn/",
+    "reason": "Official service route returned HTTP 200 but redirected to an SSO/login wall; anonymous parcel geometry was unavailable and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://zyj.xianyang.gov.cn/"
+  },
+  {
+    "url": "https://zyj.xianyang.gov.cn/zrgl/bdcdj/"
+  },
+  {
+    "url": "https://zwfw.xianyang.gov.cn/matter/matter.do?method=sxlblist&pageNo=1&pageSize=100&areacode=610400000000&department=11610400741263895A&search=%E4%B8%8D%E5%8A%A8%E4%BA%A7"
+  },
+  {
+    "url": "https://zwfw.xianyang.gov.cn/matter/matter.do?method=sxlblist&pageNo=1&pageSize=100&areacode=610400000000&department=11610400741263895A&search=%E5%9C%B0%E7%B1%8D"
+  },
+  {
+    "url": "https://zwfw.xianyang.gov.cn/matter/matter.do?method=sxlblist&pageNo=1&pageSize=100&areacode=610400000000&department=11610400741263895A&search=%E5%AE%97%E5%9C%B0"
+  },
+  {
+    "url": "https://zwfw.xianyang.gov.cn/matter/matter.do?method=sxlblist&pageNo=1&pageSize=100&areacode=610400000000&department=11610400741263895A&search=%E5%9C%B0%E5%9B%BE"
+  },
+  {
+    "url": "https://zwfw.xianyang.gov.cn/matter/matter.do?method=sxlblist&pageNo=1&pageSize=100&areacode=610400000000&department=11610400741263895A&search=%E7%99%BB%E8%AE%B0"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/back/api/res/services/"
   }
 ]

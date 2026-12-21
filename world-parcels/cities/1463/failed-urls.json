@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "Official urban-land parcel portal route was returned by search, but local TLS certificate verification failed in the anonymous request; web retrieval also timed out. No login or TLS bypass was attempted."
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "Official SIGFU portal route failed local TLS certificate verification; no certificate exception or access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "Official ANSTAT geoportal returned HTTP 403 to the anonymous web request; no bypass was attempted. Search description showed administrative/infrastructure layers, not a parcel-vector layer."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "Official ANSTAT cartothèque route returned HTTP 403 to the anonymous request; no bypass was attempted. Search content showed place/administrative catalog entries but no exposed parcel geometry endpoint."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels?department=MEAGUI&page=1&pageSize=3",
+    "reason": "HTTP 200 but unusable for safe parcel discovery because the response included unsafe applicant/holder fields; response evidence was deleted and the route was not used for geometry or identity."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map",
+    "reason": "inputs changed during qualification"
+  }
+]

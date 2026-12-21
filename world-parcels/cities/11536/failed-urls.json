@@ -1,5 +1,31 @@
 [
   {
-    "url": "https://www.jingjiang.gov.cn/xxgk/fdzdgknr/ldjg/bmjj/art/2022/art_cd3fe701470149ce886fff63fb98e74b.html"
+    "url": "https://www.jingjiang.gov.cn/xxgk/fdzdgknr/ldjg/bmjj/art/2022/art_cd3fe701470149ce886fff63fb98e74b.html",
+    "reason": "Supplied prior failed URL; current official search evidence was reviewed, but this old direct-failure history was not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/jingjiang/server/index",
+    "reason": "Current official-looking provincial Jingjiang node route was inaccessible from this environment; no service metadata or geometry returned."
+  },
+  {
+    "url": "https://tdt.jingjiang.gov.cn/",
+    "reason": "Ordinary GET did not complete from this environment; no viewer or parcel service was observed."
+  },
+  {
+    "url": "https://map.jingjiang.gov.cn/",
+    "reason": "Ordinary GET did not complete from this environment; no viewer or parcel service was observed."
+  },
+  {
+    "url": "https://gis.jingjiang.gov.cn/",
+    "reason": "Ordinary GET did not complete from this environment; no viewer or parcel service was observed."
+  },
+  {
+    "url": "https://www.jingjiang.gov.cn/12345/zwfw/art/2024/art_c3ea7ee58f4e4797946e72563f871403.html"
+  },
+  {
+    "url": "https://wap.jingjiang.gov.cn/bmdt/art/2024/art_1939025616.html"
+  },
+  {
+    "url": "https://tzjj.jszwfw.gov.cn/"
   }
 ]

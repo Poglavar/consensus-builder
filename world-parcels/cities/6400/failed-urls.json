@@ -1,0 +1,101 @@
+[
+  {
+    "url": "https://www.ondolandportal.org/map/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/v1/public/search/?q=Oka-Akoko",
+    "reason": "404"
+  },
+  {
+    "url": "https://ondostate.gov.ng/services",
+    "reason": "Official service catalogue returned no anonymous parcel polygon endpoint."
+  },
+  {
+    "url": "https://ondostate.gov.ng/wp-content/uploads/2022/12/Survey-Plan-Processess.pdf",
+    "reason": "Official survey procedure is documentation only; no parcel-vector download or service."
+  },
+  {
+    "url": "https://ondostate.gov.ng/wp-content/uploads/2022/11/List-and-Address-of-all-Area-offices.pdf",
+    "reason": "Official area-office list confirms local custody but returns no parcel geometry."
+  },
+  {
+    "url": "https://odsglandministry.org/",
+    "reason": "Official Ministry LandsApp home page exposes applications and public documents but no anonymous parcel geometry route."
+  },
+  {
+    "url": "https://odsglandministry.org/Home/GuestInfo",
+    "reason": "Official guest-access page states searches and verification require registered users; no anonymous geometry route."
+  },
+  {
+    "url": "https://odsglandministry.org/LandServices/Services?search=parcel",
+    "reason": "Land Parcel service is marked restricted and links anonymous visitors to access denied; no login was attempted."
+  },
+  {
+    "url": "https://odsglandministry.org/Documents",
+    "reason": "Public document catalogue exposed no parcel-vector download."
+  },
+  {
+    "url": "https://odsglandministry.org/LandServices/Track",
+    "reason": "Tracking page exposed no anonymous parcel-vector or map route."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "National cadastral mandate prose exposes no public Oka-Akoko polygon layer or download."
+  },
+  {
+    "url": "https://www.ondolandportal.org/",
+    "reason": "Alternate registry home advertises property search/map but exposes no dataset and first-party official linkage is unverified."
+  },
+  {
+    "url": "https://www.ondolandportal.org/search/",
+    "reason": "Public search page exposed attribute search controls but no parcel geometry route."
+  },
+  {
+    "url": "https://www.ondolandportal.org/verify/",
+    "reason": "Public document verification page exposed no parcel geometry route; no unsafe lookup was submitted."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=layout&q=Oka-Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=layout&q=Oka+Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=layout&q=Akoko+South-West",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=layout&q=Akoko+South+West",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=lga&q=Oka-Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=lga&q=Oka+Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=lga&q=Akoko+South-West",
+    "reason": "HTTP 200 returned attribute-only records; no geometry, CRS or bbox."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=lga&q=Akoko+South+West",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=property_uid&q=Oka-Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/?type=plot_number&q=Oka-Akoko",
+    "reason": "HTTP 200 empty attribute search; no geometry."
+  },
+  {
+    "url": "https://www.ondolandportal.org/api/search/"
+  }
+]

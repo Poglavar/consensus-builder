@@ -8,9 +8,35 @@
     "reason": "200 via web index/open; shell DNS timeout on retry"
   },
   {
-    "url": "https://www.wl.gov.cn/art/2021/11/29/art_1229599807_3757799.html"
+    "url": "https://www.wl.gov.cn/art/2021/11/29/art_1229599807_3757799.html",
+    "reason": "Inherited queue URL recorded without a usable parcel result; official indexed material was used only for registry/platform context."
   },
   {
-    "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2404121603498685341.pdf"
+    "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2404121603498685341.pdf",
+    "reason": "Inherited queue URL recorded without a usable parcel-vector result; documentary material was not treated as polygon data."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/js/Apps/map2d/views/Map2DView.js",
+    "reason": "HTTP 502 custom access response; no bypass attempted."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "HTTP 200 JSON authorization failure: 未携带授权参数，非法访问！; no credentials or token used."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 blacklist/custom access page before viewer configuration or parcel service could be inspected."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 blacklist/custom access page; no bypass attempted."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/C7Y0jYX_WjixnyqvOvoLyw==",
+    "reason": "HTTP 302 direct catalog-detail request; no geometry or parcel feature response."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/S_M%2BgoL__z2BW_ZsO04_1Q%3D%3D",
+    "reason": "HTTP 302 direct catalog-detail request; catalog metadata was not a parcel geometry endpoint."
   }
 ]

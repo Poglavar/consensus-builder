@@ -1,0 +1,50 @@
+[
+  {
+    "url": "http://chzx.zygh.xm.gov.cn:9000/",
+    "reason": "DNS resolution timed out."
+  },
+  {
+    "url": "https://chzx.zygh.xm.gov.cn:9000/",
+    "reason": "TLS handshake returned an OpenSSL wrong-version error; TLS verification was not disabled."
+  },
+  {
+    "url": "https://chzx.zygh.xm.gov.cn/",
+    "reason": "Connection to port 443 timed out."
+  },
+  {
+    "url": "http://chzx.zygh.xm.gov.cn/",
+    "reason": "Connection to port 80 timed out."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn:6060/arcgis/rest/services/CGCS2000/XMMAP2022/MapServer?f=pjson",
+    "reason": "Connection failure/timeout on the separate ArcGIS service port; published route is a general basemap, not a confirmed parcel layer."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn:6060/arcgis/rest/services/CGCS2000/XMMAP/MapServer?f=pjson",
+    "reason": "Connection failure/timeout on the separate ArcGIS service port; published route is a general basemap, not a confirmed parcel layer."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn:6060/arcgis/rest/services/CGCS2000/XMXZQH/MapServer?f=pjson",
+    "reason": "Connection failure/timeout on the separate ArcGIS service port; administrative-boundary route, not parcels."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn:6060/arcgis/rest/services/CGCS2000/JTB_ALL/MapServer?f=pjson",
+    "reason": "DNS/connection timeout on the separate ArcGIS service port; base reference route, not parcels."
+  },
+  {
+    "url": "https://ixm.xm.gov.cn/lyzt/izg/",
+    "reason": "Direct curl request timed out; no alternate parcel endpoint was exposed."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn/gisBoot/gis/portal/mapServer/findList?sysCode=GIS_PORTAL_INTERNET",
+    "reason": "POST attempt returned HTTP 500 method-not-supported; the viewer-indicated GET route succeeded and returned a non-cadastral 59-service catalog."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn/gisBoot/gis/map/query/config?sysCode=GIS_MAP_INTERNET",
+    "reason": "GET attempt returned HTTP 500 method-not-supported; the required POST with srCode returned query configuration without parcels."
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn/gisBoot/gis/map/baseLayer/getList?sysCode=GIS_MAP_INTERNET",
+    "reason": "GET attempt returned HTTP 500 method-not-supported; the required POST with srCode returned only base layers."
+  }
+]

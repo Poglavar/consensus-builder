@@ -1,5 +1,78 @@
 [
   {
-    "url": "https://financas.belem.pa.gov.br/"
+    "url": "https://financas.belem.pa.gov.br/",
+    "reason": "Queue-context failure; anonymous HTTPS fetch timed out after 20 seconds."
+  },
+  {
+    "url": "https://siat.belem.pa.gov.br/",
+    "reason": "Anonymous HTTPS fetch timed out after 20 seconds."
+  },
+  {
+    "url": "https://codem.belem.pa.gov.br/",
+    "reason": "Anonymous HTTPS fetch timed out after 20 seconds."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Bel%C3%A9m&uf=PA&page=0&size=1",
+    "reason": "Anonymous national SIGEF API request timed out after 20 seconds; no credentials or bypass attempted."
+  },
+  {
+    "url": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98/query?geometry=-48.452%2C-1.405%2C-48.428%2C-1.378",
+    "reason": "Valid no-hit control-window response."
+  },
+  {
+    "url": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/81/query?where=municipio%20LIKE%20%27%25BEL%25%27&returnCountOnly=true&f=pjson",
+    "reason": "Valid count-0 response for Lotes Coloniais name filter."
+  },
+  {
+    "url": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/0/query?resultRecordCount=5",
+    "reason": "Layer 0 rejected pagination because pagination is unsupported; CAR was excluded as environmental registration."
+  },
+  {
+    "url": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/82/query?where=municipio%3D%27BEL%C3%89M%27&returnCountOnly=true&f=pjson",
+    "reason": "Valid exact-name count-0 response on alternative Lotes Espacializados layer."
+  },
+  {
+    "url": "https://www.belem.pa.gov.br/planodiretor/paginas/planodiretoratual.php",
+    "reason": "Anonymous HTTPS connection timed out after 5 seconds while checking the old municipal planning-data route."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Guam%C3%A1%2018.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/S%C3%A3o%20Br%C3%A1s%2013.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Coqueiro%2048.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Cabanagem%2043.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Bengu%C3%AD%20Bengu%C3%AD%2025.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Parque%20Verde%2039.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Marambaia%2010.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Castanheira%2031.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Curió%20Utinga%2029.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/labcamfauufpa/GIS/main/Tenon%C3%A9%2036.dwg",
+    "reason": "HTTP download succeeded, but local GDAL CAD reader rejected the DWG version: libopencad 0.3.4 supports only DWG R2000/AC1015."
   }
 ]

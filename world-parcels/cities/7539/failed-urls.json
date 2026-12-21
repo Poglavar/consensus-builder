@@ -1,23 +1,90 @@
 [
   {
-    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTUwMw%3D%3D"
+    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTUwMw%3D%3D",
+    "reason": "Prior queue failure; route did not provide usable parcel evidence."
   },
   {
-    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTcyOQ%3D%3D"
+    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTcyOQ%3D%3D",
+    "reason": "Prior queue failure; route did not provide usable parcel evidence."
   },
   {
-    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTU0OQ%3D%3D"
+    "url": "https://api-nsc.nganjukkab.go.id/detail_berita/NTU0OQ%3D%3D",
+    "reason": "Prior queue failure; route did not provide usable parcel evidence."
   },
   {
-    "url": "https://lokageonganjuk.org/katalog-data.html"
+    "url": "https://lokageonganjuk.org/katalog-data.html",
+    "reason": "Prior unsuccessful route; current catalogue was inspected and has no cadastral parcel dataset."
   },
   {
-    "url": "https://api-nsc.nganjukkab.go.id/"
+    "url": "https://api-nsc.nganjukkab.go.id/",
+    "reason": "Prior unsuccessful route."
   },
   {
-    "url": "https://geoportal.nganjukkab.go.id/"
+    "url": "https://geoportal.nganjukkab.go.id/",
+    "reason": "Prior unsuccessful Geoportal route; no anonymous parcel service established."
   },
   {
-    "url": "http://geoportal.nganjukkab.go.id/"
+    "url": "http://geoportal.nganjukkab.go.id/",
+    "reason": "Prior unsuccessful HTTP Geoportal route."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/umum?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/umum?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "400"
+  },
+  {
+    "url": "https://dashboard.nganjukkab.go.id/dataset",
+    "reason": "HTTP 302 to login; no login attempted."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/id/dataset/jawatimur",
+    "reason": "HTTP 403 from national catalogue route."
+  },
+  {
+    "url": "https://gistaru.atrbpn.go.id/",
+    "reason": "Timed out; no repeated request made."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/umum:Persil?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; metadata WMS layer not found."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/Persil?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; metadata WMS layer not found."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/7b4058e4-b08a-4ffe-b8d6-af7d01212f51?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; metadata WMS layer not found."
+  },
+  {
+    "url": "https://bhumigs.atrbpn.go.id/",
+    "reason": "DNS failure for speculative reverse-proxy hostname; not advertised as a working first-party host."
+  },
+  {
+    "url": "https://bhumigs.atrbpn.go.id/umum?service=WMS&request=GetCapabilities",
+    "reason": "DNS failure for speculative reverse-proxy hostname."
+  },
+  {
+    "url": "https://bhumigs.atrbpn.go.id/geoserver/umum?service=WMS&request=GetCapabilities",
+    "reason": "DNS failure for speculative reverse-proxy hostname."
   }
 ]

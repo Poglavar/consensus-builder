@@ -1,14 +1,18 @@
 [
   {
-    "url": "https://data.city.fukuyama.hiroshima.jp/bg/dataset/digital_numbers_map"
+    "url": "https://data.city.fukuyama.hiroshima.jp/bg/dataset/digital_numbers_map",
+    "reason": "This URL was supplied as a prior failed route. The current retry returned HTTP 200 and exposed the 2026 resource, so the historical failure is not treated as a current access blocker."
   },
   {
-    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/shisanzei/351419.html"
+    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/shisanzei/351419.html",
+    "reason": "Supplied prior failed URL; no current successful parcel-vector response was obtained from that historical route. The city catalog's current Asset Tax Division dataset supplied the actionable replacement."
   },
   {
-    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/toshikeikaku/216127.html"
+    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/toshikeikaku/216127.html",
+    "reason": "The supplied prior route did not expose a machine-readable parcel polygon service. Current page/search evidence describes the fukuyamap viewer, whose displayed 地番検索 is reference-only; the city open-data ZIP was used instead."
   },
   {
-    "url": "https://houmukyoku.moj.go.jp/hiroshima/table/shikyokutou/all/hukuyama.html"
+    "url": "https://houmukyoku.moj.go.jp/hiroshima/table/shikyokutou/all/hukuyama.html",
+    "reason": "Supplied prior failed national/local registry-office route; no direct anonymous polygon response was obtained from that route. National registry-map guidance was treated as custody context, while the city ZIP was the usable source."
   }
 ]

@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=1%3D1&returnGeometry=false&returnCountOnly=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=1%3D1&geometry=%7B%22x%22%3A28.6836406822377%2C%22y%22%3A-13.9721581932875%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=1%3D1&geometry=%7B%22x%22%3A681862.81%2C%22y%22%3A8454707.56%7D&geometryType=esriGeometryPoint&inSR=32735&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=SDE.Lots.OBJECTID%3D1&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=1%3D1&outFields=SDE.Lots.OBJECTID%2CSDE.Lots.UPID%2CSDE.Lots.PID%2CSDE.Lots.SRREF&returnGeometry=false&resultRecordCount=1&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query?where=1%3D1&returnGeometry=false&returnCountOnly=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query?where=1%3D1&geometry=%7B%22x%22%3A681862.81%2C%22y%22%3A8454707.56%2C%22spatialReference%22%3A%7B%22wkid%22%3A32735%7D%7D&geometryType=esriGeometryPoint&inSR=32735&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query?where=OBJECTID%3D1&outFields=*&returnGeometry=true&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query?where=1%3D0&outFields=OBJECTID&returnGeometry=false&f=pjson",
+    "reason": "400"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gn%3AParcels&outputFormat=application%2Fjson&count=10&srsName=EPSG%3A4326&bbox=28.6836306822377%2C-13.9721681932875%2C28.6836506822377%2C-13.9721481932875%2CEPSG%3A4326",
+    "reason": "HTTP 200 but zero parcel features in the 0.00002-degree near-exact WUP window; local centre-window miss only."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gn%3AParcels&outputFormat=application%2Fjson&count=10&srsName=EPSG%3A4326&bbox=28.6836406822377%2C-13.9721581932875%2C28.6836406822377%2C-13.9721581932875%2CEPSG%3A4326",
+    "reason": "HTTP 200 but zero exact WUP-point parcel features; centre-point miss only, not a citywide absence result."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gn%3AParcels&outputFormat=application%2Fjson&count=10&srsName=EPSG%3A4326&bbox=28.6636406822377%2C-13.9821581932875%2C28.6736406822377%2C-13.9621581932875%2CEPSG%3A4326",
+    "reason": "HTTP 200 but zero parcel features in the bounded west window; local scope miss only."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows",
+    "reason": "Existing production WFS adapter passed initial qualification: three usable parcels returned identical geometry across independent exact reads. Four focused tests passed; candidate and cache hashes verified. CRS alignment, broader identity uniqueness, coverage, binding and reuse conditions remain follow-ups. No citywide completeness claim."
+  }
+]

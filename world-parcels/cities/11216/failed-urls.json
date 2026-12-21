@@ -1,6 +1,7 @@
 [
   {
-    "url": "https://www.sgrh.gov.cn/sgrhzrzyj/gkmlpt/content/2/2635/post_2635356.html"
+    "url": "https://www.sgrh.gov.cn/sgrhzrzyj/gkmlpt/content/2/2635/post_2635356.html",
+    "reason": "Prior supplied attempt recorded this URL as unsuccessful; it was rechecked in current discovery and the official guide was readable, but it still did not expose parcel geometry."
   },
   {
     "url": "https://www.sg.gov.cn/",
@@ -13,5 +14,17 @@
   {
     "url": "http://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
     "reason": "no response/timeout"
+  },
+  {
+    "url": "https://bdcpt.sg.gov.cn/bdc-sgs/estate/index.html",
+    "reason": "Current direct GET failed DNS resolution; no viewer HTML returned."
+  },
+  {
+    "url": "https://bdcpt.sg.gov.cn/bdc-sgs/estate/config.xml",
+    "reason": "Current public fetch returned an internal error; no viewer configuration returned."
+  },
+  {
+    "url": "http://bdcpt.sg.gov.cn/bdc-sgs/estate/index.html",
+    "reason": "Current HTTP variant failed DNS resolution; it is the same normalized host/path and not a new source."
   }
 ]

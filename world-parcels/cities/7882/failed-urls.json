@@ -6,5 +6,41 @@
   {
     "url": "http://geo.epdvr.com.br/voltaredonda/",
     "reason": "503"
+  },
+  {
+    "url": "https://www2.voltaredonda.rj.gov.br/smp/index.php/component/content/article/10-interno/10-autocad",
+    "reason": "HTTP 403 with Retry-After; official page was described by indexed first-party results but current anonymous fetch was blocked."
+  },
+  {
+    "url": "https://www2.voltaredonda.rj.gov.br/smp/mod/geo/",
+    "reason": "HTTP 403 with Retry-After; official first-party georeferenced-DWG page was inaccessible."
+  },
+  {
+    "url": "https://www2.voltaredonda.rj.gov.br/smp/index.php/component/content/article/10-interno/15-shapefile",
+    "reason": "HTTP 404; indexed municipal Shapefile page is no longer available at this route."
+  },
+  {
+    "url": "https://geo.epdvr.com.br/mapavirtual/map.phtml",
+    "reason": "Anonymous HTTPS request timed out after 20 seconds; no viewer HTML, configuration, layer, CRS, ID or geometry."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/acervo/acv.php",
+    "reason": "HTTP 502 from the official Acervo Fundiário route; no map or parcel geometry."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/Conversao01/faces/index.xhtml",
+    "reason": "HTTP 502 from the official coordinate-distributor route; no geometry."
+  },
+  {
+    "url": "https://certificacao.incra.gov.br/csv_shp/export_shp.py",
+    "reason": "Anonymous GET timed out after 25 seconds; no shapefile response."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer?f=pjson",
+    "reason": "HTTP 403 from the IBAMA/Cloudflare security page before service metadata; no bypass attempted."
+  },
+  {
+    "url": "https://www2.voltaredonda.rj.gov.br/ippu/mod/informacoes/mapa%20cidade/julho/mapa_loteamentos.pdf",
+    "reason": "Official indexed map route timed out in the web fetch; it is a thematic loteamentos PDF, not an observed parcel-vector response."
   }
 ]

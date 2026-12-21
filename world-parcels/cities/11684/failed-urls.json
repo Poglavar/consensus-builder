@@ -22,5 +22,21 @@
   {
     "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=21",
     "reason": "502"
+  },
+  {
+    "url": "https://bdc.nantong.cn:8091/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "timeout; repeated once within bounded timeout"
+  },
+  {
+    "url": "https://bdc.nantong.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://bdc.nantong.cn:8091/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.nantong.gov.cn/ntsrmzf/ntxw/content/a96ace6c-05b3-4971-bbc5-c98c1ce22739.html",
+    "reason": "Official Nantong map announcement returned ACL HTTP 403 directly; indexed content was still used as discovery evidence."
   }
 ]

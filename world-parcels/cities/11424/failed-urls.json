@@ -1,0 +1,50 @@
+[
+  {
+    "url": "http://117.60.146.108:8089/proof-server/loginSso",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://218.90.225.67:8011/estateplat-register/page/v2.1/visual_query",
+    "reason": "400"
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/estateplat-register/page/v2.1/visual_query",
+    "reason": "HTTP 302 login wall; no anonymous parcel feature or bbox response."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/estateplat-register/page/v2.1/djt_query",
+    "reason": "HTTP 302 login wall; no anonymous cadastral-map response."
+  },
+  {
+    "url": "http://117.60.146.108:8089/",
+    "reason": "Configured third-party SSO host timed out during bounded anonymous GET."
+  },
+  {
+    "url": "http://117.60.146.108:8089/proof-server/",
+    "reason": "Configured third-party proof-server root timed out."
+  },
+  {
+    "url": "https://117.60.146.108:8089/proof-server/loginSso",
+    "reason": "HTTPS IP route did not produce a usable response within the bounded request."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou/backend/resource/getResourceList",
+    "reason": "Official catalog keyword searches for 地籍, 宗地, 不动产 and 土地 returned HTTP 200 empty records; no parcel dataset."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou/backend/resource/getResourceDetail?resourceId=3f68b77d28f24f2fa218592a144b1e0c&userId=",
+    "reason": "Returned only a generic static vector-basemap tile service, not a cadastral parcel feature service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou/backend/resource/getResourceDetail?resourceId=ac0a4e9e32ac4e299a97f36cbe20c710&userId=",
+    "reason": "Returned only a generic imagery tile service, not parcel geometry."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/tz/xxgk/",
+    "reason": "HTTP 403 official bureau route; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://bdc.taizhou.gov.cn:8011/static/project2.1/js/visual_query.js",
+    "reason": "HTTP 404; no separate visual-query JavaScript file at this guessed path."
+  }
+]

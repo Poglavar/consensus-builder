@@ -10,5 +10,13 @@
   {
     "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/mapDigitization/tehsil-level/593",
     "reason": "TLS verification failed: unable to get local issuer certificate"
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "http://lris.kslub.kerala.gov.in/app/",
+    "reason": "timeout after 20 seconds"
   }
 ]

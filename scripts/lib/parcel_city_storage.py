@@ -70,6 +70,9 @@ def compact_row(row):
     """Operational progress has no evidence, snapshots, manifests, or copied settings."""
     result = {key: row[key] for key in ("wupIdentity", "status", "attempts", "discoveryDecision", "lastError")
               if key in row}
+    reason = failure_reason(row)
+    if reason and row.get("qualification", {}).get("status") != "integrated":
+        result["lastError"] = reason[:2000]
     for key in ("qualification", "admission"):
         if key == "admission" and row.get("qualification", {}).get("status") in {"failed", "integration-blocked"}:
             continue
@@ -79,6 +82,16 @@ def compact_row(row):
         result["qualification"] = {"status": "integrated"}
     result["storageComplete"] = True
     return result
+
+
+def failure_reason(row):
+    qualification = row.get("qualification", {})
+    admission = row.get("admission", {})
+    nested_admission = qualification.get("admission", {})
+    return (admission.get("summary")
+            or nested_admission.get("summary")
+            or qualification.get("summary")
+            or row.get("lastError"))
 
 
 def export_settings(root, codes=None):
@@ -154,7 +167,7 @@ def finish_city(runner, city, cohort):
     documents = city_documents(runner, city, cohort)
     manifest = row.get("admission", {}).get("manifestFile")
     failed = []
-    reason = row.get("qualification", {}).get("summary") or row.get("lastError")
+    reason = failure_reason(row)
     negative = row.get("discoveryDecision") in {"blocked", "rejected"}
     for _, document in documents:
         failed.extend(extract_failed_urls(document))
@@ -163,9 +176,11 @@ def finish_city(runner, city, cohort):
         if negative:
             failed.extend({"url": url, **({"reason": reason} if reason else {})}
                           for url in urls_from_document(document))
-    if row.get("discoveryDecision") == "candidate" and row.get("qualification", {}).get("status") != "integrated":
+    if (row.get("discoveryDecision") == "candidate"
+            and row.get("qualification", {}).get("status") in {"blocked-source", "rejected-source"}):
         for _, document in documents:
-            endpoint = document.get("source", {}).get("endpoint") if isinstance(document, dict) else None
+            source = document.get("source") if isinstance(document, dict) else None
+            endpoint = source.get("endpoint") if isinstance(source, dict) else None
             if endpoint:
                 failed.append({"url": endpoint, **({"reason": reason} if reason else {})})
     record_failed_urls(knowledge_root(runner), city["cityCode"], failed)

@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://www.iderc.co.cu/",
+    "reason": "HTTPS connection timed out after the bounded 15-second request; no response body."
+  },
+  {
+    "url": "https://iderc.co.cu/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://www.iderc.co.cu/",
+    "reason": "HTTP connection timed out after the bounded request; no response body."
+  },
+  {
+    "url": "http://iderc.co.cu/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.iderc.cu/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://geocuba.cu/",
+    "reason": "DNS/connection resolution timed out after the bounded request; no response body."
+  },
+  {
+    "url": "http://www.iderc.co.cu/geonetwork",
+    "reason": "Official/historical GeoNetwork route was inaccessible from the bounded web request; no page or service configuration was returned."
+  },
+  {
+    "url": "https://www.iderc.co.cu/geonetwork",
+    "reason": "Current GeoNetwork route was inaccessible from the bounded web request; no page or service configuration was returned."
+  },
+  {
+    "url": "https://www.inotu.gob.cu/es/node/103",
+    "reason": "Official application route timed out during the bounded request. The homepage's current HTML did not expose a parcel viewer endpoint for it."
+  },
+  {
+    "url": "http://inotu.gob.cu/",
+    "reason": "Bare-host HTTP route redirected to the provider's offline placeholder rather than the live official portal; the www HTTPS host was used successfully."
+  },
+  {
+    "url": "https://www.infocap.cu/",
+    "reason": "Official municipal portal support host redirected to offline.infocap.cu/404 and timed out; no cadastral service was exposed."
+  },
+  {
+    "url": "https://cubamaps.travel/minimalcenter/-82.35607981681824/23.143638416265876/18/es"
+  },
+  {
+    "url": "https://www.ign.es/web/catalogo-cartoteca/apibadasid/cartoteca/searchAuthority/T650%2631387"
+  },
+  {
+    "url": "https://www.cibercuba.com/s/gacetaoficial/resolucion-15-de-2026-de-instituto-nacional-de-ordenamiento-territorial-y-urbanismo"
+  }
+]

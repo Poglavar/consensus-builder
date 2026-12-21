@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://geonode.sinit.hn/geoserver/geonode/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Connection failed before HTTP response; national SINIT WFS was unavailable from this run."
+  },
+  {
+    "url": "https://servicios.ign.hn/geoportal",
+    "reason": "HTTP 502 Bad Gateway from the national geoportal route."
+  },
+  {
+    "url": "https://atlasmunicipal.amdc.hn/listado-de-mapas/",
+    "reason": "Direct curl returned HTTP 403/Cloudflare challenge; the page was still observable through web discovery/open and its map links."
+  },
+  {
+    "url": "https://mapas.simet.amdc.hn/datasets/geonode:lindero_de_predio_17_202603",
+    "reason": "HTTP 404 for the guessed dataset detail route; the catalogue/WFS routes were used instead."
+  },
+  {
+    "url": "https://gobgeoamdc-cartografia.electrosoftware.net/geoserver_proxy/proxyAmdc/amdc/wms?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds with no HTTP response; official viewer proxy route was not used as the candidate endpoint."
+  },
+  {
+    "url": "https://gobgeoamdc-cartografia-staging-aufjg4ayfuhyb2g9.eastus2-01.azurewebsites.net/geoserver_proxy/proxyAmdc/amdc/wms?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds with no HTTP response; staging proxy route was not used as the candidate endpoint."
+  },
+  {
+    "url": "https://amdc-geoserver.electrosoftware.net/geoserver/amdc/wms?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds with no HTTP response; the separately published viewer GeoServer route was unavailable from this run."
+  },
+  {
+    "url": "https://mapas.simet.amdc.hn/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Alindero_de_predio_11_2025&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=clave_cat&bbox=-87.206%2C14.079%2C-87.200%2C14.084%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 returned feature records but null geometry because propertyName=clave_cat excluded geometry; the successful full-geometry request without propertyName was retained instead."
+  }
+]

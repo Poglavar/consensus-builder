@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://impots.gouv.ne/",
+    "reason": "TLS certificate verification failed because the host presented an expired certificate; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/ARRETE%20N%C2%B000035%20PORTANT%20ORGANISATION%20DGI.pdf",
+    "reason": "TLS certificate verification failed because the host presented an expired certificate; no exception was authorized."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/PLAN%20STRATEGIQUE%202022-2024_221006_153627.pdf",
+    "reason": "Public web retrieval timed out; indexed official text was available, but no polygon or service endpoint was obtained."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5087494e359e480982c67e10188f7892/data?f=pjson"
+  },
+  {
+    "url": "https://modernisation-villes.ne/geoportail/index.html"
+  },
+  {
+    "url": "https://itieniger.ne/cadastre-2/"
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner"
+  },
+  {
+    "url": "https://ignn.net/le-systeme-dinformations-geographiques-sig.html"
+  },
+  {
+    "url": "https://ansi.ne/?p=1143"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Tchintabaraden"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=%28Tahoua%29%20%28parcel%20OR%20cadastre%20OR%20cadastral%29"
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Timed out at 20 seconds; no public parcel service could be inspected."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Timed out at 12 seconds; no public parcel service could be inspected."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "Timed out at 12 seconds; no public parcel service could be inspected."
+  },
+  {
+    "url": "https://www.fadaeldjazair.mf.gov.dz/",
+    "reason": "DNS resolution failure for guessed alternate hostname."
+  },
+  {
+    "url": "https://portailfadaeldjazair.mf.gov.dz/",
+    "reason": "DNS resolution failure for guessed alternate hostname."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Timed out at 20 seconds; no viewer configuration or parcel layer."
+  },
+  {
+    "url": "https://www.an-cadastre.dz/",
+    "reason": "DNS resolution failure; directory-listed hostname was not inspectable."
+  },
+  {
+    "url": "http://www.an-cadastre.dz/",
+    "reason": "DNS resolution failure for the directory-listed alternate hostname."
+  },
+  {
+    "url": "https://an-cadastre.dz/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.mf.gov.dz/",
+    "reason": "HTTP 500 WAF Web Page Blocked response."
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/fr/",
+    "reason": "HTTP 500 WAF Web Page Blocked response."
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/ar/",
+    "reason": "HTTP 500 WAF Web Page Blocked response."
+  },
+  {
+    "url": "https://www.dcwbatna.dz/index.php/wilaya",
+    "reason": "HTTP 500 Joomla missing-jQuery error; regional commerce site, not a parcel service."
+  },
+  {
+    "url": "https://www.dcwbatna.dz/index.php/direction/services",
+    "reason": "HTTP 500 Joomla missing-jQuery error; regional commerce site, not a parcel service."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&f=json&num=100",
+    "reason": "HTTP 200 catalog total=0."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=parcelle&f=json&num=100",
+    "reason": "HTTP 200 returned only a generic attachment-viewer application, not parcel data."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=Barika&f=json&num=100",
+    "reason": "HTTP 200 catalog total=0."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/portals/info?f=json",
+    "reason": "Portal metadata only; no cadastral layer or download."
+  },
+  {
+    "url": "https://interieur.gov.dz/images/pdf/COMMUNES_CLD_20000hbts.pdf",
+    "reason": "Local TLS verification failed; indexed official text is administrative-only, not parcel geometry."
+  },
+  {
+    "url": "https://geoalgeria.com/fr/commune/60-barika",
+    "reason": "Non-government POI/location page, not a cadastral parcel source."
+  },
+  {
+    "url": "https://www.geonames.org/2505628/commune-de-barika.html",
+    "reason": "Administrative boundary/location record, not a cadastral parcel source."
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/2022_S1.pdf"
+  }
+]

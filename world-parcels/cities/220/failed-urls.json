@@ -1,14 +1,43 @@
 [
   {
-    "url": "https://www.finance-ni.gov.uk/articles/land-registry-map"
+    "url": "https://www.finance-ni.gov.uk/articles/land-registry-map",
+    "reason": "Supplied prior attempt recorded this route as unsuccessful; current first-party page was rechecked via search and documents registry-map semantics but no public parcel-vector API."
   },
   {
-    "url": "https://www.nidirect.gov.uk/articles/searching-land-registry"
+    "url": "https://www.nidirect.gov.uk/articles/searching-land-registry",
+    "reason": "Supplied prior attempt recorded this route as unsuccessful; current first-party procedure states online search is not possible for ordinary users."
   },
   {
-    "url": "https://www.spatialni.gov.uk/?page_id=2"
+    "url": "https://www.spatialni.gov.uk/?page_id=2",
+    "reason": "Supplied prior attempt recorded this legacy route as unsuccessful; current Spatial NI home and current public viewer were used instead."
   },
   {
-    "url": "https://osni-spatialni.hub.arcgis.com/"
+    "url": "https://osni-spatialni.hub.arcgis.com/",
+    "reason": "Supplied prior attempt recorded this legacy hub route as unsuccessful; current Spatial NI ArcGIS viewer configuration was used instead."
+  },
+  {
+    "url": "https://utility.arcgis.com/usrsvcs/servers/3673ba9f2b7f48a48762143efcc4cd7c/rest/services/VectorBasemaps/OSNIFusionDynamic/MapServer/15?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://services.spatialni.gov.uk/arcgisc/rest/services/DynamicBasemaps/OSNIFusion_Dynamic/MapServer/17?f=pjson",
+    "reason": "Connection reset by peer on the guessed legacy ArcGIS REST route; the current sourceUrl route was checked separately."
+  },
+  {
+    "url": "https://gisservices.spatialni.gov.uk/arcgisc/rest/services/DynamicBasemaps/OSNIFusion_Dynamic/MapServer/17?f=pjson",
+    "reason": "DNS resolution failed for the legacy gisservices host; no repeated attempt was made."
+  },
+  {
+    "url": "https://services.spatialni.gov.uk/basemaps/rest/services/DynamicBasemaps/OSNIFusion_Dynamic/MapServer/17?f=pjson",
+    "reason": "HTTP 200 response contained ArcGIS error 499 Token Required; no credentials or access-control bypass was used."
+  },
+  {
+    "url": "https://services.spatialni.gov.uk/basemaps/rest/services/DynamicBasemaps/OSNIFusion_Dynamic/MapServer/17"
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download"
+  },
+  {
+    "url": "https://www.finance-ni.gov.uk/articles/landweb-direct-access"
   }
 ]

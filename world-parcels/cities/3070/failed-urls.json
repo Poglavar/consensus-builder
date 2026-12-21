@@ -1,0 +1,87 @@
+[
+  {
+    "url": "https://monofeya.gov.eg/",
+    "reason": "Official governorate homepage timed out after a bounded 20-second anonymous request; no bypass or repeat storm was attempted."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=parcel",
+    "reason": "Search returned one unrelated image-interpretation app and no parcel dataset."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=cadastral",
+    "reason": "Search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=%D9%82%D8%B7%D8%B9%D8%A9",
+    "reason": "Arabic search returned only an image-interpretation app, not a parcel dataset."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=%D8%A7%D9%84%D9%85%D9%86%D9%88%D9%81%D9%8A%D8%A9",
+    "reason": "No EGIS portal item matched Menoufia."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1",
+    "reason": "Only non-parcel martyr-count services matched; no cadastral layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=land",
+    "reason": "Search returned a non-cadastral land asset web map and generic templates; no target-city parcel dataset."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=%D8%A3%D8%B1%D8%B6",
+    "reason": "Arabic land search returned a raster-function template, not parcel polygons."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=%D9%85%D8%B3%D8%A7%D8%AD%D8%A9",
+    "reason": "Arabic area/survey search returned generic templates and AREA_AGRI, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=Monufia",
+    "reason": "No EGIS portal item matched the English regional name."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=Shuhada",
+    "reason": "No EGIS portal item matched the English city name."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=json&where=1%3D1&geometry=30.8965998417004%2C30.5883771500577&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326&resultRecordCount=5",
+    "reason": "Exact WUP point returned zero features; this is not treated as citywide absence."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=json&where=1%3D1&geometry=30.56%2C30.87%2C30.62%2C30.92&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID%2CName_A%2CName_E%2CCityID%2CLandArea&returnGeometry=true&outSR=4326&resultRecordCount=20",
+    "reason": "Bounded Al Shuhada window returned zero features; the layer's published extent is elsewhere in Cairo and the layer is asset-management, not cadastral."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query?f=json&where=1%3D1&geometry=30.8965998417004%2C30.5883771500577&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=5",
+    "reason": "Exact WUP point returned zero features."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query?f=json&where=1%3D1&geometry=30.56%2C30.87%2C30.62%2C30.92&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid_1%2Cgov_name%2Csec_name%2Ccenter%2Carea&returnGeometry=true&outSR=4326&resultRecordCount=20",
+    "reason": "Bounded Al Shuhada window returned zero features; layer is thematic agricultural-area data rather than cadastral parcels."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=parcel",
+    "reason": "Official portal catalog returned zero items."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=cadaster",
+    "reason": "Official portal catalog returned zero items."
+  },
+  {
+    "url": "https://tgeodata.emra.gov.eg/en",
+    "reason": "Reachable official catalogue, but no cadastral parcel product or public polygon route was found; catalogue is geological/mineral in scope."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%20%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%20%D8%B9%D9%86%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Procedure page is not an accessible parcel-polygon dataset; no endpoint, IDs, or geometry exposed."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0"
+  }
+]

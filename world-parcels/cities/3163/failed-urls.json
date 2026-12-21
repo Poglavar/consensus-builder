@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://datos.santafe.gob.ar/dataset/planeamiento-catastral",
+    "reason": "Shell GET timed out after 25 seconds; page was available only through search indexing for this run."
+  },
+  {
+    "url": "https://datos.santafe.gob.ar/dataset/planeamiento-catastral/archivo/d83d8c2b-7c99-44a7-91c0-46e1326aef24",
+    "reason": "Direct web open returned HTTP 502 and shell GET timed out; no archive response was obtained."
+  },
+  {
+    "url": "https://aswe.santafe.gov.ar/idesf/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "HTTPS request timed out after 25 seconds; no WMS capabilities or parcel layer response."
+  },
+  {
+    "url": "http://aswe.santafe.gov.ar/idesf/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "HTTP fallback timed out after 20 seconds; TLS was not disabled and no alternate certificate handling was used."
+  },
+  {
+    "url": "https://tapp.santafe.gob.ar/idesf/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed for the documented WFS hostname."
+  },
+  {
+    "url": "https://www.santafe.gov.ar/idesf/catalogo/srv/spa/csw?service=CSW&version=2.0.2&request=GetCapabilities",
+    "reason": "CSW capabilities request timed out; no metadata record or download link was retrieved."
+  },
+  {
+    "url": "https://www.santafe.gov.ar/idesf/visualizador/",
+    "reason": "Official visualizer request timed out after 12 seconds."
+  },
+  {
+    "url": "https://www.santafe.gov.ar/idesf/buscadorparcela/web/",
+    "reason": "Official parcel finder request timed out after 12 seconds; indexed page reports sin comunicación."
+  },
+  {
+    "url": "https://geoportal.santafeciudad.gov.ar/",
+    "reason": "HTTP 403 Cloudflare challenge."
+  },
+  {
+    "url": "https://geoportal.santafeciudad.gov.ar/GeoVisualizador",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted."
+  },
+  {
+    "url": "https://geo.santafeciudad.gov.ar/",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted."
+  },
+  {
+    "url": "https://santafeciudad.gov.ar/wp-content/uploads/2024/06/Instructivo-Sistema-GEO_Marzo-2024.pdf",
+    "reason": "HTTP 403 Cloudflare challenge. Search indexing supplied the manual's first-party layer-purpose evidence; the file was not downloaded."
+  }
+]

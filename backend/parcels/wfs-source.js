@@ -32,6 +32,23 @@ function queueSourceRequest(key, minRequestIntervalMs, request) {
 export function createWfsParcelSource(descriptor, { fetchImpl = globalThis.fetch } = {}) {
     const { id, endpoint, featureType, idField, idPrefix, outFields } = descriptor;
     const version = descriptor.version ?? '2.0.0';
+    // Municipal viewers can expose WFS through a fixed proxy whose parameter contains
+    // the relative service path and the entire encoded WFS query (Seoul S-MAP).
+    const proxyParameter = descriptor.wfsProxyParameter;
+    const endpointUrl = new URL(endpoint);
+    const proxyPath = proxyParameter === undefined ? null : endpointUrl.searchParams.get(proxyParameter);
+    if (proxyParameter !== undefined && (typeof proxyParameter !== 'string'
+        || !/^[A-Za-z][A-Za-z0-9_]*$/.test(proxyParameter)
+        || endpointUrl.searchParams.getAll(proxyParameter).length !== 1
+        || !/^\/(?!\/)[A-Za-z0-9_/-]+$/.test(proxyPath || ''))) {
+        throw new Error('Invalid WFS proxy configuration.');
+    }
+    function requestUrl(search) {
+        const url = new URL(endpointUrl);
+        if (proxyParameter !== undefined) url.searchParams.set(proxyParameter, `${proxyPath}?${search}`);
+        else for (const [key, value] of search) url.searchParams.set(key, value);
+        return url.href;
+    }
     const responseSrid = descriptor.responseSrid;
     // Projected responses require a published operation in the descriptor and independent
     // native-coordinate alignment evidence before the source is admitted.
@@ -172,7 +189,7 @@ export function createWfsParcelSource(descriptor, { fetchImpl = globalThis.fetch
                     // Start the timeout after any provider-specific rate-limit wait.
                     const signal = AbortSignal.timeout(15000);
                     try {
-                        const response = await fetchImpl(`${endpoint}?${search}`, { signal, redirect: 'error',
+                        const response = await fetchImpl(requestUrl(search), { signal, redirect: 'error',
                             ...(featureIdMode ? { cache: 'no-store' } : {}),
                             headers: { Accept: 'application/geo+json, application/json' } });
                         if (!response.ok) throw providerHttpError(response);

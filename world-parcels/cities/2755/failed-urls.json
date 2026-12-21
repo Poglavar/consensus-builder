@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "TLS certificate hostname mismatch (curl error 60); no certificate exception was authorized or used. The non-www official host was checked separately."
+  },
+  {
+    "url": "https://www.igca.gov.ao/detalhes-servicos/82",
+    "reason": "Official geographic-database service page loaded but contained placeholder text and no parcel endpoint, layer, download, schema, or geometry response."
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao/",
+    "reason": "Public registration-campaign landing page; no anonymous cadastral parcel dataset or bounded parcel geometry endpoint was exposed. The workflow is user-submitted property registration and was not entered or authenticated."
+  },
+  {
+    "url": "https://frontoffice.minfin.gov.ao/frontoffice/cadastrar-patrimonio?operation=01&patrimonyTypeV3=01",
+    "reason": "AGT property/tax registration form returned no published cadastral parcel layer or anonymous polygon response; it is not an accessible parcel dataset."
+  },
+  {
+    "url": "https://angola-geoportal-powered-by-esri-africa.hub.arcgis.com/",
+    "reason": "Current public Hub catalog inspected successfully but no Angola/Xangongo cadastral parcel service or downloadable parcel layer was present."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Cunene_AGT_gdb/FeatureServer/0",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

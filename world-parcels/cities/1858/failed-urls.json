@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "The web search result exposed the official page, but a later direct browser-open attempt timed out. Its indexed first-party description was retained as authority context; the live DFFE ArcGIS endpoint was independently reachable and used for geometry."
+  },
+  {
+    "url": "https://gis.nelsonmandelabay.gov.za/resource-proxy/proxy.ashx?https://hq-gis-01.ds.local/image/rest/services/NMBM_PublicWebmap/MapServer/2/query",
+    "reason": "An initially malformed proxy query construction returned HTTP 400. The viewer's current proxy syntax was then followed correctly, and the same public proxy returned layer metadata and positive parcel responses. This is a request-construction failure, not evidence that the municipal layer is absent."
+  },
+  {
+    "url": "https://www.nelsonmandelabay.gov.za/DataRepository/Documents/nmbm-land-use-schemegazette-11-september-2023_pR8zC.pdf",
+    "reason": "The advertised planning/zoning document route redirected to the municipality's HTTP 404 help page. It was not treated as a parcel-vector source; the failure does not affect the successful cadastral viewer route."
+  }
+]

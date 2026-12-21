@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://sif.bf/api/public/parcelles/autocomplete?limit=12&search=KAYA",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.dgi.impots.gov.bf/",
+    "reason": "TLS hostname verification failed; certificate subject did not match the requested host. TLS verification was not disabled and no source conclusion was drawn."
+  },
+  {
+    "url": "https://sif.bf/api/public/parcelles/autocomplete",
+    "reason": "HTTP 400 XML BAD_REQUEST without required query parameters; no parcel geometry response."
+  },
+  {
+    "url": "https://sif.bf/api/public/communes/autocomplete?limit=12&search=KAYA",
+    "reason": "HTTP 200 returned the SIF SPA HTML shell rather than an API response; route name was incorrect."
+  },
+  {
+    "url": "https://sif.bf/api/public/parcelle",
+    "reason": "HTTP 200 returned the SIF SPA HTML shell rather than a parcel response; no anonymous geometry was exposed at this incomplete route."
+  },
+  {
+    "url": "https://sif.bf/api/communes",
+    "reason": "HTTP 401 Unauthorized; authenticated administrative endpoint, not used or bypassed."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver",
+    "reason": "HTTP 401 Unauthorized; authenticated administrative endpoint, not used or bypassed."
+  },
+  {
+    "url": "https://sif.bf/api/couche-base",
+    "reason": "HTTP 401 Unauthorized; authenticated base-layer endpoint, not used or bypassed."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/feature-wfs?lat=13.0797896978053&lng=-1.08327470410994",
+    "reason": "HTTP 200 empty FeatureCollection through the proxy at the exact point. This is a point/proxy result only; the direct current WFS returned positive bounded Kaya parcels and no citywide absence is inferred."
+  },
+  {
+    "url": "https://sif.bf/geoserver/cadastrebf/wfs",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

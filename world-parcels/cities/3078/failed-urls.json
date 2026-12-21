@@ -1,5 +1,62 @@
 [
   {
-    "url": "http://ks.ssaa.ir/"
+    "url": "http://ks.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver",
+    "reason": "403"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/layersf",
+    "reason": "403"
+  },
+  {
+    "url": "https://ks.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.gov.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://ztclock.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://ztclock.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/layersf",
+    "reason": "HTTPS viewer route inaccessible to the web fetcher; no configuration or map response."
+  },
+  {
+    "url": "https://sdi.kmporg.ir/"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver"
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/wfs"
   }
 ]

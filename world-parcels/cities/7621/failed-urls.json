@@ -1,14 +1,27 @@
 [
   {
-    "url": "https://acl.kutubdia.coxsbazar.gov.bd/"
+    "url": "https://acl.kutubdia.coxsbazar.gov.bd/",
+    "reason": "Prior queue evidence reported an unsuccessful route; not retried because it is local office context without a demonstrated vector service."
   },
   {
-    "url": "https://acl.kutubdia.coxsbazar.gov.bd/pages/officers/6990a723ba9bb75677b606d5"
+    "url": "https://acl.kutubdia.coxsbazar.gov.bd/pages/officers/6990a723ba9bb75677b606d5",
+    "reason": "Prior queue evidence reported an unsuccessful route; not retried because it is an officer page, not a parcel geometry service."
   },
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Known DLRS map-search route; excluded from new-source probing because its source ID/service endpoint is frozen-known. It is a plot-specific UI, not a new anonymous vector source for this run."
   },
   {
     "url": "https://map.land.gov.bd/"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=91.943,21.793,91.953,21.803,EPSG:4326&maxFeatures=10&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "reason": "HTTP 200 contained a GeoServer ServiceException: PostgreSQL pg_hba.conf rejected the connection for database dmms; no features returned and no retry made."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows"
   }
 ]

@@ -1,5 +1,77 @@
 [
   {
-    "url": "https://www.huadu.gov.cn/zfxxgkml/gzsghhzrzyjhdqfj/content/post_10462942.html"
+    "url": "https://www.huadu.gov.cn/zfxxgkml/gzsghhzrzyjhdqfj/content/post_10462942.html",
+    "reason": "Supplied historical failure; not retried because the queue marks it as prior evidence and current official routes were available."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJQ_4490/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; the documented viewer route works through /0 metadata and /0/query."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJZQ_4490/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; /0 metadata was available."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; /0 metadata and POST query were available."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E9%9B%86%E4%BD%93%E5%9C%9F%E5%9C%B0%E6%89%80%E6%9C%89%E6%9D%83/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; /0 metadata was available."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E9%9B%86%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; /0 metadata was available."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/QSLY_4490/1e85e146b0728d2fb3a5312c75089400",
+    "reason": "Service-root GET returned HTTP 500 ProtocolError; /0 metadata was available."
+  },
+  {
+    "url": "https://ytcf.gzlpc.gov.cn/ytcf/login.html",
+    "reason": "Official second map-system route timed out during the bounded anonymous availability check; no retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://data.gz.gov.cn/dataSet.html",
+    "reason": "Official Guangzhou open-data catalog DNS resolution failed during the bounded check; no parcel download was observed."
+  },
+  {
+    "url": "https://www.huadu.gov.cn/gzjg/sbmpcjg/sghhzrzyjhdqfj/zyzz/"
+  },
+  {
+    "url": "https://ghzyj.gz.gov.cn/newyhyshj/zcfg/bdcdj/zcfg/content/post_5664585.html"
+  },
+  {
+    "url": "https://bdcda.gzlpc.gov.cn/wxpro_ts/djcx/"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/smartgzsky/Map/Djcx"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/smartgzsky/Scripts/djcx/djcxjs.js"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJQ_4490/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJZQ_4490/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E9%9B%86%E4%BD%93%E5%9C%9F%E5%9C%B0%E6%89%80%E6%9C%89%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E9%9B%86%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/QSLY_4490/1e85e146b0728d2fb3a5312c75089400/0?f=pjson"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/0/query"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJQ_4490/1e85e146b0728d2fb3a5312c75089400/0/query"
   }
 ]

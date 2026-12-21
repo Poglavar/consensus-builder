@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "HTTP 500 Internal server error; no parcel geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-commune",
+    "reason": "No response within the bounded 25-second timeout; probing stopped."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/ugnlis-api-data/getDictionary?category=cadmunitowncity",
+    "reason": "No response within the bounded timeout; no municipality dictionary body was obtained."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-search",
+    "reason": "HTTP 201 with zero-byte response for the Busia Municipality/block/plot request; no parcel ID or geometry returned."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; public WFS capabilities resource unavailable."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 404; workspace WFS capabilities resource unavailable."
+  },
+  {
+    "url": "https://www.ugnsdigeoportal.com/shapefiles-list",
+    "reason": "DataTables POST returned HTTP 419 page expired on the initial and fresh-session attempts; no catalog rows or parcel geometry obtained."
+  },
+  {
+    "url": "https://busia-mc.go.ug/planning/",
+    "reason": "Official planning route did not respond within the bounded request; no parcel endpoint was available through the route."
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/main.8123d6213976b174.js"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/chunk-8166.js"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/ugnlis-api-data/getDictionary?category=cadcounty"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/ugnlis-api-data/getDictionary?category=caddistrict"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/localites"
+  },
+  {
+    "url": "https://www.ugnsdigeoportal.com/district/Busia/shapefiles"
+  }
+]

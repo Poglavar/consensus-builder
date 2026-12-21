@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://sigsa.inmuebles.gov.ar/server/rest/services/Servicio_GIS/Mapa_CatastralUrbanoRural/MapServer/5?f=pjson",
+    "reason": "HTTPS request failed with OpenSSL 3 error: unsafe legacy renegotiation disabled. No TLS verification bypass or HTTP substitute was used; city coverage and geometry were not established."
+  },
+  {
+    "url": "https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=idecor%3Aparcelas&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Acrs84&maxFeatures=3&propertyName=geom%2CNomenclatura%2Centityid%2Cpar_idparcela%2Cid&CQL_FILTER=BBOX%28geom%2C-64.230000%2C-31.420000%2C-64.180000%2C-31.380000%2C%27EPSG%3A4326%27%29",
+    "reason": "HTTP 200 ServiceException: the GeoServer WFS did not support the requested srsName urn:ogc:crs84. The request was corrected to omit srsName or use EPSG:4326; subsequent bounded requests returned usable GeoJSON."
+  }
+]

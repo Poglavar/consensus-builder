@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://maps.ottawa.ca/arcgis/rest/services/property_parcels/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 500: Could not find service; obsolete/lowercase service reference, not evidence that Ottawa lacks cadastre."
+  },
+  {
+    "url": "https://maps.ottawa.ca/arcgis/rest/services/property_information/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 500: Could not find service; current case-sensitive service is Property_Information."
+  },
+  {
+    "url": "https://maps.ottawa.ca/arcgis/rest/services/Property_Parcels/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required; no token was requested or used."
+  },
+  {
+    "url": "https://maps.ottawa.ca/arcgis/rest/services/Property_Information/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required on direct route; official public proxy used instead."
+  },
+  {
+    "url": "https://maps.ottawa.ca/arcgis/rest/services/Property_Information/MapServer/3/query?where=1%3D1&geometry=-75.7069132350533%2C45.394698033191&geometryType=esriGeometryPoint&inSR=4326&outFields=OBJECTID%2CPIN%2CPARCEL_TYPE%2CGEOMETRY_TYPE&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 ArcGIS REST login page / token-gated direct query; no credentials or token bypass attempted."
+  },
+  {
+    "url": "https://maps.ottawa.ca/proxy/proxy.ashx?url=https%3A%2F%2Fmaps.ottawa.ca%2Farcgis%2Frest%2Fservices%2FProperty_Information%2FMapServer%3Ff%3Dpjson",
+    "reason": "HTTP 403: proxy has not been set up for the url= parameter form."
+  },
+  {
+    "url": "https://maps.ottawa.ca/proxy/proxy.ashx?https%3A%2F%2Fmaps.ottawa.ca%2Farcgis%2Frest%2Fservices%2FProperty_Information%2FMapServer%3Ff%3Dpjson",
+    "reason": "HTTP 403: current proxy configuration requires a Referer header."
+  },
+  {
+    "url": "https://maps.ottawa.ca/geoottawa/proxy/proxy.ashx?url=https%3A%2F%2Fmaps.ottawa.ca%2Farcgis%2Frest%2Fservices%2FProperty_Information%2FMapServer%3Ff%3Dpjson",
+    "reason": "HTTP 404: no proxy resource at the GeoOttawa application subpath; configured proxy is at the maps.ottawa.ca root."
+  },
+  {
+    "url": "https://maps.ottawa.ca/proxy/proxy.ashx?https://maps.ottawa.ca/arcgis/rest/services/Property_Information/MapServer/3/query?where=1%3D1%26geometry=-75.7069132350533%2C45.394698033191%26geometryType=esriGeometryPoint%26inSR=4326%26outFields=OBJECTID%2CPIN%2CPARCEL_TYPE%2CGEOMETRY_TYPE%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3",
+    "reason": "HTTP 200 HTML REST form: encoding inner ampersands placed query parameters inside the where value; corrected official-proxy syntax returned a positive Polygon response."
+  }
+]

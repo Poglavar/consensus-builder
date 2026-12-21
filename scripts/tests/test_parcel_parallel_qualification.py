@@ -16,6 +16,7 @@ SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS / "lib"))
 import parcel_parallel_qualification as parallel
 import parcel_source_stage as stage
+import parcel_city_integration as integration
 
 spec = importlib.util.spec_from_file_location("stage_fixtures", SCRIPTS / "tests/test_parcel_source_stage.py")
 fixtures = importlib.util.module_from_spec(spec)
@@ -87,6 +88,15 @@ class ParallelTests(unittest.TestCase):
         self.addCleanup(self.support.stop)
         self.addCleanup(self.inputs.stop)
         self.addCleanup(self.browser.stop)
+        app = patch.object(parallel, "verify_in_app", return_value={"passed": True})
+        app.start()
+        self.addCleanup(app.stop)
+        private_check = patch.object(integration, "check_integration", return_value={"passed": True})
+        private_check.start()
+        self.addCleanup(private_check.stop)
+        turns = patch.object(integration, "MAX_IMPLEMENTATION_TURNS", 1)
+        turns.start()
+        self.addCleanup(turns.stop)
         self.addCleanup(self.discard.stop)
         self.addCleanup(self.temp.cleanup)
 
@@ -170,6 +180,50 @@ class ParallelTests(unittest.TestCase):
         self.assertEqual(admissions, ["42", "43"])
         self.assertEqual(self.runner.state["qualificationWorkers"], [])
         self.assertTrue(all(e["qualification"]["status"] == "integrated" for e in self.runner.state["cities"].values()))
+
+    def test_partial_workspace_preparation_failure_releases_slots_and_blocks_qualification(self):
+        workspaces = []
+
+        def prepare(root, state_dir, slot, city, receipt, packet):
+            if slot == 2:
+                raise RuntimeError("qualification worktree path exists without owned metadata")
+            workspace = self.prepare(root, state_dir, slot, city, receipt, packet)
+            workspaces.append(workspace)
+            return workspace
+
+        with patch.object(parallel, "prepare_workspace", side_effect=prepare), \
+                patch.object(parallel, "finish_workspace") as finish, \
+                patch.object(stage, "run_candidate") as qualify:
+            with self.assertRaisesRegex(RuntimeError, "without owned metadata"):
+                parallel.advance_candidates(self.runner, [self.city, {"cityCode": "43"}], self.root)
+
+        qualify.assert_not_called()
+        finish.assert_called_once_with(workspaces[0])
+        self.discard_mock.assert_called_once_with(workspaces[0])
+        self.assertEqual(self.runner._city_entry(self.city)["qualification"]["status"], "pending")
+        self.assertIn("without owned metadata", self.runner.state["adapterStageBlocked"]["reason"])
+        self.assertFalse(parallel.advance_candidates(self.runner, [self.city], self.root))
+
+    def test_missing_city_inputs_defer_only_that_city_and_healthy_city_integrates(self):
+        def inputs(root, city, receipt, packet):
+            if city["cityCode"] == "42":
+                raise FileNotFoundError("missing city sample")
+            return {"fixture": "immutable"}
+
+        with patch.object(stage, "_input_hashes", side_effect=inputs), \
+                patch.object(parallel, "prepare_workspace", side_effect=self.prepare) as prepare, \
+                patch.object(parallel, "finish_workspace"), \
+                patch.object(stage, "run_candidate", side_effect=lambda child, city, *args: self.result(child, city)), \
+                patch.object(parallel, "admit_candidate", return_value={"status": "integrated"}):
+            self.assertTrue(parallel.advance_candidates(self.runner, [self.city, {"cityCode": "43"}], self.root))
+        self.assertEqual(prepare.call_count, 1)
+        self.assertEqual(prepare.call_args.args[3]["cityCode"], "43")
+        deferred = self.runner._city_entry(self.city)["qualification"]
+        self.assertEqual(deferred["status"], "pending-inputs")
+        self.assertIn("missing city sample", deferred["summary"])
+        self.assertEqual(self.runner.state["cities"]["43"]["qualification"]["status"], "integrated")
+        self.assertNotIn("adapterStageBlocked", self.runner.state)
+        self.assertNotIn("pipelineFailures", self.runner._city_entry(self.city))
 
     def test_import_keeps_artifact_names_and_bytes_and_revalidates(self):
         ws, isolation, document = self.isolated()
@@ -333,10 +387,42 @@ class ParallelTests(unittest.TestCase):
                              side_effect=RuntimeError("missing browser adapter family")):
             parallel._collect(self.runner, self.city, {}, {}, self.digest, isolation, document)
         qualification = self.runner._city_entry(self.city)["qualification"]
-        self.assertEqual(qualification["status"], "failed")
+        self.assertEqual(qualification["status"], "integration-blocked")
         self.assertTrue(qualification["workspaceUnchangedAfterFailure"])
         self.assertNotIn("adapterStageBlocked", self.runner.state)
         self.assertEqual(managed.read_text(), "before\n")
+
+    def test_parent_admission_failure_returns_to_worker_and_then_integrates(self):
+        ws, isolation, document = self.isolated()
+        feedback = []
+        def repair(child, workspace, *, feedback: str, turns_used):
+            self.assertIn("currency configuration", feedback)
+            self.assertEqual(turns_used, 1)
+            result = self.result(child, self.city)
+            result["implementationTurns"] = 2
+            return result
+        with patch.object(integration, "MAX_IMPLEMENTATION_TURNS", 3), \
+                patch.object(parallel, "run_city_task", side_effect=repair) as worker, \
+                patch.object(parallel, "reopen_workspace"), patch.object(parallel, "finish_workspace"), \
+                patch.object(parallel, "admit_candidate", side_effect=[
+                    {"status": "failed", "summary": "missing currency configuration"},
+                    {"status": "integrated", "summary": "repaired and admitted"}]) as admission:
+            parallel._collect(self.runner, self.city, {}, {}, self.digest, isolation, document)
+        self.assertEqual(worker.call_count, 1)
+        self.assertEqual(admission.call_count, 2)
+        self.assertEqual(self.runner._city_entry(self.city)["qualification"]["status"], "integrated")
+        self.discard_mock.assert_called_once()
+
+    def test_shared_baseline_failure_blocks_before_model_work(self):
+        self.runner.args.shared_root = self.base / "shared"
+        with patch.object(parallel, "verify_baseline", side_effect=RuntimeError("coverage gate is broken")), \
+                patch.object(self.runner, "_model") as model, \
+                patch.object(parallel, "prepare_workspace") as prepare:
+            self.assertFalse(parallel.advance_candidates(self.runner, [self.city], self.root))
+        model.assert_not_called()
+        prepare.assert_not_called()
+        self.assertIn("coverage gate is broken", self.runner.state["adapterStageBlocked"]["reason"])
+        self.assertNotEqual(self.runner._city_entry(self.city).get("qualification", {}).get("status"), "failed")
 
     def test_parent_test_failure_blocks_after_import(self):
         ws, isolation, document = self.isolated({"backend/parcels/adapter.js": "worker", "backend/test/source.test.cjs": "test"})

@@ -1,0 +1,145 @@
+[
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0/query?where=1%3D1&geometry=31.2468559233679%2C29.6233060672785%2C31.2668559233679%2C29.6433060672785&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official page returned 200 but is a company/contact/news portal; no parcel vector service or viewer configuration."
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx",
+    "reason": "Official service catalogue returned 200; it lists paper/digital/topographic/historical map and survey procedures, not an anonymous parcel polygon endpoint."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official digital-map page returned procedure HTML only; no public parcel download/API."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Official page is a static directorate image map, not a parcel data service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx",
+    "reason": "Official page provides country/region PDF maps, not parcel polygons."
+  },
+  {
+    "url": "https://portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed; no access-control bypass or TLS exception used."
+  },
+  {
+    "url": "http://portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed; no access-control bypass used."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Current request did not return a response within the bounded attempt; historical CAPMAS portal was not treated as a live parcel source."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services",
+    "reason": "Root ArcGIS catalog returned 200 but exposed no parcel/cadastral layer."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Drain?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/DRAIN_2025_F?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GroundWaterSector?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/group_11_3?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GWS_Publisher?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP_110?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Irr_St_attach?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Ismalia_Suez_PortSaid?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Lakes?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Masaqi?f=pjson",
+    "reason": "ArcGIS folder request returned error 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer/0",
+    "reason": "Live layer is SPVW_Geographical_Distribution point geometry, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services",
+    "reason": "ArcGIS catalog returned 200 but no parcel/cadastre/plot service was listed."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0",
+    "reason": "Layer metadata identifies dbo.SURVEY as Point geometry with survey fields, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0",
+    "reason": "Layer metadata identifies Building Polygon geometry, not parcels; bounded query returned application error 400."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer/0",
+    "reason": "Layer metadata identifies Entities Point geometry, not parcels."
+  },
+  {
+    "url": "https://services6.arcgis.com/HHh13VD6dsIUE722/arcgis/rest/services/EES_Delta_Survey_Jan_2025_WFL1/FeatureServer/1",
+    "reason": "Layer is archaeological/gazetteer Point geometry; bounded Al Ayyat query returned 0 points."
+  },
+  {
+    "url": "https://www.agri.gov.eg/map",
+    "reason": "Official crop map page exposes a FusionCharts governorate/crop statistics map, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=1494",
+    "reason": "Official offered-lot viewer with available/booked filters and raster map; not a general cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.giza.gov.eg/",
+    "reason": "Official governorate portal checked for local map/GIS/cadastre routes; no public parcel endpoint found."
+  },
+  {
+    "url": "https://www.giza.gov.eg/Lists/21/AllItems.aspx?PageLastRow=4294967197&Paged=TRUE&PagedPrev=TRUE&View=%7B0EA222DF-04BB-412C-872F-5750A768A04E%7D&p_Created=20180404+08%3A53%3A41&p_ID=855",
+    "reason": "Official Giza result discusses Al Ayyat administrative/planning matters but exposes no parcel vector."
+  },
+  {
+    "url": "https://portal.eta.gov.eg/ar/node/937",
+    "reason": "Official Al Ayyat tax-office coverage page; administrative coverage only, no parcel geometry."
+  },
+  {
+    "url": "https://services6.arcgis.com/HHh13VD6dsIUE722/arcgis/rest/services/EES_Delta_Survey_Jan_2025_WFL1/FeatureServer"
+  }
+]

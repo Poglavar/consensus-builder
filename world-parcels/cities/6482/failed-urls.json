@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Map/MapServer",
+    "reason": "metadata observed; live host unavailable during request"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Map/MapServer/0?f=pjson",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Map/MapServer/0/query?geometry=31.6197331549051%2C31.2053840232629&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Map/MapServer/0/query?geometry=31.2053840232629%2C31.6197331549051&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=geojson",
+    "reason": "timeout; invalid coordinate order for exact-point interpretation"
+  },
+  {
+    "url": "https://portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "http://www.dakahliya.gov.eg/",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official page loaded but exposed no public map/layer/API or parcel download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official digital-map route requires a written request, inspection, quotation and payment; no anonymous parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&q=owner%3AIDSC.Admin%20%28cadastre%20OR%20cadastral%20OR%20parcel%20OR%20plot%29",
+    "reason": "First-party IDSC catalog returned zero cadastral/parcel/plot results."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&q=owner%3AIDSC.Admin%20%28%D8%A3%D8%B1%D8%B6%20OR%20%D9%82%D8%B7%D8%B9%20OR%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20OR%20%D8%B9%D9%82%D8%A7%D8%B1%29",
+    "reason": "Returned only AREA_AGRI agricultural-area items, not cadastral parcels, and outside the exact WUP point."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services",
+    "reason": "Service directory loaded, but no cadastral parcel service was present in the inspected current roster."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233",
+    "reason": "TLS certificate expired; no certificate exception was authorized. Search-index content describes a survey-statement procedure, not polygon data."
+  },
+  {
+    "url": "https://www.dakahliya.gov.eg/",
+    "reason": "TLS certificate expired; no certificate exception was authorized."
+  },
+  {
+    "url": "https://ida.gov.eg/ar/investmap",
+    "reason": "Official industrial-land offer map; offered lots and application workflow are not cadastral parcel coverage."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services/Map/MapServer/0"
+  }
+]

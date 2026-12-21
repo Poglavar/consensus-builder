@@ -2,6 +2,7 @@
 import { Inflate } from 'fflate';
 import proj4 from 'proj4';
 import { upstreamError, validateGeometry } from './source-contract.js';
+import { sha256Hex } from './portable-hash.js';
 import { encodeSnapshotNativeId } from './geojson-snapshot-source.js';
 
 const fail = message => { throw upstreamError(message); };
@@ -32,6 +33,8 @@ function crc32(bytes) {
     let n = 0xffffffff; for (const b of bytes) n = crcTable[(n ^ b) & 255] ^ (n >>> 8); return (n ^ 0xffffffff) >>> 0;
 }
 export const SHAPEFILE_CRS = Object.freeze({
+    // Monte Mario / Italy zone 1; approximate EPSG:1660 Helmert, no fitted offset or grid.
+    'EPSG:3003': '+proj=tmerc +lat_0=0 +lon_0=9 +k=0.9996 +x_0=1500000 +y_0=0 +ellps=intl +towgs84=-104.1,-49.1,-9.9,0.971,-2.917,0.714,-11.68 +units=m +no_defs',
     'EPSG:6677': '+proj=tmerc +lat_0=36 +lon_0=139.833333333333333 +k=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs',
     'EPSG:2154': '+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +units=m +no_defs'
 });
@@ -135,7 +138,7 @@ export function readShapefileDbf(bytes, descriptor, cpg) {
     const end = header + count * width;
     if (header < 33 || (header - 33) % 32 || header > bytes.length || bytes[header - 1] !== 13 || !width
         || count > descriptor.maxSnapshotFeatures || count !== descriptor.expectedSnapshotFeatures
-        || !(end === bytes.length || (end + 1 === bytes.length && bytes[end] === 26))) fail('Parcel DBF count or length is incomplete.');
+        || !(end === bytes.length || (end + 1 === bytes.length && bytes[end] === (descriptor.dbfEof === 'null' ? 0 : 26)))) fail('Parcel DBF count or length is incomplete.');
     let offset = 1; const schema = new Map();
     for (let cursor = 32; cursor < header - 1; cursor += 32) {
         const nameBytes = bytes.subarray(cursor, cursor + 11);
@@ -155,7 +158,7 @@ export function readShapefileDbf(bytes, descriptor, cpg) {
     let decoder; try { decoder = new TextDecoder(encoding, { fatal: true }); } catch { fail('Unsupported parcel DBF encoding.'); }
     const selected = descriptor.idFields.map(field => {
         const column = schema.get(field);
-        if (!column || !['C', 'N', 'I'].includes(column.type) || column.decimals || column.length > 256
+        if (!column || !['C', 'N', 'I'].includes(column.type) || (column.decimals && !descriptor.integerDecimalFields?.includes(field)) || column.length > 256
             || (column.type === 'I' && column.length !== 4)) fail('Parcel DBF identity schema is unsafe or missing.');
         return { ...column, field };
     });
@@ -169,6 +172,7 @@ export function readShapefileDbf(bytes, descriptor, cpg) {
                 try { value = decoder.decode(bytes.subarray(pos, pos + column.length)); } catch { fail('Invalid native DBF identity encoding.'); }
                 value = column.type === 'C' ? value.replace(/ +$/, '') : value.trim();
                 if (column.type === 'N') {
+                    if (descriptor.integerDecimalFields?.includes(column.field)) value = value.replace(/\.0+$/, '');
                     if (!/^(0|[1-9]\d*)$/.test(value) || !Number.isSafeInteger(Number(value))) fail('Unsafe numeric DBF identity.');
                     value = Number(value);
                 }
@@ -196,7 +200,7 @@ function inside(point, ring) {
     }
     return result;
 }
-function polygon(v, offset, size, projection, descriptor) {
+export function readShapefilePolygon(v, offset, size, projection, descriptor) {
     if (size < 44 || v.getUint32(offset, true) !== 5) fail('Parcel SHP contains null or non-polygon records.');
     const parts = v.getUint32(offset + 36, true), points = v.getUint32(offset + 40, true);
     if (!parts || parts > 10000 || points > descriptor.maxRecordPoints || size !== 44 + parts * 4 + points * 16) fail('Parcel polygon count or length exceeds limits.');
@@ -232,6 +236,7 @@ function polygon(v, offset, size, projection, descriptor) {
 
 // Retain binary geometry plus a compact index, rather than hundreds of thousands of JS features.
 export async function indexShapefileSnapshot(members, descriptor, signal) {
+    if (descriptor.nativeRecordIdentity === 'cadastral-shape-sha256-v1') return indexCadastralShapeSnapshot(members, descriptor, signal);
     const projection = verifiedProjection(members.prj, descriptor.sourceCrs);
     const dbf = readShapefileDbf(members.dbf, descriptor, members.cpg);
     const shp = shapeHeader(members.shp), shx = shapeHeader(members.shx);
@@ -244,7 +249,7 @@ export async function indexShapefileSnapshot(members, descriptor, signal) {
             || shp.getUint32(offset) !== i + 1 || shp.getUint32(offset + 4) * 2 !== size) fail('Parcel SHX record offsets disagree with SHP.');
         const props = dbf.properties(i), nativeId = encodeSnapshotNativeId(descriptor.idFields.map(field => props[field]));
         if (byId.has(nativeId)) fail('Parcel snapshot repeated a native identity.');
-        const parsed = polygon(shp, offset + 8, size, projection, descriptor); totalPoints += parsed.pointCount;
+        const parsed = readShapefilePolygon(shp, offset + 8, size, projection, descriptor); totalPoints += parsed.pointCount;
         if (totalPoints > descriptor.maxSnapshotPoints) fail('Parcel snapshot exceeds coordinate limit.');
         if (descriptor.bbox && parsed.bbox.some((n, j) => j < 2 ? n < descriptor.bbox[j] : n > descriptor.bbox[j])) fail('Parcel lies outside verified snapshot extent.');
         extents.set(parsed.bbox, i * 4); byId.set(nativeId, i); offset += 8 + size;
@@ -253,6 +258,67 @@ export async function indexShapefileSnapshot(members, descriptor, signal) {
     if (offset !== members.shp.length) fail('Parcel SHP contains unindexed trailing records.');
     return { byId, extents, count: dbf.count, feature(index) {
         const offset = shx.getUint32(100 + index * 8) * 2, size = shx.getUint32(104 + index * 8) * 2;
-        return { type: 'Feature', properties: dbf.properties(index), geometry: polygon(shp, offset + 8, size, projection, descriptor).geometry };
+        return { type: 'Feature', properties: dbf.properties(index), geometry: readShapefilePolygon(shp, offset + 8, size, projection, descriptor).geometry };
     } };
+}
+
+// Agricultural publications can repeat a cadastral key for distinct land-use polygons.
+// Identity binds literal cadastral references to the exact native SHP record content (not row order).
+// Index all coordinates, but decode ring topology only for requested polygons: a malformed remote
+// polygon fails its own read rather than preventing access to unrelated usable records.
+async function indexCadastralShapeSnapshot(members, descriptor, signal) {
+    if (descriptor.sourceCrs !== 'EPSG:3003' || descriptor.projectionMetadata !== 'publisher'
+        || members.prj) fail('Unsupported publisher-declared cadastral archive profile.');
+    const projection = proj4(SHAPEFILE_CRS[descriptor.sourceCrs], 'EPSG:4326');
+    const dbf = readShapefileDbf(members.dbf, descriptor, members.cpg);
+    const shp = shapeHeader(members.shp), shx = shapeHeader(members.shx);
+    if ((members.shx.length - 100) / 8 !== dbf.count) fail('Parcel SHX and DBF counts disagree.');
+    const byId = new Map(), nativeIds = new Array(dbf.count), extents = new Float64Array(dbf.count * 4);
+    let offset = 100, totalPoints = 0, duplicateRows = 0, selectedRows = 0;
+    for (let i = 0; i < dbf.count; i++) {
+        if (signal?.aborted) throw upstreamError('Parcel snapshot indexing timed out.', 504);
+        const size = shx.getUint32(104 + i * 8) * 2;
+        if (shx.getUint32(100 + i * 8) * 2 !== offset || offset + 8 + size > members.shp.length
+            || shp.getUint32(offset) !== i + 1 || shp.getUint32(offset + 4) * 2 !== size) fail('Parcel SHX record offsets disagree with SHP.');
+        const start = offset + 8, props = dbf.properties(i);
+        extents.set([Infinity, Infinity, -Infinity, -Infinity], i * 4);
+        if (Object.entries(descriptor.attributeFilters || {}).every(([key, value]) => props[key] === value)) {
+            selectedRows++;
+            if (size < 44 || shp.getUint32(start, true) !== 5) fail('Parcel SHP contains null or non-polygon records.');
+            const parts = shp.getUint32(start + 36, true), points = shp.getUint32(start + 40, true);
+            if (!parts || parts > 10000 || points > descriptor.maxRecordPoints || size !== 44 + parts * 4 + points * 16) fail('Invalid parcel polygon length.');
+            totalPoints += points;
+            if (totalPoints > descriptor.maxSnapshotPoints) fail('Parcel snapshot exceeds coordinate limit.');
+            const hash = sha256Hex(members.shp.subarray(start, start + size));
+            const native = encodeSnapshotNativeId([...descriptor.idFields.map(field => props[field]), hash]);
+            nativeIds[i] = native;
+            if (byId.has(native)) duplicateRows++;
+            else {
+                byId.set(native, i);
+                const extent = [Infinity, Infinity, -Infinity, -Infinity];
+                for (let j = 0; j < points; j++) {
+                    const p = start + 44 + parts * 4 + j * 16;
+                    const nativePoint = [shp.getFloat64(p, true), shp.getFloat64(p + 8, true)];
+                    if (!nativePoint.every(Number.isFinite)) fail('Non-finite native parcel coordinate.');
+                    const converted = projection.forward(nativePoint);
+                    if (!converted.every(Number.isFinite) || Math.abs(converted[0]) > 180 || Math.abs(converted[1]) > 90) fail('Invalid converted parcel coordinate.');
+                    extent[0] = Math.min(extent[0], converted[0]); extent[1] = Math.min(extent[1], converted[1]);
+                    extent[2] = Math.max(extent[2], converted[0]); extent[3] = Math.max(extent[3], converted[1]);
+                }
+                if (descriptor.bbox && extent.some((n, j) => j < 2 ? n < descriptor.bbox[j] : n > descriptor.bbox[j])) fail('Parcel lies outside verified snapshot extent.');
+                extents.set(extent, i * 4);
+            }
+        }
+        offset += 8 + size;
+        if (i % 1000 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+    }
+    if (offset !== members.shp.length) fail('Parcel SHP contains unindexed trailing records.');
+    return { byId, extents, count: dbf.count, nativeId: index => nativeIds[index],
+        statistics: { sourceRows: dbf.count, selectedRows, distinctShapes: byId.size, identicalReferenceAndShapeRows: duplicateRows },
+        feature(index) {
+            const offset = shx.getUint32(100 + index * 8) * 2, size = shx.getUint32(104 + index * 8) * 2;
+            return { type: 'Feature', properties: dbf.properties(index),
+                geometry: readShapefilePolygon(shp, offset + 8, size, projection, descriptor).geometry };
+        }
+    };
 }

@@ -1,15 +1,46 @@
 [
   {
-    "url": "https://kgeop.go.kr/"
+    "url": "https://kgeop.go.kr/",
+    "reason": "Prior failed route supplied by queue; not retried in this attempt."
   },
   {
     "url": "https://www.kgeop.go.kr/info/infoMap.do?initMode=L",
     "reason": "timeout"
   },
   {
-    "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=4978"
+    "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=4978",
+    "reason": "Prior failed route supplied by queue; not retried in this attempt."
   },
   {
-    "url": "https://www.data.go.kr/data/15118500/fileData.do?recommendDataYn=Y"
+    "url": "https://www.data.go.kr/data/15118500/fileData.do?recommendDataYn=Y",
+    "reason": "Prior failed route supplied by queue; not retried in this attempt."
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=lt_c_tnadsigg&srsname=EPSG:4326&output=application/json&domain=https%3A%2F%2Fnkinfo.unikorea.go.kr&bbox=127.35,39.75,127.75,40.10,EPSG:4326",
+    "reason": "502"
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=lt_c_tnadsigg&srsname=EPSG:4326&output=text%2Fjavascript&domain=https%3A%2F%2Fnkinfo.unikorea.go.kr",
+    "reason": "502"
+  },
+  {
+    "url": "https://map.ngii.go.kr/",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=4348",
+    "reason": "HTTP 307 self-redirect loop; no document body or data endpoint."
+  },
+  {
+    "url": "https://www.molit.go.kr/USR/tender/m_83/mng.jsp?ID=26983",
+    "reason": "HTTP 307 self-redirect loop; no downloadable cadastral deliverable."
+  },
+  {
+    "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK190985/OTKCRK190985.pdf",
+    "reason": "Repository PDF fetch returned HTTP 502; only search-result metadata was available and no polygon endpoint was exposed."
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs",
+    "reason": "502"
   }
 ]

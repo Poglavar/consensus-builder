@@ -1,5 +1,6 @@
 [
   {
-    "url": "https://catastro.culiacan.gob.mx/"
+    "url": "https://catastro.culiacan.gob.mx/",
+    "reason": "Rechecked in this attempt; HTTP 522 from Cloudflare after a bounded 20-second request. The municipal registry/cadastre presence is evidenced separately, but its viewer/API could not be followed."
   }
 ]

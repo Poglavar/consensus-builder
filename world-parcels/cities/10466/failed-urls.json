@@ -2,5 +2,41 @@
   {
     "url": "https://www.zzszq.gov.cn/",
     "reason": "connection failed in research environment"
+  },
+  {
+    "url": "https://szrzyhghj.zaozhuang.gov.cn/",
+    "reason": "Current Zaozhuang Natural Resources and Planning Bureau host failed to connect in the bounded request."
+  },
+  {
+    "url": "https://www.zzgtzy.gov.cn/",
+    "reason": "Legacy Zaozhuang natural-resources host did not resolve."
+  },
+  {
+    "url": "https://zzzwfw.sd.gov.cn/zz/department/departmentHall/departmentHallInfo?id=ZZ370400GT",
+    "reason": "Official service-hall route failed to connect in the bounded request; no parcel service configuration was returned."
+  },
+  {
+    "url": "http://zzdata.sd.gov.cn/",
+    "reason": "Zaozhuang open-data host returned HTTP 403."
+  },
+  {
+    "url": "https://zzdata.sd.gov.cn/",
+    "reason": "HTTPS request to the Zaozhuang open-data host timed out."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "Public endpoint returned HTTP-level JSON status 500 (操作失败，请稍后重试); it exposed no service record or geometry."
+  },
+  {
+    "url": "https://shandong.tianditu.gov.cn/",
+    "reason": "TLS verification failed because the certificate key was too weak; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National TianDiTu root returned HTTP 418 from the research environment."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Bounded national discovery request timed out/DNS-failed before a page or service configuration was returned."
   }
 ]

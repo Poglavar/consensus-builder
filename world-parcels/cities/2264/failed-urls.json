@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.shinyangamc.go.tz/api/e-services?page=1&limit=100",
+    "reason": "Public municipal API request timed out after 20 seconds with no response; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:qualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=33.4206960755592%2C-3.66540303247698%2C33.4207960755592%2C-3.66530303247698%2CEPSG%3A4326&propertyName=uid%2Clot_id%2Clot_number%2Cparcel_id%2Cblock_number%2Cregion_name%2Cdistrict_name%2Ccouncil%2Cward_name%2Clocality_name%2Cgeom",
+    "reason": "HTTP 400 InvalidParameterValue because parcel_id is not a field in the live qualified_spatial_units schema; corrected using the case-sensitive DescribeFeatureType field list, then the request returned a valid zero-feature collection."
+  },
+  {
+    "url": "https://services3.arcgis.com/kUatCIwPzByJQvIx/ArcGIS/rest/services/TZ_Lands_WFL1/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-3.66540303247698%2C33.4206960755592&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CParcelNo%2CLandUse&outSR=4326&returnGeometry=true",
+    "reason": "HTTP succeeded with an empty GeoJSON FeatureCollection at the exact point; published service extent is outside Shinyanga, so this source was excluded as wrong extent rather than treated as citywide absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

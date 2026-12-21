@@ -1,5 +1,14 @@
 [
   {
-    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go"
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "Prior retained city evidence reports this older route failed; it was not retried."
+  },
+  {
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo",
+    "reason": "Current official platform endpoint timed out after 20 seconds; no response or public API configuration was available."
+  },
+  {
+    "url": "http://bdc.ghzrzyw.beijing.gov.cn/eo",
+    "reason": "Published HTTP variant also timed out after 20 seconds; no response or public API configuration was available."
   }
 ]

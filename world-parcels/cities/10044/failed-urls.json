@@ -1,14 +1,43 @@
 [
   {
-    "url": "https://zrzyj.taian.gov.cn/art/2026/1/8/art_165858_10329041.html?xxgkhide=1"
+    "url": "https://zrzyj.taian.gov.cn/art/2026/1/8/art_165858_10329041.html?xxgkhide=1",
+    "reason": "Queue-retained unsuccessful route; not retried in this bounded run."
   },
   {
-    "url": "https://zrzyj.taian.gov.cn/"
+    "url": "https://zrzyj.taian.gov.cn/",
+    "reason": "Queue-retained unsuccessful route; not retried in this bounded run."
   },
   {
-    "url": "https://zrzyj.taian.gov.cn/art/2025/7/8/art_51079_10332021.html"
+    "url": "https://zrzyj.taian.gov.cn/art/2025/7/8/art_51079_10332021.html",
+    "reason": "Direct current web probe returned 404 although the search index still exposed the official article; no parcel endpoint was obtained."
   },
   {
-    "url": "https://zrzyj.taian.gov.cn/art/2024/1/9/art_51079_10323010.html"
+    "url": "https://zrzyj.taian.gov.cn/art/2024/1/9/art_51079_10323010.html",
+    "reason": "Queue-retained unsuccessful route; not retried in this bounded run."
+  },
+  {
+    "url": "https://zrzyj.taian.gov.cn/col/col47409/",
+    "reason": "Current web open returned cache miss; indexed page only exposed the section title and no public service URL."
+  },
+  {
+    "url": "https://m.sd.gov.cn/col/col97993/index.html",
+    "reason": "Current web open timed out; no public parcel service was obtained."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/map.html",
+    "reason": "Public page returned a JavaScript-required shell; no parcel layer or anonymous polygon response was exposed."
+  },
+  {
+    "url": "https://sdmap.gov.cn/mapAPI.html",
+    "reason": "Direct web open timed out; indexed official documentation described only general base/dynamic/feature services, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://zrzyj.taian.gov.cn/art/2023/7/25/art_47377_10317835.html"
+  },
+  {
+    "url": "https://lbs.sdmap.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
   }
 ]

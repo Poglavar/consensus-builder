@@ -1,17 +1,30 @@
 [
   {
-    "url": "https://balochistan.gov.pk/wp-content/uploads/2025/09/DEVELOOPMENT-2025-26.pdf"
+    "url": "https://balochistan.gov.pk/wp-content/uploads/2025/09/DEVELOOPMENT-2025-26.pdf",
+    "reason": "Prior failed route supplied in the queue context; not retried because it is a development-budget document rather than a parcel service."
   },
   {
-    "url": "https://balochistan.gov.pk/wp-content/uploads/2025/06/PSDP-2025-26.pdf"
+    "url": "https://balochistan.gov.pk/wp-content/uploads/2025/06/PSDP-2025-26.pdf",
+    "reason": "Prior failed route supplied in the queue context; not retried because it is a development-budget document rather than a parcel service."
   },
   {
-    "url": "https://bor.balochistan.gov.pk/blrmis-project/"
+    "url": "https://bor.balochistan.gov.pk/blrmis-project/",
+    "reason": "The prior route failure was supplied in the queue context, but the current page was rechecked successfully; it is project prose and GIS scope evidence, not the working polygon endpoint."
   },
   {
-    "url": "https://bor.balochistan.gov.pk/objectives/"
+    "url": "https://bor.balochistan.gov.pk/objectives/",
+    "reason": "Prior failed route supplied in the queue context; not retried because the current BLRMIS project and homepage provided the relevant provincial evidence."
   },
   {
-    "url": "https://balochistan.gov.pk/"
+    "url": "https://balochistan.gov.pk/",
+    "reason": "Prior failed route supplied in the queue context; not retried because the Board of Revenue and Survey of Pakistan first-party routes were available."
+  },
+  {
+    "url": "https://api.ssbacha.net/api/districts",
+    "reason": "One initial anonymous GET attempt timed out at the 20-second bound; a later bounded retry succeeded with the district list."
+  },
+  {
+    "url": "https://api.ssbacha.net/api/parcels/filtered",
+    "reason": "404"
   }
 ]

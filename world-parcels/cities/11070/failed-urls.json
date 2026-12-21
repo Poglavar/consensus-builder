@@ -1,8 +1,35 @@
 [
   {
-    "url": "https://www.zghy.gov.cn/"
+    "url": "https://www.zghy.gov.cn/",
+    "reason": "Prior failed URL supplied by the queue; current DNS/HTTPS route was not used as evidence of absent cadastre. The district's indexed official subpages were checked instead."
   },
   {
-    "url": "https://www.huaian.gov.cn/col/16657_173466/art/o/17197632/1722585018831ujb1Nrta.html"
+    "url": "https://www.huaian.gov.cn/col/16657_173466/art/o/17197632/1722585018831ujb1Nrta.html",
+    "reason": "Prior failed URL supplied by the queue; current indexed official page was rechecked and documents cadastral-map visualization but does not expose parcel geometry."
+  },
+  {
+    "url": "https://zghy.gov.cn/",
+    "reason": "DNS resolution failed for the no-www district-government route; official indexed www.zghy.gov.cn subpages were used instead."
+  },
+  {
+    "url": "https://bsdt.huaian.gov.cn/ipgs/r/project/bsdtV2/fjs/jszwfw/mainV2.js?v=adca806469",
+    "reason": "Relative static-asset reconstruction returned HTTP 404 while inspecting the official portal; the working root static path was then fetched and exposed the registration backend route."
+  },
+  {
+    "url": "https://112.184.78.250:18888/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "Anonymous HTTPS GET timed out after 20 seconds; no credentials, login, CAPTCHA bypass, or TLS-verification exception was attempted. Retry the same official endpoint from a reachable network path and inspect its public configuration."
+  },
+  {
+    "url": "https://222.184.78.250:11443/electronic-seal/portal",
+    "reason": "Official portal JavaScript dependency timed out after 20 seconds; it is an electronic-seal dependency, not a parcel layer. No retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/tdtsite05/rest/services/huaian/vec_latest/MapServer/0"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/tdtsite05/rest/services/huaian_landinvestment/landSupplyPlot/MapServer/0"
+  },
+  {
+    "url": "https://112.1.26.24:18888/estateplat-olcommon/api/v2/jszwfwModel/redirecturl"
   }
 ]

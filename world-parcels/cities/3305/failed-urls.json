@@ -16,6 +16,79 @@
     "reason": "timeout"
   },
   {
-    "url": "https://mapcarta.com/W989870831"
+    "url": "https://mapcarta.com/W989870831",
+    "reason": "Supplied prior failure; location page only, not a parcel service."
+  },
+  {
+    "url": "http://esup.zanjan.ir/",
+    "reason": "Anonymous HTTP request timed out."
+  },
+  {
+    "url": "https://esup.zanjan.ir/",
+    "reason": "Anonymous HTTPS request timed out."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "Official cadastre portal lead; anonymous request timed out within 15 seconds."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/portal",
+    "reason": "Anonymous request timed out within 15 seconds."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/api",
+    "reason": "Anonymous request timed out within 15 seconds."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/swagger/index.html",
+    "reason": "Anonymous request did not complete within the bounded command timeout."
+  },
+  {
+    "url": "https://iransdi.ncc.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://iransdi.ncc.org.ir/",
+    "reason": "No successful anonymous response in the bounded check."
+  },
+  {
+    "url": "https://kateb.ir/",
+    "reason": "No successful anonymous parcel response in the bounded check; request timed out."
+  },
+  {
+    "url": "https://estate.ssaa.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://estate.ssaa.ir/portal",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://sabtemelk.ssaa.ir/",
+    "reason": "Anonymous request timed out."
+  },
+  {
+    "url": "https://zamin.gov.ir/api/account/profile",
+    "reason": "HTTP 401 authentication wall; no login attempted."
+  },
+  {
+    "url": "https://zamin.gov.ir/api/land",
+    "reason": "HTTP 200 SPA fallback, not a parcel response."
+  },
+  {
+    "url": "https://zamin.gov.ir/api/map",
+    "reason": "HTTP 200 SPA fallback, not a parcel response."
+  },
+  {
+    "url": "https://zamin.gov.ir/api/cadastre",
+    "reason": "HTTP 200 SPA fallback, not a parcel response."
+  },
+  {
+    "url": "https://zamin.gov.ir/api/parcel",
+    "reason": "HTTP 200 SPA fallback, not a parcel response."
+  },
+  {
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/ArcGIS/rest/services/View_Iran_Entities_Provincial_City_Map_Data/FeatureServer/0",
+    "reason": "Rejected as wrong layer; no polygon and no parcel identity retained."
   }
 ]

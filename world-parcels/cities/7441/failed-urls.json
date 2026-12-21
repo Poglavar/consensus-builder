@@ -12,15 +12,39 @@
     "reason": "503"
   },
   {
-    "url": "https://dlrs.gov.bd/site/page/767754cd-5340-4356-851f-210c944f5ba8/Find-Mouza-Map"
+    "url": "https://dlrs.gov.bd/site/page/767754cd-5340-4356-851f-210c944f5ba8/Find-Mouza-Map",
+    "reason": "Supplied prior failed page; current DLRS zone page and live map catalogue were used instead."
   },
   {
-    "url": "https://dlrs.portal.gov.bd/"
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Supplied prior failed page; current DLRS first-party jurisdiction and map catalogue evidence were used instead."
   },
   {
-    "url": "https://map.land.gov.bd/"
+    "url": "https://map.land.gov.bd/",
+    "reason": "Supplied prior failed route; current page and JavaScript recheck returned HTTP 200, but no Feni parcel geometry was exposed."
   },
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Supplied prior failed route; current official map catalogue was used instead and returned only metadata/raster-document products."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Aglobal_search&BBOX=91.38,23.00,91.41,23.03&maxFeatures=10&outputFormat=application/json&srsName=EPSG:4326",
+    "reason": "HTTP 200 ServiceExceptionReport: PostgreSQL pg_hba.conf rejects the provider connection for database dmms; no features returned."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Aglobal_search_1&BBOX=91.38,23.00,91.41,23.03&maxFeatures=10&outputFormat=application/json&srsName=EPSG:4326",
+    "reason": "HTTP 200 ServiceExceptionReport with the same PostgreSQL pg_hba.conf rejection; repeated provider failure stopped."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Direct Feni district-code request returned HTTP 200 with an empty upazila list; no Feni parcel cascade was exposed."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "Direct Feni Sadar administrative-boundary request returned HTTP 500 Server Error; no parcel geometry."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search?division=%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE&district=%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80&upazila=%E0%A6%AB%E0%A7%87%E0%A6%A8%E0%A7%80&limit=21&page=1",
+    "reason": "HTTP 400 missing required search parameters; the current catalogue requires a mouza parameter. Corrected Feni/Feni Sadar/Feni request returned map metadata only."
   }
 ]

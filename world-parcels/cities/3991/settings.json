@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3991",
+  "name": "Kharkiv",
+  "countryCode": "UA",
+  "point": [
+    49.9875116472834,
+    36.2663445587846
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "ua-kharkiv-arcgis-address-plots",
+      "name": "Kharkiv municipal Address_Plots",
+      "adapter": "arcgis",
+      "endpoint": "https://ar.khmr.gov.ua/arcgis/rest/services/ARAddressPlots/MapServer/0",
+      "idField": "OBJECTID",
+      "objectIdField": "OBJECTID",
+      "idType": "integer",
+      "idPrefix": "kharkiv-address-plots:OBJECTID/",
+      "outFields": [
+        "OBJECTID"
+      ],
+      "queryFormat": "geojson",
+      "idsQueryMode": "direct-object-ids",
+      "boundsQueryMode": "object-ids",
+      "boundsSrid": 28467,
+      "boundsProjection": "+proj=tmerc +lat_0=0 +lon_0=36 +k=1 +x_0=-1009.35 +y_0=-5526802.42 +ellps=krass +towgs84=24.0,-121.0,-76.0,0.0,0.0,0.0,0.0 +units=m +no_defs",
+      "responseSrid": 28467,
+      "responseProjection": "+proj=tmerc +lat_0=0 +lon_0=36 +k=1 +x_0=-1009.35 +y_0=-5526802.42 +ellps=krass +towgs84=24.0,-121.0,-76.0,0.0,0.0,0.0,0.0 +units=m +no_defs",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "countryCode": "UA",
+      "metricSrid": 32637,
+      "cityIds": [
+        "kharkiv"
+      ],
+      "operator": "Kharkiv City Council municipal address registry",
+      "attribution": "Kharkiv City Council / Kharkiv municipal geo-portal",
+      "licenceNote": "No explicit vector reuse licence found in inspected municipal viewer configuration or layer metadata. Anonymous access does not establish redistribution rights.",
+      "scope": "Municipal registry land-plot polygons with cadastral references; central Kharkiv bounded evidence only. State Land Cadastre equivalence, currentness and citywide completeness are unverified.",
+      "catalogueUrl": "https://geo-portal.khmr.gov.ua/kharkiv/index.html",
+      "capabilities": {
+        "exactId": true,
+        "areaEnumeration": true,
+        "bbox": true,
+        "geometry": "full-wgs84"
+      }
+    }
+  ]
+}

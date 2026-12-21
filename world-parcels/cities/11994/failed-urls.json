@@ -1,8 +1,41 @@
 [
   {
-    "url": "https://chzx.zygh.xm.gov.cn:9000/"
+    "url": "https://chzx.zygh.xm.gov.cn:9000/",
+    "reason": "Prior evidence records a timeout; route was not retried because it was already a failed URL and no cause-fixing change was available."
   },
   {
     "url": "https://www.ixiamen.org.cn/yyzx/202209/t20220909_94940.htm"
+  },
+  {
+    "url": "https://map.zygh.xm.gov.cn/",
+    "reason": "DNS resolution failed before HTTP response; viewer and parcel layer could not be discovered."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "HTTPS connection timed out after 20 seconds; no response and no parcel geometry."
+  },
+  {
+    "url": "https://app.fjmap.net/",
+    "reason": "HTTPS connection timed out after 20 seconds; no response and no parcel geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=2&storeId=22&storeName=%E7%A6%8F%E5%BB%BA%E7%9C%81%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E4%B8%AD%E5%BF%83",
+    "reason": "HTTP 502 from the direct national catalogue request; indexed catalogue content exposed no parcel polygon route."
+  },
+  {
+    "url": "https://ixm.xm.gov.cn/yyzx/202209/t20220909_94940.htm",
+    "reason": "TLS certificate expired under default verification; no certificate bypass used. The route is also prior identity-gated evidence, not an anonymous vector source."
+  },
+  {
+    "url": "https://zygh.xm.gov.cn/zfxxgk/zfxxgkml/zhxx/tzgg/202610/t20261009_3020492.htm"
+  },
+  {
+    "url": "https://zygh.xm.gov.cn/"
+  },
+  {
+    "url": "https://www.saac.gov.cn/daj/c100298/202403/5189e53e6fbf412d8172c547e6eef295.shtml"
+  },
+  {
+    "url": "https://zrzyt.fujian.gov.cn/zwgk/xwdt/zrzyyw/202401/t20240118_6382641.htm"
   }
 ]

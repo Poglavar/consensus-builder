@@ -12,15 +12,27 @@
     "reason": "404"
   },
   {
-    "url": "https://mbase.mkrada.gov.ua/home"
+    "url": "https://mbase.mkrada.gov.ua/home",
+    "reason": "Provided prior failed route; fresh 2026-10-23 fetch returned HTTP 200 and is recorded as successful current evidence."
   },
   {
-    "url": "https://mkrada.gov.ua/content/geoportal-mistobudivnogo-kadastru.html"
+    "url": "https://mkrada.gov.ua/content/geoportal-mistobudivnogo-kadastru.html",
+    "reason": "Provided prior failed route; current indexed municipal-purpose result did not expose a parcel endpoint."
   },
   {
-    "url": "https://mykolaivska.land.gov.ua/kadastr-i-reiestratsiia/natsionalna-kadastrova-systema/"
+    "url": "https://mykolaivska.land.gov.ua/kadastr-i-reiestratsiia/natsionalna-kadastrova-systema/",
+    "reason": "Provided prior failed route; not retried."
   },
   {
-    "url": "https://nsdi.gov.ua/docs/api/v2/gis.html"
+    "url": "https://nsdi.gov.ua/docs/api/v2/gis.html",
+    "reason": "Provided prior failed route; not retried."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/4810136300:03:012:0048",
+    "reason": "HTTP 404 JSON not-found response; no geometry."
+  },
+  {
+    "url": "https://back.geoserver.click/api/landuse/4810136300:01:008:0024",
+    "reason": "HTTP 404 JSON not-found response; no geometry."
   }
 ]

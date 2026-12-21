@@ -1,11 +1,47 @@
 [
   {
-    "url": "https://www.moj.gov.iq/contact_us.php"
+    "url": "https://www.moj.gov.iq/contact_us.php",
+    "reason": "Retained from the prior failed-route list; recheck 2026-10-20 returned HTTP 200 official registry directory, but still no anonymous parcel-vector endpoint."
   },
   {
-    "url": "https://www.moj.gov.iq/view.9996/"
+    "url": "https://www.moj.gov.iq/view.9996/",
+    "reason": "Retained from the prior failed-route list; recheck 2026-10-20 returned HTTP 200 local registry news, but still no anonymous parcel-vector endpoint."
   },
   {
-    "url": "https://diw-mun.gov.iq/Building.aspx"
+    "url": "https://diw-mun.gov.iq/Building.aspx",
+    "reason": "Retained from the prior failed-route list; recheck 2026-10-20 returned HTTP 200 municipal form, but no public parcel-vector endpoint."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51473/10043/org",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4fc9734d03784b1b915ccbedd9bb8d30?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 400: Item does not exist or is inaccessible."
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9_WFL1/FeatureServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required; no login or bypass attempted."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/eb6f54cab1c74c5692244df0700782e8?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 400: item does not exist or is inaccessible."
+  },
+  {
+    "url": "https://services.arcgis.com/WuOOLJRNDvMolc3x/arcgis/rest/services/Safwan_IRAQ_gdb/FeatureServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required; search metadata places the item in Maysan, outside Diwaniyah."
+  },
+  {
+    "url": "https://diwaniya.gov.iq/",
+    "reason": "HTTP 200 suspended-site placeholder; no official governorate service links available."
+  },
+  {
+    "url": "https://www.arcgis.com/home/webmap/viewer.html?webmap=4fc9734d03784b1b915ccbedd9bb8d30&extent=43.4402,32.8758,45.4686,33.8245"
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9_WFL1/FeatureServer"
+  },
+  {
+    "url": "https://services.arcgis.com/WuOOLJRNDvMolc3x/arcgis/rest/services/Safwan_IRAQ_gdb/FeatureServer"
   }
 ]

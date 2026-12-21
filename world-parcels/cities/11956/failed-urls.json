@@ -1,18 +1,47 @@
 [
   {
-    "url": "https://zrzyghj.ningbo.gov.cn/"
+    "url": "https://zrzyghj.ningbo.gov.cn/",
+    "reason": "Prior city evidence: no HTTP response; proxy 502/host unreachable. Not retried because the failed route was already recorded and a current zgj.ningbo.gov.cn route was checked."
   },
   {
-    "url": "https://www.ningbo.gov.cn/"
+    "url": "https://www.ningbo.gov.cn/",
+    "reason": "Prior city evidence: no HTTP response; TLS syscall/connection failure. Not retried."
   },
   {
-    "url": "https://data.ningbo.gov.cn/"
+    "url": "https://data.ningbo.gov.cn/",
+    "reason": "Prior city evidence: connection reset/no HTTP response. Not retried."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
     "reason": "418"
   },
   {
-    "url": "https://ningbo.tianditu.gov.cn/"
+    "url": "https://ningbo.tianditu.gov.cn/",
+    "reason": "Prior city evidence: proxy 502/host unreachable. Not retried."
+  },
+  {
+    "url": "https://zgj.ningbo.gov.cn/",
+    "reason": "Current GET returned HTTP 403 Forbidden with an anti-bot/rate-limit response; access controls were not bypassed."
+  },
+  {
+    "url": "https://yzt.nbmz.ningbo.gov.cn/yzt/biz/map/map.html",
+    "reason": "Current GET returned HTTP 403 Forbidden; no viewer configuration or parcel response was obtained."
+  },
+  {
+    "url": "https://databus.dataq.zgj.ningbo.gov.cn/NBS_GG_DB/GeoScene/ogc/server/rest/services/SYFBSJ/GTBGDC2022/MapServer",
+    "reason": "Current metadata GET timed out after 25 seconds. No retry was made after the bounded timeout because the service was repeatedly unavailable in prior evidence and no positive parcel response was obtained."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/search/list",
+    "reason": "The initial form-encoded catalog search request returned HTTP 200 with success=false; the corrected JSON request succeeded but returned catalog records without a Ningbo parcel-polygon service."
+  },
+  {
+    "url": "https://land.zgj.ningbo.gov.cn/qyzd/api/land/marketPageList"
+  },
+  {
+    "url": "https://land.zgj.ningbo.gov.cn/qyzdyjs-map/"
+  },
+  {
+    "url": "https://www.nbmap.gov.cn/"
   }
 ]

@@ -1,15 +1,82 @@
 [
   {
-    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior known TKGM route; used only for purpose context and excluded from new-source probing."
   },
   {
     "url": "https://parselsorguv2.tkgm.gov.tr/",
     "reason": "accessible search result; direct fetch unavailable in shell environment"
   },
   {
-    "url": "https://www.tkgm.gov.tr/elazig-bm"
+    "url": "https://www.tkgm.gov.tr/elazig-bm",
+    "reason": "Supplied prior unsuccessful Elazığ regional route; current regional custodian evidence was obtained from indexed official TKGM pages instead of repeating the failed fetch."
   },
   {
-    "url": "https://apps.apple.com/tr/app/tkgm-parsel-sorgu/id1039822649"
+    "url": "https://apps.apple.com/tr/app/tkgm-parsel-sorgu/id1039822649",
+    "reason": "Supplied prior unsuccessful known TKGM mobile route; not a new public polygon source and not retried."
+  },
+  {
+    "url": "https://cbs.elazig.bel.tr/",
+    "reason": "Official municipal CBS host root timed out before viewer configuration could be obtained."
+  },
+  {
+    "url": "https://cbs.elazig.bel.tr/cbsportal/anasayfa",
+    "reason": "Official municipal CBS viewer timed out before HTML/configuration could be obtained."
+  },
+  {
+    "url": "https://cbs.elazig.bel.tr/cbsportal/kentbilgisistemi",
+    "reason": "Official municipal Kent Rehberi viewer timed out before HTML/configuration could be obtained."
+  },
+  {
+    "url": "https://cbs.elazig.bel.tr/cbsportal/harita",
+    "reason": "Official municipal map viewer timed out; HTTP fallback also failed."
+  },
+  {
+    "url": "https://cbs.elazig.bel.tr/cbsportal/eimar",
+    "reason": "Official municipal e-imar/CBS route timed out; no parcel-vector response obtained."
+  },
+  {
+    "url": "http://cbs.elazig.bel.tr/cbsportal/harita",
+    "reason": "HTTP fallback to the official municipal map host timed out."
+  },
+  {
+    "url": "https://ebelediye.elazig.bel.tr/webportal/index.php?wwsayfa=25",
+    "reason": "Official e-municipality route timed out during bounded anonymous fetch."
+  },
+  {
+    "url": "https://ebelediye.elazig.bel.tr/webportal/index.php?wwsayfa=8888",
+    "reason": "Official e-municipality route timed out during bounded anonymous fetch."
+  },
+  {
+    "url": "https://keos.elazig.bel.tr/keos/",
+    "reason": "A separately checked NetGIS-style alternative hostname did not resolve; no service was inferred from the guessed route."
+  },
+  {
+    "url": "https://keos.elazig.bel.tr/Netgis7/ncwebgisservice.asmx/RunXML",
+    "reason": "A separately checked NetGIS-style alternative service hostname did not resolve; no POST was sent."
+  },
+  {
+    "url": "http://keos.elazig.bel.tr/keos/",
+    "reason": "A separately checked NetGIS-style alternative HTTP hostname did not resolve."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/cografiveriservishavuzu",
+    "reason": "National TUCBS public catalog connection timed out."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/cografiveriservishavuzu/",
+    "reason": "National TUCBS public catalog trailing-slash route also timed out; this was not used to claim endpoint novelty."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/",
+    "reason": "National TUCBS public API root timed out."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/tucbs_uygulama_semalari",
+    "reason": "National TUCBS schema route timed out."
+  },
+  {
+    "url": "https://tucbs-publicapi.csb.gov.tr/cografiveriservishavuzu",
+    "reason": "Documented older TUCBS catalog hostname did not resolve."
   }
 ]

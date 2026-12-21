@@ -8,9 +8,27 @@
     "reason": "403"
   },
   {
-    "url": "https://zrzyt.zj.gov.cn/art/2024/12/27/art_1229453692_272070.html"
+    "url": "https://zrzyt.zj.gov.cn/art/2024/12/27/art_1229453692_272070.html",
+    "reason": "Inherited queue route with no usable parcel result; not retried in this run."
   },
   {
-    "url": "https://lbs.tianditu.gov.cn/server/search2.html"
+    "url": "https://lbs.tianditu.gov.cn/server/search2.html",
+    "reason": "Inherited queue route with no usable parcel result; not retried in this run."
+  },
+  {
+    "url": "https://www.fuyang.gov.cn/",
+    "reason": "HTTP 420 custom-pages error; no local parcel route could be inspected."
+  },
+  {
+    "url": "https://hzycsl.zjzwfw.gov.cn/sqdj/hz-estate/static/js/app.3a67c01f.js",
+    "reason": "First bounded fetch had DNS resolution failure; a single retry succeeded, but the app exposed only registration/login/form code and no parcel geometry."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/Q3mm6%2F20200618120249000044",
+    "reason": "HTTP 302 for sourceCode path; the corrected catalog-record ID route was then inspected."
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/catalogDetail/Q3mm6/20200618120249000044",
+    "reason": "HTTP 302; redirected follow-up reached HTTP 405 /dopServer/404.html. No parcel data was returned."
   }
 ]

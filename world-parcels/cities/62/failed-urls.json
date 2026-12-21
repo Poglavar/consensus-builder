@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://dgrn.gov.st/reg_pred_cid.php",
+    "reason": "Official page is a registry-procedure page with no public parcel geometry or spatial API; unusable as a parcel dataset."
+  },
+  {
+    "url": "https://dgrn.gov.st/video.php",
+    "reason": "Official digitalisation project page concerns paper registry records and exposes no parcel vector, map service or safe feature IDs."
+  },
+  {
+    "url": "https://pnot.gov.st/ajax/load_files.php",
+    "reason": "The official Água Grande file-list route returned planning PDFs only, not cadastral vector data."
+  },
+  {
+    "url": "https://pnot.gov.st/upload/agua-grande/proposta/PDDAG_02_P_Ordenamento.pdf",
+    "reason": "Planning/land-use PDF; not a cadastral parcel dataset, with no parcel feature schema or safe IDs."
+  },
+  {
+    "url": "https://services.arcgis.com/CCZiGSEQbAxxFVh3/ArcGIS/rest/services/RiosArecalerPoligonosSaoTome/FeatureServer",
+    "reason": "Observed service is explicitly RiosArecalerPoligonos, a river/area layer, not cadastral parcels; full extent does not intersect the WUP point."
+  },
+  {
+    "url": "https://services.arcgis.com/CCZiGSEQbAxxFVh3/ArcGIS/rest/services/RiosArecalerPoligonosSaoTome/FeatureServer/0",
+    "reason": "Observed layer schema has OBJECTID and Nom for river polygons only; no parcel semantics or city coverage."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=%22Sao%20Tome%22",
+    "reason": "General ArcGIS catalog search returned no São Tomé cadastral parcel layer."
+  },
+  {
+    "url": "https://dgrn.gov.st/index.php"
+  },
+  {
+    "url": "https://backstp.gov.st/uploads/Dr_2025_n_07_SI_1_1_f846a86004.pdf"
+  },
+  {
+    "url": "https://pnot.gov.st/"
+  },
+  {
+    "url": "https://pnot.gov.st/js/index.js"
+  },
+  {
+    "url": "https://services.arcgis.com/CCZiGSEQbAxxFVh3/ArcGIS/rest/services/RiosArecalerPoligonosSaoTome/FeatureServer/0/query?f=json&where=1%3D1&geometry=6.72300414935584%2C0.328190377811241%2C6.73300414935584%2C0.338190377811241&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true"
+  },
+  {
+    "url": "https://documents1.worldbank.org/curated/ru/656351570563734606/pdf/Turning-Smallness-into-Uniqueness-Six-Key-Challenges-to-Unlock-Sao-Tome-and-Principe-Growth-s-Potential-Summary-Report.pdf"
+  }
+]

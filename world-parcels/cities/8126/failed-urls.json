@@ -4,9 +4,80 @@
     "reason": "499"
   },
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Prior queue evidence listed the route as unsuccessful; the current public viewer route was checked instead."
   },
   {
-    "url": "https://sialkot.punjab.gov.pk/Revenue_Department_Sialkot"
+    "url": "https://sialkot.punjab.gov.pk/Revenue_Department_Sialkot",
+    "reason": "Prior queue evidence listed the route as unsuccessful; the official page was independently confirmed in current indexed results, while a direct bounded fetch timed out."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/32?f=pjson",
+    "reason": "Current layer metadata request without the public viewer token returned HTTP 499 Token Required; no access control was bypassed."
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDivisionsList",
+    "reason": "Current public map-qc page returned HTTP 401 Bearer for the hierarchy endpoint. No login or credential route was attempted."
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDistrictsList/??",
+    "reason": "Invalid unauthenticated hierarchy probe returned the login HTML rather than district data; not used as parcel evidence."
+  },
+  {
+    "url": "https://uiptlive2.urbanunit.gov.pk:8019/",
+    "reason": "New official Excise-linked UIPT service; DNS resolved but anonymous HTTPS connection timed out on the advertised port 8019 on the initial request and two bounded retries. No geometry or schema returned."
+  },
+  {
+    "url": "http://uiptlive2.urbanunit.gov.pk:8019/",
+    "reason": "Bounded alternate-protocol retry timed out; HTTPS remains the official advertised protocol."
+  },
+  {
+    "url": "https://uiptlive2.urbanunit.gov.pk:8019/index.html",
+    "reason": "Bounded direct document-path retry timed out; no viewer/API response returned."
+  },
+  {
+    "url": "http://dashboards.urbanunit.gov.pk/gis_portal/",
+    "reason": "Historical Urban Unit GIS portal route timed out; no public parcel response."
+  },
+  {
+    "url": "https://dashboards.urbanunit.gov.pk/gis_portal/",
+    "reason": "Historical Urban Unit GIS portal route timed out; no public parcel response."
+  },
+  {
+    "url": "https://dashboards.urbanunit.gov.pk/",
+    "reason": "Historical Urban Unit dashboard host timed out; no public parcel response."
+  },
+  {
+    "url": "http://dashboards.urbanunit.gov.pk/gis_portal/index.php",
+    "reason": "Historical Urban Unit GIS portal route did not return before the bounded request window; no public parcel response."
+  },
+  {
+    "url": "https://www.urbanunit.gov.pk/projects/Index/10",
+    "reason": "TLS certificate name mismatch on direct fetch; TLS verification was not disabled. Indexed official content was used only for project-purpose evidence."
+  },
+  {
+    "url": "https://ipv4.urbanunit.gov.pk/projects/Index/10",
+    "reason": "TLS certificate name mismatch on direct fetch; TLS verification was not disabled."
+  },
+  {
+    "url": "https://urbanunit.gov.pk/projects/Index/10",
+    "reason": "Official host returned HTTP 503; no parcel endpoint exposed."
+  },
+  {
+    "url": "https://www.geonode.pakistangis.org/",
+    "reason": "Community GeoNode alternative timed out; no first-party Sialkot parcel layer observed."
+  },
+  {
+    "url": "https://excise.punjab.gov.pk/gis",
+    "reason": "Official GIS page was identified, but the direct bounded fetch timed out; indexed page exposed only images and no public geometry endpoint."
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/sialkot/"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
   }
 ]

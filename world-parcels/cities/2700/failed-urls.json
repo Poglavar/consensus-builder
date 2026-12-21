@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "Anonymous GET timed out at 25 seconds; no retry because the scoped parcel-search route was available."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-commune",
+    "reason": "Anonymous GET timed out at 12 seconds; no retry because the scoped cadastral dictionaries and parcel-search route were available."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/getDictionary?category=localite",
+    "reason": "HTTP 200 returned an empty array; no localite result was available from this route."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/getDictionary?category=caddistrict",
+    "reason": "First anonymous attempt timed out at 60 seconds; a later bounded retry returned the 21 cadastral districts."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-search",
+    "reason": "Initial exploratory request with an unscoped/invalid block-1 plot-1 payload timed out; later scoped Bulegeni requests on the same endpoint succeeded."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-searchfilter",
+    "reason": "First block-5 filter request timed out; one bounded retry returned lots 164 and 209. The URL was not abandoned as a source failure."
+  },
+  {
+    "url": "https://www.bulambuli.go.ug/dept/administration",
+    "reason": "Official local page has land inspection/physical planning context but no public cadastral parcel endpoint or download."
+  },
+  {
+    "url": "https://mlhud.go.ug/lands-managment/department-of-surveys-and-mapping/",
+    "reason": "Official survey/cadastral service page exposes prose and fees, not machine-readable parcel polygons."
+  },
+  {
+    "url": "https://mlhud.go.ug/department-of-land-registration/",
+    "reason": "Official land-register custodian page exposes services/procedure, not public parcel geometry."
+  }
+]

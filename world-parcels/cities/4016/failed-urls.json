@@ -2,5 +2,33 @@
   {
     "url": "https://ide.igvsb.gob.ve/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
     "reason": "timeout/unknown"
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.igvsb.gob.ve/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://contribuyentes.sigat.net/api/v1/contribuyente/alcaldias/15/catastro?cod=01-01-01-01",
+    "reason": "HTTP 403 anonymous access denied."
+  },
+  {
+    "url": "https://services5.arcgis.com/MX70OJh403XO2W2E/arcgis/rest/services/MUNICIPIO_SUCRE_MIRANDA/FeatureServer?f=pjson",
+    "reason": "ArcGIS error 499 Token Required; service is also for neighboring Municipio Sucre, not Plaza/Guarenas."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/a636e933a1624f7eacfac969ff278756/data?f=pjson",
+    "reason": "ArcGIS item response 403 Subscription is disabled; no layer data or geometry was available."
   }
 ]

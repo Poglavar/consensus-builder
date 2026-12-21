@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3037",
+  "name": "Hiroshima",
+  "countryCode": "JP",
+  "point": [
+    34.4082401125981,
+    132.45216492325
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "jp-moj-hiroshima-asaminami-registered-map-2026",
+      "adapter": "geojson-snapshot",
+      "endpoint": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/34/aigid-moj-34105/34105_%E5%BA%83%E5%B3%B6%E5%B8%82%E5%AE%89%E4%BD%90%E5%8D%97%E5%8C%BA_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%993%E7%B3%BB_%E7%AD%86R_2026.geojson",
+      "idPrefix": "jp-moj-hiroshima-asaminami-registered-map-2026/geometry-sha256-v1/",
+      "identityKind": "geometry-sha256-v1",
+      "snapshotIdentityRecipe": "source-geometry-json-v1",
+      "idFields": [],
+      "outFields": [],
+      "expectedSnapshotSha256": "c3876d6152f8768c26522835d710e3c7fd4e8b254264b75f7ad4f0d47294c231",
+      "expectedSnapshotFeatures": 20881,
+      "expectedEtag": "\"837261ac9d9c2ea44fb98e9c22f4182e-3\"",
+      "maxSnapshotBytes": 25165824,
+      "maxSnapshotFeatures": 22000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "bbox": [
+        132.323843134,
+        34.43132322,
+        132.508352609,
+        34.492169165
+      ],
+      "name": "Ministry of Justice registry-office map data, Hiroshima City Asaminami Ward, 2026 public-coordinate GeoJSON",
+      "countryCode": "JP",
+      "cityIds": [
+        "hiroshima"
+      ],
+      "metricSrid": 32653,
+      "sourceCrs": "OGC:CRS84",
+      "dataVersion": "2026",
+      "scope": "Partial Hiroshima City: Asaminami Ward georeferenced public-coordinate registry-map sheets only. Other wards and citywide completeness are unverified.",
+      "catalogueUrl": "https://www.geospatial.jp/ckan/api/3/action/package_show?id=aigid-moj-34105",
+      "licenceUrl": "https://www.geospatial.jp/ckan/organization/moj-mapdata",
+      "licenceNote": "CKAN reports CC BY; underlying Ministry of Justice terms and AIGID conversion notices require second-pass confirmation before activation.",
+      "attribution": "Japan Ministry of Justice registry-office map data; G-spatial Information Center / AIGID conversion, 2026. Selected public-coordinate Asaminami Ward polygons; source geometry unchanged.",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      }
+    }
+  ]
+}

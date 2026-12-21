@@ -1,11 +1,29 @@
 [
   {
-    "url": "https://www.nantong.gov.cn/ntsrmzf/ntxw/content/a96ace6c-05b3-4971-bbc5-c98c1ce22739.html"
+    "url": "https://www.nantong.gov.cn/ntsrmzf/ntxw/content/a96ace6c-05b3-4971-bbc5-c98c1ce22739.html",
+    "reason": "Prior failed route supplied by the queue; current direct GET returned HTTP 403 with X-Panyun-Error-Reason: ACL. The linked article was used only as discovery context, not as parcel evidence."
   },
   {
-    "url": "https://zrzy.jiangsu.gov.cn/nt/"
+    "url": "https://zrzy.jiangsu.gov.cn/nt/",
+    "reason": "Prior failure is stale: current direct GET returned HTTP 200 and was followed to the official Tianditu Nantong viewer. No parcel endpoint was found there."
   },
   {
-    "url": "https://www.nantong.gov.cn/ntsrmzf/sjbm_2024/content/33b5a7c4-3945-4791-98e3-3ae98a7e8acb.html"
+    "url": "https://www.nantong.gov.cn/ntsrmzf/sjbm_2024/content/33b5a7c4-3945-4791-98e3-3ae98a7e8acb.html",
+    "reason": "Prior failed URL supplied by the queue; retained as historical failure evidence and not treated as proof that Nantong lacks cadastre."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/mapjs2/rest/services?f=pjson",
+    "reason": "Official ArcGIS directory probe returned HTTP 404; no service catalog was available at this route."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/jsgeo/geoserver/rest/services?f=pjson",
+    "reason": "Official-looking geoserver REST directory probe returned HTTP 404; no service catalog was available at this route."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/nantong/backend/resource/getResourceDetail?resourceId=0186a55fac2202a8fa66855d9494006a&userId=",
+    "reason": "Public resource-detail request produced an empty reply. The corresponding catalog record was the Nantong vector basemap, not a parcel dataset; no retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
   }
 ]

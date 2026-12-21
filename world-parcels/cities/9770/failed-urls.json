@@ -1,23 +1,46 @@
 [
   {
-    "url": "https://zrzyhghj.xuchang.gov.cn/"
+    "url": "https://zrzyhghj.xuchang.gov.cn/",
+    "reason": "Prior unsuccessful municipal portal attempt; no usable parcel service was obtained from that route."
   },
   {
-    "url": "https://zrzyhghj.xuchang.gov.cn/ywdh/secondpage.html"
+    "url": "https://zrzyhghj.xuchang.gov.cn/ywdh/secondpage.html",
+    "reason": "Prior unsuccessful municipal route; it did not yield a usable anonymous parcel endpoint."
   },
   {
-    "url": "https://zrzyhghj.xuchang.gov.cn/ywdh/004003/20181217/a9325a74-5baa-428b-a34b-82c9187e1832.html"
+    "url": "https://zrzyhghj.xuchang.gov.cn/ywdh/004003/20181217/a9325a74-5baa-428b-a34b-82c9187e1832.html",
+    "reason": "Prior unsuccessful municipal route; procedure content was not a usable anonymous parcel service."
   },
   {
-    "url": "https://zrzyhghj.xuchang.gov.cn/gtdt/001001/20250115/37758dff-917a-42f0-8f60-07ab227a9158.html"
+    "url": "https://zrzyhghj.xuchang.gov.cn/gtdt/001001/20250115/37758dff-917a-42f0-8f60-07ab227a9158.html",
+    "reason": "Prior unsuccessful municipal route; no usable parcel geometry endpoint was obtained."
   },
   {
-    "url": "https://zrzyhghj.xuchang.gov.cn/openDetailDynamic.html?infoid=13f3e0d1-6b23-4dc6-9c1b-a435e70dacba"
+    "url": "https://zrzyhghj.xuchang.gov.cn/openDetailDynamic.html?infoid=13f3e0d1-6b23-4dc6-9c1b-a435e70dacba",
+    "reason": "Prior unsuccessful municipal route; agency information did not expose an anonymous parcel geometry service."
   },
   {
-    "url": "https://henan.tianditu.gov.cn/xuchang/"
+    "url": "https://henan.tianditu.gov.cn/xuchang/",
+    "reason": "Prior regional portal attempt unsuccessful/unavailable; no distinct usable Xuchang parcel endpoint was established."
   },
   {
-    "url": "https://henan.tianditu.gov.cn/xuchang/map.htm"
+    "url": "https://henan.tianditu.gov.cn/xuchang/map.htm",
+    "reason": "Prior regional map route unsuccessful/unavailable; no distinct usable parcel endpoint was established."
+  },
+  {
+    "url": "http://hnbdc.dnr.henan.gov.cn:8000/js/base/source.js",
+    "reason": "HTTP 404 from the regional portal's referenced JavaScript path."
+  },
+  {
+    "url": "http://hnbdc.dnr.henan.gov.cn:8000/js/view/map/map_tianditu.js",
+    "reason": "HTTP 404 from the regional portal's referenced map JavaScript path."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed during bounded national-route check; not absence evidence."
+  },
+  {
+    "url": "http://www.xcbdc.org.cn:7878/estate/forward/arcgis/rest/services/YTCF/ZD_DBZD/MapServer/0/query?f=json&where=1%3D1&geometry=113.80322%2C34.01445%2C113.82322%2C34.03445&geometryType=esriGeometryEnvelope&inSR=4490&outSR=4490&spatialRel=esriSpatialRelIntersects&outFields=ZDTYBM&returnGeometry=true",
+    "reason": "HTTP 200 headers but curl exit 28 after 25 seconds while receiving the 424816-byte body; reduced bbox succeeded. Record as transfer/request-size limitation, not provider absence."
   }
 ]

@@ -1,12 +1,60 @@
 [
   {
-    "url": "https://zrzyghj.km.gov.cn/"
+    "url": "https://zrzyghj.km.gov.cn/",
+    "reason": "Supplied prior failed route; not retried because the prior evidence already records failure and no new endpoint was indicated."
   },
   {
-    "url": "https://www.km.gov.cn/"
+    "url": "https://www.km.gov.cn/",
+    "reason": "Supplied prior failed route; not retried because the prior evidence already records failure and no new endpoint was indicated."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
     "reason": "418"
+  },
+  {
+    "url": "https://bdc.km.org.cn/",
+    "reason": "Current HTTPS route returned curl error 52, empty reply; no viewer or API configuration was exposed."
+  },
+  {
+    "url": "http://bdc.km.org.cn/",
+    "reason": "HTTP route returned 301 to the HTTPS route, which then returned curl error 52, empty reply."
+  },
+  {
+    "url": "https://km.tianditu.gov.cn/",
+    "reason": "Speculative city-node alternative did not resolve in DNS."
+  },
+  {
+    "url": "https://yn.tianditu.gov.cn/",
+    "reason": "Speculative provincial alias did not resolve in DNS; the live official host is yunnan.tianditu.gov.cn."
+  },
+  {
+    "url": "https://kmmap.km.gov.cn/",
+    "reason": "Speculative municipal map alias did not resolve in DNS."
+  },
+  {
+    "url": "https://maps1.ynmap.cn/tileServer/service/maps/ynTdVecM202311/3857/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "Catalog-declared land-use WMTS host timed out after bounded retries; no capabilities response was obtained."
+  },
+  {
+    "url": "https://smap1.ynmap.cn/service/raster/smap/ynTdVecM202311/3857/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "Alternative service-family route did not return a response within the bounded request window; it was not treated as a parcel source."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://yunnan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://yunnan.tianditu.gov.cn/static/js/main.7435dee9.chunk.js"
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/list?pageNum=1&pageSize=100&delFlag=1&siteId=530000000000"
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/list?pageNum=2&pageSize=100&delFlag=1&siteId=530000000000"
+  },
+  {
+    "url": "https://sso.ynmap.cn/yntdt/tdtyns/TdtDevService/list"
   }
 ]

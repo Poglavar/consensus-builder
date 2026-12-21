@@ -1,5 +1,36 @@
 [
   {
-    "url": "https://bdc.heyuan.gov.cn/"
+    "url": "https://bdc.heyuan.gov.cn/",
+    "reason": "Supplied prior queue evidence marked this root URL unsuccessful. The exact root was not retried; the current documented /HYApplyOnline/home.html route returned HTTP 200, so the prior root failure was not reproduced."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/actionapi/ZDTFHT/GetFHTInfoForYH"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/actionapi/ZDTFHT/GetFHTInfoForQLR"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/nr-gdland-web/"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/home.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.heyuan.gov.cn/bmjy/hyszrzyj/zrzy/content/post_685799.html"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/config.xml"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/templates/CXgather/ZDORFWFTSearch.html?infoC=2"
+  },
+  {
+    "url": "https://bdc.heyuan.gov.cn/HYApplyOnline/"
   }
 ]

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "http://jiangsu.tianditu.gov.cn/xinghua/",
+    "reason": "HTTP 404; old Xinghua Tianditu route no longer exposes a portal or service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/xinghua/",
+    "reason": "HTTP 404; HTTPS route also has no portal or parcel service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou/backend/",
+    "reason": "Anonymous request redirected to Tianditu OAuth and then received HTTP 418 CloudWAF; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1046",
+    "reason": "Official Taizhou catalogue route timed out/returned HTTP 400 during direct retrieval; indexed content was general mapping, not a verified cadastral parcel service."
+  },
+  {
+    "url": "https://tzxh.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=1132128101442233504000715001007&iddept_yw_inf=113212810144223350400071500100701&ql_kind=07&webId=70",
+    "reason": "Official registration procedure is login-gated and exposes no anonymous parcel layer or geometry."
+  },
+  {
+    "url": "https://xhzrbdc.com/?qgyc=xinghua",
+    "reason": "HTTP 200 returned only the official SPA shell; no anonymous parcel feature response, schema, CRS or safe ID was observed."
+  },
+  {
+    "url": "https://xhzrbdc.com/djtcx?qgyc=xinghua",
+    "reason": "HTTP 200 returned only the cadastral-map SPA shell; the underlying API could not be verified anonymously without credentials or bypassing the service flow."
+  }
+]

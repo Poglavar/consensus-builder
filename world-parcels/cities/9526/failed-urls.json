@@ -10,5 +10,21 @@
   {
     "url": "https://www.hljzhaodong.gov.cn/zd/c100352/",
     "reason": "403"
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=92",
+    "reason": "502"
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.hljzhaodong.gov.cn/search/api-gateway/jpaas-jsearch-web-server/search?serviceId=a173340c2402405d8621f98a272e41e6&q=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 200 response body said 当前页面不存在; no local parcel-search result or service endpoint was exposed."
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "HTTP 302 to /sso/login; no login or bypass attempted, and the generic vector-map purpose did not establish cadastral coverage."
   }
 ]

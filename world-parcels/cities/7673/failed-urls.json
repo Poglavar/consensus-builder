@@ -1,5 +1,47 @@
 [
   {
-    "url": "https://kab-jombang.atrbpn.go.id/"
+    "url": "https://kab-jombang.atrbpn.go.id/",
+    "reason": "Prior queue failure retained; not retried in this run under the instruction to avoid repeating failed routes without a recorded fix. Current search results identify it as the official local land-office site, but no public parcel API was evidenced there."
+  },
+  {
+    "url": "https://geoportal.jombangkab.go.id/geoserver/",
+    "reason": "HTTP 403 Forbidden on generic GeoServer route."
+  },
+  {
+    "url": "https://geoportal.jombangkab.go.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden on generic WMS route; the namespaced palapa WMS route was checked separately and succeeded."
+  },
+  {
+    "url": "https://geoportal.jombangkab.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403 Forbidden on generic OWS route; the namespaced palapa WFS route was checked separately and succeeded."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 body Forbidden without viewer authorization; no capabilities document returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 returned BHUMI application HTML rather than a WMS response."
+  },
+  {
+    "url": "https://konsolbhumi.atrbpn.go.id/bhumigs/umum/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 returned the Konsol application HTML rather than a WMS response."
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/umum/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "DNS resolution failed; no service response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "Bounded exact-point parcel POST was attempted without credentials or private token: first HTTP 404 Forbidden, then one standard Origin/Referer retry HTTP 401 Unauthorized."
+  },
+  {
+    "url": "https://www.jombangkab.go.id/index.php/layanan-publik"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bantuan/katalog_data"
+  },
+  {
+    "url": "https://geoportal.jombangkab.go.id/"
   }
 ]

@@ -16,6 +16,134 @@
     "reason": "getaddrinfo ENOTFOUND; no HTTP response"
   },
   {
-    "url": "https://gis.cantho.gov.vn/portal/apps/instantgallery/index.html?webmap=2f90698e50684964a78f80d8953f7389"
+    "url": "https://gis.cantho.gov.vn/portal/apps/instantgallery/index.html?webmap=2f90698e50684964a78f80d8953f7389",
+    "reason": "Prior recorded DNS failure; no HTTP response; not retried."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest?f=json",
+    "reason": "HTTP 500; ArcGIS Web Adaptor reported it could not access any ArcGIS Enterprise portal machines."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest/portals/self?f=json",
+    "reason": "HTTP 500; ArcGIS Web Adaptor reported it could not access any ArcGIS Enterprise portal machines."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/home",
+    "reason": "HTTP 500; ArcGIS Web Adaptor reported it could not access any ArcGIS Enterprise portal machines."
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/apiportal/api/Values?urlportal=https%3A%2F%2Fdosm.vnsdi.gov.vn%2Fportal",
+    "reason": "HTTP 500 JSON error from the national portal API."
+  },
+  {
+    "url": "https://gisun.esrivn.net/portal/sharing/rest/portals/self?f=json",
+    "reason": "DNS resolution failure during the current route investigation."
+  },
+  {
+    "url": "https://gisun.esrivn.net/portal/sharing/rest/search?f=json&num=100&q=Can%20Tho",
+    "reason": "DNS resolution failure during the current route investigation."
+  },
+  {
+    "url": "https://gisevn.esrivn.net/portal/sharing/rest/portals/self?f=json",
+    "reason": "No response before the bounded request command timed out."
+  },
+  {
+    "url": "https://maps.vietbando.com/",
+    "reason": "Connection timed out after 30 seconds; no HTTP response."
+  },
+  {
+    "url": "http://maps.vietbando.com/",
+    "reason": "Connection timed out after 20 seconds; no HTTP response."
+  },
+  {
+    "url": "http://maps.vietbando.com/maps/",
+    "reason": "Connection timed out during the bounded route check; no HTTP response."
+  },
+  {
+    "url": "https://cloud.gmap.vn/docs/",
+    "reason": "HTTP 503 from the documentation route: failure to get a peer from the ring-balancer; the documented parcel API endpoint itself returned HTTP 200."
+  },
+  {
+    "url": "https://gis.cantho.gov.vn/server/rest/services?f=pjson",
+    "reason": "Current direct ArcGIS service-folder recheck failed DNS resolution; no HTTP response."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=thua%20dat",
+    "reason": "HTTP 200 CKAN response with zero results; no parcel dataset was found by this parcel-oriented query."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=dia%20chinh",
+    "reason": "HTTP 200 CKAN response returned four non-parcel records and no cadastral polygon resource."
+  },
+  {
+    "url": "https://gis.cantho.gov.vn/portal/sharing/rest/portals/self?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.cantho.gov.vn/server/rest/services/_SoNNPTNT?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest/portals/self?f=pjson",
+    "reason": "500"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest/search?f=pjson&num=100&q=thua",
+    "reason": "500"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/server/rest/services?f=pjson",
+    "reason": "500"
+  },
+  {
+    "url": "https://dosm.vnsdi.gov.vn/portal/sharing/rest",
+    "reason": "Current portal host is HTTP 500; ArcGIS Web Adaptor cannot access any Enterprise portal machines."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_list",
+    "reason": "HTTP 200 inventory response; 223 package names contained no cadastral parcel dataset."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=GIS",
+    "reason": "HTTP 200 CKAN response with zero results."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=b%E1%BA%A3n%20%C4%91%E1%BB%93",
+    "reason": "HTTP 200 CKAN response with eight non-parcel directory/list records and no polygon resource."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=%C4%91%E1%BA%A5t%20%C4%91ai",
+    "reason": "HTTP 200 CKAN response with zero results."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=ranh%20th%E1%BB%ADa",
+    "reason": "HTTP 200 CKAN response with zero results."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search?q=quy%20ho%E1%BA%A1ch",
+    "reason": "HTTP 200 response found only a land-use-planning package; planning zones are excluded and not parcel polygons."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_show?id=1594",
+    "reason": "HTTP 200 response identified two non-spatial resources (XLSX/TXT), not parcel geometry."
+  },
+  {
+    "url": "https://www.cnvpdkomon.cantho.gov.vn/home/gioi-thieu-1",
+    "reason": "Current direct request timed out during DNS resolution; no page response."
+  },
+  {
+    "url": "https://data.cantho.gov.vn/api/3/action/package_search"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/"
+  },
+  {
+    "url": "https://tracuucr.vbdlis.vn/"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://cloud.gmap.vn/api/hasura/gql/property/parcel/get-parcel-by-lat-lon"
   }
 ]

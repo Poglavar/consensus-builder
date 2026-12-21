@@ -4,31 +4,40 @@
     "reason": "ConnectTimeout"
   },
   {
-    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.jsp"
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.jsp",
+    "reason": "Prior queue evidence; known BhuNaksha route, not retried."
   },
   {
-    "url": "https://bhunaksha.maharashtra.gov.in/"
+    "url": "https://bhunaksha.maharashtra.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://mahabhulekh.maharashtra.gov.in/"
+    "url": "https://mahabhulekh.maharashtra.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://gis.pmc.gov.in/"
+    "url": "https://gis.pmc.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://pmc.gov.in/"
+    "url": "https://pmc.gov.in/",
+    "reason": "Prior queue evidence; general municipal site, not a verified parcel API."
   },
   {
-    "url": "https://onlinegis.pmc.gov.in/"
+    "url": "https://onlinegis.pmc.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://opendata.pune.gov.in/"
+    "url": "https://opendata.pune.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://mapservices.pune.gov.in/"
+    "url": "https://mapservices.pune.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
-    "url": "https://pmrda.gov.in/"
+    "url": "https://pmrda.gov.in/",
+    "reason": "Prior queue evidence; not retried."
   },
   {
     "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html",
@@ -55,7 +64,15 @@
     "reason": "400"
   },
   {
-    "url": "https://iwmsgis.pmc.gov.in/geoserver/ows",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://gis.pmrda.gov.in/",
+    "reason": "Current attempt: anonymous GET timed out after 20 seconds; no parcel service was reached."
+  },
+  {
+    "url": "https://gis.pmrda.gov.in/home.do",
+    "reason": "Current attempt: anonymous GET timed out after 20 seconds; no parcel service was reached."
+  },
+  {
+    "url": "https://mahabhumi.mrsac.org.in/server/rest/services/MH_CADASTRAL/MapServer/0/query?where=objectid_1%3D",
+    "reason": "Initial local OID probe was malformed and returned an ArcGIS error because the OID value was omitted; corrected exact-OID requests to the same endpoint returned one Polygon each. This is a request-construction failure, not a provider access failure."
   }
 ]

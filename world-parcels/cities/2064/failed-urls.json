@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.geoportaligm.gob.ec/portal/index.php/download/mapas-sto-domingo-rar/?wpdmdl=3720&refresh=6adb0d49324601792740681",
+    "reason": "partial-timeout"
+  },
+  {
+    "url": "https://services9.arcgis.com/uJBeMPwbh3qtkkVI/arcgis/rest/services/santodomingoes/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://services9.arcgis.com/uJBeMPwbh3qtkkVI/arcgis/rest/services/santodomingoes/FeatureServer/0?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://services9.arcgis.com/uJBeMPwbh3qtkkVI/arcgis/rest/services/santodomingoes/FeatureServer/0/query?where=1%3D1&geometry=-79.1817456340252%2C-0.256778935248753&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://santodomingo.gob.ec/",
+    "reason": "Anonymous HTTPS connection timed out after the bounded timeout; no municipal viewer or service configuration was obtained."
+  },
+  {
+    "url": "https://www.santodomingo.gob.ec/",
+    "reason": "Anonymous HTTPS connection timed out after the bounded timeout; no municipal viewer or service configuration was obtained."
+  },
+  {
+    "url": "https://www.santodomingo.gob.ec/?p=3528",
+    "reason": "The official indexed Avalúos y Catastros page was not retrievable directly in this environment; its search result established custodian/procedure evidence only, not a parcel endpoint."
+  },
+  {
+    "url": "https://www.registrospublicos.gob.ec/sistema-nacional-de-catastro/",
+    "reason": "Anonymous HTTPS request timed out; no public national parcel-vector endpoint was obtained."
+  },
+  {
+    "url": "https://geoportal.agricultura.gob.ec/sigtierras/catastro_rural/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Bounded HTTPS request timed out with HTTP status 000. The route is a WMS catalogue entry, not an observed parcel-vector response."
+  }
+]

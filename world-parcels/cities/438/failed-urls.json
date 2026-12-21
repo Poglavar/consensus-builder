@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required; unauthenticated metadata route."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0?f=pjson",
+    "reason": "HTTP 200 wrapper with ArcGIS error 499 Token Required; unauthenticated layer route."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0/query",
+    "reason": "Four bounded EPSG:28191 Gaza windows returned zero features; the service extent starts at x=139464, while the unchanged Gaza point transforms to x=99666, so this is a West Bank extent miss, not evidence of no Gaza cadastre."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Gaza_02/MapServer?f=pjson",
+    "reason": "Token-assisted current request returned ArcGIS error 500 Service not found; official GeoMOLG workflow still references this stale route."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_Gaza_02/MapServer/0?f=pjson",
+    "reason": "Token-assisted current request returned ArcGIS error 500 Service not found; official GeoMOLG workflow still references this stale route."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/ParcelsRegistered_11/MapServer/0/query",
+    "reason": "The northern EPSG:28191 window xmin=98600,ymin=104600,xmax=100700,ymax=106700 returned HTTP 200 with ArcGIS error 400 Failed to execute query; other bounded Gaza windows were positive, so no transient retry was made."
+  },
+  {
+    "url": "https://geomolg.ps/Geocortex/Essentials/REST/sites/A3/map/mapservices/14",
+    "reason": "Current anonymous Geocortex configuration request returned HTTP 200 wrapper with REST error 403; indexed official configuration evidence identifies service 14 as ParcelsRegistered_11."
+  },
+  {
+    "url": "https://geomolg.ps/Geocortex/Essentials/REST/sites/A3/map/mapservices/14/layers/0",
+    "reason": "Current anonymous Geocortex layer configuration request returned HTTP 200 wrapper with REST error 403; indexed official configuration evidence identifies a polygon OBJECTID-keyed registered-parcel layer."
+  },
+  {
+    "url": "https://geomolg.ps/Geocortex/Essentials/REST/sites/A3/workflows/Registered_Parcel_Search_Gaza",
+    "reason": "Current anonymous workflow configuration request returned HTTP 200 wrapper with REST error 403; the indexed official workflow references the stale ParcelsRegistered_Gaza_02 route."
+  }
+]

@@ -12,12 +12,19 @@
     "reason": "timeout/partial"
   },
   {
-    "url": "https://map.land.gov.bd/"
+    "url": "https://map.land.gov.bd/",
+    "reason": "Supplied prior record had no reason; current GET recheck returned HTTP 200 and exposed the current viewer."
   },
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Supplied prior route had no reason; current discovery only used it as official map-search context, not as the candidate polygon endpoint."
   },
   {
-    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/CHITTAGONG/chandpur/"
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/CHITTAGONG/chandpur/",
+    "reason": "Supplied prior route had no reason and was not retried; it was not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Two initial anonymous POST attempts returned HTTP 419 CSRF mismatch because the page token/session pairing was stale; a fresh page token and session then returned HTTP 200 administrative lists."
   }
 ]

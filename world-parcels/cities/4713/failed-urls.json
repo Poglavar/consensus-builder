@@ -1,5 +1,40 @@
 [
   {
-    "url": "https://bacolodcity.gov.ph/wp-content/uploads/2022/07/ASSESSORS.pdf"
+    "url": "https://bacolodcity.gov.ph/wp-content/uploads/2022/07/ASSESSORS.pdf",
+    "reason": "Queue-provided prior failed procedure URL; current assessor pages used instead; not evidence of absent cadastre."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs?service=WFS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "http://38.10.89.180:54125/api/provinces?regionId=6",
+    "reason": "401"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/api/regions/6/link-status",
+    "reason": "401"
+  },
+  {
+    "url": "https://onlineservices.bacolodcity.gov.ph/",
+    "reason": "HTTP 403; no parcel map/API."
+  },
+  {
+    "url": "https://www.foi.gov.ph/documents/137039/20220600461.pdf",
+    "reason": "HTTP 403 while fetching successful Bacolod FOI attachment; no polygon file."
+  },
+  {
+    "url": "https://staging.geoportal.gov.ph/gpmapbuilder/",
+    "reason": "Redirected to login; no anonymous staging access or bypass."
+  },
+  {
+    "url": "https://cadastre.geoidex.com/index.php/cadastral-databases/lotdata/parcels",
+    "reason": "Third-party indexed page; no verified first-party Bacolod geometry."
+  },
+  {
+    "url": "http://38.10.89.180:54125/"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
   }
 ]

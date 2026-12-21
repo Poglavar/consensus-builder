@@ -4,12 +4,79 @@
     "reason": "499"
   },
   {
-    "url": "https://geojb.gov.my/"
+    "url": "https://geojb.gov.my/",
+    "reason": "Prior city-specific host attempt failed; retained from queue knowledge and not retried."
   },
   {
-    "url": "https://geoportal.johor.gov.my/petaawam/pkpj/jbahru"
+    "url": "https://geoportal.johor.gov.my/petaawam/pkpj/jbahru",
+    "reason": "Prior viewer attempt failed in the retained research environment; current search result was used only as local-registry evidence, not as a polygon response."
   },
   {
-    "url": "https://geojb.gov.my/gisportal/sharing/rest/content/items/21cceffcc9e54cb8998f064c7dcf5efa?f=json"
+    "url": "https://geojb.gov.my/gisportal/sharing/rest/content/items/21cceffcc9e54cb8998f064c7dcf5efa?f=json",
+    "reason": "Prior GeoJB item metadata route failed; no access-control bypass or retry was attempted."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer?f=pjson",
+    "reason": "TLS certificate chain was not trusted by the local client; web retrieval returned 502/timeout. No TLS verification bypass was used."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57?f=pjson",
+    "reason": "TLS certificate chain was not trusted by the local client; web retrieval timed out. The search-indexed metadata was not used as a positive geometry observation."
+  },
+  {
+    "url": "https://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query",
+    "reason": "Anonymous metadata/query retrieval was inaccessible or timed out in the web client; no geometry was retained from this route."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?geometry=640145.4041302926%2C167462.81299659042&geometryType=esriGeometryPoint&inSR=102062&spatialRel=esriSpatialRelIntersects&outFields=UPI%2CMUKIM%2CPA%2CLOT%2CFID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 returned one attribute record but geometry was null."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?objectIds=142742&outFields=UPI%2CMUKIM%2CPA%2CLOT%2CFID&returnGeometry=true&outSR=4326&f=json",
+    "reason": "HTTP 200 returned the exact native ID attributes but geometry was null."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?where=FID%3D142742&outFields=*&returnGeometry=true&returnZ=false&returnM=false&f=pjson",
+    "reason": "HTTP 200 returned attributes only; geometry remained absent."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/FeatureServer/57?f=pjson",
+    "reason": "HTTP 500; the service is published as MapServer, not an accessible FeatureServer route."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?objectIds=142742&outFields=UPI%2CFID&returnGeometry=1&f=json",
+    "reason": "HTTP 200 but geometry absent; alternate returnGeometry spelling did not fix the route."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?objectIds=142742&outFields=UPI%2CFID&returnGeometry=True&f=pjson",
+    "reason": "HTTP 200 but geometry absent; alternate boolean spelling did not fix the route."
+  },
+  {
+    "url": "http://geoformatik.forestry.gov.my/arcgis/rest/services/JOHOR_2021/MapServer/57/query?objectIds=142742&outFields=UPI%2CFID&returnGeometry=true&f=pjson&geometryPrecision=6",
+    "reason": "HTTP 200 but geometry absent; precision parameter did not fix the route."
+  },
+  {
+    "url": "http://geoportal.johor.gov.my/mapserver2012/geojohor/awam/taskpane/",
+    "reason": "Legacy viewer route redirected to a server filesystem path and ended in HTTP 403."
+  },
+  {
+    "url": "http://geoportal.johor.gov.my/mapserver2012/geojohor/",
+    "reason": "Legacy viewer route redirected to a server filesystem path and ended in HTTP 403."
+  },
+  {
+    "url": "https://geoportal.johor.gov.my/mapserver2012/geojohor/awam/taskpane/",
+    "reason": "Normal TLS verification failed with an untrusted certificate chain."
+  },
+  {
+    "url": "http://geoportal.johor.gov.my:8080/geoserver/geojohor/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Direct public connection to the port exposed by the viewer configuration was refused; the official geoportal proxy successfully fetched the same internal service."
+  },
+  {
+    "url": "https://mygos.mygeoportal.gov.my/gisserver/rest/services/Fundamental_GDC/Demarcation_SemenanjungMsia/MapServer?f=pjson",
+    "reason": "TLS connection timed out; no verification bypass."
+  },
+  {
+    "url": "http://mygos.mygeoportal.gov.my/gisserver/rest/services/Fundamental_GDC/Demarcation_SemenanjungMsia/MapServer?f=pjson",
+    "reason": "HTTP 301 redirected to HTTPS and did not provide the service response."
   }
 ]

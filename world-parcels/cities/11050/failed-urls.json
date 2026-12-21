@@ -1,0 +1,34 @@
+[
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/海南省城镇地籍调查/MapServer?f=pjson",
+    "reason": "curl exit 28 after 25 seconds; no response body or headers"
+  },
+  {
+    "url": "https://59.212.226.90:6080/arcgis/rest/services/hainan/海南省城镇地籍调查/MapServer?f=pjson",
+    "reason": "curl exit 28 after 12 seconds; TLS endpoint did not respond"
+  },
+  {
+    "url": "https://yzlt.hniplan.com/arcgis/rest/services/hainan/海南省城镇地籍调查/MapServer?f=pjson",
+    "reason": "Static platform host returned nginx 404; configuration points to the separate ArcGIS host, so this route is not the service endpoint."
+  },
+  {
+    "url": "https://yzlt.hniplan.com/arcgis/rest/services/hainan/海南省城镇地籍调查/MapServer/0?f=pjson",
+    "reason": "Static platform host returned nginx 404; no layer metadata or geometry."
+  },
+  {
+    "url": "https://hkrealestate.haikou.gov.cn/h5app/qualify/handleIndex",
+    "reason": "Municipal registration route requires Haiyiban login and is not an anonymous parcel-vector service."
+  },
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/海南省城镇地籍调查/MapServer"
+  },
+  {
+    "url": "https://yzlt.hniplan.com/"
+  },
+  {
+    "url": "https://yzlt.hniplan.com/config.json"
+  },
+  {
+    "url": "https://ggzy.haikou.gov.cn/gonggao/84284"
+  }
+]

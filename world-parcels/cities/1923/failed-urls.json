@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://wilayamascara.dz/index.php/en/collectivites/daira-de-mascara/commune-de-mascara",
+    "reason": "Current page request timed out; no municipal cadastral service or geometry was exposed."
+  },
+  {
+    "url": "https://wilayamascara.dz/index.php/en/secteurs/cadastre/28-direction-du-cadastre",
+    "reason": "Official custodian/scope page is accessible, but no public parcel-vector endpoint, download, layer, or safe ID was exposed."
+  },
+  {
+    "url": "https://wilayamascara.dz/index.php/en/secteurs/conservation-fonciere/38-direction-de-la-conservation-fonciere",
+    "reason": "Official conservation-foncière custodian page is accessible, but no public parcel-vector endpoint or download was exposed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Official cadastral portal root timed out before HTML/configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Official Arabic portal route timed out before HTML/configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Official French portal route timed out before HTML/configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "Official geo-services route timed out; no layer list, CRS, service endpoint, or parcel response was obtained."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Candidate official WFS route was not accessible; no capabilities, layer/type name, schema, extent, or geometry was obtained."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche4",
+    "reason": "Current shared investigation records the DGDN cadastral-parcels route timing out before HTTP; no parcel response was obtained."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Known cadastral-document route was not accessible anonymously and exposed no polygon service."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/mission-documentaire/index_public_35.html",
+    "reason": "Known public documentary route was not accessible anonymously and exposed no polygon service."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "National DGDN root returned HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson",
+    "reason": "Direct current open was not accessible. Reused current shared HTTP 200 root metadata listed no parcel-named service; listed services were image, forage-point, and MapSetif map services, not cadastral parcels."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Official viewer exposes topographic/geological/admin/raster layers, not an observed cadastral parcel vector layer."
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php",
+    "reason": "Official ANURB SIG is an urban-planning POS/PDAU reference, not a cadastral parcel source; no parcel layer or geometry was observed."
+  },
+  {
+    "url": "https://sigh.anurb.dz/Referentiel.php",
+    "reason": "Reference route was not accessible; no configuration or parcel layer was observed."
+  },
+  {
+    "url": "https://data.gov.dz/",
+    "reason": "National open-data catalogue route was not accessible and returned no parcel dataset."
+  },
+  {
+    "url": "https://www.cadastre.gov.dz/",
+    "reason": "National cadastre portal route was not accessible and returned no parcel dataset."
+  }
+]

@@ -1,5 +1,18 @@
 [
   {
-    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shisanzeika/gyomuannai/1/1/tetuduki/shisan/9209.html"
+    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shisanzeika/gyomuannai/1/1/tetuduki/shisan/9209.html",
+    "reason": "Queue-supplied historical route now loads a tax-ledger viewing procedure for owners/agents at the city office, but it did not expose a public parcel-polygon service."
+  },
+  {
+    "url": "https://www2.wagmap.jp/kanazawa-mss/PositionSelect/Map?mid=11&mpx=136.632880385073&mpy=36.5670173027101",
+    "reason": "Guessed viewer route returned HTTP 404; the current map route is /kanazawa-mss/Map after the public agreement step."
+  },
+  {
+    "url": "https://www2.wagmap.jp/kanazawa-mss/Map/GetFeatureList",
+    "reason": "Correct first-party endpoint returned JSON error E9000002 for an initial layer-list request and E9000003 for the exposed 筆界面 codeset; no polygon response was observed from this route."
+  },
+  {
+    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/dorokanrika/gyomuannai/0/0-4/27884.html",
+    "reason": "Official city map-system information page loaded but lists planning, landscape, architecture, roads, and snow-route information rather than cadastral parcel polygons."
   }
 ]

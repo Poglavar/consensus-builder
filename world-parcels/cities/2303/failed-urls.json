@@ -2,5 +2,37 @@
   {
     "url": "https://maps.london.ca/server/rest/services/References/ParcelMapping/MapServer/0/query",
     "reason": "timeout after 60 seconds from this environment"
+  },
+  {
+    "url": "https://maps.london.ca/server/rest/services/Parcels/MapServer?f=pjson",
+    "reason": "Direct anonymous GET timed out after 30 seconds."
+  },
+  {
+    "url": "https://maps.london.ca/server/rest/services/OpenData/OpenData_BaseMaps/MapServer/53?f=pjson",
+    "reason": "Direct anonymous GET timed out after 30 seconds; current item metadata and anonymous Hub export still succeeded."
+  },
+  {
+    "url": "https://maps.london.ca/arcgisa/rest/services/OpenData/OpenData_BaseMaps/MapServer/53?f=pjson",
+    "reason": "Official alternate web-adaptor route timed out after 30 seconds."
+  },
+  {
+    "url": "https://hub.arcgis.com/api/v3/datasets/1b14d93461b34591b5bd32a881763dbe_53/files?projection=4326&geometry=-81.26,42.97,-81.23,43.00&where=1%3D1",
+    "reason": "Hub v3 filtered file route returned HTTP 403."
+  },
+  {
+    "url": "https://hub.arcgis.com/api/v3/datasets/1b14d93461b34591b5bd32a881763dbe_53/files/4326/geojson?geometry=-81.26,42.97,-81.23,43.00&where=1%3D1",
+    "reason": "Hub v3 filtered GeoJSON route returned HTTP 403."
+  },
+  {
+    "url": "https://hub.arcgis.com/api/v3/datasets/1b14d93461b34591b5bd32a881763dbe_53/query?where=1%3D1&outFields=OBJECTID&returnGeometry=false&f=json",
+    "reason": "Hub v3 query route returned HTTP 403."
+  },
+  {
+    "url": "https://hub.arcgis.com/api/v3/datasets/1b14d93461b34591b5bd32a881763dbe_53/downloads/data?format=geojson&spatialRefId=4326&where=OBJECTID%3D1",
+    "reason": "Filtered direct Hub download route returned HTTP 404; unfiltered v1 route later returned the full public export."
+  },
+  {
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/ArcGIS/rest/services/Assessment_Parcels_Test/FeatureServer/0",
+    "reason": "Metadata was reachable, but its published extent is outside London (UTM x 578121.5862..670782.811 versus London's x≈479910); wrong geographic extent, so no London probe was claimed."
   }
 ]

@@ -1,5 +1,34 @@
 [
   {
-    "url": "https://zrzyt.xinjiang.gov.cn/xjgtzy/dzdt/202407/3d5e0ef7f8a24055aa8c0f00836d07c9.shtml"
+    "url": "https://zrzyt.xinjiang.gov.cn/xjgtzy/dzdt/202407/3d5e0ef7f8a24055aa8c0f00836d07c9.shtml",
+    "reason": "Supplied historical failed URL; not retried as a parcel endpoint. Official indexed content was used only for registry-custody context."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/api/Dataservice/104?similarCount=0",
+    "reason": "404"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/xinjiangsj/dataservice/104?similarCount=0",
+    "reason": "404"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/zrzyqqsj/fdb7b315808c48080876b62ef391548d?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/ziranziyuanquequanshuju/fdb7b315808c48080876b62ef391548d?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E7%A1%AE%E6%9D%83%E6%95%B0%E6%8D%AE/fdb7b315808c48080876b62ef391548d?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/proxy?http%3A%2F%2F192.168.1.149%3A6080%2Farcgis%2Frest%2Fservices%2F%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E7%A1%AE%E6%9D%83%E6%95%B0%E6%8D%AE%2FMapServer",
+    "reason": "404"
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed; national registration route was not bypassed and no parcel geometry was obtained."
   }
 ]

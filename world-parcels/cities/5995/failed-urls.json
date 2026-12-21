@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Sigef_Brasil/FeatureServer/0/query?where=1%3D1%26geometry=-51.20%2C-30.12%2C-51.10%2C-30.00%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%2Cparcela_co%2Cmunicipio_%2Cuf_id%2Cstatus%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=50%26orderByFields=objectid",
+    "reason": "Malformed first probe encoded the ampersands inside the where parameter; response was not valid GeoJSON. The same centre window was retried with correctly separated parameters and returned 0 features. This was a researcher request-construction error, not a provider access failure."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/dmweb_lotes_fiscais/FeatureServer/0",
+    "reason": "Existing municipal fiscal-lot source has overlap findings and is excluded from new-source discovery; not retried."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/A02_SOLO_CRIADO/bases_lotes_fiscais/FeatureServer/0/query?where=1%3D1&geometry=-51.152%2C-30.056%2C-51.15%2C-30.054&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cueu%2Cmz%2Cueu_text&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "HTTP succeeded but returned zero features; metadata identifies UEU planning units, not individual parcels. Excluded as wrong dataset, not provider failure."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/A02_SOLO_CRIADO/bases_lotes_fiscais/FeatureServer/1/query?where=1%3D1&geometry=-51.152%2C-30.056%2C-51.15%2C-30.054&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cueu%2Cmz%2Cqtr%2Cqtr_text&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "HTTP succeeded but returned zero features; metadata identifies QTR planning units, not individual parcels. Excluded as wrong dataset, not provider failure."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0/query?where=1%3D1&geometry=-51.155%2C-30.058%2C-51.147%2C-30.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cid%2Ceu&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "No features at unchanged WUP-centre surrounding window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0/query?where=1%3D1&geometry=-51.25%2C-30.12%2C-51.24%2C-30.11&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cid&returnGeometry=false&f=json&returnCountOnly=true",
+    "reason": "Bounded west/south count was zero; thematic layer scope is partial."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0/query?where=1%3D1&geometry=-51.14%2C-30.06%2C-51.12%2C-30.04&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cid&returnGeometry=false&f=json&returnCountOnly=true",
+    "reason": "Bounded east count was zero; thematic layer scope is partial."
+  },
+  {
+    "url": "https://iede.rs.gov.br/server/rest/services/METROPLAN/Glebas_e_projetos_de_parcelamento_do_solo/FeatureServer",
+    "reason": "Accessible but represents glebas and land-subdivision projects reviewed for prior approval, not existing cadastral parcels; excluded as wrong dataset."
+  },
+  {
+    "url": "https://sigef.incra.gov.br/",
+    "reason": "Official national portal says public consultation requires gov.br authentication; known route was not retried and is not a new-source candidate."
+  },
+  {
+    "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0/query?where=1%3D1&geometry=-51.155%2C-30.058%2C-51.147%2C-30.050&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cid%2Ceu&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "Zero features around exact WUP point; not citywide absence."
+  }
+]

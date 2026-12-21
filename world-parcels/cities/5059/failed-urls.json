@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "url": "https://quyhoach.hue.gov.vn/tong-hop-quy-hoach",
+    "reason": "Promising official viewer route, but blocked by current HTTP 503 before its cadastral service endpoint could be identified."
+  },
+  {
+    "url": "https://gishue.thuathienhue.gov.vn/server/rest/services",
+    "reason": "Older first-party catalog lead, but current DNS resolution failed; not treated as a source."
+  },
+  {
+    "url": "https://gissonganh.hue.gov.vn/geditor.aspx?mapid=22870",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://mapplatform.tthue.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.hue.gov.vn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gissonganh.hue.gov.vn/",
+    "reason": "Official Huế GISHue viewer host timed out after a bounded anonymous request; no configuration or parcel geometry response."
+  }
+]

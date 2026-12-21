@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/?theme=4",
+    "reason": "Direct anonymous curl returned a Cloudflare managed challenge; web-indexed catalogue pages were reviewed, but no Masvingo parcel item was found."
+  },
+  {
+    "url": "https://stateland.pfms.gov.zw/",
+    "reason": "TLS certificate chain could not be verified by the local client; no certificate bypass was used. Public indexed description advertises GIS mapping but no anonymous parcel feature endpoint."
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/marondera-property-cadastral-stands-layer/",
+    "reason": "Successful catalogue page, but wrong geographic scope (Marondera, not Masvingo); download requires sign-in and preview says no spatial component. Not usable for this city."
+  },
+  {
+    "url": "https://services.arcgis.com/7vyJMxlH6ODgjFtB/ArcGIS/rest/services/MapStudyArea2/FeatureServer/9/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&f=geojson",
+    "reason": "Returned seven polygons, but the service is explicitly an administrative provinces/towns/cities/population/roads layer, not cadastral parcels."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/k1l1MVSpnL8IO1hv/arcgis/rest/services/Cadastral_Control_Network_of_Zimbabwe_WFL1/FeatureServer/0/query?geometry=30.7173649890128%2C-20.1792256388901%2C30.9173649890128%2C-19.9792256388901&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMonumentNumber&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Returned 53 point control features, not parcel polygons; source purpose and geometry class fail parcel qualification."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=(Masvingo%20OR%20Zimbabwe)%20(parcel%20OR%20cadastre%20OR%20land)",
+    "reason": "Public item search returned Gweru/Chegutu land parcels, Zimbabwe control networks, administrative layers and unrelated datasets, but no Masvingo land-parcel source."
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/"
+  }
+]

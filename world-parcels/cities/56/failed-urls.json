@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://ipokialg.og.gov.ng/water",
+    "reason": "Official local-government page was reachable but exposed no cadastral parcel polygons, download, WFS, or ArcGIS layer."
+  },
+  {
+    "url": "https://olarms.ogunstate.gov.ng/",
+    "reason": "Public OLARMS application shell was reachable; no anonymous parcel-polygon service was exposed and no login was attempted."
+  },
+  {
+    "url": "https://olarmsold.ogunstate.gov.ng/",
+    "reason": "Legacy public OLARMS landing page described land-search workflows but exposed no public parcel geometry route."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "National cadastral agency information page was reachable but provided no anonymous Idi-Iroko parcel polygon dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&page_size=100&search=parcel&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "Public national GeoNode catalogue returned HTTP 200 with total=0 parcel resources."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

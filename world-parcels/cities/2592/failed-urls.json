@@ -8,16 +8,20 @@
     "reason": "500"
   },
   {
-    "url": "https://www.missionviejo.gov/departments/public-works/community-gis"
+    "url": "https://www.missionviejo.gov/departments/public-works/community-gis",
+    "reason": "Retained failed-route ledger records an unsuccessful route; no more specific response was retained."
   },
   {
-    "url": "https://pwds.oc.gov/service-areas/oc-development-services/oc-survey-map-checks-right-way/land-records"
+    "url": "https://pwds.oc.gov/service-areas/oc-development-services/oc-survey-map-checks-right-way/land-records",
+    "reason": "Retained failed-route ledger records an unsuccessful route; no more specific response was retained."
   },
   {
-    "url": "https://www.ocassessor.gov/faqs/assessor-parcel-maps"
+    "url": "https://www.ocassessor.gov/faqs/assessor-parcel-maps",
+    "reason": "Retained failed-route ledger records an unsuccessful route; no more specific response was retained."
   },
   {
-    "url": "https://services1.arcgis.com/jrlD8VS1h8uKjsE9/ArcGIS/rest/services/CMV1801_MVSupportFiles/FeatureServer/5"
+    "url": "https://services1.arcgis.com/jrlD8VS1h8uKjsE9/ArcGIS/rest/services/CMV1801_MVSupportFiles/FeatureServer/5",
+    "reason": "Retained failed-route ledger records an unsuccessful route; no more specific response was retained."
   },
   {
     "url": "https://bz1uwwpkuinzbk94.svcs5.arcgis.com/bz1uwWPKUInZBK94/arcgis/rest/services/CA_Statewide_Parcels_Public_view/FeatureServer/0",

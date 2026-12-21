@@ -8,21 +8,67 @@
     "reason": "connect_timeout"
   },
   {
-    "url": "https://www.manaus.am.gov.br/noticia/cadastro/projeto-mapa-de-manaus-da-prefeitura-atualiza-cadastro-de-345-mil-imoveis-na-capital/"
+    "url": "https://www.manaus.am.gov.br/noticia/cadastro/projeto-mapa-de-manaus-da-prefeitura-atualiza-cadastro-de-345-mil-imoveis-na-capital/",
+    "reason": "prior failed page attempt"
   },
   {
-    "url": "https://www.manaus.am.gov.br/noticia/levantamento/projeto-de-mapeamento-da-cidade-chega-em-sua-fase-final/"
+    "url": "https://www.manaus.am.gov.br/noticia/levantamento/projeto-de-mapeamento-da-cidade-chega-em-sua-fase-final/",
+    "reason": "prior failed page attempt"
   },
   {
-    "url": "https://www.manaus.am.gov.br/noticia/gestao/atividades-mapa-manaus-avancam/"
+    "url": "https://www.manaus.am.gov.br/noticia/gestao/atividades-mapa-manaus-avancam/",
+    "reason": "prior failed page attempt"
   },
   {
-    "url": "https://pmm.manaus.am.gov.br/arcgis/rest/services/PORTAL_TRANSPARENCIA/SEMINF_OBRAS_PORTAL_CIDADAO_SRGS/MapServer/2"
+    "url": "https://pmm.manaus.am.gov.br/arcgis/rest/services/PORTAL_TRANSPARENCIA/SEMINF_OBRAS_PORTAL_CIDADAO_SRGS/MapServer/2",
+    "reason": "prior connect_timeout; different service from current GEOOBRAS_PRO route"
   },
   {
-    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote.html"
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote.html",
+    "reason": "prior failure recorded in queue; current retry succeeded after route recheck"
   },
   {
-    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote.json"
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote.json",
+    "reason": "prior failure recorded in queue; current retry succeeded and returned metadata"
+  },
+  {
+    "url": "https://pmm.manaus.am.gov.br/arcgis/rest/services/PORTAL_TRANSPARENCIA/GEOOBRAS_PRO/MapServer/3?f=pjson",
+    "reason": "direct curl connect_timeout; browser metadata inspection succeeded at the same layer URL"
+  },
+  {
+    "url": "https://pmm.manaus.am.gov.br/arcgis/rest/services/PORTAL_TRANSPARENCIA/GEOOBRAS_PRO/MapServer/3/query",
+    "reason": "anonymous query route inaccessible to the web fetcher and direct host connection timed out; no geometry claimed from this route"
+  },
+  {
+    "url": "https://pmm.manaus.am.gov.br/arcgis/rest/services/PORTAL_TRANSPARENCIA/GEOOBRAS_PRO/MapServer/3/query?f=geojson&where=1%3D1&outFields=OBJECTID%2CSETOR%2CQUADRA%2CLOTE%2CCGL%2CCGQ&returnGeometry=true&geometry=-59.994%2C-3.068%2C-59.992%2C-3.064&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID",
+    "reason": "web fetcher internal error and direct host connection timeout"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote",
+    "reason": "HTTP 404; corrected by following the service's documented .json metadata and get_tile function routes"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote/17/43667/74449.pbf",
+    "reason": "HTTP 200 with empty response at an exploratory non-Manaus tile coordinate"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote/17/43667/74450.pbf",
+    "reason": "HTTP 200 with empty response at an exploratory non-Manaus tile coordinate"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote/17/43668/74449.pbf",
+    "reason": "HTTP 200 with empty response at an exploratory non-Manaus tile coordinate"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.lote/17/43668/74450.pbf",
+    "reason": "HTTP 200 with empty response at an exploratory non-Manaus tile coordinate"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.get_tile/18/87386/133305.pbf?table=lote&schema=cadastro&columns=id",
+    "reason": "HTTP 500; corrected by using documented query JSON parameter"
+  },
+  {
+    "url": "https://tiles-manaus.geo360.com.br/cadastro.get_tile/18/87386/133305.pbf?table=lote&schema=cadastro&columns=id,inscricao_cartografica",
+    "reason": "HTTP 500; corrected by using documented query JSON parameter and safe id-only request"
   }
 ]

@@ -1,0 +1,96 @@
+[
+  {
+    "url": "https://malindimunicipality.go.ke/",
+    "reason": "Official municipal site was reachable but exposed no cadastral parcel geometry route."
+  },
+  {
+    "url": "https://malindimunicipality.go.ke/home/wp-content/uploads/2025/02/Kilifi-County-Spatial-Plan-2022_compressed.pdf",
+    "reason": "Official spatial-plan PDF is planning material and contains no accessible cadastral polygon dataset."
+  },
+  {
+    "url": "https://kilifi.go.ke/",
+    "reason": "Official county portal was reachable but exposed no public cadastral parcel endpoint."
+  },
+  {
+    "url": "https://kilifimunicipality.go.ke/downloads/",
+    "reason": "Official municipal downloads page exposed spatial-plan documents but no parcel polygons, WFS, or ArcGIS parcel layer."
+  },
+  {
+    "url": "https://eservices.kilifi.go.ke/",
+    "reason": "Official county e-services shell exposes land-rate/account workflows requiring registration; no anonymous parcel geometry was exposed and no account or unsafe property query was attempted."
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/acl/api/v1/resources/public-resources?filter=&page=1&search=",
+    "reason": "HTTP 403 Authentication credentials were not provided; no login or credentialed route was attempted."
+  },
+  {
+    "url": "http://192.168.50.24/",
+    "reason": "Current viewer-configured private WMS host timed out from the anonymous public environment; no access-control bypass or TLS workaround was attempted."
+  },
+  {
+    "url": "https://kilificounty.maps.arcgis.com/apps/webappviewer/index.html?id=caec89f587524521a0bb8d01efa04176",
+    "reason": "App shell returned HTTP 200, but its item configuration is blocked by ArcGIS SB_0006 Subscription is canceled."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/caec89f587524521a0bb8d01efa04176?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/abbad83db1554665b1a67b830a9047c4?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled; Web Map metadata unavailable."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/abbad83db1554665b1a67b830a9047c4/data?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled; operational parcel layer URL and schema unavailable."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d68d1d209fa2440a8adaff4c39dfb471?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled; code attachment/package unavailable."
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=1&f=geojson",
+    "reason": "HTTP 200 ArcGIS JSON error 499 Token Required; catalogue extent is outside Malindi."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&geometry=40.1035323%2C-3.2290615%2C40.1135323%2C-3.2190615&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "HTTP 200 with zero features in the exact WUP-point window; this is a bounded miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&geometry=40.0935323%2C-3.2290615%2C40.1035323%2C-3.2190615&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "HTTP 200 with zero features in the northwest adjacent window; bounded miss only."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&geometry=40.1135323%2C-3.2290615%2C40.1235323%2C-3.2190615&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "HTTP 200 with zero features in the northeast adjacent window; bounded miss only."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&geometry=40.1035323%2C-3.2390615%2C40.1135323%2C-3.2290615&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "HTTP 200 with zero features in the west adjacent window; bounded miss only."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3d8da1e4795d4c24a57390c33d56aa59?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled; catalogue extent is outside Malindi and no service metadata was available."
+  },
+  {
+    "url": "https://kilificounty.maps.arcgis.com/sharing/rest/content/items/abbad83db1554665b1a67b830a9047c4?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled on the tenant host as well as www.arcgis.com."
+  },
+  {
+    "url": "https://kilificounty.maps.arcgis.com/sharing/rest/content/items/caec89f587524521a0bb8d01efa04176?f=json",
+    "reason": "HTTP 403 ArcGIS SB_0006 Subscription is canceled on the tenant host; app configuration unavailable."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6/query?where=1%3D1&outFields=OBJECTID_1%2CPDP_Plot_N%2CHasc%2CLand_Use&returnGeometry=true&outSR=4326&resultRecordCount=3&geometry=40.104%2C-3.18%2C40.124%2C-3.16&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+    "reason": "HTTP 200 with three polygons, but the provider metadata explicitly labels the layer a development/action-area demonstration with PDP plot fields; excluded as non-cadastral/unsupported rather than retained."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Kibokoni_malindi_3D_WFL1/FeatureServer/6?f=pjson"
+  },
+  {
+    "url": "https://kilificounty.maps.arcgis.com/sharing/rest/content/items/abbad83db1554665b1a67b830a9047c4/data?f=json"
+  }
+]

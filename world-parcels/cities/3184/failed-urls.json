@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/CSGSearch/MapServer/2?f=pjson",
+    "reason": "The older/alternate drdlr hostname failed DNS resolution. The current dlrrd.gov.za hostname was used instead; no access-control bypass or TLS exception was attempted."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Direct web fetch timed out in this environment; indexed official content was still available for context, and the linked current ArcGIS viewer/service was inspected successfully."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Direct web fetch timed out in this environment; indexed official content identified the CSG authority and North West office, while the current viewer/API route was accessible."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/sharing/rest/portals/self",
+    "reason": "The older/alternate hostname timed out through the web fetch route. The current dlrrd.gov.za portal host was used instead."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Three usable parcel polygons passed classification, repeatable exact-ID reads, stable geometry and metric checks. Three focused tests passed using the existing production adapter. Candidate and cache hashes verified. Alignment, completeness, binding and reuse terms remain follow-ups; citywide coverage is unproven."
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://thiqar.gov.iq/",
+    "reason": "Direct anonymous GET returned Cloudflare HTTP 522; no municipal/provincial GIS service could be inspected."
+  },
+  {
+    "url": "https://thiqar.gov.iq/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8/%D8%B0%D9%8A-%D9%82%D8%A7%D8%B1-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%86-%D8%A7%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D8%A7%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D8%AE%D8%AF%D9%88%D9%85%D8%A9",
+    "reason": "Official Dhi Qar serviced-land/planning URL returned Cloudflare HTTP 522; indexed content describes land planning, not a parcel vector service."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirected to /Default.aspx; no map layer, service configuration, or parcel geometry was returned."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/",
+    "reason": "TLS certificate verification failed; verification was not disabled, so no open-data catalog response or parcel source was observed."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/",
+    "reason": "HTTP redirected to the same HTTPS API, which failed TLS verification; protocol-only variation is not treated as a new endpoint."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/search?q=parcel&lang=en",
+    "reason": "TLS certificate verification failed; no search response was obtained and verification was not disabled."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/search?q=%D9%82%D8%B7%D8%B9%20%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A&lang=ar",
+    "reason": "TLS certificate verification failed; no Arabic search response was obtained and verification was not disabled."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/search?q=parcel&lang=en",
+    "reason": "HTTP redirected to HTTPS, which then failed TLS verification; protocol-only variation is not treated as a new endpoint."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/search?q=%D9%82%D8%B7%D8%B9%20%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A&lang=ar",
+    "reason": "HTTP redirected to HTTPS, which then failed TLS verification; protocol-only variation is not treated as a new endpoint."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51259/10039/cat",
+    "reason": "Current public page request returned HTTP 418; the linked Ur application route was reachable separately, but no parcel geometry was exposed."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Nasiriyah%20cadastral&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Nasiriyah%20parcel&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Iraq%20cadastral&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Dhi%20Qar%20cadastral&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%D9%8A%D8%A9%20%D9%83%D8%A7%D8%AF%D8%B3%D8%AA%D8%B1&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%D8%B0%D9%8A%20%D9%82%D8%A7%D8%B1%20%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A&num=100&f=json",
+    "reason": "HTTP 200 JSON with total=0 and no items."
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/api/service/10360/public"
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/api/service/homepage/active/10360"
+  },
+  {
+    "url": "https://eservice.ur.gov.iq/customer/applyService/10360"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a"
+  },
+  {
+    "url": "https://gdup.moch.gov.iq/wp-map/index.php?lang=ar"
+  }
+]
