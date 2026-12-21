@@ -1,14 +1,74 @@
 [
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Supplied prior route; current indexed viewer still exposes layer-loading errors for public map content. PULSE is a known provider and was not retried or repackaged under the new-source-only policy."
   },
   {
-    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/24"
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/24",
+    "reason": "Supplied prior Narowal parcel route; exact current response was not retried because the PULSE provider/service namespace is already known. This is an unresolved known-source route, not evidence that Narowal lacks cadastre."
   },
   {
-    "url": "https://narowal.punjab.gov.pk/Additional_Deputy_Commissioner_%28Revenue%29"
+    "url": "https://narowal.punjab.gov.pk/Additional_Deputy_Commissioner_%28Revenue%29",
+    "reason": "Supplied historical local route; no current page/service was established at this stale path. The current /administration page was used for registry-custodian evidence."
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/"
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Supplied historical PLRA route; current indexed PLRA pages expose land-record service/procedure content but no anonymous parcel geometry. PLRA/PULSE is known-provider evidence, not a new-source candidate."
+  },
+  {
+    "url": "https://nsdi.gov.pk/",
+    "reason": "Direct bounded HTTPS request failed with DNS resolution timeout; the indexed official home page was still reviewed and exposed no parcel service."
+  },
+  {
+    "url": "https://nsdi.gov.pk/Detail/NGJmOWU1MTQtYTJlNS00NGVjLTgwOTEtODhhZTY4N2M5NDYy",
+    "reason": "Official Data Search Engine link timed out; no catalog record or geometry returned."
+  },
+  {
+    "url": "https://nsdi.gov.pk/Detail/NTI3MDllMmEtNWY0YS00ZmQ3LWI3NmMtNDEwZTNhYWYxNzNk",
+    "reason": "Official Likely Products link timed out; no product metadata or parcel geometry returned."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "Direct bounded HTTPS request failed with DNS resolution timeout; official indexed content was reviewed but no public Narowal parcel endpoint was exposed."
+  },
+  {
+    "url": "https://urbanunit.gov.pk/",
+    "reason": "TLS certificate was expired; TLS verification was not disabled and no source-specific exception was authorized. Search-indexed Urban Unit material was planning/GIS background, not a Narowal parcel service."
+  },
+  {
+    "url": "https://narowal.punjab.gov.pk/",
+    "reason": "Direct bounded HTTPS request timed out; indexed current official administration/profile pages were available for registry context, with no parcel service."
+  },
+  {
+    "url": "https://punjab.gov.pk/",
+    "reason": "Direct bounded HTTPS request timed out; no parcel service or dataset was obtained."
+  },
+  {
+    "url": "https://punjab.data.gov.pk/",
+    "reason": "DNS resolution failed; no Punjab open-data catalog or parcel dataset was obtained."
+  },
+  {
+    "url": "https://gis.punjab.gov.pk/",
+    "reason": "DNS resolution failed; no official GIS service or parcel dataset was obtained."
+  },
+  {
+    "url": "https://irispunjab.gov.pk/",
+    "reason": "DNS resolution failed; historical IRIS references describe a planning/SDI initiative but no current parcel endpoint was obtained."
+  },
+  {
+    "url": "https://www.irispunjab.gov.pk/",
+    "reason": "DNS resolution failed; no current parcel endpoint was obtained."
+  },
+  {
+    "url": "https://narowal.punjab.gov.pk/administration"
+  },
+  {
+    "url": "https://pulse.gop.pk/"
+  },
+  {
+    "url": "https://narowal.punjab.gov.pk/district_profile"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
   }
 ]

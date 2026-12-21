@@ -20,15 +20,50 @@
     "reason": "401"
   },
   {
-    "url": "https://vermessungsamt-augsburg.de/vermessung/kataster/allgemein.html"
+    "url": "https://vermessungsamt-augsburg.de/vermessung/kataster/allgemein.html",
+    "reason": "Prior retained URL attempt was unsuccessful; current research used the working ADBV Augsburg/Geodatenamt routes instead."
   },
   {
-    "url": "https://www.augsburg.de/buergerservice-rathaus/buergerservice/aemter-behoerden/staedtische-dienststellen/g/geodatenamt"
+    "url": "https://www.augsburg.de/buergerservice-rathaus/buergerservice/aemter-behoerden/staedtische-dienststellen/g/geodatenamt",
+    "reason": "Prior retained URL attempt was recorded as unsuccessful; current research reached the current official page and used it for registry/procedure evidence, not polygon access."
   },
   {
-    "url": "https://www.geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=parzellarkarte"
+    "url": "https://www.geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=parzellarkarte",
+    "reason": "Prior retained URL attempt was unsuccessful; current state catalogue evidence was obtained from the current GeodatenOnline/Geoportal pages and open-data WMS capabilities."
   },
   {
-    "url": "https://geoportal.bayern.de/geoportalbayern/suche/suche?57844=&f=true&q=Alkis"
+    "url": "https://geoportal.bayern.de/geoportalbayern/suche/suche?57844=&f=true&q=Alkis",
+    "reason": "Prior retained URL attempt was unsuccessful; current search route and official service pages were used instead."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Planen_Bauen/MapServer/80/query?f=geojson&where=1%3D1&geometry=10.8905%2C48.3605%2C10.8935%2C48.3635&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FSK%2CUUID&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID",
+    "reason": "HTTP 200 but response was ArcGIS error -2147220222: Requested operation is not supported by this service; no polygon returned."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Planen_Bauen/MapServer/80/query?f=pjson&where=1%3D1&geometry=%7B%22xmin%22%3A640000%2C%22ymin%22%3A5358100%2C%22xmax%22%3A640300%2C%22ymax%22%3A5358500%2C%22spatialReference%22%3A%7B%22wkid%22%3A25832%7D%7D&geometryType=esriGeometryEnvelope&inSR=25832&spatialRel=esriSpatialRelIntersects&outFields=FSK%2CUUID&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "HTTP 200 but the same ArcGIS error -2147220222 was returned with a native EPSG:25832 envelope."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Planen_Bauen/MapServer/80/query",
+    "reason": "POST query with safe fields and returnGeometry=true also returned ArcGIS error -2147220222."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Planen_Bauen/MapServer/80?f=geojson",
+    "reason": "HTTP 400: Output format not supported at the layer metadata route; polygon output was not exposed there."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Planen_Bauen/FeatureServer",
+    "reason": "HTTP 500: Server object extension 'featureserver' not found; no FeatureServer equivalent is published at this service path."
+  },
+  {
+    "url": "https://geodaten.augsburg.de/server/services/Geoportal_Projekte/Planen_Bauen/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "HTTP 400 from the attempted municipal WMS alternate route; no separate WMS feature/polygon route was established."
+  },
+  {
+    "url": "https://geoservices.bayern.de/wfs/v1/ogc_alkis_ave.cgi",
+    "reason": "401"
+  },
+  {
+    "url": "https://geodaten.augsburg.de/"
   }
 ]

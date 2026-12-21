@@ -19,7 +19,8 @@
     "reason": "Existing production adapter passed all three core checks with three unchanged, usable parcel polygons. Qualifier exited 0; 11 focused tests passed. Metric and CRS checks passed. Completeness, binding, lifecycle and reuse terms remain follow-ups."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2"
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Retained prior route did not provide a usable anonymous parcel response; the current DFFE Erven layer is the selected route."
   },
   {
     "url": "https://www.statssa.gov.za/?id=11721&page_id=4286",
@@ -34,9 +35,23 @@
     "reason": "not accessible / timeout"
   },
   {
-    "url": "https://www.mbombela.gov.za/"
+    "url": "https://www.mbombela.gov.za/",
+    "reason": "Retained prior attempt did not produce a usable parcel endpoint; current municipal Spatial Planning and GIS pages were used instead."
   },
   {
-    "url": "https://www.mbombela.gov.za/organisational-structure/"
+    "url": "https://www.mbombela.gov.za/organisational-structure/",
+    "reason": "Retained prior attempt did not produce a usable parcel endpoint; the current page was available as jurisdiction corroboration only."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=31.169%2C-25.418%2C31.179%2C-25.408&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE%2CLSTATUS%2CWSTATUS&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID%20ASC&f=geojson",
+    "reason": "Current positive-window query returned HTTP 200 with ArcGIS error payload {code:400, message:Failed to execute query}; no GeoJSON geometry was retained."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0e803717ce0f47a38c229cd9f8c61fa?f=json",
+    "reason": "Current response contained an ArcGIS error payload code 400: item does not exist or is inaccessible. The live DFFE service was used instead."
+  },
+  {
+    "url": "https://screening.environment.gov.za/server/rest/services/ScreeningMaps/ScreeningSearch/MapServer/0/query",
+    "reason": "Current bounded Kanyamazane query exceeded the 30-second timeout; metadata was reachable but no feature response was obtained."
   }
 ]

@@ -1,5 +1,35 @@
 [
   {
-    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go"
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "Prior retained city evidence reports this older route failed; it was not retried."
+  },
+  {
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo",
+    "reason": "Current official platform endpoint timed out after 20 seconds; no response or public API configuration was available."
+  },
+  {
+    "url": "http://bdc.ghzrzyw.beijing.gov.cn/eo",
+    "reason": "Published HTTP variant also timed out after 20 seconds; no response or public API configuration was available."
+  },
+  {
+    "url": "https://ghzrzyw.beijing.gov.cn/budongchandengji/xtdh/"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/zrzy/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/cp/202505/t20250528_4100254.html"
+  },
+  {
+    "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202004/t20200408_1798073.html"
+  },
+  {
+    "url": "https://banshi.beijing.gov.cn/tzgg/202205/t20220524_427512.html"
   }
 ]

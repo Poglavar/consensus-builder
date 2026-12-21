@@ -6,6 +6,49 @@
     "url": "https://files.dandong.gov.cn/files/ueditor/ZRZYJ/jsp/upload/file/20230130/1675056719228025096.pdf"
   },
   {
-    "url": "https://liaoning.tianditu.gov.cn/dandong/"
+    "url": "https://liaoning.tianditu.gov.cn/dandong/",
+    "reason": "The normalized trailing-slash route is the same viewer as the failed HTTPS route; indexed page content was available, but direct current access did not yield configuration or parcel geometry."
+  },
+  {
+    "url": "https://zrzy.dandong.gov.cn/",
+    "reason": "Official municipal Natural Resources Bureau route was not accessible through the bounded web request; no viewer configuration, parcel API, or download was obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/dandong",
+    "reason": "Direct HTTPS GET failed TLS verification because the host certificate is expired. No narrow certificate exception was authorized, so the request was not bypassed. Indexed first-party content was used only to document the public page and custodian."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/dandong",
+    "reason": "HTTP fallback timed out within 15 seconds with no response body. Protocol change did not expose a service."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/htmlmap/index.html",
+    "reason": "Official online-map route timed out in the bounded request; no public parcel layer or response was obtained."
+  },
+  {
+    "url": "https://ddpas.dandong.gov.cn/epoint-web-zwdt/ddzwdt/pages/indextab/index_ztjcfwlist.html?name=%E6%88%BF%E5%B1%8B-%E4%B8%8D%E5%8A%A8%E4%BA%A7%E6%9C%8D%E5%8A%A1&serviceCombo=027",
+    "reason": "Official themed real-estate service page returned an HTML shell but no anonymous parcel geometry or public parcel API in the bounded inspection."
+  },
+  {
+    "url": "https://www.lngis.com/geoscene/webapps/user/content/owned",
+    "reason": "Linked Liaoning GeoScene service-center route returned a cache miss/no usable content and did not disclose a public Dandong parcel layer."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  },
+  {
+    "url": "https://www.dandong.gov.cn/"
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/zdxx/land-publish/home/internet-page?xzqDm=210600"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=21"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload"
+  },
+  {
+    "url": "https://www.bidcenter.com.cn/zhaobiao/zbkeyw-12577-210600-4.html"
   }
 ]

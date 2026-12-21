@@ -1,5 +1,31 @@
 [
   {
     "url": "https://map.beijing.gov.cn/place?categoryId=bdcdj&placeId=66a8a146e4a9ed67df28602a"
+  },
+  {
+    "url": "https://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "promising-but-blocked"
+  },
+  {
+    "url": "http://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "Anonymous HTTP GET timed out after 12 seconds; protocol change is not treated as a new endpoint."
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/queryByLbQx?lb=TDGY&qx=110113"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/specSubject/querySpecialSubjects"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/tianditu_pro/interfaceType"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/queryTDGY/2026"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/zrzy/"
+  },
+  {
+    "url": "https://beijing.tianditu.gov.cn/gzwonemap/map.html"
   }
 ]

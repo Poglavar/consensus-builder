@@ -1,5 +1,25 @@
 [
   {
-    "url": "https://ioc-ktxh.haiphong.gov.vn/dat-dai"
+    "url": "https://ioc-ktxh.haiphong.gov.vn/dat-dai",
+    "reason": "Provided prior failed route; retained as historical evidence. The current indexed official page was not treated as a parcel geometry endpoint."
+  },
+  {
+    "url": "https://hph.mplis.gov.vn/og/",
+    "reason": "Connection refused on HTTPS port 443; no HTTP response."
+  },
+  {
+    "url": "http://hph.mplis.gov.vn/og/",
+    "reason": "Connection refused on HTTP port 80 while diagnosing the same official route; not a new source."
+  },
+  {
+    "url": "https://hph.mplis.gov.vn/og/Account/Login?ReturnUrl=http%3A%2F%2Fhph.mplis.gov.vn%2Fog%2F",
+    "reason": "Indexed official route is a login page; no anonymous polygon response and no credentials used."
+  },
+  {
+    "url": "https://gisun.esrivn.net/portal/sharing/rest/search?q=H%E1%BA%A3i%20Ph%C3%B2ng&num=100&f=json",
+    "reason": "Two bounded requests failed at DNS resolution; national portal catalog could not be inspected."
+  },
+  {
+    "url": "https://haiphong.gov.vn/Diem-bao/Diem-bao-hang-ngay-ve-Hai-Phong-ngay-16122022-108655"
   }
 ]

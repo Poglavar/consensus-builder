@@ -61,6 +61,53 @@ class CityStorageTests(unittest.TestCase):
         self.assertTrue(self.packet.exists())
         self.assertNotIn("storageComplete", self.row)
 
+    def test_cleanup_failure_keeps_uncompacted_recovery_references(self):
+        self.row['qualification'] = {'status': 'failed', 'artifactRoot': 'retained-proof'}
+        with patch.object(storage, 'remove_owned', side_effect=PermissionError('protected artifact')):
+            with self.assertRaises(PermissionError):
+                storage.finish_city(self.runner, self.city, self.cohort)
+        self.assertNotIn('storageComplete', self.row)
+        self.assertTrue(self.row['storagePending'])
+        self.assertEqual(self.row['qualification']['artifactRoot'], 'retained-proof')
+        self.assertTrue(self.packet.exists())
+
+    def test_task_cleanup_keeps_checkpoint_until_directory_can_be_removed(self):
+        directory = self.runner.state_dir / 'pipeline-tasks/task'
+        directory.mkdir(parents=True)
+        self.runner.state['pipeline'] = {'tasks': {'task': {'directory': str(directory)}}}
+        with patch.object(storage, 'remove_owned', side_effect=PermissionError('protected task')):
+            with self.assertRaises(PermissionError):
+                storage.task_finished(self.runner, directory, 'task')
+        self.assertIn('task', self.runner.state['pipeline']['tasks'])
+        self.assertTrue(directory.exists())
+
+    def test_integration_refusal_reason_survives_compaction_and_cleanup(self):
+        self.packet.write_text(json.dumps({
+            "status": "complete",
+            "source": {"endpoint": "https://example.test/parcel-service"},
+        }))
+        refusal = "integration refused: browser adapter contract failed"
+        self.row.update(
+            status="reviewed-candidate",
+            discoveryDecision="candidate",
+            qualification={
+                "status": "integration-blocked",
+                "summary": "Technical qualification succeeded.",
+                "admission": {"status": "failed", "summary": refusal},
+            },
+            admission={"status": "failed", "summary": refusal},
+        )
+
+        self.assertTrue(storage.finish_city(self.runner, self.city, self.cohort))
+        saved = json.loads((self.root / "world-parcels/cities/123/failed-urls.json").read_text())
+        self.assertEqual(saved, [])
+        self.assertEqual(self.row["lastError"], refusal)
+        self.assertTrue(self.row["storageComplete"])
+        self.assertFalse(self.packet.exists())
+        self.assertFalse(self.review.exists())
+        self.assertFalse(self.receipt.exists())
+        self.assertLess(len(json.dumps(self.row)), 500)
+
     def test_success_can_rebuild_from_settings_after_evidence_deleted(self):
         for directory in ("scripts/lib", "frontend/js", "backend/parcels", "world-parcels/report"):
             (self.root / directory).mkdir(parents=True, exist_ok=True)
@@ -76,6 +123,30 @@ class CityStorageTests(unittest.TestCase):
         self.assertFalse(self.packet.exists())
         catalog = json.loads((self.root / "backend/parcels/source-catalog.json").read_text())
         self.assertNotIn("evidenceFile", catalog["sources"][0])
+
+    def test_interrupted_qualification_does_not_mark_the_reviewed_url_failed(self):
+        self.packet.write_text(json.dumps({"source": None}))
+        endpoint = "https://example.test/reviewed-parcels"
+        self.receipt.write_text(json.dumps({"source": {"endpoint": endpoint}}))
+        self.row.update(status="reviewed-candidate", discoveryDecision="candidate",
+                        qualification={"status": "failed", "summary": "qualification interrupted"})
+
+        self.assertTrue(storage.finish_city(self.runner, self.city, self.cohort))
+        saved = json.loads((self.root / "world-parcels/cities/123/failed-urls.json").read_text())
+        self.assertEqual(saved, [])
+        self.assertEqual(self.row["lastError"], "qualification interrupted")
+
+    def test_proven_source_limitation_keeps_the_reviewed_url(self):
+        endpoint = "https://example.test/reviewed-parcels"
+        self.packet.write_text(json.dumps({"source": None}))
+        self.receipt.write_text(json.dumps({"decision": "candidate", "source": {"endpoint": endpoint}}))
+        self.row.update(discoveryDecision="candidate", qualification={"status": "blocked-source", "summary": "login required"})
+        self.assertTrue(storage.finish_city(self.runner, self.city, self.cohort))
+        saved = json.loads((self.root / "world-parcels/cities/123/failed-urls.json").read_text())
+        self.assertEqual(saved, [{"url": endpoint, "reason": "login required"}])
+        self.assertTrue(self.row["storageComplete"])
+        self.assertFalse(self.packet.exists())
+        self.assertFalse(self.receipt.exists())
 
     def _qualified_artifact(self, *, complete=True):
         # Exercise the real recovery CLI and its hash/check guards in an isolated project root.
@@ -144,6 +215,49 @@ class CityStorageTests(unittest.TestCase):
             storage.remove_owned(self.cohort, self.cohort)
         with self.assertRaises(ValueError):
             storage.remove_owned(self.root / "backend", self.cohort)
+
+    def test_stage_download_cleanup_preserves_proof_settings_and_other_city(self):
+        scratch = storage.city_download_path(self.root, "123")
+        scratch.mkdir(parents=True)
+        (scratch / "download.zip").write_bytes(b"discard source archive")
+        (scratch / "extracted").mkdir()
+        (scratch / "extracted/data.gml").write_text("raw polygons")
+        other = storage.city_download_path(self.root, "456")
+        other.mkdir()
+        (other / "live-download").write_text("other active city")
+        storage.clear_city_downloads(self.root, ["123"])
+        self.assertFalse(scratch.exists())
+        self.assertTrue(self.packet.exists())
+        self.assertTrue(self.receipt.exists())
+        self.assertTrue((self.cohort / "sample.geojson").exists())
+        self.assertTrue((other / "live-download").exists())
+
+    def test_download_limit_counts_extracted_files_and_implicit_tempfiles_together(self):
+        scratch = storage.city_download_path(self.root, "123")
+        scratch.mkdir(parents=True)
+        (scratch / "part-1").write_bytes(b"123456")
+        temporary = self.root / "call-downloads"
+        temporary.mkdir()
+        (temporary / "part-2").write_bytes(b"123456")
+        with patch.object(storage, "MAX_PROBE_SCRATCH_BYTES", 10):
+            self.assertIsNotNone(storage.download_limit_error(self.root, ["123"], temporary))
+        storage.clear_city_downloads(self.root, ["123"])
+        with patch.object(storage, "MAX_PROBE_SCRATCH_BYTES", 10):
+            self.assertIsNone(storage.download_limit_error(self.root, ["123"], temporary))
+
+    def test_download_cleanup_cannot_escape_numeric_city_namespace(self):
+        for code in ("..", "../123", "123/x", "", "١٢٣"):
+            with self.assertRaises(ValueError):
+                storage.clear_city_downloads(self.root, [code])
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "keep").write_text("preserve")
+        scratch = storage.city_download_path(self.root, "123")
+        scratch.parent.mkdir(parents=True)
+        scratch.symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            storage.clear_city_downloads(self.root, ["123"])
+        self.assertTrue((outside / "keep").exists())
 
 
 if __name__ == "__main__":

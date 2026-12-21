@@ -10,5 +10,20 @@
   },
   {
     "url": "https://sig.riopreto.sp.gov.br/server/rest/services"
+  },
+  {
+    "url": "https://sig.riopreto.sp.gov.br/server/rest/services/PREFEITURA/Enderecos_Parcelas/FeatureServer?f=pjson",
+    "reason": "HTTP 200 transport with ArcGIS JSON error code 500; no FeatureServer service metadata was exposed."
+  },
+  {
+    "url": "https://sig.riopreto.sp.gov.br/server/rest/services/PREFEITURA/Enderecos_Parcelas/MapServer/0/query?where=1%3D1%26geometry=-49.391%2C-20.801%2C-49.381%2C-20.794%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=SJRP.Parcelas.OBJECTID%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "Malformed initial query encoding returned HTTP 200 HTML instead of JSON/GeoJSON; the corrected request was then performed."
+  },
+  {
+    "url": "https://rmsjrp.pdui.sp.gov.br/?page_id=1566",
+    "reason": "Official regional repository request timed out after 30 seconds; indexed search evidence identifies it as thematic planning data, not a parcel registry."
+  },
+  {
+    "url": "https://sig.riopreto.sp.gov.br/server/rest/services/PREFEITURA/Enderecos_Parcelas/MapServer/0"
   }
 ]

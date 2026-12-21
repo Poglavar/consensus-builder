@@ -1,11 +1,38 @@
 [
   {
-    "url": "https://www.shanwei.gov.cn/swgtj/ztzl/bzdtfu/content/post_1131394.html"
+    "url": "https://www.shanwei.gov.cn/swgtj/ztzl/bzdtfu/content/post_1131394.html",
+    "reason": "Retained prior failure record; current run rechecked the URL successfully and found standard-map TIFFs only, not a parcel service."
   },
   {
-    "url": "https://www.shanwei.gov.cn/shanwei/zwgk/jcxx/zzjg/zfbmz/content/post_1091347.html"
+    "url": "https://www.shanwei.gov.cn/shanwei/zwgk/jcxx/zzjg/zfbmz/content/post_1091347.html",
+    "reason": "Retained prior failure record; current run rechecked the URL successfully and found registry duties only, not a parcel service."
   },
   {
-    "url": "https://www.shanwei.gov.cn/attachment/0/81/81992/1228947.pdf"
+    "url": "https://www.shanwei.gov.cn/attachment/0/81/81992/1228947.pdf",
+    "reason": "Retained prior failure record; no parcel polygon endpoint was established from the referenced PDF."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "HTTP empty reply then 20-second timeout; no body"
+  },
+  {
+    "url": "http://19.15.213.188:8091/mapserver",
+    "reason": "20-second connection timeout"
+  },
+  {
+    "url": "https://ythpt.nr.gdgov.cn/szrzys/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.shanwei.gov.cn/attachment/0/35/35909/834211.pdf",
+    "reason": "Official basic-survey planning PDF returned 502 in the bounded fetch; search snippet describes DLG and natural-resources survey data, not a public parcel feature service."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj/gdzwfwwbdczt/index.html",
+    "reason": "Anonymous GET gave an empty reply; no current public viewer configuration or API was available without authentication."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/gdlandappXy/ebus/zrzyzwsjfw/mapserver",
+    "reason": "Current official land-portal proxy backend path returned HTTP 404; route is land-resource/market data, not evidenced cadastral data."
   }
 ]

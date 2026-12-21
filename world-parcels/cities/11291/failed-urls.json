@@ -4,13 +4,51 @@
     "reason": "fetch failed"
   },
   {
-    "url": "https://ranchi.nic.in/service/land-records/"
+    "url": "https://ranchi.nic.in/service/land-records/",
+    "reason": "Supplied prior unsuccessful route; no usable anonymous parcel-vector endpoint was established."
   },
   {
-    "url": "https://gis.jharkhand.gov.in/"
+    "url": "https://gis.jharkhand.gov.in/",
+    "reason": "Supplied prior failure; a fresh bounded HTTPS request timed out before HTML was received."
   },
   {
     "url": "https://indianopenmaps.com/not-so-open/cadastrals/jharkhand/jsac/{z}/{x}/{y}.pbf",
     "reason": "Held before qualification: Parcel tile fragments do not close across a tile edge."
+  },
+  {
+    "url": "https://gis.jharkhand.gov.in/district_portal.html",
+    "reason": "Fresh bounded HTTPS request timed out before HTML was received; web search indexed the directory, but no current district service configuration was available from this environment."
+  },
+  {
+    "url": "https://gis1.jharkhand.gov.in/ranchi_portal",
+    "reason": "The official district directory linked this Ranchi portal, but the bounded fetch timed out; no viewer configuration or parcel layer was observed."
+  },
+  {
+    "url": "https://stategis.jharkhand.gov.in/",
+    "reason": "The official GIS gateway was discovered, but the current host was inaccessible to the bounded fetcher; no parcel layer or downloadable polygon service was observed."
+  },
+  {
+    "url": "https://jsac.jharkhand.gov.in/rs-gis-division.php",
+    "reason": "Official JSAC page was discovered, but the bounded fetch timed out; its indexed page identified an Online Cadastral Map service without exposing a usable vector endpoint."
+  },
+  {
+    "url": "https://pitarcgis.pipetrakit.com/arcgis/rest/services/GAIL/BAPL/MapServer/25/query?where=1%3D1&geometry=85.368%2C23.356%2C85.374%2C23.359&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSURVEYNO%2CDISTRICT%2CTHANA%2CVILLAGE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID&f=json",
+    "reason": "First fresh bounded query timed out after 20 seconds with no response; one bounded retry succeeded with the same request semantics and returned three polygons."
+  },
+  {
+    "url": "https://pitarcgis.pipetrakit.com/arcgis/rest/services/GAIL/BAPL/MapServer/25/query (Ranchi southeast window, first attempt)",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://jharbhunaksha.nic.in/",
+    "reason": "Current JSAC first-party Online Cadastral Map link returned a web fetch 502; no vector endpoint was observed."
+  },
+  {
+    "url": "https://services.india.gov.in/service/detail/jharbhoomi-is-a-land-records-single-window-service-under-digital-india-jharkhand",
+    "reason": "National service-directory page returned 502; it was not used as parcel geometry evidence."
+  },
+  {
+    "url": "https://gis1.jharkhand.gov.in/rsm/",
+    "reason": "Ranchi Smart Map returned a generic unsupported-browser page; no parcel layer/configuration was observed."
   }
 ]

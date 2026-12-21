@@ -10,5 +10,13 @@
   {
     "url": "https://services9.arcgis.com/gWyguONsWr81ViQt/arcgis/rest/services/Cadastral1/FeatureServer/0",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://digitalnamibia.nsa.org.na/WebServices/matrikkelWfs.ashx?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 401 from the official viewer's cadastral WFS route; no credentials used."
+  },
+  {
+    "url": "https://cowenlighten.windhoekcc.org.na/Enlighten_ext/homepage/login.aspx",
+    "reason": "HTTP 200 login wall; no anonymous parcel geometry or public API was exposed."
   }
 ]

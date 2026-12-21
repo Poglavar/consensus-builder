@@ -10,5 +10,31 @@
   {
     "url": "https://pkk.rosreestr.ru/",
     "reason": "not completed after prior national endpoint timeouts"
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services?f=pjson",
+    "reason": "Direct HTTPS request timed out after a bounded 20-second timeout with no response bytes."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18?f=pjson",
+    "reason": "Direct HTTPS layer-metadata request received no response within the bounded execution window; indexed REST metadata was separately available."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query",
+    "reason": "Direct POST feature query to the exact WUP-point window failed to connect within the bounded 15-second connection timeout; no HTTP response or polygon."
+  },
+  {
+    "url": "https://kemp.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18?f=pjson",
+    "reason": "DNS alias/alternate host was compared as a distinct host-path and failed the bounded 15-second connection timeout; not proposed as a source."
+  },
+  {
+    "url": "http://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18?f=pjson",
+    "reason": "HTTP fallback failed the bounded 15-second connection timeout; TLS verification was not disabled and HTTP was not treated as a new source."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18"
+  },
+  {
+    "url": "https://map.ru/pkk/severnaya-osetiya-alaniya"
   }
 ]

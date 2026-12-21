@@ -1,14 +1,47 @@
 [
   {
-    "url": "https://batangascity.gov.ph/web/caoprofile"
+    "url": "https://batangascity.gov.ph/web/caoprofile",
+    "reason": "Prior supplied city-assessor route failed; current city charter/FOI routes were used instead."
   },
   {
-    "url": "https://www.batangascity.gov.ph/web/images/Offices/CityAssessorsOffice.pdf"
+    "url": "https://www.batangascity.gov.ph/web/images/Offices/CityAssessorsOffice.pdf",
+    "reason": "Prior supplied PDF route failed; current City Assessor charter PDF was found at a different official path."
   },
   {
-    "url": "https://www.foi.gov.ph/agencies/cgb/cadastral-zoning-and-utilities-data-for-batangas-site/"
+    "url": "https://www.foi.gov.ph/agencies/cgb/cadastral-zoning-and-utilities-data-for-batangas-site/",
+    "reason": "Page is reachable but provides no parcel file or polygon service; it redirects cadastral records to DENR-LMB and tax mapping to the City Assessor."
   },
   {
-    "url": "https://www.foi.gov.ph/agencies/denrlmb/batangas-city-cadastral-map-in-shp/"
+    "url": "https://www.foi.gov.ph/agencies/denrlmb/batangas-city-cadastral-map-in-shp/",
+    "reason": "Request page is reachable but contains no downloadable shapefile or public service endpoint."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "401"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer",
+    "reason": "Two bounded HTTPS attempts failed to connect; service was not available for anonymous inspection."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2",
+    "reason": "Two bounded HTTPS attempts failed to connect; no polygon response observed."
+  },
+  {
+    "url": "http://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2",
+    "reason": "HTTP fallback returned 404; HTTPS remains the required default and was not bypassed."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2/query?where=1%3D1%26geometry=121.034906155156%2C13.7711568084999%26geometryType=esriGeometryPoint%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "Anonymous query could not be fetched because the service host was unavailable; no geometry observed."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://lamsportal.lmb.gov.ph/"
+  },
+  {
+    "url": "https://pgas.ph/gis/Maps"
   }
 ]

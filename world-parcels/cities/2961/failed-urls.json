@@ -4,16 +4,61 @@
     "reason": "403"
   },
   {
-    "url": "https://mapservice.alriyadh.gov.sa/geoportal?parcelid=14819832"
+    "url": "https://mapservice.alriyadh.gov.sa/geoportal?parcelid=14819832",
+    "reason": "Queue-supplied prior failed route; not retried because no known fix was available. Current official /geoportal/geomap route was tested separately and timed out."
   },
   {
-    "url": "https://eservices.alriyadh.gov.sa/Pages/GeoMap/GeoMapV2.aspx"
+    "url": "https://eservices.alriyadh.gov.sa/Pages/GeoMap/GeoMapV2.aspx",
+    "reason": "Queue-supplied prior failed legacy municipal UI route; not retried because it did not expose a current parcel-vector endpoint."
   },
   {
-    "url": "https://remat.sa/en/Pages/IntellectualProperty.aspx"
+    "url": "https://remat.sa/en/Pages/IntellectualProperty.aspx",
+    "reason": "Queue-supplied prior failed route; not retried because it is a terms/intellectual-property page, not a parcel-vector endpoint."
   },
   {
-    "url": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://mapservice.alriyadh.gov.sa/geoportal/geomap",
+    "reason": "Current official Riyadh spatial-gateway route timed out after 25 seconds; no viewer configuration or public API route was recovered."
+  },
+  {
+    "url": "https://mapservice.alriyadh.gov.sa/geoportal/assets/pdf/userGuide/UserGuide.pdf",
+    "reason": "Official indexed user guide timed out during bounded anonymous fetch."
+  },
+  {
+    "url": "https://umaps.momah.gov.sa/",
+    "reason": "Official MOMAH U Maps route timed out during bounded anonymous web fetch; documentation confirms urban land-parcel maps but no public vector endpoint was observed."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/03b3a4f0485d40e7b84864ee4803ebf2/data?f=pjson",
+    "reason": "Public ArcGIS item data route returned an empty body; item metadata and the FeatureServer layer metadata were available separately."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=46.7235425960895%2C24.6927573912197&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+    "reason": "HTTP 200 zero-feature exact WUP point response. This is a local point result only; it is not evidence that Riyadh lacks cadastral coverage."
+  },
+  {
+    "url": "https://www.rcrc.gov.sa/wp-content/uploads/2023/06/Tatweer_56.pdf",
+    "reason": "The regional planning PDF was found in search and its indexed text mentions approved-plan parcels, but direct open returned a request rejection; no parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0/query?geometryType=esriGeometryPoint&inSR=4326&geometry=46.7235425960895%2C24.6927573912197&returnCountOnly=true",
+    "reason": "HTTP 200 zero-feature exact WUP point response; not evidence of citywide absence."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0"
+  },
+  {
+    "url": "https://alriyadh.gov.sa/en/gis-portal"
+  },
+  {
+    "url": "https://alriyadh.gov.sa/en/content/government-open-data"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/03b3a4f0485d40e7b84864ee4803ebf2?f=pjson"
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Parcel/FeatureServer/0"
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Property/FeatureServer/0"
   }
 ]

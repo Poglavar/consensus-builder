@@ -13,5 +13,89 @@
   },
   {
     "url": "https://tataruang.palukota.go.id/beranda/"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum",
+    "reason": "promising-but-blocked"
+  },
+  {
+    "url": "https://bumiatlas.com/api/parcels/at",
+    "reason": "blocked-and-not-first-party"
+  },
+  {
+    "url": "https://satudata.palukota.go.id/",
+    "reason": "Connection failed on ordinary HTTPS request; local catalog could not be inspected."
+  },
+  {
+    "url": "http://satudata.palukota.go.id/",
+    "reason": "Connection failed on HTTP retry; no local catalog response."
+  },
+  {
+    "url": "https://datasets.palukota.go.id/api/3/action/package_search?q=pertanahan&rows=100",
+    "reason": "TLS certificate verification failed because the certificate was expired; TLS verification was not disabled."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; direct official parcel-service capabilities route unavailable."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "HTTP 401 for the official proxy request targeting the BHUMI parcel WMS capabilities; no credentials or auth bypass used."
+  },
+  {
+    "url": "https://bumiatlas.com/api/parcels/at?lat=-0.903681490907629&lon=119.8754630596",
+    "reason": "HTTP 401 at the exact Palu WUP point; no polygon response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=persil&rows=100",
+    "reason": "Request timed out after 20 seconds; no catalog response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=persil&rows=10",
+    "reason": "Retry timed out after 30 seconds; no catalog response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/organization_list?all_fields=true&include_extras=true",
+    "reason": "Request timed out after 20 seconds; no organization/catalog response."
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 403; generic regional GeoServer WFS capabilities route denied. The regional CSW catalog was checked instead and did not list a parcel layer."
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/geoserver/palapa/wfs"
+  },
+  {
+    "url": "https://www.bpnpalu.id/profil/"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter%5Bdefault%5D%5B_eq%5D=true&filter%5Bstatus%5D%5B_eq%5D=published&fields=*,fields.*"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&maxRecords=100"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&startPosition=11&maxRecords=10"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&startPosition=21&maxRecords=10"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&startPosition=31&maxRecords=10"
+  },
+  {
+    "url": "https://geoportal.sultengprov.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&elementSetName=full&resultType=results&outputFormat=application%2Fjson&startPosition=41&maxRecords=10"
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/portal-web/tools/palapa"
   }
 ]

@@ -4,12 +4,52 @@
     "reason": "DNS resolution failure"
   },
   {
-    "url": "https://dnr.sc.gov.cn/scdnr/scszdt/2025/6/12/80374ae0d8c34fcd8235d646536949ac.shtml"
+    "url": "https://dnr.sc.gov.cn/scdnr/scszdt/2025/6/12/80374ae0d8c34fcd8235d646536949ac.shtml",
+    "reason": "Inherited queue failure reviewed only; the same official page was used as discovery evidence through the current web route."
   },
   {
-    "url": "https://dnr.sc.gov.cn/"
+    "url": "https://dnr.sc.gov.cn/",
+    "reason": "Inherited queue failure reviewed only; not retried."
   },
   {
-    "url": "https://ggzyjy.sc.gov.cn/jyxx/002004/002004001/20240725/7a0b5580-b453-4be6-a935-e7d278e11a1e.html"
+    "url": "https://ggzyjy.sc.gov.cn/jyxx/002004/002004001/20240725/7a0b5580-b453-4be6-a935-e7d278e11a1e.html",
+    "reason": "Inherited queue failure reviewed only; not retried because it is procurement context and not a parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1793",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.ziyang.gov.cn/",
+    "reason": "HTTP connection timed out after 15 seconds."
+  },
+  {
+    "url": "https://www.ziyang.gov.cn/zysrmzf/jgzn/pc/content/content_1820359695613640704.html",
+    "reason": "Official municipal bureau-page route timed out."
+  },
+  {
+    "url": "http://117.176.19.130:6080/arcgis/rest/services/zytdt/MapServer?f=pjson",
+    "reason": "Official Ziyang page-linked ArcGIS root timed out after 20 seconds; no retry beyond the bounded attempt."
+  },
+  {
+    "url": "http://112.18.226.44/imap/imapserver/defaultrest/services/mstf2021all?f=pjson",
+    "reason": "Official Ziyang OGC-resource link timed out after 20 seconds; no retry beyond the bounded attempt."
+  },
+  {
+    "url": "http://tianditu.ziyang.gov.cn/",
+    "reason": "Legacy official linked host did not resolve."
+  },
+  {
+    "url": "https://scgis.org.cn/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "http://117.176.19.130:6080/arcgis/rest/services/zytdt/MapServer"
+  },
+  {
+    "url": "http://112.18.226.44/imap/imapserver/defaultrest/services/mstf2021all"
   }
 ]

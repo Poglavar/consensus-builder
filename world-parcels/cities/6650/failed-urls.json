@@ -8,15 +8,31 @@
     "reason": "timeout after 20 seconds"
   },
   {
-    "url": "https://maps.planogis.org/arcgiswad/rest/services/PlanoGISintegrations/ESRICommunityBasemap/MapServer/11"
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/PlanoGISintegrations/ESRICommunityBasemap/MapServer/11",
+    "reason": "Supplied prior failure; current metadata recheck timed out after 30 seconds."
   },
   {
-    "url": "https://maps.planogis.org/arcgiswad/rest/services/PlanoGISintegrations/Clariti_PublicPortal/MapServer/1"
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/PlanoGISintegrations/Clariti_PublicPortal/MapServer/1",
+    "reason": "Supplied prior failure; not retried because it is not evidenced as a parcel polygon source."
   },
   {
-    "url": "https://geographic.texas.gov/stratmap/land-parcels.html"
+    "url": "https://geographic.texas.gov/stratmap/land-parcels.html",
+    "reason": "Supplied historical failure; current discovery found the TxGIO page and a live feature.geographic.texas.gov service, so this was not treated as absence evidence."
   },
   {
-    "url": "https://maps.planogis.org/arcgiswad/rest/services/Planning/LandUseAndHousingInventoryWebViewer/MapServer/layers"
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/Planning/LandUseAndHousingInventoryWebViewer/MapServer/layers",
+    "reason": "Supplied prior failure; not retried because it is a planning/inventory route."
+  },
+  {
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/PlanoGISintegrations/ESRICommunityBasemap/MapServer/11?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/OpenData/Parcels/MapServer/1?f=pjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://maps.planogis.org/arcgiswad/rest/services/BaseLayers/CityLimits/MapServer/0?f=pjson",
+    "reason": "timeout"
   }
 ]

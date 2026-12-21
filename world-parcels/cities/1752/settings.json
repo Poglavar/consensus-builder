@@ -83,9 +83,7 @@
       "idType": "string",
       "idPrefix": "BJ-ANDF-",
       "outFields": [
-        "nup",
-        "local_parcel_identification",
-        "commune_name"
+        "nup"
       ],
       "pageSize": 500,
       "maxFeatures": 10000,
@@ -97,12 +95,19 @@
       ],
       "countryCode": "BJ",
       "idPattern": "^[0-9]+$",
-      "parcelNumberField": "local_parcel_identification",
       "scope": "Verified bounded Cotonou cadastral parcel samples from the ANDF e-Foncier service. Only the configured Cotonou entry is enabled; coverage beyond the tested cells and national completeness are unverified.",
       "licenceNote": "ANDF describes public consultation and duplication except personal or confidential information, with online/private access subject to conditions and fees. GeoServer Fees NONE / AccessConstraints NONE are service defaults, not a reuse licence. Publisher conditions remain informational.",
       "licenceUrl": "https://andf.bj/cadastre/",
       "catalogueUrl": "https://cadastre.andf.bj/",
-      "attribution": "ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only."
+      "attribution": "ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.",
+      "geometryField": "boundary",
+      "requestProperties": true,
+      "cityScopes": {
+        "whydah": "Fresh initial qualification on 2026-10-20: 3 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission.",
+        "porto_novo": "Fresh initial qualification on 2026-10-20: 3 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission. Earlier broader Porto-Novo audit found one invalid polygon and nine material overlaps (largest 25095 square metres); these remain unresolved and no source geometry was repaired.",
+        "parakou": "Fresh initial qualification on 2026-10-20: 2 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission.",
+        "pobe": "Fresh initial qualification on 2026-10-20: 3 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission."
+      }
     }
   ]
 }

@@ -2,5 +2,17 @@
   {
     "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/36.2147772245554/36.157969070235/",
     "reason": "403"
+  },
+  {
+    "url": "https://kentrehberi.hatay.bel.tr/",
+    "reason": "Official Hatay Metropolitan Municipality viewer timed out on anonymous HTTPS/HTTP fetch during this run; indexed official pages confirm the service exists, but no viewer configuration was obtained from this host."
+  },
+  {
+    "url": "https://keos.antakya.bel.tr/Netgis7/wfs.ashx?service=WFS&request=GetCapabilities&version=1.0.0&ncws=REHBER6",
+    "reason": "HTTP 401 Basic-auth response on the direct WFS route. The official viewer's public Keos handler proxy was used instead and returned parcel GML."
+  },
+  {
+    "url": "https://keos.antakya.bel.tr/Keos/handlers/runXMLHandler.ashx",
+    "reason": "One bounded north-east point probe returned HTTP 200 with zero parcel features; this is a local no-hit, not evidence of absent cadastre or whole-workspace absence."
   }
 ]

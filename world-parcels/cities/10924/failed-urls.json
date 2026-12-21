@@ -1,26 +1,82 @@
 [
   {
-    "url": "https://www.zhanjiang.gov.cn/nr/"
+    "url": "https://www.zhanjiang.gov.cn/nr/",
+    "reason": "Prior failed URL supplied by queue; not retried."
   },
   {
-    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/yhyshj/bdcdjzt/bsrk/mindex.html"
+    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/yhyshj/bdcdjzt/bsrk/mindex.html",
+    "reason": "Prior failed URL supplied by queue; current official page/link checked instead."
   },
   {
-    "url": "https://zrzyj.zhanjiang.gov.cn/dchy/"
+    "url": "https://zrzyj.zhanjiang.gov.cn/dchy/",
+    "reason": "Prior failed URL supplied by queue; not retried."
   },
   {
-    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/zwggk/gzdt/content/post_2127746.html"
+    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/zwggk/gzdt/content/post_2127746.html",
+    "reason": "Prior failed URL supplied by queue; not retried."
   },
   {
-    "url": "https://www.zhanjiang.gov.cn/attachment/0/256/256724/2069183.pdf"
+    "url": "https://www.zhanjiang.gov.cn/attachment/0/256/256724/2069183.pdf",
+    "reason": "Prior failed URL supplied by queue; not retried as parcel-source route."
   },
   {
-    "url": "http://19.145.4.15:6080/geoscene/rest/services/zhanjianggis/ggjc_xzq_xjxzq/MapServer?f=pjson"
+    "url": "http://19.145.4.15:6080/geoscene/rest/services/zhanjianggis/ggjc_xzq_xjxzq/MapServer?f=pjson",
+    "reason": "Prior failed URL supplied by queue; not retried; named layer is administrative boundaries."
   },
   {
-    "url": "http://19.145.4.15:6080/geoscene/rest/services/zhanjianggis/ggjc_xzq_xjxzq/MapServer/0/query"
+    "url": "http://19.145.4.15:6080/geoscene/rest/services/zhanjianggis/ggjc_xzq_xjxzq/MapServer/0/query",
+    "reason": "Prior failed URL supplied by queue; not retried; named layer is administrative boundaries."
   },
   {
-    "url": "https://nr.gd.gov.cn/map/"
+    "url": "https://nr.gd.gov.cn/map/",
+    "reason": "Prior failed URL supplied by queue; not retried."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/gkcx/",
+    "reason": "Initial empty reply; retry returned HTML 200 but map workflow is identity-gated."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/bdczhyy/gkcx/js/chunk-2d2293f9.0a0e5fb2.js?v=1.0",
+    "reason": "HTTP 404 on two bounded requests."
+  },
+  {
+    "url": "https://gdzwfw.gov.cn/bdczhyy/gkcx/js/chunk-2d2293f9.0a0e5fb2.js?v=1.0",
+    "reason": "TLS certificate hostname mismatch; verification was not disabled."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/sysconf/findAll.do",
+    "reason": "HTTP 404; corrected root config route checked separately."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/wfsConfig/queryEntityByType.do?wfsconfig.serviceType=1",
+    "reason": "HTTP 404; corrected root config route returned POI, not parcels."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/layerClassify/findAllLayers.do",
+    "reason": "HTTP 404; corrected root config route returned non-cadastral themes."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/phoneAllmap/index.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/layerClassify/findAllLayers.do"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/wfsConfig/queryEntityByType.do?wfsconfig.serviceType=1"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/wfsConfig/queryEntityByType.do"
+  },
+  {
+    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/jggk/jssydw/content/post_1752734.html"
+  },
+  {
+    "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/zwggk/gzdt/content/post_1765010.html"
+  },
+  {
+    "url": "https://www.gdwc.gov.cn/zjwczrzy/gkmlpt/content/1/1912/post_1912331.html?jump=true"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/"
   }
 ]

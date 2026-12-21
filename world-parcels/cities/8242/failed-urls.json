@@ -1,11 +1,43 @@
 [
   {
-    "url": "https://gis.pr.gov/Pages/default.aspx"
+    "url": "https://gis.pr.gov/Pages/default.aspx",
+    "reason": "Prior queue evidence recorded this official portal route as unsuccessful; current search used the same first-party portal pages and found the CRIM application reference."
   },
   {
-    "url": "https://casp.pr.gov/Leyes/Ley_Num_107-2020.pdf"
+    "url": "https://casp.pr.gov/Leyes/Ley_Num_107-2020.pdf",
+    "reason": "Prior queue evidence recorded this legal-document route as unsuccessful; no parcel polygon service was inferred from its absence."
   },
   {
-    "url": "https://sigejp.pr.gov/server/rest/services/crim/crim_parcelas/MapServer/0?f=pjson"
+    "url": "https://sigejp.pr.gov/server/rest/services/crim/crim_parcelas/MapServer/0?f=pjson",
+    "reason": "Direct request timed out after 20 seconds; a separate current read reported ArcGIS error 500, Service crim/crim_parcelas/MapServer not started."
+  },
+  {
+    "url": "https://sigejp.pr.gov/server/rest/services/crim/crim_parcelas/MapServer/0/query",
+    "reason": "Bounded query route was inaccessible in the web request tool after the service-not-started metadata response; no current polygon response was obtained."
+  },
+  {
+    "url": "http://www.satasgis.crimpr.net/crimgis/rest/services/Mapas/Parcelas/FeatureServer/0?f=pjson",
+    "reason": "Official ArcGIS web-map configuration route; anonymous request ended with TCP connection reset."
+  },
+  {
+    "url": "https://www.satasgis.crimpr.net/crimgis/rest/services/Mapas/Parcelas/FeatureServer/0?f=pjson",
+    "reason": "HTTPS retry of the same configured legacy route also ended with TCP connection reset; no access-control bypass was attempted."
+  },
+  {
+    "url": "http://www.satasgis.crimpr.net/crimgis/rest/services/Mapas/Parcelas/FeatureServer/0",
+    "reason": "Web request tool could not access the legacy route and normalized it to an inaccessible HTTPS request."
+  },
+  {
+    "url": "https://sige.pr.gov/server/rest/services/PuertoRico_Advisory/MapServer/0/query",
+    "reason": "tls-verification-failed"
+  },
+  {
+    "url": "https://services6.arcgis.com/80JOK76pRi3wcCRN/ArcGIS/rest/services/Estudios/FeatureServer/2"
+  },
+  {
+    "url": "https://sige.pr.gov/server/rest/services/PuertoRico_Advisory/MapServer/0"
+  },
+  {
+    "url": "https://sigejp.pr.gov/server/rest/services/crim/crim_parcelas/MapServer/0"
   }
 ]

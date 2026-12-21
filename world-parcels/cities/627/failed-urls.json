@@ -1,8 +1,73 @@
 [
   {
-    "url": "https://www.dagupan.gov.ph/the-city/physical-profile/"
+    "url": "https://www.dagupan.gov.ph/the-city/physical-profile/",
+    "reason": "Supplied prior failed URL; not retried. Prior evidence describes official City Assessor digitized cadastral maps but no public vector endpoint."
   },
   {
-    "url": "https://www.dagupan.gov.ph/"
+    "url": "https://www.dagupan.gov.ph/",
+    "reason": "Supplied prior failed URL; not retried. Prior evidence identified an account-based online real-property-tax workflow, not public geometry."
+  },
+  {
+    "url": "https://www.dagupan.gov.ph/the-city/map-of-dagupan-city/",
+    "reason": "HTTP 200, but the page embeds only a static PNG city map; no parcel-vector endpoint or feature schema."
+  },
+  {
+    "url": "https://www.pangasinan.gov.ph/district/4th-district/",
+    "reason": "HTTP 403 in this read-only environment; indexed official page exposed district prose but no parcel service."
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/property-identification-map-dagupan-city/",
+    "reason": "HTTP 403 in this read-only environment; search-indexed official FOI record documents a successful map request, not an anonymous vector service."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 401 Unauthorized; no login, credentials, token, or access-control bypass attempted."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=geoportal:denr_parcel_data",
+    "reason": "HTTP 401 Unauthorized; no anonymous schema response."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetMap&layers=denr_parcel_data&styles=ParcelData&format=image/png&transparent=true&srs=EPSG:4326&bbox=120.35,16.03,120.37,16.05&width=512&height=512",
+    "reason": "HTTP 200 but the Dagupan window returned a fully transparent PNG; the layer's declared Metro Manila extent is disjoint from Dagupan."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&query_layers=denr_parcel_data&styles=ParcelData&info_format=application/json&srs=EPSG:4326&bbox=120.35,16.03,120.37,16.05&width=512&height=512&x=256&y=256&feature_count=10",
+    "reason": "HTTP 200 with FeatureCollection features=[] and numberReturned=0 in the unchanged Dagupan window."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&query_layers=denr_parcel_data&styles=ParcelData&info_format=application/json&srs=EPSG:4326&bbox=120.94,14.69,120.96,14.71&width=512&height=512&x=256&y=256&feature_count=3",
+    "reason": "HTTP 200 with zero features at the selected service-area pixel; no positive polygon was used."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=denr_parcel_data&query_layers=denr_parcel_data&styles=ParcelData&info_format=application/json&srs=EPSG:4326&bbox=120.93,14.64,120.97,14.68&width=1024&height=1024&x=512&y=512&feature_count=3&buffer=10",
+    "reason": "HTTP 200 with zero features at the selected service-area pixel; no positive polygon was used."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://www.dagupan.gov.ph/residents/citizens-charter/"
+  },
+  {
+    "url": "https://pgas.ph/gis/Maps"
+  },
+  {
+    "url": "https://pgas.ph/gis/App/GetActiveLayer"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/fetchlayers"
+  },
+  {
+    "url": "https://geoportal.gov.ph/layers/fetchlayerconfig/denr_parcel_data/ParcelData"
+  },
+  {
+    "url": "https://geoportal.gov.ph/webapi/api/getlayerdetails/denr_parcel_data"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&version=1.1.1&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows"
   }
 ]

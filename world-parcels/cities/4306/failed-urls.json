@@ -1,11 +1,30 @@
 [
   {
-    "url": "https://villavicencio.gov.co/portal-de-difusion-catastral-de-villavicencio-herramienta-de-informacion-predial-al-servicio-de-la-comunidad/"
+    "url": "https://villavicencio.gov.co/portal-de-difusion-catastral-de-villavicencio-herramienta-de-informacion-predial-al-servicio-de-la-comunidad/",
+    "reason": "Supplied prior unsuccessful direct route; current indexed first-party content was reviewed and linked municipal service evidence was recovered."
   },
   {
-    "url": "https://services7.arcgis.com/c0V1cyhKZwmv8Gtf/ArcGIS/rest/services/U_TERRENO/FeatureServer/1"
+    "url": "https://services7.arcgis.com/c0V1cyhKZwmv8Gtf/ArcGIS/rest/services/U_TERRENO/FeatureServer/1",
+    "reason": "Supplied prior unsuccessful route without a response format/query suffix; current service-root and layer metadata requests with f=pjson succeeded, followed by positive layer queries."
   },
   {
-    "url": "https://www.igac.gov.co/node/439"
+    "url": "https://www.igac.gov.co/node/439",
+    "reason": "Supplied prior unsuccessful IGAC route; not retried because current IGAC open-data pages and the current public WFS were available."
+  },
+  {
+    "url": "https://catastroenlinea.com.co/Datos/50001/DatosAbiertos/U_TERRENO.zip",
+    "reason": "HTTP 404; guessed Villavicencio U_TERRENO download was not present at the static path."
+  },
+  {
+    "url": "https://www.catastroenlinea.com.co/datosabiertos.aspx",
+    "reason": "The current page is reachable, but the department postback returned HTTP 500 invalid event validation in one replay and HTTP 200 with an empty municipality list in the corrected replay; no Villavicencio download link was exposed."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=CATASTRO_PUBLICO_31082026%3AU_TERRENO&filter=%3Cogc%3AFilter+xmlns%3Aogc%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3Cogc%3APropertyIsEqualTo%3E%3Cogc%3APropertyName%3Ecodigo_municipio%3C%2Fogc%3APropertyName%3E%3Cogc%3ALiteral%3E50001%3C%2Fogc%3ALiteral%3E%3C%2Fogc%3APropertyIsEqualTo%3E%3Cogc%3AFilter%3E&outputFormat=geojson&count=3&srsName=EPSG%3A4326&propertyName=Codigo%2Ccodigo_municipio%2CGLOBALID",
+    "reason": "HTTP 400 for the URL-encoded OGC filter form; a POST OGC FES request was accepted but returned zero 50001 features, so IGAC coverage was not used for this municipal gestor city."
+  },
+  {
+    "url": "https://dservices2.arcgis.com/RVvWzU3lgJISqdke/arcgis/services/CATASTRO_PUBLICO_31082026/WFSServer",
+    "reason": "POST OGC FES 2.0 GetFeature for codigo_municipio=50001 returned HTTP 200 with zero features; this is an applicability result, not evidence that Villavicencio lacks a cadastre."
   }
 ]

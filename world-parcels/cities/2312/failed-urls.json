@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "url": "https://ros-inspire.themapcloud.com/maps/wms?request=GetCapabilities&service=WMS&version=1.3.0",
+    "reason": "Web reader could not parse the XML content-type and reported HTTP 400. This known-provider endpoint was not retried or repackaged as new."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/cECIr59LclpO818r/ArcGIS/rest/services/ros_cadastral_parcels/FeatureServer/12/query?where=1%3D1&geometry=324605.8%2C672479.6%2C325605.8%2C673479.6&geometryType=esriGeometryEnvelope&inSR=27700&spatialRel=esriSpatialRelIntersects&outFields=inspireid%2Clabel%2Ccounty&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 empty FeatureCollection because the new Stirling mirror does not cover Edinburgh; wrong-extent result, not absence evidence."
+  },
+  {
+    "url": "https://ros-inspire.themapcloud.com/maps/download/ros-cp.cadastralparcel/GLA"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/cECIr59LclpO818r/ArcGIS/rest/services/ros_cadastral_parcels/FeatureServer/12"
+  }
+]

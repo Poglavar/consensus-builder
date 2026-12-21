@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "334",
+  "name": "Sapporo, Japan",
+  "point": [
+    43.0693433603804,
+    141.369701152661
+  ],
+  "bindings": [
+    {
+      "appCityId": "sapporo",
+      "runtimeConfig": {
+        "id": "sapporo",
+        "wupCityCode": "334",
+        "label": "Sapporo, Japan",
+        "currency": {
+          "locale": "ja-JP",
+          "code": "JPY"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            43.0693433603804,
+            141.369701152661
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            43.0693433603804,
+            141.369701152661
+          ],
+          "fallbackDataset": [
+            141.369701152661,
+            43.0693433603804
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "jp-sapporo-city-chibanzu-2026",
+          "idPrefix": "jp-sapporo-city-chibanzu-2026:geometry-sha256-v1:",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Sapporo City · 札幌市地番図データ (2026-01-01) · CC-BY-SA 4.0. Adapted to WGS84; geometry-derived references. Reference use only; no boundary or rights guarantee."
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "jp-sapporo-city-chibanzu-2026",
+      "name": "Sapporo City 2026 municipal parcel-number map (地番図)",
+      "adapter": "geojson-snapshot",
+      "snapshotFormat": "shapefile-zip",
+      "endpoint": "https://ckan.pf-sapporo.jp/dataset/chibanzu/resource/4bc3c404-54da-4b0d-861b-6166104621e6/download/sapporoshi_chiban_20260101.zip",
+      "catalogueUrl": "https://ckan.pf-sapporo.jp/dataset/chibanzu",
+      "countryCode": "JP",
+      "cityIds": [
+        "sapporo"
+      ],
+      "operator": "Sapporo City, Fiscal Affairs Bureau Fixed Asset Tax Division / Digital Strategy Bureau Systems Coordination Division",
+      "idPrefix": "jp-sapporo-city-chibanzu-2026:geometry-sha256-v1:",
+      "idField": "chiban",
+      "idFields": [
+        "chiban"
+      ],
+      "idType": "string",
+      "outFields": [
+        "chiban"
+      ],
+      "nativeRecordIdentity": "geometry-sha256-wkb-v1",
+      "identityRecipe": "id = 'jp-sapporo-city-chibanzu-2026:geometry-sha256-v1:' + lowercase SHA256(UTF8('jp-sapporo-city-chibanzu-2026') || NUL || UTF8(exact native chiban string) || NUL || OGR little-endian ExportToWkb bytes of the native EPSG:2454 geometry). The literal source ID is the hash namespace; the packet's longer descriptive sourceNamespace is provenance, not the hash input. No rounding, ring normalization or row-counter input.",
+      "identityStabilityLimit": "Changes to chiban, native geometry precision/order or serialization can change the ID; not a legal title identifier.",
+      "sourceLayer": "ipitu",
+      "sourceCrs": "EPSG:2454",
+      "responseCrs": "EPSG:4326",
+      "returnsWGS84": true,
+      "metricSrid": 32654,
+      "shapefileMembers": {
+        "shp": "ipitu.shp",
+        "shx": "ipitu.shx",
+        "dbf": "ipitu.dbf",
+        "prj": "ipitu.prj",
+        "cpg": "ipitu.cpg"
+      },
+      "expectedSnapshotSha256": "0da37e8eff6d0bc6257a1307cd51b6e3798f11b871c02da85711a39c24602d8d",
+      "expectedSnapshotFeatures": 846528,
+      "maxSnapshotBytes": 80000000,
+      "maxDecompressedBytes": 400000000,
+      "maxSnapshotFeatures": 900000,
+      "maxSnapshotPoints": 15000000,
+      "maxRecordPoints": 1000000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "snapshotScope": "archive",
+      "zipEncoding": "shift_jis",
+      "dbfEncoding": "shift_jis",
+      "bbox": [
+        141.06,
+        42.84,
+        141.52,
+        43.2
+      ],
+      "capabilities": {
+        "exactId": true,
+        "bbox": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "scope": "Sapporo municipal urban-planning-area parcel-number reference map, dated 2026-01-01. Numbered ipitu parcel polygons only; excludes label points and unnumbered public-land layer. Bounded samples establish availability, not citywide completeness or legal title.",
+      "attribution": "Sapporo City · 札幌市地番図データ (2026-01-01) · CC-BY-SA 4.0. Adapted to WGS84; geometry-derived references. Reference use only; no boundary or rights guarantee.",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenceNote": "Attribute Sapporo City and indicate processing; share adaptations under CC-BY-SA 4.0. Municipal notes prohibit using this reference data as proof of boundaries or rights and warn of alignment differences.",
+      "discovery": {
+        "jurisdiction": {
+          "countryCode": "JP",
+          "basis": "First-party Sapporo municipal CKAN identifies the fixed-asset-tax custodian. ipitu is the surveyed parcel polygon layer; drawing scope is the urban-planning area.",
+          "evidence": [
+            "https://ckan.pf-sapporo.jp/dataset/chibanzu",
+            "https://ckan.pf-sapporo.jp/api/3/action/package_show?id=chibanzu"
+          ]
+        }
+      },
+      "dbfCharacterSet": "jis-x-0201-roman",
+      "browserTransport": "relay",
+      "defaultForCity": true
+    }
+  ]
+}

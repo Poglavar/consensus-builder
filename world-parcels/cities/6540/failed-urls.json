@@ -1,8 +1,40 @@
 [
   {
-    "url": "https://tampicodigital.gob.mx/"
+    "url": "https://tampicodigital.gob.mx/",
+    "reason": "Prior queue attempt was recorded as unsuccessful; the current recheck succeeded as a municipal procedure page but still yielded no parcel geometry."
   },
   {
-    "url": "https://www.tampicodigital.gob.mx/pdf/urban/8.%20SUBDIVISI%C3%93N%20DE%20PREDIO.pdf"
+    "url": "https://www.tampicodigital.gob.mx/pdf/urban/8.%20SUBDIVISI%C3%93N%20DE%20PREDIO.pdf",
+    "reason": "Prior queue URL; the current municipal portal exposes a cadastre procedure document, but this route is documentation rather than a parcel polygon source."
+  },
+  {
+    "url": "https://tamaulipas.gob.mx/secretariageneral/instituto-registral-y-catastral/",
+    "reason": "Direct curl received an HTTP 302 anti-bot validation redirect to perfdrive; no service configuration or parcel response could be fetched anonymously."
+  },
+  {
+    "url": "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/Servicios-Catastrales.php",
+    "reason": "Direct curl received an HTTP 302 anti-bot validation redirect to perfdrive; no parcel service was exposed."
+  },
+  {
+    "url": "https://portalcatastro.tamaulipas.gob.mx/",
+    "reason": "Linked official cadastral portal timed out after 25 seconds with no response body."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map&service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Official RAN WFS endpoint returned HTTP 403 Access Denied."
+  },
+  {
+    "url": "https://situ.sedatu.gob.mx/veide/api/ide-proxy",
+    "reason": "Viewer proxy route returned the SITU HTML application shell rather than a proxied RAN service response."
+  },
+  {
+    "url": "https://situ.sedatu.gob.mx/wa/publico/cors",
+    "reason": "The official SITU CORS route reached the RAN MapServer, but both capabilities and bounded GetFeature requests returned an HTML MapServer error: loadSymbolSet() could not access the configured symbol file."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/datasets/?filter%7Bcategory.identifier%7D=catastro&filter%7Bresource_type%7D=dataset&page=1&page_size=100"
   }
 ]

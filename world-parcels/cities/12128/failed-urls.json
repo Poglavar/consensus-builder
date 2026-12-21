@@ -4,37 +4,64 @@
     "reason": "404"
   },
   {
-    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
-  },
-  {
     "url": "https://data.taipei/dataset/detail?id=4f3d2280-1ebc-4bba-8ebf-66953403732b"
   },
   {
-    "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=86430589-4e8b-4e21-9d5f-08b0e5c2ce3f"
+    "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=86430589-4e8b-4e21-9d5f-08b0e5c2ce3f",
+    "reason": "Previously recorded unsuccessful resource-download route."
   },
   {
-    "url": "https://3d.land.gov.taipei/cadaster/Home/InformationList"
+    "url": "https://3d.land.gov.taipei/cadaster/Home/InformationList",
+    "reason": "Viewer documentation lists a cadastral map service but exposes no usable parcel polygon response in the attempted route."
   },
   {
-    "url": "https://tmap.land.gov.taipei/cloud/map/?fun=g11"
+    "url": "https://tmap.land.gov.taipei/cloud/map/?fun=g11",
+    "reason": "Land-price/property viewer; no usable anonymous parcel polygon response was retained."
   },
   {
-    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandDyn/MapServer?f=pjson"
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandDyn/MapServer?f=pjson",
+    "reason": "Previously recorded unsuccessful metadata route; the separate LandNo layer was usable."
   },
   {
     "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0?f=pjson"
   },
   {
-    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query?geometry=121.463758329509,25.0220284820622&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=THEKEY,LandNo,AA48,AA49,KCNT,TWD97E,TWD97N,mapscale&f=geojson"
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query?geometry=121.463758329509,25.0220284820622&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=THEKEY,LandNo,AA48,AA49,KCNT,TWD97E,TWD97N,mapscale&f=geojson",
+    "reason": "Previously investigated known municipal endpoint; it is not the new TPGOS source and was not used as a candidate."
   },
   {
     "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query"
   },
   {
-    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&FILTER=box%20121.5145%2C25.0268%20121.5165%2C25.0280"
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&FILTER=box%20121.5145%2C25.0268%20121.5165%2C25.0280",
+    "reason": "National WFS route is whitelist-restricted; no public feature response."
   },
   {
-    "url": "https://map.ntpc.gov.tw/Map"
+    "url": "https://map.ntpc.gov.tw/Map",
+    "reason": "New Taipei municipal viewer; separate jurisdiction and no usable Taipei parcel response."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&BBOX=121.46%2C25.02%2C121.47%2C25.03%2CEPSG%3A4326&MAXFEATURES=10",
+    "reason": "HTTP 200 response body was exactly Permission Denied. GetCapabilities was public and advertised WFS:CADAS_MERGE (地籍圖), but capabilities state See whitelist instructions; this is a blocked national alternative, not evidence that Taipei lacks cadastre."
+  },
+  {
+    "url": "https://zonemap.udd.gov.taipei/",
+    "reason": "HTTP 200 returned only a redirecting HTML shell to ./ZoneMapOP/ and no parcel polygon response; it was not used as a parcel source."
+  },
+  {
+    "url": "https://arcgiserv.gov.taipei/server/rest/services/GWH3857/G97_A_LNPAR_P/MapServer/0/query?geometry=121.463758329509%2C25.0220284820622&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=THEKEY&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection at the preserved WUP point; point miss only, not a citywide absence claim."
+  },
+  {
+    "url": "https://gis.swc.taipei/server/rest/services/GEOGIS/%E5%8F%B0%E5%8C%97%E5%B8%82%E5%9C%B0%E7%B1%8D_%E5%AF%A6%E9%AB%94/MapServer/2/query?geometry=121.463758329509,25.0220284820622&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=FID&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection at the preserved WUP point; bounded windows on the same official layer returned polygons."
+  },
+  {
+    "url": "https://gis.swc.taipei/server/rest/services/GEOGIS/%E5%8F%B0%E5%8C%97%E5%B8%82%E5%9C%B0%E7%B1%8D_%E5%AF%A6%E9%AB%94/MapServer/2/query?geometry=121.460758329509,25.0190284820622,121.466758329509,25.0250284820622&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=FID&resultRecordCount=10&f=geojson",
+    "reason": "HTTP 400: Pagination is not supported. The adapter must avoid resultRecordCount/pagination and use bounded cells or another supported query strategy."
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query?where=THEKEY%20IN%20(%27000805490002%27,%27000805490004%27,%27065401660000%27)&outFields=THEKEY,OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection because these prior sample IDs were from a different Taipei layer; the current LandNo endpoint returned other THEKEY parcel IDs in its bounded probe."
   }
 ]

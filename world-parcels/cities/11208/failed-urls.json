@@ -1,5 +1,39 @@
 [
   {
-    "url": "https://www.yangjiang.gov.cn/zfxxgkml/yjszrzyj/qt/gggs/content/post_904225.html"
+    "url": "https://www.yangjiang.gov.cn/zfxxgkml/yjszrzyj/qt/gggs/content/post_904225.html",
+    "reason": "Retained prior failed-route record; current discovery/open now reaches the notice, which links only to the Guangdong standard-map portal and still does not expose parcel geometry."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer?f=pjson",
+    "reason": "HTTP 200 response with ArcGIS error 499"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/yangjiang/",
+    "reason": "HTTP 404; no city-specific public Tianditu route."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/yangjiang/smartgzsky/Map/Djcx",
+    "reason": "HTTP 404; no Yangjiang counterpart to the Guangzhou cadastral viewer."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/identify?geometry=111.967547953756%2C21.8512712662802&geometryType=esriGeometryPoint&sr=4490&layers=all%3A0&tolerance=3&mapExtent=111.90%2C21.78%2C112.04%2C21.92&imageDisplay=800%2C600%2C96&returnGeometry=true&f=json",
+    "reason": "HTTP 200 with zero results; the known related service is Guangzhou-scoped and the unchanged Yangjiang WUP point lies outside its extent. This is not evidence of citywide absence."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400/0/query?where=1%3D1&outFields=OBJECTID%2CZDDM%2CFID%2CDJQDM&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 500 from the service's query route ('查询图层信息失败'); no feature response was obtained. The viewer's identify route was used to characterize the related service instead."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJQ_4490/1e85e146b0728d2fb3a5312c75089400/0/query?where=1%3D1&outFields=OBJECTID%2CZDDM%2CFID%2CDJQDM&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 500 from the service's query route ('查询图层信息失败'); the positive identify response shows cadastral-zone polygons, not parcels."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/%E5%9B%BD%E6%9C%89%E5%BB%BA%E8%AE%BE%E7%94%A8%E5%9C%B0%E4%BD%BF%E7%94%A8%E6%9D%83/1e85e146b0728d2fb3a5312c75089400"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/ServiceAccess/MapService/DJQ_4490/1e85e146b0728d2fb3a5312c75089400"
   }
 ]

@@ -1,20 +1,38 @@
 [
   {
-    "url": "https://mcdaska.lgpunjab.org.pk/map/"
+    "url": "https://mcdaska.lgpunjab.org.pk/map/",
+    "reason": "HTTP 200 page, but current links are map images/PDFs only; no public parcel polygon service or vector download was exposed."
   },
   {
-    "url": "https://www.mcdaska.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Daska_2023-24.pdf"
+    "url": "https://www.mcdaska.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Daska_2023-24.pdf",
+    "reason": "HTTP 200 PDF with a Parcel Boundary legend, but no parcel feature schema, safe ID or polygon response; raster/map-document evidence only."
   },
   {
-    "url": "https://sialkot.punjab.gov.pk/Revenue_Department_Daska"
+    "url": "https://sialkot.punjab.gov.pk/Revenue_Department_Daska",
+    "reason": "Supplied prior unsuccessful route; not retried because the current official PMU-LGCDD Sialkot page was checked instead and exposed land-use PDFs/KMZ, not a parcel-vector service."
   },
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Supplied prior unsuccessful route; not retried because Punjab PULSE is already represented in the frozen known-source snapshot/live catalog and is excluded by the new-source-only policy."
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/"
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "The www route did not complete during the bounded direct fetch; the current non-www PLRA shell was reachable but did not expose a new anonymous Daska parcel-vector endpoint."
   },
   {
-    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx/AccessibilityOptions.aspx"
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx/AccessibilityOptions.aspx",
+    "reason": "Supplied route is Punjab, India and geographically inapplicable to Daska, Punjab, Pakistan."
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp",
+    "reason": "Official search result identifies Daska among 16 GIS-map cities, but direct fetch timed out and no polygon service URL was exposed by the accessible result."
+  },
+  {
+    "url": "https://excise.punjab.gov.pk/gis",
+    "reason": "Direct anonymous fetch timed out after 20 seconds. The indexed official page describes an urban immovable-property-tax GIS system, which would be a tax/property-unit source rather than an established cadastral parcel source."
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/wfs",
+    "reason": "Service is reachable and returns polygons, but its tbl_khasra_boundary published extent excludes Daska; exact, west and east Daska bounded windows each returned numberMatched=0."
   }
 ]

@@ -1,5 +1,65 @@
 [
   {
-    "url": "https://www.cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices.html?id=14"
+    "url": "https://www.cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices.html?id=14",
+    "reason": "Supplied prior failed URL; not retried in this attempt."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/",
+    "reason": "new endpoint/source ID, but blocked by current maintenance page"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2",
+    "reason": "new endpoint/source ID, but blocked by current service error"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs",
+    "reason": "new endpoint/source ID, but rejected for this city because official metadata bounds the layer to Metro Manila"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/launch-ulis",
+    "reason": "HTTP 200 maintenance page; no viewer or parcel response."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/launch-ulis/",
+    "reason": "HTTP 200 maintenance page; no viewer or parcel response."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/map",
+    "reason": "HTTP 200 maintenance page, same 1919-byte static body."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/api",
+    "reason": "HTTP 200 maintenance page, same 1919-byte static body; no API response."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/layers",
+    "reason": "HTTP 200 maintenance page, same 1919-byte static body; no layer response."
+  },
+  {
+    "url": "https://ulis.cagayandeoro.gov.ph/assets/js/app.js",
+    "reason": "HTTP 200 maintenance page, not JavaScript."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/MapServer?f=pjson",
+    "reason": "HTTP 200 HTML ASP.NET Application Error instead of ArcGIS JSON."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2?f=pjson",
+    "reason": "HTTP 200 HTML ASP.NET Application Error instead of layer metadata JSON."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/MapServer/2/query?geometry=124.660095420473%2C8.49166676747122&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&f=geojson",
+    "reason": "HTTP 200 HTML ASP.NET Application Error instead of GeoJSON; not interpreted as a zero-feature result."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0/query?geometry=124.660095420473%2C8.49166676747122&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&f=geojson",
+    "reason": "HTTP 200 HTML ASP.NET Application Error instead of GeoJSON; indexed test service was not usable."
+  },
+  {
+    "url": "http://ulis.cagayandeoro.gov.ph:8080/"
   }
 ]

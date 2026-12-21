@@ -1,41 +1,108 @@
 {
   "schemaVersion": 1,
   "cityCode": "12128",
-  "name": "Taipei",
-  "countryCode": "TW",
+  "name": "Taipei, Taiwan",
   "point": [
     25.0220284820622,
     121.463758329509
   ],
-  "bindings": [],
+  "bindings": [
+    {
+      "appCityId": "taipei",
+      "runtimeConfig": {
+        "id": "taipei",
+        "wupCityCode": "12128",
+        "label": "Taipei, Taiwan",
+        "currency": {
+          "locale": "zh-TW",
+          "code": "TWD"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            25.0220284820622,
+            121.463758329509
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            25.0220284820622,
+            121.463758329509
+          ],
+          "fallbackDataset": [
+            121.463758329509,
+            25.0220284820622
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "tw-taipei-udd-tpgos-cadastral-parcels",
+          "idPrefix": "TW-TAIPEI-TPGOS-",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Taipei City Government TPGOS / Information Bureau; Taipei City Land Administration"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
   "sources": [
     {
-      "id": "tw-taipei-land-cadastre-arcgis",
-      "name": "Taipei City dynamic cadastral land-number polygons",
+      "id": "tw-taipei-udd-tpgos-cadastral-parcels",
+      "name": "Taipei TPGOS cadastral parcels",
       "adapter": "arcgis",
-      "endpoint": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0",
+      "endpoint": "https://arcgiserv.gov.taipei/server/rest/services/GWH3857/G97_A_LNPAR_P/MapServer/0",
       "countryCode": "TW",
       "cityIds": [
-        "12128"
+        "taipei"
       ],
       "idField": "THEKEY",
-      "objectIdField": "OBJECTID",
+      "objectIdField": "ogr_fid",
       "parcelNumberField": "THEKEY",
-      "idPrefix": "TW-TAIPEI-",
+      "idPrefix": "TW-TAIPEI-TPGOS-",
       "idType": "string",
-      "idPattern": "^A[0-9]{12}$",
+      "idPattern": "^[0-9]{12}$",
       "outFields": [
         "THEKEY",
-        "OBJECTID"
+        "ogr_fid"
       ],
       "queryFormat": "geojson",
       "boundsQueryMode": "offset",
       "idsQueryMode": "offset",
       "pageSize": 1000,
-      "idBatchSize": 80,
+      "idBatchSize": 3,
       "maxFeatures": 10000,
       "maxBboxKm2": 25,
       "maxConcurrentQueries": 2,
+      "timeoutMs": 45000,
       "metricSrid": 32651,
       "capabilities": {
         "bbox": true,
@@ -43,15 +110,21 @@
         "areaEnumeration": true,
         "geometry": "full-wgs84"
       },
-      "operator": "Taipei City Government Land Administration Bureau",
-      "attribution": "Taipei City Government Land Administration Bureau",
-      "licenceNote": "Anonymous municipal viewer queries are available. Service-specific reuse terms are unconfirmed; related section-boundary open data does not grant rights to this parcel layer.",
-      "scope": "Three exact native-key parcels in the Taipei City Yongchang section were read. Municipal scope only; New Taipei, the preserved queue point, currentness and citywide completeness are unverified.",
+      "operator": "Taipei City Government TPGOS / Information Bureau",
+      "attribution": "Taipei City Government TPGOS / Information Bureau; Taipei City Land Administration",
+      "licenceNote": "Anonymous official viewer service. Endpoint-specific reuse terms unconfirmed; related section-map open-data licence is not assumed applicable.",
+      "scope": "Bounded central and eastern Taipei City parcel evidence. Queue locator unchanged; no New Taipei or citywide completeness claim. Currentness, key uniqueness and historical semantics require second-pass review.",
       "discovery": {
         "jurisdiction": {
-          "basis": "Official Taipei cadastral viewer lists Dynamic3857/LandNo/MapServer sublayer 0 as 動態地號; polygon feature metadata and exact native-key reads confirm parcel records."
+          "basis": "Official Taipei viewer names 臺北市地籍圖 and constructs FeatureLayer requests to G97_A_LNPAR_P/MapServer/0.",
+          "evidenceFiles": [
+            "evidence/viewer-config.js",
+            "evidence/viewer-map.js",
+            "evidence/layer-metadata.json"
+          ]
         }
-      }
+      },
+      "defaultForCity": true
     }
   ]
 }

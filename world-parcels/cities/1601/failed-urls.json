@@ -10,5 +10,33 @@
   {
     "url": "https://www.cadastre.gov.sy/",
     "reason": "ConnectionError"
+  },
+  {
+    "url": "https://aleppo.syriantec.com/services",
+    "reason": "rejected-non-geospatial"
+  },
+  {
+    "url": "https://api.opensyria.org/api/v1/geography/localities",
+    "reason": "rejected-non-parcel"
+  },
+  {
+    "url": "https://ecsc.gov.sy/mobile",
+    "reason": "Current public route timed out during anonymous connection after 8 seconds; no credentials or retry used."
+  },
+  {
+    "url": "https://gdca.gov.sy/",
+    "reason": "HTTP 302 to a maintenance page followed by HTTP 200 maintenance HTML; no public cadastral viewer/API or parcel geometry was available."
+  },
+  {
+    "url": "https://syrian-heritage.org/wp-content/uploads/2020/05/shap_import_81203.webp"
+  },
+  {
+    "url": "https://aleppo.gov.sy/index.php/internal-department/13-daam-alkrar-oaltkhtyt-alaklymy"
+  },
+  {
+    "url": "https://aleppo.gov.sy/index.php/departments-companies/21-mgls-mdyn-hlb"
+  },
+  {
+    "url": "https://syrian-heritage.org/aleppo-cadastral-plots-plan-of-northern-quarters-of-ancient-city/"
   }
 ]

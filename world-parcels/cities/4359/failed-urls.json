@@ -4,39 +4,57 @@
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Prior qualification attempt recorded failure; current metadata recheck succeeds but current query remains HTTP 400."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e?f=pjson"
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e?f=pjson",
+    "reason": "Prior saved research URL was unsuccessful."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json"
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json",
+    "reason": "Prior saved research URL was unsuccessful."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22"
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22",
+    "reason": "Prior saved research URL was unsuccessful."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer?f=pjson"
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer?f=pjson",
+    "reason": "Prior saved research URL was unsuccessful; current recheck now succeeds."
   },
   {
     "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer",
+    "reason": "Prior saved research URL was unsuccessful; current metadata recheck now succeeds."
   },
   {
     "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query"
   },
   {
-    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson",
+    "reason": "Prior saved City of Tshwane route was unsuccessful."
   },
   {
-    "url": "http://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+    "url": "http://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson",
+    "reason": "Prior saved City of Tshwane HTTP route was unsuccessful."
   },
   {
-    "url": "https://www.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+    "url": "https://www.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson",
+    "reason": "Prior saved City of Tshwane route was unsuccessful."
   },
   {
-    "url": "https://csg.dlrrd.gov.za/data.htm"
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Prior saved direct fetch was unsuccessful; current web discovery still identifies this official CSG data page, while direct TLS validation was not bypassed."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "Current metadata is reachable, but both a bounded WGS84 GeoJSON query and an exact PRCL_KEY query returned HTTP 400 Failed to execute query."
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Viewer/Land_Information/MapServer?f=pjson",
+    "reason": "TLS certificate validation failed; no certificate bypass was used."
   }
 ]

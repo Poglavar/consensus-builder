@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2732",
+  "name": "Huancayo",
+  "countryCode": "PE",
+  "point": [
+    -12.0626815606747,
+    -75.2170085204294
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "pe-cofopri-serfor-ide-lotes",
+      "name": "COFOPRI IDE LOTES via SERFOR",
+      "adapter": "arcgis",
+      "endpoint": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2",
+      "idField": "OBJECTID_1",
+      "objectIdField": "OBJECTID_1",
+      "idType": "integer",
+      "idPrefix": "PE-COFOPRI-IDE-LOTES-OBJECTID_1-",
+      "outFields": [
+        "OBJECTID_1",
+        "ID_DIST"
+      ],
+      "attributeFilters": {
+        "ID_DIST": "120114"
+      },
+      "pageSize": 1000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxResponseBytes": 16777216,
+      "timeoutMs": 45000,
+      "countryCode": "PE",
+      "metricSrid": 32718,
+      "cityIds": [
+        "huancayo"
+      ],
+      "operator": "COFOPRI; published by SERFOR Geoservicios",
+      "scope": "Bounded Huancayo metropolitan coverage in source district ID_DIST=120114. Exact WUP locator has no demonstrated parcel; citywide and district-wide completeness are unestablished.",
+      "attribution": "COFOPRI / Organismo de Formalización de la Propiedad Informal; SERFOR Geoservicios, Int_IDE_COFOPRI / LOTES.",
+      "catalogueUrl": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2",
+      "licenceNote": "Anonymous government service access verified. Checked metadata state no explicit reuse licence, update schedule or automated-reuse terms; permission and continuity remain follow-up questions.",
+      "maxConcurrentQueries": 1,
+      "defaultForCity": true
+    }
+  ]
+}

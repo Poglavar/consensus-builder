@@ -1,17 +1,50 @@
 [
   {
-    "url": "https://ldgis.tainan.gov.tw/TNLDWS/"
+    "url": "https://ldgis.tainan.gov.tw/TNLDWS/",
+    "reason": "Prior failed route retained from the queue; current directory now loads, so it was rechecked rather than treated as absent."
   },
   {
-    "url": "https://ldgis.tainan.gov.tw/TNLDWS/TNGIS_WS.asmx?op=SV3"
+    "url": "https://ldgis.tainan.gov.tw/TNLDWS/TNGIS_WS.asmx?op=SV3",
+    "reason": "Prior failed route retained from the queue; current service directory and demo page now load."
   },
   {
-    "url": "https://ldgis.tainan.gov.tw/TNLDWS/demo/service/SV3.aspx"
+    "url": "https://ldgis.tainan.gov.tw/TNLDWS/demo/service/SV3.aspx",
+    "reason": "Current page loads, but the first demo parcel POST returned RESULT=9999 (unexpected backend connection close); section and parcel modes returned the explicit demo restriction 7777, while only the sample TOWN=01 mode returned an empty feature collection."
   },
   {
-    "url": "https://landmap.tainan.gov.tw/gis/"
+    "url": "https://landmap.tainan.gov.tw/gis/",
+    "reason": "Prior failed route retained from the queue; current viewer now loads and its configuration supplied the successful candidate route."
   },
   {
-    "url": "https://data.gov.tw/en/datasets/167135"
+    "url": "https://data.gov.tw/en/datasets/167135",
+    "reason": "Prior failed route retained from the queue; not retried because the current Tainan official open-data and viewer routes supplied first-party evidence."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetCapabilities",
+    "reason": "Bounded curl attempt timed out during DNS resolution; official NLSC documentation separately states cadastral WFS is application-gated, and no anonymous polygon was obtained."
+  },
+  {
+    "url": "https://ldmap.tainan.gov.tw/arcgis/services/TN_TNLAND/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "ArcGIS WFS route returned HTTP 499; no capabilities or polygon response was obtained."
+  },
+  {
+    "url": "https://ldmap.tainan.gov.tw/arcgis/rest/services",
+    "reason": "ArcGIS Services Directory returned HTTP 403 because directory browsing is disabled; this did not block the viewer-discovered concrete layer URL."
+  },
+  {
+    "url": "https://ldmap.tainan.gov.tw/arcgis/rest/services/TN_TNLAND/MapServer?f=pjson",
+    "reason": "Direct unauthenticated metadata returned ArcGIS 499 Token Required; the current public viewer's token handler then enabled the concrete public query flow."
+  },
+  {
+    "url": "https://ldmap.tainan.gov.tw/arcgis/rest/services/MapData/TN_Measure/MapServer/17/query",
+    "reason": "One bounded center-envelope count request returned ArcGIS HTTP 200 with error code 400 Unable to complete operation; exact-point, west-window, and east-window requests succeeded."
+  },
+  {
+    "url": "https://ldgis.tainan.gov.tw/TNLDWS/DEMO_WS.asmx/SV3",
+    "reason": "First demo parcel request returned RESULT=9999; section and parcel demo modes returned 7777 restricted, while the sample town request returned zero features."
+  },
+  {
+    "url": "https://ldmap.tainan.gov.tw/arcgis/rest/services/MapData/TN_Measure/MapServer/17?f=pjson",
+    "reason": "Current bounded metadata check without the viewer token returned ArcGIS error 499 Token Required; this is an access route failure, not evidence that the layer is absent."
   }
 ]

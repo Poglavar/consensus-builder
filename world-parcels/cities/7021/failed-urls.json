@@ -1,14 +1,35 @@
 [
   {
-    "url": "https://kot-magelang.atrbpn.go.id/"
+    "url": "https://kot-magelang.atrbpn.go.id/",
+    "reason": "Provided failed city ATR/BPN route; no usable parcel service response retained."
   },
   {
-    "url": "https://magelangkota.go.id/view/wali-kota-magelang-serahkan-13-sertipikat-tanah-warga-terdampak-proyek-flyover-canguk"
+    "url": "https://magelangkota.go.id/view/wali-kota-magelang-serahkan-13-sertipikat-tanah-warga-terdampak-proyek-flyover-canguk",
+    "reason": "Provided unsuccessful municipal article route; not a parcel feature service."
   },
   {
     "url": "https://geoportal.magelangkota.go.id/"
   },
   {
-    "url": "https://geoportal.magelangkota.go.id/api/v2/datasets/?limit=100"
+    "url": "https://geoportal.magelangkota.go.id/api/v2/datasets/?limit=100",
+    "reason": "Provided failed catalogue request form; paginated catalogue requests were used instead."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms",
+    "reason": "HTTP 200 raster ServiceException reporting undefined numeric input; no parcel geometry or ID."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms",
+    "reason": "Saved viewer/proxy attempts returned HTTP 400 JSON parse/URL errors; no parcel geometry."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service",
+    "reason": "Viewer-rewritten parcel route yielded no vector feature response in saved evidence."
+  },
+  {
+    "url": "https://geoportal.magelangkota.go.id/geoserver/ows"
+  },
+  {
+    "url": "https://geoportal.magelangkota.go.id/api/v2/datasets/?page=1..17"
   }
 ]

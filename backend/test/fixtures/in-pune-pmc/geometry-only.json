@@ -1,0 +1,197 @@
+{
+  "descriptor": {
+    "id": "in-pune-pmc-revenue-survey",
+    "name": "Pune Municipal Corporation revenue survey parcels",
+    "operator": "Pune Municipal Corporation (PMC)",
+    "adapter": "wfs",
+    "endpoint": "https://iwmsgis.pmc.gov.in/geoserver/ows",
+    "version": "2.0.0",
+    "featureType": "AutoDCR:Revenue_1",
+    "geometryField": "geom",
+    "nativeIdMode": "feature-id",
+    "featureIdParameter": "resourceId",
+    "idField": null,
+    "idType": "string",
+    "idPrefix": "in-pune-pmc-revenue-survey:",
+    "idPattern": "^Revenue_1\\.[0-9]+$",
+    "outFields": [],
+    "requestProperties": true,
+    "pageSize": 1000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxResponseBytes": 8388608,
+    "minRequestIntervalMs": 250,
+    "countryCode": "IN",
+    "cityIds": [
+      "pune"
+    ],
+    "defaultForCity": true,
+    "metricSrid": 32643,
+    "responseCrs": "CRS:84",
+    "coordinateOrder": "longitude,latitude",
+    "returnsWGS84": true,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "attribution": "Pune Municipal Corporation \u00b7 Revenue survey polygons (AutoDCR:Revenue_1) \u00b7 bounded initial qualification; currentness and reuse terms unverified",
+    "licenceNote": "Anonymous public WFS; no explicit geometry redistribution licence verified.",
+    "scope": "Municipal systematic revenue survey/plot polygons used for village/survey plot identification. Initial evidence is bounded around Pune; citywide completeness, currentness, title and survey accuracy are unverified.",
+    "discovery": {
+      "jurisdiction": {
+        "basis": "PMC first-party AutoDCR viewer identifies village and survey plots using the Revenue_1 layer, separately from planning overlays."
+      }
+    }
+  },
+  "response": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "Revenue_1.6128",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  73.86256652,
+                  18.53009635,
+                  0
+                ],
+                [
+                  73.8623107,
+                  18.53009205,
+                  0
+                ],
+                [
+                  73.8622939,
+                  18.53031105,
+                  0
+                ],
+                [
+                  73.86256502,
+                  18.53031593,
+                  0
+                ],
+                [
+                  73.86256652,
+                  18.53009635,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {}
+      },
+      {
+        "type": "Feature",
+        "id": "Revenue_1.6161",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  73.86232457,
+                  18.52991113,
+                  0
+                ],
+                [
+                  73.8623107,
+                  18.53009205,
+                  0
+                ],
+                [
+                  73.86256652,
+                  18.53009635,
+                  0
+                ],
+                [
+                  73.8625678,
+                  18.52990786,
+                  0
+                ],
+                [
+                  73.86250512,
+                  18.52991031,
+                  0
+                ],
+                [
+                  73.86237095,
+                  18.52991015,
+                  0
+                ],
+                [
+                  73.86232457,
+                  18.52991113,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {}
+      },
+      {
+        "type": "Feature",
+        "id": "Revenue_1.6172",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  73.86288348,
+                  18.52990071,
+                  0
+                ],
+                [
+                  73.86280339,
+                  18.52990155,
+                  0
+                ],
+                [
+                  73.86265309,
+                  18.52990411,
+                  0
+                ],
+                [
+                  73.86264949,
+                  18.53043238,
+                  0
+                ],
+                [
+                  73.86285646,
+                  18.53042188,
+                  0
+                ],
+                [
+                  73.86288348,
+                  18.52990071,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "geometry_name": "geom",
+        "properties": {}
+      }
+    ],
+    "totalFeatures": 3,
+    "numberMatched": 3,
+    "numberReturned": 3,
+    "timeStamp": "2026-10-23T07:12:11.455Z",
+    "crs": {
+      "type": "name",
+      "properties": {
+        "name": "urn:ogc:def:crs:EPSG::4326"
+      }
+    }
+  }
+}

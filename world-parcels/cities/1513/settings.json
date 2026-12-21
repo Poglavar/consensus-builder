@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1513",
+  "name": "Mecca",
+  "countryCode": "SA",
+  "point": [
+    21.4142734047428,
+    39.8243338685429
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "sa-makkah-municipality-mmsdi-regulatory-parcels",
+      "name": "Holy Makkah Municipality MMSDI regulatory land parcels",
+      "adapter": "arcgis",
+      "endpoint": "https://maps.holymakkah.gov.sa/arcgis/rest/services/SDI/MMSDI_MD_BusinessMap/MapServer/14",
+      "publicViewerConfigUrl": "https://maps.holymakkah.gov.sa/Data/HashKey1",
+      "idField": "PARCEL_KEY",
+      "objectIdField": "OBJECTID",
+      "idPrefix": "parcel-key:",
+      "idType": "integer",
+      "outFields": [
+        "OBJECTID",
+        "PARCEL_KEY"
+      ],
+      "queryFormat": "esri-json",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 100,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "timeoutMs": 45000,
+      "maxConcurrentQueries": 1,
+      "countryCode": "SA",
+      "metricSrid": 32637,
+      "nativeCrs": "EPSG:32637",
+      "returnsWGS84": true,
+      "capabilities": {
+        "exactId": true,
+        "bbox": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "cityIds": [
+        "mecca"
+      ],
+      "operator": "Holy Makkah Municipality / municipal SDI",
+      "attribution": "Holy Makkah Municipality / مستكشف مكة الجغرافي",
+      "licenceNote": "Ordinary anonymous municipal viewer access verified. Source-specific redistribution/reuse terms remain unverified; public access does not establish a reuse licence.",
+      "catalogueUrl": "https://maps.holymakkah.gov.sa/",
+      "scope": "Municipal regulatory land-parcel records near the unchanged Mecca WUP locator. Initial exact-read proof covers three straight-ring polygons only. Three other local native keys return true curves and are rejected without flattening. No citywide completeness, registry/title equivalence or source-wide native-key uniqueness is asserted."
+    }
+  ]
+}

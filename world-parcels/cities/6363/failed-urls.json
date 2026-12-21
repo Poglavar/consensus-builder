@@ -4,9 +4,11 @@
     "reason": "403"
   },
   {
-    "url": "https://nrhmaps.nrhtx.com/arcgis/rest/services/Tyler/EnerGov/MapServer"
+    "url": "https://nrhmaps.nrhtx.com/arcgis/rest/services/Tyler/EnerGov/MapServer",
+    "reason": "Prior retained attempt failed; no usable parcel layer response."
   },
   {
-    "url": "https://nrhmaps.nrhtx.com/arcgis/rest/services/Tyler/EnerGov/MapServer/15"
+    "url": "https://nrhmaps.nrhtx.com/arcgis/rest/services/Tyler/EnerGov/MapServer/15",
+    "reason": "Prior retained attempt failed; no usable parcel layer response."
   }
 ]

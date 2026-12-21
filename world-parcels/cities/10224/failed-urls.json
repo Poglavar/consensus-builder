@@ -1,8 +1,47 @@
 [
   {
-    "url": "https://liaoning.tianditu.gov.cn/anshan"
+    "url": "https://liaoning.tianditu.gov.cn/anshan",
+    "reason": "TLS certificate verification failed because the certificate was expired; the web fetch then timed out. No current viewer configuration or parcel endpoint could be inspected."
   },
   {
-    "url": "https://spj.anshan.gov.cn/xxgk/025003/20220803/223210e2-89f6-4788-a1eb-331ba01a60e0.html"
+    "url": "https://spj.anshan.gov.cn/xxgk/025003/20220803/223210e2-89f6-4788-a1eb-331ba01a60e0.html",
+    "reason": "The official page was found but the direct web fetch timed out during this run; indexed content documents an identity-gated registration query, not open parcel geometry."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/api/js/js-developer.html",
+    "reason": "web fetch timeout"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/SearchMap.html",
+    "reason": "web fetch timeout"
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=forw&resType=5",
+    "reason": "web fetch timeout"
+  },
+  {
+    "url": "https://liaoning.sasclouds.com/web/",
+    "reason": "web fetch timeout"
+  },
+  {
+    "url": "https://www.anshan.gov.cn/",
+    "reason": "direct request timeout"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Direct curl returned HTTP 502, although the web catalogue view rendered general geodata categories; no cadastral record was exposed."
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/",
+    "reason": "Provincial natural-resources host timed out in the bounded direct request; indexed official pages were used for policy/authority evidence only."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://spj.anshan.gov.cn/xxgk/025003/20231129/55d9e66c-028c-43e4-97cb-abc29b032fa5.html"
   }
 ]

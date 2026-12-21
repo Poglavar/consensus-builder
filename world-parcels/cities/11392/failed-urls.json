@@ -1,5 +1,56 @@
 [
   {
-    "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=11321100MB1654428R3000715001006&iddept_yw_inf=11321100MB1654428R300071500100602&ql_kind=07&webId=25"
+    "url": "https://www.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=11321100MB1654428R3000715001006&iddept_yw_inf=11321100MB1654428R300071500100602&ql_kind=07&webId=25",
+    "reason": "HTTP 200 official registration procedure only; no public parcel geometry endpoint or polygon response."
+  },
+  {
+    "url": "https://sxd.zjbdcdjjy.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/KMap/rest/services/ZhenJiang?f=pjson",
+    "reason": "Anonymous ArcGIS REST metadata request timed out after 25 seconds."
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/KMap/rest/services/ZhenJiang/zjmap/MapServer/2?f=pjson",
+    "reason": "Anonymous ArcGIS layer metadata connection timed out after 8 seconds."
+  },
+  {
+    "url": "http://36.156.30.87:8089/KMap/rest/services/zjmap/MapServer/2?f=pjson",
+    "reason": "Official serviceconfig legacy route connection timed out after 8 seconds."
+  },
+  {
+    "url": "http://218.3.11.126:6080/arcgis/rest/services/zjggm/MapServer/0?f=pjson",
+    "reason": "HTTP 200 but wrong purpose and geometry: metadata identifies a point POI layer named 镇江市锅盖面馆, not cadastral parcels."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/zj/"
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/col/col172885/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/zhenjiang/"
+  },
+  {
+    "url": "https://tiandituzhenjiang.cn:8082/KMap/rest/services/ZhenJiang"
+  },
+  {
+    "url": "http://218.3.11.126:6080/arcgis/rest/services/zjggm/MapServer/0"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/zhenjiang/js/app.94c7177d.js"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/zhenjiang/serviceconfig.xml"
+  },
+  {
+    "url": "http://218.3.11.126:8084/tiandituZhenJiang/tianditu.html"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
   }
 ]

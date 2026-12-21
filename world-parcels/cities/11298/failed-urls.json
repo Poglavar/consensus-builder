@@ -1,11 +1,76 @@
 [
   {
-    "url": "https://yzgy.jszwfw.gov.cn/"
+    "url": "https://yzgy.jszwfw.gov.cn/",
+    "reason": "HTTP 200 local portal, but no parcel API, cadastral layer or polygon response was exposed."
   },
   {
-    "url": "https://yzgy.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132108401442699304000715001018&iddept_yw_inf=113210840144269930400071500101801&ql_kind=07&type=2&webId=60"
+    "url": "https://yzgy.jszwfw.gov.cn/jszwfw/bscx/itemlist/briefbszn.do?iddept_ql_inf=1132108401442699304000715001018&iddept_yw_inf=113210840144269930400071500101801&ql_kind=07&type=2&webId=60",
+    "reason": "HTTP 200 procedure page; online handling is login-gated with need_login=1 and no parcel geometry endpoint."
   },
   {
-    "url": "https://yzsgy.jszwfw.gov.cn:20443/epoint-web-zwdt-gy/epointzwmhwz/gyzwdtsy/index"
+    "url": "https://yzsgy.jszwfw.gov.cn:20443/epoint-web-zwdt-gy/epointzwmhwz/gyzwdtsy/index",
+    "reason": "HTTP 200 embedded shell; no public cadastral map/layer or parcel geometry route."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "418"
+  },
+  {
+    "url": "http://www.gaoyou.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/jsmap/",
+    "reason": "HTTP 200 viewer; current scripts expose basemaps/POI and user-drawn polygons, not first-party cadastral parcels."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceListAdvance/ftl?keyWord=%E9%AB%98%E9%82%AE&resType=&ifaceTypeStr=&dataTypeStr=&coverYear=&resStatus=&tag=&region=&theme=&openness=&adv=1",
+    "reason": "HTTP 200 resource search; 0 records for 高邮."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E9%AB%98%E9%82%AE&type=res&sortType=1",
+    "reason": "HTTP 200 resource search; 0 records for 高邮."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%9C%B0%E7%B1%8D&type=res&sortType=1",
+    "reason": "HTTP 200 resource search; 0 records for 地籍."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%AE%97%E5%9C%B0&type=res&sortType=1",
+    "reason": "HTTP 200 resource search; 0 records for 宗地."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E4%B8%8D%E5%8A%A8%E4%BA%A7&type=res&sortType=1",
+    "reason": "HTTP 200 resource search; 0 records for 不动产."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/resourceList/ftl?searchName=%E5%9C%9F%E5%9C%B0&type=res&sortType=1",
+    "reason": "HTTP 200 resource search; 0 records for 土地."
+  },
+  {
+    "url": "https://www.gaoyou.gov.cn/",
+    "reason": "TLS handshake failure; no certificate exception attempted."
+  },
+  {
+    "url": "https://gaoyou.gov.cn/",
+    "reason": "Connection timeout; no retry."
+  },
+  {
+    "url": "https://zrzyj.gaoyou.gov.cn/",
+    "reason": "DNS resolution failure for guessed local-agency host."
+  },
+  {
+    "url": "https://zrzy.gaoyou.gov.cn/",
+    "reason": "DNS resolution failure for guessed local-agency host."
+  },
+  {
+    "url": "https://gtj.gaoyou.gov.cn/",
+    "reason": "DNS resolution failure for guessed local-agency host."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://djt.wxbdc.net/bdcserver_arcgis/services/budongchanzhongxin/DJSJ/MapServer/3"
   }
 ]

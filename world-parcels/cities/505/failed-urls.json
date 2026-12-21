@@ -1,29 +1,50 @@
 [
   {
-    "url": "https://gamo.gob.bo/wp-content/uploads/2020/07/decreto_218_2.pdf"
+    "url": "https://gamo.gob.bo/wp-content/uploads/2020/07/decreto_218_2.pdf",
+    "reason": "Provided prior failed route; not retried as a parcel API."
   },
   {
-    "url": "https://geobolivia.planificacion.gob.bo/"
+    "url": "https://geobolivia.planificacion.gob.bo/",
+    "reason": "Direct current fetch returned HTTP 502; the indexed landing page was not treated as a usable parcel service."
   },
   {
-    "url": "https://geoelectoral.oep.org.bo/oep/rest/services/GeografiaElectoral/ORURO/MapServer"
+    "url": "https://geoelectoral.oep.org.bo/oep/rest/services/GeografiaElectoral/ORURO/MapServer",
+    "reason": "Provided prior route; electoral/admin layers are not cadastral parcels and the supplied attempt was unsuccessful."
   },
   {
-    "url": "https://www.gob.bo/tramites/emision-de-plano-catastral"
+    "url": "https://www.gob.bo/tramites/emision-de-plano-catastral",
+    "reason": "Provided prior route; procedure text does not expose anonymous parcel polygons."
   },
   {
-    "url": "https://gamo.gob.bo/"
+    "url": "https://gamo.gob.bo/",
+    "reason": "Provided prior failed municipal root route; no public parcel service was exposed from the accessible GAMO documents."
   },
   {
-    "url": "https://geonode.planificacion.gob.bo/"
+    "url": "https://geonode.planificacion.gob.bo/",
+    "reason": "Provided prior failed route; no retry because the current national alternative search used other official portals."
   },
   {
-    "url": "https://geonode.planificacion.gob.bo/api/v2/layers/?search=catastro%20Oruro&page_size=100"
+    "url": "https://geonode.planificacion.gob.bo/api/v2/layers/?search=catastro%20Oruro&page_size=100",
+    "reason": "Provided prior failed catalog route; no usable Oruro parcel result."
   },
   {
-    "url": "https://geonode.planificacion.gob.bo/api/v2/layers/?search=predio&page_size=100"
+    "url": "https://geonode.planificacion.gob.bo/api/v2/layers/?search=predio&page_size=100",
+    "reason": "Provided prior failed catalog route; no usable Oruro parcel result."
   },
   {
-    "url": "https://geoelectoral.oep.org.bo/oep/rest/services/GeografiaElectoral/ORURO/MapServer/21/query?where=1%3D1&outFields=OBJECTID&returnGeometry=false&f=geojson&resultRecordCount=3"
+    "url": "https://geoelectoral.oep.org.bo/oep/rest/services/GeografiaElectoral/ORURO/MapServer/21/query?where=1%3D1&outFields=OBJECTID&returnGeometry=false&f=geojson&resultRecordCount=3",
+    "reason": "Provided prior failed query; electoral administrative geometry is not a parcel source."
+  },
+  {
+    "url": "https://geo.inra.gob.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed. The currently linked SINACAR frontend/GeoServer route was used instead."
+  },
+  {
+    "url": "https://sinacar.inra.gob.bo/geovisor",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://geoserver.inra.gob.bo/geoserver/sinacar/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=sinacar%3Atierras_clasificacion&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-67.350000%2C-18.250000%2C-66.850000%2C-17.700000%2CEPSG%3A4326&propertyName=id%2Cdep%2Cprov%2Cmun%2Csup_ha&maxFeatures=3&CQL_FILTER=mun%3D%27Oruro%27",
+    "reason": "HTTP 200 ServiceException: bbox and cql_filter are mutually exclusive; corrected with a CQL BBOX expression."
   }
 ]

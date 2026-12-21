@@ -1,8 +1,56 @@
 [
   {
-    "url": "https://www.cipanas.desa.id/"
+    "url": "https://www.cipanas.desa.id/",
+    "reason": "Supplied prior failed URL; not retried because the current village map route was checked instead."
   },
   {
-    "url": "https://kab-cianjur.atrbpn.go.id/"
+    "url": "https://kab-cianjur.atrbpn.go.id/",
+    "reason": "Supplied prior failed URL; not retried because the national ATR/BPN route was checked and credentials/private access are out of scope."
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/basis_data_dbmpr/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/basis_data_dbmpr/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/basis_data_dbmpr/wms?service=WMS&version=1.3.0&request=GetMap&layers=basis_data_dbmpr%3Artrw_cianjur_pr_ar&styles=&crs=EPSG%3A4326&bbox=107.034736031745%2C-6.74070500356489%2C107.054736031745%2C-6.72070500356489&width=256&height=256&format=image%2Fpng",
+    "reason": "403"
+  },
+  {
+    "url": "https://sapeta.jabarprov.go.id/",
+    "reason": "403"
+  },
+  {
+    "url": "https://sapeta.jabarprov.go.id/maps?search=tanah&openCatalog=true",
+    "reason": "403"
+  },
+  {
+    "url": "https://satupeta.cianjurkab.go.id/",
+    "reason": "Connection timed out after a bounded request; no local portal or parcel service configuration was obtained."
+  },
+  {
+    "url": "https://opendata.cianjurkab.go.id/",
+    "reason": "Connection timed out after a bounded request; no public catalog/API or parcel download was obtained."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/21"
+  },
+  {
+    "url": "https://geoserver.cirebonkota.go.id/geoserver/bpn/ows"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service"
+  },
+  {
+    "url": "https://geoserver.jabarprov.go.id/geoserver/basis_data_dbmpr/wms"
+  },
+  {
+    "url": "https://sapeta.jabarprov.go.id/maps"
+  },
+  {
+    "url": "https://lokageocianjur.com/katalog-data.html"
   }
 ]

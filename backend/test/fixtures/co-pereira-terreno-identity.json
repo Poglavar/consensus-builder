@@ -1,0 +1,35 @@
+{
+  "descriptor": {
+    "id": "co-pereira-amco-terreno-catastro-2025",
+    "name": "Pereira SIGPER / AMCO cadastral terrain (2025-05-09)",
+    "adapter": "arcgis",
+    "endpoint": "https://services3.arcgis.com/Zdpg0E6lri7EggIc/arcgis/rest/services/Terreno_Catastro__AMCO___09052025_/FeatureServer/0",
+    "idField": "idterreno",
+    "idType": "integer",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "CO-PEREIRA-AMCO-",
+    "outFields": [
+      "OBJECTID",
+      "idterreno"
+    ],
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "queryFormat": "geojson",
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxResponseBytes": 16777216
+  },
+  "sampleRows": [
+    {
+      "OBJECTID": 137,
+      "idterreno": 100102,
+      "globalid": "1d415c97-80f9-4294-b156-8b4244090781"
+    },
+    {
+      "OBJECTID": 179408,
+      "idterreno": 349598,
+      "globalid": null
+    }
+  ],
+  "basis": "Safe native identifiers from live Pereira responses. Test polygon geometry is synthetic; no source geometry is stored in this fixture."
+}

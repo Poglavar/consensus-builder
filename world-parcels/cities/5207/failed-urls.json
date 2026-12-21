@@ -1,20 +1,82 @@
 [
   {
-    "url": "https://sindhzameen.gos.pk/"
+    "url": "https://sindhzameen.gos.pk/",
+    "reason": "Inherited queue evidence recorded the prior portal attempt as unsuccessful; current search results confirm the official portal, but no parcel geometry was obtained from the current anonymous routes."
   },
   {
-    "url": "https://sindhzameen.gos.pk/FAQs.aspx"
+    "url": "https://sindhzameen.gos.pk/FAQs.aspx",
+    "reason": "Inherited queue evidence recorded a prior failure; current web retrieval succeeded and was used as registry-purpose evidence, but it is prose/FAQ and does not return geometry."
   },
   {
-    "url": "https://sindhzameen.gos.pk/Centers.aspx"
+    "url": "https://sindhzameen.gos.pk/Centers.aspx",
+    "reason": "Inherited queue evidence recorded the service-centre route as unsuccessful; it is an office/procedure route, not a polygon endpoint, and was not retried."
   },
   {
-    "url": "https://sindhzameen.gos.pk/asrkhi/sukkur_dashboard.aspx"
+    "url": "https://sindhzameen.gos.pk/asrkhi/sukkur_dashboard.aspx",
+    "reason": "Inherited queue evidence recorded the Sukkur dashboard route as unsuccessful; no current public parcel schema was found and it was not retried."
   },
   {
-    "url": "https://sindhzameen.gos.pk/demo_Registries/RuledCard.aspx"
+    "url": "https://sindhzameen.gos.pk/demo_Registries/RuledCard.aspx",
+    "reason": "Inherited queue evidence recorded the ruled-card route as unsuccessful; it is a record/property-card workflow, not a polygon endpoint, and it was not retried."
   },
   {
-    "url": "https://map.sindhzameen.gos.pk/"
+    "url": "https://map.sindhzameen.gos.pk/",
+    "reason": "The official Deh Maps link returned HTTP 502 in the web probe. No viewer configuration or polygon response was available."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx?district=Sukkur",
+    "reason": "Current Sukkur selector route timed out after 20 seconds in a bounded anonymous curl request; no HTTP response body or geometry."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/VfFormVF1.aspx",
+    "reason": "Current survey-register route timed out after 20 seconds in a bounded anonymous curl request; no response body, geometry or schema."
+  },
+  {
+    "url": "https://nsusc.org.pk/frmMIS.aspx?FTI=28&PageTitle=GIS/MIS",
+    "reason": "Historical North Sindh Urban Services Corporation GIS/MIS route failed DNS resolution. Search evidence describes digitized urban maps, not an observed cadastral polygon service."
+  },
+  {
+    "url": "https://urbanunit.gov.pk/projects/Index/12",
+    "reason": "Current direct request returned HTTP 503 Service Unavailable. Search results still expose official project prose, but no public parcel endpoint or geometry was found."
+  },
+  {
+    "url": "https://ipv4.urbanunit.gov.pk/projects/Index/12",
+    "reason": "TLS certificate hostname mismatch; TLS verification was not disabled and no certificate exception was used."
+  },
+  {
+    "url": "https://rsusindh.gov.pk/programs/onlineGIS.php?district=Sukkur"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/"
+  },
+  {
+    "url": "https://bor.sindh.gov.pk/geodatabase"
+  },
+  {
+    "url": "https://cm.sindh.gov.pk/news/oziraaali-snd-mrad-aali-sha-ki-zirsdart-kabin-ajlas-am-fisl"
+  },
+  {
+    "url": "https://bor.sindh.gov.pk/"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
+  },
+  {
+    "url": "https://pda.gov.pk/press-details.php?id=property-upi"
+  },
+  {
+    "url": "https://sida.org.pk/download/reports/%2815-5-2016%29%20RAP%20for%20Contract%20WSIP-B1-GF-01%20%28Rev%20H%29.pdf"
+  },
+  {
+    "url": "https://glis.ssbacha.net/"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Sindh_Map.aspx"
+  },
+  {
+    "url": "https://bor.sindh.gov.pk/land-administration-revenue-management-information-system-larmis"
   }
 ]

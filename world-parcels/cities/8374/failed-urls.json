@@ -6,5 +6,97 @@
   {
     "url": "https://mapeamento.salvador.ba.gov.br/geoserver/ows?service=WFS&request=GetCapabilities",
     "reason": "404"
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/portal/sharing/rest/content/items/230d1e26a84f4383848e9e8844fe0991?f=pjson",
+    "reason": "HTTP 400 Item does not exist or is inaccessible; stale Live Map webmap item."
+  },
+  {
+    "url": "https://www.sefaz.salvador.ba.gov.br/geosalvador/sharing/rest/content/items/230d1e26a84f4383848e9e8844fe0991?f=pjson",
+    "reason": "HTTP 400 Item does not exist or is inaccessible; stale Live Map webmap item."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/230d1e26a84f4383848e9e8844fe0991?f=pjson",
+    "reason": "HTTP 400 Item does not exist or is inaccessible; stale Live Map webmap item."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/portal/sharing/rest/search?q=inscricao&num=100&f=json",
+    "reason": "One initial anonymous request failed with transient DNS resolution; a bounded retry completed and returned zero search results."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Mapa/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Logradouros/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/GEOPROCESSAMENTO/Mapa/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SIG/Mapa/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/FMLF/Mapa/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEDUR/Mapa/MapServer?f=pjson",
+    "reason": "HTTP response was Token Required; not used as a source."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=Parcelamentos__Acervo_SEFAZ%3ALotes&bbox=-38.390%2C-12.944%2C-38.388%2C-12.942%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326&count=3&propertyName=OBJECTID%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 WFS exception: output format application/json is unsupported; capabilities advertise GEOJSON/ESRIGEOJSON instead."
+  },
+  {
+    "url": "https://sigapi.salvador.ba.gov.br/viewer/data-source/list",
+    "reason": "Current viewer JavaScript identified this route, but anonymous TLS verification failed locally because the API host certificate chain was not trusted; no TLS bypass was used and the route was not treated as a source."
+  },
+  {
+    "url": "https://sigapi.salvador.ba.gov.br/sefaz/data-source/list",
+    "reason": "Current viewer JavaScript identified this route, but anonymous TLS verification failed locally because the API host certificate chain was not trusted; no TLS bypass was used."
+  },
+  {
+    "url": "https://sigapi.salvador.ba.gov.br/sefaz/login-anonymous",
+    "reason": "Current viewer JavaScript identified this route, but anonymous TLS verification failed locally; no login or TLS bypass was attempted."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.451%2C-12.937%2C-38.447%2C-12.934&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 but returned zero features in the exact WUP-point window; local empty probe, not a citywide absence finding."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.405%2C-12.905%2C-38.395%2C-12.895&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 but returned zero features in this bounded north window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.505%2C-12.985%2C-38.495%2C-12.975&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 but returned zero features in this bounded west window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.451%2C-12.937%2C-38.447%2C-12.934&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in exact WUP-point window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.405%2C-12.905%2C-38.395%2C-12.895&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in bounded north window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.505%2C-12.985%2C-38.495%2C-12.975&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in bounded west window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.430%2C-12.960%2C-38.420%2C-12.950&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in bounded central window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.360%2C-12.940%2C-38.350%2C-12.930&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in bounded east window; local empty probe only."
+  },
+  {
+    "url": "https://geo.salvador.ba.gov.br/arcgis/rest/services/SEFAZ/Parcelamentos__Acervo_SEFAZ/MapServer/18/query?where=1%3D1&geometry=-38.430%2C-12.900%2C-38.420%2C-12.890&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CIDLOTEAMEN%2CCDQUADRA%2CNOLOTE&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID_1&f=geojson",
+    "reason": "Current HTTP 200 with zero features in bounded north-central window; local empty probe only."
   }
 ]

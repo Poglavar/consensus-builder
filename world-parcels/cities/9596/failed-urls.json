@@ -1,5 +1,26 @@
 [
   {
-    "url": "https://zrzyj.chaoyang.gov.cn/"
+    "url": "https://zrzyj.chaoyang.gov.cn/",
+    "reason": "Historical failed URL from the retained prior city evidence; current retry returned HTTP 200 but still exposed no anonymous parcel geometry endpoint."
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/",
+    "reason": "Direct HTTPS GET timed out after 8 seconds connecting to the applicable Liaoning provincial natural-resources host; no response or parcel service was obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/",
+    "reason": "TLS verification failed because the server certificate is expired. A TLS exception was not authorized and was not used."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "TLS verification failed because the server certificate is expired. No certificate bypass was used."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/",
+    "reason": "Plain-HTTP fallback timed out with no response; no parcel service was obtained."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "Plain-HTTP fallback timed out with no response; no parcel service was obtained."
   }
 ]

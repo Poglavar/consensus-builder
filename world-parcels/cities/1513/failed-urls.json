@@ -1,23 +1,70 @@
 [
   {
-    "url": "https://momah.gov.sa/en/node/15098"
+    "url": "https://momah.gov.sa/en/node/15098",
+    "reason": "Prior queue evidence marked this official prose route unsuccessful; not retried because it is not a concrete parcel geometry endpoint."
   },
   {
-    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt"
+    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt",
+    "reason": "Prior queue evidence marked this official route unsuccessful; not retried because the current municipal viewer configuration provided the concrete route."
   },
   {
-    "url": "https://maps.holymakkah.gov.sa/"
+    "url": "https://maps.holymakkah.gov.sa/",
+    "reason": "Initial plain anonymous request returned HTTP 503; the official viewer succeeded after retrying with its browser-like User-Agent, so this is a recovered access failure rather than a current blocker."
   },
   {
-    "url": "https://sdi.holymakkah.gov.sa/arcgis/rest/services/Basemaps/BasemapV2/MapServer"
+    "url": "https://sdi.holymakkah.gov.sa/arcgis/rest/services/Basemaps/BasemapV2/MapServer",
+    "reason": "Prior queue evidence marked this route unsuccessful; current SDI retry responded, but it is a basemap/non-parcel service and was excluded."
   },
   {
-    "url": "https://sdi.holymakkah.gov.sa/arcgis/rest/services/SDI/BaseMap/MapServer"
+    "url": "https://sdi.holymakkah.gov.sa/arcgis/rest/services/SDI/BaseMap/MapServer",
+    "reason": "Prior queue evidence marked this route unsuccessful; not a parcel endpoint and not retried as a candidate."
   },
   {
-    "url": "https://www.spa.gov.sa/N2581845"
+    "url": "https://www.spa.gov.sa/N2581845",
+    "reason": "Prior queue evidence marked this news route unsuccessful; it is contextual prose, not parcel geometry."
   },
   {
-    "url": "https://www.spa.gov.sa/N2641629"
+    "url": "https://www.spa.gov.sa/N2641629",
+    "reason": "Prior queue evidence marked this news route unsuccessful; it is contextual prose, not parcel geometry."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/Data/HashKey1?cv=633889166",
+    "reason": "POST without an explicit empty body returned HTTP 411 Length Required; the viewer-compatible empty-body POST succeeded."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/Data/HashKey2?cv=633889166",
+    "reason": "POST without an explicit empty body returned HTTP 411 Length Required; the viewer-compatible empty-body POST succeeded."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/arcgis/rest/services/SDI/MMSDI_MD_BusinessMap/MapServer/14/query",
+    "reason": "The service metadata advertises GeoJSON, but bounded GeoJSON output requests returned ArcGIS HTTP 400 Failed to execute query. The same bounded requests succeeded as ArcGIS JSON and supplied the retained polygons; adapter qualification should use JSON or verify a current alternate format."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/arcgis/rest/services/Basemaps/BasemapV2/MapServer",
+    "reason": "Prior queue evidence marked this route unsuccessful; current retry responded, but it is a basemap/non-parcel service and was excluded."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/arcgis/rest/services/SDI/BaseMap/MapServer",
+    "reason": "Prior queue evidence marked this route unsuccessful; no parcel layer was established there."
+  },
+  {
+    "url": "https://dasc.gov.sa/offices",
+    "reason": "Official regional directory page timed out in the bounded research client and exposed no parcel endpoint in search results."
+  },
+  {
+    "url": "https://rcmc.gov.sa/",
+    "reason": "Official regional authority page timed out in the bounded research client; no separate public parcel endpoint was established."
+  },
+  {
+    "url": "https://mpda.gov.sa/",
+    "reason": "Official regional route returned Request Rejected; no separate public parcel endpoint was established."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/arcgis/rest/services/SDI/MMSDI_MD_BusinessMap/MapServer?f=json",
+    "reason": "Direct REST metadata request without the viewer-backed authorization returned ArcGIS HTTP 499 Token Required; the official viewer configuration route was used without login."
+  },
+  {
+    "url": "https://maps.holymakkah.gov.sa/arcgis/rest/services/SDI/MMSDI_MD_BusinessMap/MapServer/14?f=json",
+    "reason": "Direct REST layer metadata request without the viewer-backed authorization returned ArcGIS HTTP 499 Token Required; the viewer-backed metadata read succeeded."
   }
 ]

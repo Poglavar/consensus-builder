@@ -1,65 +1,107 @@
 {
   "schemaVersion": 1,
   "cityCode": "2286",
-  "name": "Krung Thep Maha Nakhon (Bangkok)",
-  "countryCode": "TH",
+  "name": "Krung Thep Maha Nakhon (Bangkok), Thailand",
   "point": [
     13.7627110228256,
     100.553838182764
   ],
-  "bindings": [],
+  "bindings": [
+    {
+      "appCityId": "krung_thep_maha_nakhon_bangkok",
+      "runtimeConfig": {
+        "id": "krung_thep_maha_nakhon_bangkok",
+        "wupCityCode": "2286",
+        "label": "Krung Thep Maha Nakhon (Bangkok), Thailand",
+        "currency": {
+          "locale": "th-TH",
+          "code": "THB"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            13.7627110228256,
+            100.553838182764
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            13.7627110228256,
+            100.553838182764
+          ],
+          "fallbackDataset": [
+            100.553838182764,
+            13.7627110228256
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "th-bma-cpudgi-bma-parcel-01",
+          "idPrefix": "TH-BMA-BMA_PARCEL_01|fid=",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Bangkok Metropolitan Administration / BMA GIS Portal, BMA_PARCEL_01"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
   "sources": [
     {
-      "id": "th-treasury-bangkok-deed-parcels-zone47",
-      "name": "Thailand Treasury NPVC — Bangkok deed parcels, zone 47",
+      "id": "th-bma-cpudgi-bma-parcel-01",
+      "name": "Bangkok Metropolitan Administration — BMA_PARCEL_01",
       "adapter": "arcgis",
-      "endpoint": "https://p-gis.treasury.go.th/arcgis/rest/services/TD_ASSET/TD_Former_Staff_ViewData/MapServer/4",
-      "officialProxy": "th-treasury-assessprice",
-      "idPrefix": "TH-TREASURY-NPVC-L4|",
-      "compositeIdSeparator": "|",
-      "objectIdField": "OBJECTID",
-      "idFields": [
-        "CHANGWAT_CODE",
-        "AMPHUR_CODE",
-        "TUMBON_CODE",
-        "UTMMAP1",
-        "UTMMAP2",
-        "UTMMAP3",
-        "UTMMAP4",
-        "LAND_NO"
-      ],
-      "idFieldTypes": {
-        "CHANGWAT_CODE": "string",
-        "AMPHUR_CODE": "string",
-        "TUMBON_CODE": "string",
-        "UTMMAP1": "string",
-        "UTMMAP2": "integer",
-        "UTMMAP3": "string",
-        "UTMMAP4": "string",
-        "LAND_NO": "integer"
-      },
+      "endpoint": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/BMA_PARCEL_01/FeatureServer/0",
+      "idPrefix": "TH-BMA-BMA_PARCEL_01|fid=",
+      "idField": "fid",
+      "objectIdField": "fid",
       "outFields": [
-        "OBJECTID",
-        "CHANGWAT_CODE",
-        "AMPHUR_CODE",
-        "TUMBON_CODE",
-        "UTMMAP1",
-        "UTMMAP2",
-        "UTMMAP3",
-        "UTMMAP4",
-        "LAND_NO"
+        "fid"
       ],
+      "idType": "integer",
       "queryFormat": "geojson",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
       "pageSize": 2000,
-      "idBatchSize": 1,
+      "idBatchSize": 80,
       "maxFeatures": 10000,
       "maxBboxKm2": 25,
       "maxConcurrentQueries": 1,
-      "sourceCrs": "EPSG:24047",
+      "timeoutMs": 45000,
+      "browserTransport": "relay",
+      "sourceCrs": "EPSG:3857",
       "metricSrid": 32647,
       "countryCode": "TH",
       "cityIds": [
-        "2286"
+        "krung_thep_maha_nakhon_bangkok"
       ],
       "capabilities": {
         "bbox": true,
@@ -67,10 +109,11 @@
         "areaEnumeration": true,
         "geometry": "full-wgs84"
       },
-      "operator": "Treasury Department of Thailand / National Property Valuation Center",
-      "attribution": "Treasury Department of Thailand / National Property Valuation Center",
-      "licenceNote": "Official anonymous public viewer proxy; no explicit open reuse licence established. Confirm terms in second-pass review.",
-      "scope": "Bounded central Bangkok deed-parcel samples only. Parent layer names Bangkok province; no citywide, provincial or metropolitan completeness established."
+      "operator": "Bangkok Metropolitan Administration, City Planning and Urban Development / Office of Geoinformatics",
+      "attribution": "Bangkok Metropolitan Administration / BMA GIS Portal, BMA_PARCEL_01",
+      "licenceNote": "Anonymous public BMA feature service. Item licenseInfo and attribution are empty; no explicit open reuse licence established. Terms and attribution remain second-pass follow-ups.",
+      "scope": "Partial Bangkok parcel coverage. Retained exact geometries from Bang Sue; positive western/northern discovery counts do not establish polygon distribution. WUP point and nearby/east windows were empty. No citywide completeness, currentness or title/survey accuracy claim.",
+      "defaultForCity": true
     }
   ]
 }
