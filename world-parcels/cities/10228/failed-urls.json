@@ -1,8 +1,61 @@
 [
   {
-    "url": "https://fushun.gov.cn/ywdt/001003/20260409/d14fbeeb-b1bc-4e52-9369-b138c3559675.html"
+    "url": "https://fushun.gov.cn/ywdt/001003/20260409/d14fbeeb-b1bc-4e52-9369-b138c3559675.html",
+    "reason": "Queue-supplied prior failure; not retried because it is unsuccessful historical evidence and not a current parcel service route."
   },
   {
     "url": "https://zrzy.fushun.gov.cn/"
+  },
+  {
+    "url": "https://zrzy.fushun.gov.cn/zwgk/002017/002017001/002017001001/20190419/b638537a-dd9a-4b72-9c0f-e939cd803480.html",
+    "reason": "Official boundary-notice article timed out during the bounded request; indexed text describes a 宗地图 attachment, but no vector endpoint was exposed."
+  },
+  {
+    "url": "http://zwfw.fushun.gov.cn/epoint-web-zwdt/rest/fsauditonlineindex/getOuTaskList?currentpage=0&pagesize=100&ouguid=1a542af1-1ebe-433f-b6f1-52c13be9e345&areacode=&shenpivalue=",
+    "reason": "The portal API rejected the anonymous GET with HTTP 405 Method Not Allowed; the page configuration requires POST and its response is a procedure list, not parcel geometry."
+  },
+  {
+    "url": "http://zwfw.fushun.gov.cn/epoint-web-zwdt/rest/fsauditonlineindex/getOuTaskList",
+    "reason": "The ordinary form-encoded POST returned a custom syntax-error response because the portal expects its JSON wrapper; no parcel geometry was returned."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/",
+    "reason": "Normal TLS verification failed because the host certificate is expired; no certificate exception was authorized or used."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/fushun/",
+    "reason": "Normal TLS verification failed because the host certificate is expired; no viewer configuration or parcel layer could be inspected."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "Normal TLS verification failed because the host certificate is expired; no ArcGIS service directory or parcel layer metadata was obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "Normal TLS verification failed because the host certificate is expired; no standard-map configuration or cadastral layer was obtained."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "Official national catalogue returned HTTP 418 from CloudWAF; no catalogue record or parcel endpoint was obtained and no bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national catalogue route returned HTTP 502; no Fushun parcel layer or service metadata was obtained."
+  },
+  {
+    "url": "https://gtdc.mnr.gov.cn/Share",
+    "reason": "The official national land-survey sharing host failed DNS resolution from the research environment; no map configuration or parcel polygon was obtained."
+  },
+  {
+    "url": "https://zrzy.fushun.gov.cn/ztzl/011013/011013003/20240914/0d562fc9-dc01-4807-9101-d56502bbca13.html"
+  },
+  {
+    "url": "https://zjt.ln.gov.cn/zjt/ztzl10/gcjsxmspzdgg/2023081109015630181/index.shtml"
+  },
+  {
+    "url": "https://www.fushun.gov.cn/fushun/641a91c2-1264-4a8a-a757-d0b6bc51d04b/ead2466e-03ee-4d45-897c-254755110881/20240131135156017972.pdf"
+  },
+  {
+    "url": "https://www.ln.gov.cn/web/sqgk/csmp/2025101310551428216/index.shtml"
   }
 ]

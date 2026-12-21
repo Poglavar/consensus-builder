@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Ceredigion_County_Council.zip",
+    "reason": "An incorrect web-link click attempted this local-authority file and the web fetch reported an HTTP 400 redirect-loop error; it is unrelated to Loughborough and was not used as evidence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Charnwood_Borough_Council.zip",
+    "reason": "The web fetch reported an HTTP 400 redirect-loop error when following the service route. A direct anonymous HTTPS request with the service cookie flow then returned HTTP 302 to the signed object and HTTP 200 for the same official file; the source is therefore retained as successful, with this tool-specific failure recorded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Both the web fetch and a direct request exposed a self-redirect/redirect-loop response, so this guidance URL was not usable in the current session. CRS evidence came from the downloaded GML srsName and the GOV.UK guidance page instead."
+  }
+]

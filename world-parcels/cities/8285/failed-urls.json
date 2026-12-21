@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://geoserver.sefin.fortaleza.ce.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failure in the research environment; the official viewer's proxy was used instead."
+  },
+  {
+    "url": "https://geoserver.iplanfor.fortaleza.ce.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failure in the research environment; this is the datasource_url revealed by the viewer config, not a candidate access bypass."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/download/geojson/750",
+    "reason": "HTTP 200 but the 21,323,776-byte response ended mid-feature and was not valid complete GeoJSON; no geometry was retained from the truncated file."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "Official proxy WMS capabilities request timed out after 30 seconds; WFS GetFeature through the same proxy succeeded."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.57%2C-3.79%2C-38.55%2C-3.76%2CEPSG%3A4326&propertyName=id%2CId%20territorial%2CCartografia&maxFeatures=3",
+    "reason": "Returned an OGC ServiceException: requested property Id territorial was rejected by the proxy despite appearing in the advertised field list; corrected by using the safe fields id, fid and Cartografia plus The_geom."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.5623%2C-3.7786%2C-38.5603%2C-3.7765%2CEPSG%3A4326&propertyName=id%2Cfid%2CCartografia&maxFeatures=3",
+    "reason": "Returned three records but no geometry because the explicit propertyName omitted The_geom; this was a request-shaping failure, then corrected."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.65%2C-3.79%2C-38.61%2C-3.74%2CEPSG%3A4326&propertyName=id%2Cfid%2CCartografia&maxFeatures=3",
+    "reason": "Returned three records but no geometry because The_geom was omitted; corrected with the explicit geometry field."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.52%2C-3.80%2C-38.46%2C-3.75%2CEPSG%3A4326&propertyName=id%2Cfid%2CCartografia&maxFeatures=3",
+    "reason": "Returned three records but no geometry because The_geom was omitted; corrected with the explicit geometry field."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-38.61%2C-3.74%2C-38.55%2C-3.70%2CEPSG%3A4326&propertyName=id%2Cfid%2CCartografia&maxFeatures=3",
+    "reason": "Returned three records but no geometry because The_geom was omitted; corrected with the explicit geometry field."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&resultType=hits&srsName=EPSG%3A4326&bbox=-38.5623%2C-3.7786%2C-38.5603%2C-3.7765%2CEPSG%3A4326",
+    "reason": "Returned HTTP 500; resultType=hits was not supported through this WFS 1.0 proxy route."
+  },
+  {
+    "url": "https://mapas.ipece.ce.gov.br/i3geo/ogc.php?lista=temaswfs",
+    "reason": "Regional IPECE topics request failed with DNS resolution failure; the official IPECE OGC documentation was still reviewed."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LIMITES_ADMINISTRATIVOS%3Avw_Lotes_fiscais&resultType=hits",
+    "reason": "HTTP 500; resultType=hits unsupported through this WFS 1.0 proxy."
+  },
+  {
+    "url": "https://mapas.fortaleza.ce.gov.br/api/v1/ows",
+    "reason": "Fresh anonymous calls to the immutable official WFS endpoint return HTTP 200 with zero-byte decoded bodies for both the unchanged accepted discovery request and safe native-ID queries. The production adapter observes the same empty response and raises parcel-source-unavailable (local status 502, not an upstream HTTP status). The unchanged qualifier fails exactIds and stableGeometry with zero usable live polygons; the prescribed integration command stops before admission/browser execution. A fres"
+  }
+]

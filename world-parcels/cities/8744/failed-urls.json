@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://saber.pfm.yb.gov.ng/wp-content/uploads/2024/12/Yobe-Digitalisation-TOR.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://miningdecision.minesandsteel.gov.ng/ngsa_metadata/",
+    "reason": "404"
+  },
+  {
+    "url": "https://miningdecision.minesandsteel.gov.ng/ngsa_metadata",
+    "reason": "404"
+  },
+  {
+    "url": "https://dli.gis.yb.gov.ng/",
+    "reason": "Redirected anonymously to a login wall; no public parcel service was exposed."
+  },
+  {
+    "url": "https://dli.gis.yb.gov.ng/MyProperties/login.php",
+    "reason": "HTTP 200 username/password login page; no anonymous parcel geometry, ID, or service configuration."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "Connection timed out; no current national catalog response."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&search=cadastral&search_fields=title&search_fields=abstract&page=1&page_size=20",
+    "reason": "HTTP 200 catalog response with zero cadastral datasets; no parcel source."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&search=parcel&search_fields=title&search_fields=abstract&page=1&page_size=20",
+    "reason": "HTTP 200 catalog response with zero parcel datasets; no parcel source."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&search=Yobe&search_fields=title&search_fields=abstract&page=1&page_size=20",
+    "reason": "HTTP 200 catalog response with zero Yobe datasets; no city parcel source."
+  },
+  {
+    "url": "https://yobestate.gov.ng/wp-json/wp/v2/search?search=YOGIS&per_page=20",
+    "reason": "Timed out after 20 seconds while checking for an additional official YOGIS route."
+  },
+  {
+    "url": "https://yobestate.gov.ng/wp-content/uploads/2024/07/YOGIS-Law.pdf"
+  },
+  {
+    "url": "https://www.yhpdc.yb.gov.ng/"
+  },
+  {
+    "url": "https://lga.pfm.yb.gov.ng/bade-lga/"
+  },
+  {
+    "url": "https://osgof.gov.ng/"
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/"
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodata-centre/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&page=1&page_size=100"
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://geospasial.madiunkota.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://ruangsatu.id/api/api/persil/identify",
+    "reason": "404"
+  },
+  {
+    "url": "https://ruangsatu.id/map/api/api/persil/identify",
+    "reason": "404"
+  },
+  {
+    "url": "https://smartmap.madiunkota.go.id/",
+    "reason": "Redirected to /login and returned a username/password plus SSO wall; no credentials or login used."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=bhumi_persil&STYLES=&SRS=EPSG:3857&CRS=EPSG:3857&TILED=true&WIDTH=512&HEIGHT=512&BBOX=12398756.5,-847600.5,12399756.5,-847100.5",
+    "reason": "Initial diagnostic request used a placeholder Web Mercator bbox and returned HTTP 404 Forbidden; no data was interpreted."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=bhumi_persil&STYLES=&SRS=EPSG:3857&CRS=EPSG:3857&TILED=true&WIDTH=512&HEIGHT=512&BBOX=12412537.36198167,-851662.186346086,12413537.36198167,-850662.186346086",
+    "reason": "Correct WUP-centre Web Mercator bbox still returned HTTP 404 Forbidden; no raster or vector evidence."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=umum:Persil&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=12412537.36198167,-851662.186346086,12413537.36198167,-850662.186346086",
+    "reason": "HTTP 404 with Forbidden body; direct public WMS route unavailable."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil"
+  }
+]

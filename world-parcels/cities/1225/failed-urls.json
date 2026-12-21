@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://people.mlmupc.gov.kh/api/tiles/14/12966/7662.pbf",
+    "reason": "401"
+  },
+  {
+    "url": "https://people.mlmupc.gov.kh/api/v1/filtered-data-by-location/12",
+    "reason": "401"
+  },
+  {
+    "url": "https://gdcg.mlmupc.gov.kh/",
+    "reason": "Official MLMUPC electronic-cadastral link; anonymous GET returned HTTP 403 Forbidden from nginx before viewer HTML or configuration could be inspected."
+  },
+  {
+    "url": "https://cadastral.mlmupc.gov.kh/",
+    "reason": "Official MLMUPC cadastral-service portal; anonymous GET returned HTTP 403 Forbidden from nginx. No parcel service response was available."
+  },
+  {
+    "url": "https://people.mlmupc.gov.kh/api/v1/category-colors",
+    "reason": "Viewer-derived metadata request returned HTTP 401 with JSON message Unauthenticated; no dataset field metadata was available."
+  },
+  {
+    "url": "https://phnompenh.gov.kh/",
+    "reason": "Direct city-government root returned an HTTP 200 WAF Request Rejected page; no city GIS or parcel service was exposed."
+  },
+  {
+    "url": "https://people.mlmupc.gov.kh/api/tiles/{z}/{x}/{y}.pbf"
+  }
+]

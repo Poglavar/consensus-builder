@@ -1,5 +1,25 @@
 [
   {
-    "url": "https://www.alcaldiagirardot.gob.ve/"
+    "url": "https://www.alcaldiagirardot.gob.ve/",
+    "reason": "Supplied prior evidence recorded this URL as failed; current 2026-10-20 recheck returned the official municipal homepage and exposed the current cadastral service link."
+  },
+  {
+    "url": "https://www.alcaldiagirardot.gob.ve/index.php/catastro-en-linea",
+    "reason": "Returned HTTP 404; a stale third-party reference used this path, while the current official homepage links to the sistemas.alcaldiagirardot.gob.ve host."
+  },
+  {
+    "url": "https://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "HTTPS request timed out during DNS resolution after the bounded timeout; no capabilities document or parcel layer was observed."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/wms/?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Historical IGVSB WMS route was inaccessible from the web fetcher; no live response or parcel layer was observed."
+  },
+  {
+    "url": "https://visor.ide.igvsb.gob.ve/rgv/portal.php",
+    "reason": "Historical IGVSB viewer route was inaccessible from the web fetcher; no public parcel response was observed."
+  },
+  {
+    "url": "https://sistemas.alcaldiagirardot.gob.ve/"
   }
 ]

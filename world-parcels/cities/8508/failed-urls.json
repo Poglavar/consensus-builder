@@ -1,5 +1,56 @@
 [
   {
-    "url": "https://dehradun.nic.in/service/land-records/"
+    "url": "https://dehradun.nic.in/service/land-records/",
+    "reason": "Supplied prior failed parcel-source URL. Not retried as evidence of absence; current official discovery found the page, but it only links to Bhulekh and does not expose parcel geometry."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/",
+    "reason": "Anonymous HTTPS connection timed out; no response body or service metadata."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/05/index.html",
+    "reason": "Anonymous HTTPS connection timed out; no viewer JavaScript/configuration or polygon response."
+  },
+  {
+    "url": "http://bhunaksha.uk.gov.in/",
+    "reason": "Anonymous HTTP connection timed out."
+  },
+  {
+    "url": "http://bhunaksha.uk.gov.in/05/index.html",
+    "reason": "Anonymous HTTP connection timed out."
+  },
+  {
+    "url": "http://landuse.uk.gov.in:8080/bhunaksha/",
+    "reason": "Historical official map route; connection to port 8080 timed out."
+  },
+  {
+    "url": "https://landuse.uk.gov.in:8080/bhunaksha/",
+    "reason": "HTTPS alternate to the historical map route; connection to port 8080 timed out."
+  },
+  {
+    "url": "http://bhulekh.uk.gov.in/Bhulekh/",
+    "reason": "Official Bhulekh route; anonymous HTTP connection timed out."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/Bhulekh/",
+    "reason": "Official Bhulekh route; anonymous HTTPS connection timed out."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp",
+    "reason": "Official public-RoR route; anonymous HTTPS connection timed out. RoR is not itself a parcel geometry endpoint."
+  },
+  {
+    "url": "https://online.eregistrationukgov.in/e_search/frm_index_khasra.aspx",
+    "reason": "Redirected to a login page; no anonymous parcel geometry was exposed and no login was attempted."
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/60",
+    "reason": "Official Dehradun status page direct fetch timed out; search-result purpose evidence was retained, but no status numbers were inferred."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/gisportal/"
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/physcial/report/pdf/stateror"
   }
 ]

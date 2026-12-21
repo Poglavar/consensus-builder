@@ -8,5 +8,9 @@
   {
     "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/{z}/{x}/{y}.pbf",
     "reason": "Qualifier remains held after 40 requests. Alignment lacks first-party native CRS/axis metadata, unchanged native geometry, and a verified coordinate operation/grid check. IDs are geometry-derived, not source-native; first-party parcel purpose and Madurai scope remain unverified. Candidate/cache hashes and metric checks pass. Actionable prerequisites are recorded; source files remain unchanged."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/14/11746/7738.pbf",
+    "reason": "404"
   }
 ]

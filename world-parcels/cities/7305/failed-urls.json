@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier&province=eq.Nord-Kivu&ville=eq.Kanyabayonga&limit=2000",
+    "reason": "HTTP 200 but empty target-city result (content-range */0); this is a provider data-scope miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-IGC-GOMA20",
+    "reason": "Direct TLS-verified request failed certificate validation; no certificate exception was used. The catalogue page was still inspected through the web result and exposes only JPEG metadata."
+  },
+  {
+    "url": "http://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-IGC-GOMA20",
+    "reason": "HTTP 500 after bounded retries; not a usable machine-readable polygon response."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-IGC-GOMA20/formatters/xml",
+    "reason": "Current web access returned a cache-miss failure for the XML formatter; no XML or vector distribution was obtained."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://provincenordkivu.cd/nord-kivu-echange-entre-les-animateurs-de-ladministration-fonciere-et-a-lincidence-fonciere/"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://bic.cd/"
+  }
+]

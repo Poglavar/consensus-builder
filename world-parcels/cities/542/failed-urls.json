@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/dtmp/dtmp/MapServer/13?f=pjson",
+    "reason": "HTTP 200 JSON error with ArcGIS code 404: Layer not found. The DTMP service description mentions parcels, but no current parcel layer was exposed at this ID."
+  },
+  {
+    "url": "https://services.cuzk.gov.cz/wfs/inspire-cp-wfs.asp?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=cp%3ACadastralParcel&SRSNAME=EPSG%3A4326&COUNT=3&BBOX=50.0680%2C14.4400%2C50.0780%2C14.4520%2CEPSG%3A4326",
+    "reason": "HTTP 200 empty response (numberMatched=0) from an EPSG:4326 axis-order trial using latitude,longitude; this was a query-parameter/axis-order miss, not evidence that Prague lacks parcels."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=1%3D1&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCKEY&returnGeometry=true&outSR=4326&f=geojson&geometry=14.4460466671753%2C50.0728145508303&geometryType=esriGeometryPoint",
+    "reason": "Fresh 2026-10-21 HTTP 200 GeoJSON FeatureCollection with zero features; prior 2026-10-20 evidence for the same request was positive."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=1%3D1&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCKEY&returnGeometry=true&outSR=4326&f=geojson&geometry=14.4459%2C50.0726%2C14.4465%2C50.0731&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "Fresh 2026-10-21 HTTP 200 GeoJSON FeatureCollection with zero features; prior bounded response returned three polygons."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCKEY&returnGeometry=true&outSR=4326&f=geojson&geometry=-741273.610%2C-1044868.766&geometryType=esriGeometryPoint",
+    "reason": "HTTP 200 empty FeatureCollection from a native-CRS exact-point retry."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCKEY&returnGeometry=true&outSR=4326&f=geojson&geometry=-741600%2C-1045100%2C-740900%2C-1044500&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "HTTP 200 empty FeatureCollection from a native-CRS envelope retry."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=1%3D1&returnCountOnly=true&f=pjson",
+    "reason": "HTTP 200 count response reported count 0 during current revalidation."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/14/query?where=PARCKEY%3D%277271642015920000%27&outFields=PARCKEY&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection for the native PARCKEY that returned a polygon on 2026-10-20."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/klasifikace_vlastniku/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=pjson",
+    "reason": "Timed out after 30 seconds with no response; no retry was made after the subsequent point request also returned no polygon."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/klasifikace_vlastniku/MapServer/1/query?where=1%3D1&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PARCELA%2CKATASTR&returnGeometry=true&outSR=4326&f=geojson&geometry=14.4460466671753%2C50.0728145508303&geometryType=esriGeometryPoint",
+    "reason": "HTTP 200 empty FeatureCollection at the exact WUP point."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/klasifikace_vlastniku/MapServer/1/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCELA%2CKATASTR&returnGeometry=true&outSR=4326&f=geojson&geometry=-741600%2C-1045100%2C-740900%2C-1044500&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "HTTP 200 returned three attributes but geometry was null; not usable polygon evidence."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/klasifikace_vlastniku/MapServer/1/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCELA%2CKATASTR&returnGeometry=true&outSR=5514&f=pjson&geometry=-741600%2C-1045100%2C-740900%2C-1044500&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "HTTP 200 returned three attributes but omitted geometry despite returnGeometry=true."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/druhy_pozemku/MapServer/1?f=pjson",
+    "reason": "HTTP 200 JSON error with ArcGIS code 404: Layer not found; the current service exposes layer 0, not layer 1."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/druhy_pozemku/MapServer/0/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCELA%2CKATASTR&returnGeometry=true&outSR=4326&f=geojson&geometry=-741600%2C-1045100%2C-740900%2C-1044500&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "HTTP 200 returned three attributes but geometry was null; not usable polygon evidence."
+  },
+  {
+    "url": "https://gs-pub.praha.eu/arcgis/rest/services/sed/druhy_pozemku/MapServer/0/query?where=1%3D1&inSR=5514&spatialRel=esriSpatialRelIntersects&outFields=PARCELA%2CKATASTR&returnGeometry=true&outSR=5514&f=pjson&geometry=-741600%2C-1045100%2C-740900%2C-1044500&geometryType=esriGeometryEnvelope&resultRecordCount=3",
+    "reason": "HTTP 200 returned three attributes but omitted geometry despite returnGeometry=true."
+  }
+]

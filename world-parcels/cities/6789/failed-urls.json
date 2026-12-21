@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services",
+    "reason": "403"
+  },
+  {
+    "url": "https://makani.sharkia.gov.eg/login",
+    "reason": "HTTP 200 login wall; anonymous map/API access was not exposed and no login was attempted."
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/",
+    "reason": "Bounded HTTPS request timed out after 25 seconds; no parcel route was observed."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Bounded HTTPS request timed out after 25 seconds; no response or parcel endpoint was available."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=cadastral",
+    "reason": "HTTP 200 catalog response with total 0 relevant items; no cadastral service."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=json&num=100&start=1&q=parcel",
+    "reason": "HTTP 200 but only a generic image-interpretation application, not an Egyptian parcel dataset."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 polygon metadata, but the layer is a government-asset Land inventory, not cadastral parcels, and its extent is around Cairo rather than Amrit."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A31.6206356301289%2C%22y%22%3A30.5432658105759%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 {count:0}; exact-point probe of the excluded wrong-purpose/wrong-extent asset layer returned no feature."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=json&where=1%3D1&geometry=%7B%22xmin%22%3A31.6106356301289%2C%22ymin%22%3A30.5332658105759%2C%22xmax%22%3A31.6306356301289%2C%22ymax%22%3A30.5532658105759%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 {count:0}; bounded probe of the excluded wrong-purpose/wrong-extent asset layer returned no feature."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "HTTP 200 procedure page, but no anonymous parcel-vector download or API; route requires manual/purchase workflow."
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx",
+    "reason": "HTTP 200 paper-map catalog form only; no public parcel polygon response or vector download."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query",
+    "reason": "Exact and bounded Amrit probes returned count 0 on the excluded wrong-purpose/wrong-extent layer."
+  },
+  {
+    "url": "https://www.esa.gov.eg/segelz.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query (exact point)"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query (bounded window)"
+  }
+]

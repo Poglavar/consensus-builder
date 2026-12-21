@@ -1,17 +1,26 @@
 [
   {
-    "url": "https://map.jeonju.go.kr/portal/"
+    "url": "https://map.jeonju.go.kr/portal/",
+    "reason": "Queue-provided prior failed route; not retried because the current /map viewer exposed the same city map and a working parcel service."
   },
   {
-    "url": "https://map.jeonju.go.kr/map/theme-map.lm?tableName=AED"
+    "url": "https://map.jeonju.go.kr/map/theme-map.lm?tableName=AED",
+    "reason": "Queue-provided prior failed route for a non-parcel theme; not retried. The current viewer's parcel layer was obtained from its live HTML/JavaScript instead."
   },
   {
-    "url": "https://www.jeonju.go.kr/planweb/board/view.9is?boardUid=ff8080818b5bc5cf018ba8ca7216641f&contentUid=ff8080818990c349018b041a87fe3960&dataUid=9be517a8914526ec0195f069ef98541d&page=49&subPath="
+    "url": "https://www.jeonju.go.kr/planweb/board/view.9is?boardUid=ff8080818b5bc5cf018ba8ca7216641f&contentUid=ff8080818990c349018b041a87fe3960&dataUid=9be517a8914526ec0195f069ef98541d&page=49&subPath=",
+    "reason": "Queue-provided prior city page failure; not retried as a parcel geometry endpoint. Current city GIS page and live viewer supplied the needed first-party evidence."
   },
   {
-    "url": "https://baro.lx.or.kr/"
+    "url": "https://baro.lx.or.kr/",
+    "reason": "Queue-provided prior national land-information route; not retried. No anonymous polygon endpoint was needed after the city WFS succeeded."
   },
   {
-    "url": "https://www.kgeop.go.kr/"
+    "url": "https://www.kgeop.go.kr/",
+    "reason": "Queue-provided prior national K-GeoP route; not retried. The municipal Jeonju WFS supplied the concrete new source, and no national route was repackaged."
+  },
+  {
+    "url": "https://map.jeonju.go.kr/lifemap/gs-gate/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Current official WFS 1.1.0 capabilities request timed out after 25 seconds with no response bytes. The official WFS 1.0.0 capabilities route succeeded and was used; no repeated timeout or bypass was attempted."
   }
 ]

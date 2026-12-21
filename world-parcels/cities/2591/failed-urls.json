@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/property-boundaries-parcel/records",
+    "reason": "The initial Opendatasoft geofilter.distance parameter was accepted but ignored: the response returned total_count 741824 and unrelated arbitrary records rather than a spatial subset. The route was corrected using the documented ODSQL within_distance(geo_shape, geom'POINT(...)', 500 m) where clause, which then returned a valid 3465-record Brisbane subset."
+  },
+  {
+    "url": "https://gisservices.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer?f=pjson",
+    "reason": "request failed"
+  }
+]

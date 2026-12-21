@@ -1,62 +1,158 @@
 [
   {
-    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx",
+    "reason": "Prior queue failure; current search confirms a controlled request/purchase workflow, not an anonymous parcel feed."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0",
+    "reason": "Prior queue failure; not retried because current IDSC service inventory was inspected through working routes."
   },
   {
-    "url": "https://www.behera.gov.eg/idco.aspx"
+    "url": "https://www.behera.gov.eg/idco.aspx",
+    "reason": "Prior queue failure; regional/local site route unavailable."
   },
   {
-    "url": "https://www.behera.gov.eg/"
+    "url": "https://www.behera.gov.eg/",
+    "reason": "Prior queue failure; regional/local site route unavailable."
   },
   {
-    "url": "https://www.esa.gov.eg/segel.aspx"
+    "url": "https://www.esa.gov.eg/segel.aspx",
+    "reason": "Prior queue failure; no public cadastral polygon route established."
   },
   {
-    "url": "https://www.esa.gov.eg/amlak.aspx"
+    "url": "https://www.esa.gov.eg/amlak.aspx",
+    "reason": "Prior queue failure; first-party prose about state-property inventory, no public polygon feed."
   },
   {
-    "url": "https://www.esa.gov.eg/testmap.aspx"
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Prior queue failure; no public map response established."
   },
   {
-    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf",
+    "reason": "Prior queue failure; documentation only, not a parcel polygon download."
   },
   {
-    "url": "https://www.esa.gov.eg/copyrights.aspx"
+    "url": "https://www.esa.gov.eg/copyrights.aspx",
+    "reason": "Prior queue failure; no parcel endpoint."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson",
+    "reason": "Prior queue failure; replaced by working service-directory and folder routes."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=Idku&num=100&f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=Idku&num=100&f=pjson",
+    "reason": "Prior queue failure; no portal search result was available."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=%D8%A5%D8%AF%D9%83%D9%88&num=100&f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=%D8%A5%D8%AF%D9%83%D9%88&num=100&f=pjson",
+    "reason": "Prior queue failure; no portal search result was available."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=cadastral%20OR%20parcel%20OR%20cadastre&num=100&f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=cadastral%20OR%20parcel%20OR%20cadastre&num=100&f=pjson",
+    "reason": "Prior queue failure; no portal search result was available."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson",
+    "reason": "Prior queue failure; current working inventory contains no parcel layer at this route."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query"
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query",
+    "reason": "Prior queue failure; current working inventory contains no parcel layer at this route."
   },
   {
-    "url": "https://geoportal.mwri.gov.eg/portal"
+    "url": "https://geoportal.mwri.gov.eg/portal",
+    "reason": "No anonymous portal response established."
   },
   {
-    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js"
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "No anonymous viewer configuration response established."
   },
   {
-    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search"
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search",
+    "reason": "No anonymous portal search response established."
   },
   {
-    "url": "https://www.egis.idsc.gov.eg/server/rest/services/NEW_MOJ_WFL1/FeatureServer?f=pjson"
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/NEW_MOJ_WFL1/FeatureServer?f=pjson",
+    "reason": "Prior queue failure; no current public parcel service established."
   },
   {
-    "url": "https://nplr.estrdad.gov.eg/Terms.aspx"
+    "url": "https://nplr.estrdad.gov.eg/Terms.aspx",
+    "reason": "Prior queue failure; land-regularization procedure, not an accessible cadastral polygon dataset."
+  },
+  {
+    "url": "https://tgeodata.emra.gov.eg/en",
+    "reason": "Direct HTTPS request failed TLS verification and browser fetch timed out; indexed catalogue is mineral/geology-focused, with no parcel result."
+  },
+  {
+    "url": "http://tgeodata.emra.gov.eg/en",
+    "reason": "HTTP request timed out."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Anonymous request timed out; no parcel endpoint was established."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/portal/sharing/rest/search?f=pjson&num=100&q=parcel",
+    "reason": "Anonymous request did not return a usable response before timeout."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/server/rest/services?f=pjson",
+    "reason": "Anonymous request did not return a usable response before timeout."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "ArcGIS response 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "ArcGIS response 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson",
+    "reason": "ArcGIS response 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "ArcGIS response 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NRIPS?f=pjson",
+    "reason": "ArcGIS response 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer",
+    "reason": "Publicly readable but exposes only a point layer, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query",
+    "reason": "Bounded Idku-window query returned zero features; layer schema is agricultural-area aggregates, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query",
+    "reason": "Bounded queries returned city administrative polygons only; exact WUP point returned zero and no parcel layer exists in the service."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0",
+    "reason": "Published polygon layer is Building, not parcels; safe owner/address fields were not requested."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0",
+    "reason": "Polygon layer is governorate-boundary data with GOV_NAME/GOV_CODE/GLOBALID fields, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1",
+    "reason": "Polygon layer is explicitly unplanning/planning-area data, excluded by parcel-source rules."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/ForInvest/FeatureServer/0",
+    "reason": "Polygon layer is country investment indicators, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/GOVMARKETEGY/FeatureServer/0",
+    "reason": "Point market layer, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "Polygon layer exposes governorate/section/center aggregate fields, not parcel boundaries or parcel IDs."
   }
 ]

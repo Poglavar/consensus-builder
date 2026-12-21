@@ -2,5 +2,69 @@
   {
     "url": "https://api.geoportail.afor.ci/parcels/map",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-6.60%2C5.77%2C-6.58%2C5.80&limit=3&detail=full",
+    "reason": "Current bounded Soubré retry timed out before any response; no polygon, schema, CRS, or ID was observed."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/",
+    "reason": "Current anonymous GET timed out before a response."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/filters",
+    "reason": "Current anonymous GET timed out before a response."
+  },
+  {
+    "url": "https://geoportail.afor.ci/",
+    "reason": "Current anonymous GET timed out before viewer configuration could be inspected."
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "Current curl DNS resolution failed; cached official page showed a cartothèque and Soubré entries but no parcel vector response."
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetLayers",
+    "reason": "HTTP 500 ASP.NET runtime error."
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetMapInfo",
+    "reason": "HTTP 500 ASP.NET runtime error."
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetLayer?Layer=PARCELLAIRE",
+    "reason": "HTTP 500 ASP.NET runtime error; the base metadata route was a wrong-extent Danané-oriented service and was not used as Soubré evidence."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "TLS issuer verification failure; no exception or bypass used, and no polygon response was observed."
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "Prior shared evidence recorded TLS certificate verification failure; no bypass used."
+  },
+  {
+    "url": "https://idufci.gouv.ci/index.html",
+    "reason": "Prior shared evidence recorded TLS verification failure; search cache exposed registry-purpose prose only."
+  },
+  {
+    "url": "https://soubre.ecommunes.ci/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://soubre.ecommunes.ci/Accueil",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://soubre.ecommunes.ci/Communication/Index",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1",
+    "reason": "DNS resolution failure; indexed documentation describes administrative APIs, not a Soubré parcel service."
   }
 ]

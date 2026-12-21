@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Newport_City_Council.zip",
+    "reason": "Initial direct no-session GET looped on same-path HTTP 302 responses; the ordinary anonymous session-cookie flow then returned a signed S3 redirect and archive HTTP 200 at this same official endpoint."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled; the official downloadable GML route remains usable."
+  },
+  {
+    "url": "https://my.newport.gov.uk/GetOWS.ashx?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Current Newport viewer-configured OWS endpoint returned HTTP 500 and no capabilities document."
+  },
+  {
+    "url": "https://my.newport.gov.uk/GetOWS.ashx?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "reason": "Current Newport viewer-configured OWS endpoint returned HTTP 500 and no feature-type schema or parcel layer."
+  },
+  {
+    "url": "https://my.newport.gov.uk/GetData.aspx",
+    "reason": "Viewer data endpoint returned ERROR 10000 because no RequestType was supplied; no anonymous parcel request contract was evidenced."
+  },
+  {
+    "url": "https://my.newport.gov.uk/jscon/atMapSettingsJS.aspx",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://services8.arcgis.com/3HJnCDaJt8fFyjQy/ArcGIS/rest/services/Newport_Parcels_2025/FeatureServer",
+    "reason": "Search result is a Newport Parcels service with US-foot spatial reference and Rhode Island-scale extent, not Newport, Wales; excluded as wrong geographic extent."
+  }
+]

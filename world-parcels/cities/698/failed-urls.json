@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://geoportal-demo.rks-gov.net/",
+    "reason": "Current shell DNS lookup failed; web retrieval also returned 502. No demo parcel service response was available and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/wms/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Returned the current Geoportal HTML shell rather than an OGC capabilities document; old direct route is not an actionable parcel-vector endpoint."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/wms/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Returned the current Geoportal HTML shell rather than an OGC capabilities document."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/GeoServerProxy/wfs?aris=false",
+    "reason": "WFS 1.1.0 POST bounded window [7512400,4723900,7512800,4724300] EPSG:7392 returned HTTP 204 with zero bytes; no polygon."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/GeoServerProxy/wms",
+    "reason": "GetCapabilities, GetMap and GetFeatureInfo probes for KCM_DEV_WS:ParcelGeomView returned HTTP 204 with zero bytes; no polygon response."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/DownloadData/GetShapeFile",
+    "reason": "Bounded ParcelGeomView POST returned HTTP 500 with a generic Albanian internal-error response; a fully qualified KCM_DEV_WS:ParcelGeomView retry timed out without bytes."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/geoserverproxy/ObjectMap?objectId=10310266&layerType=ParcelGeomView&width=256&height=256",
+    "reason": "Numeric parcelId form returned HTTP 500 ('unexpected error: index was outside the bounds of the array'); the working full cadastral-unit-ID form returned only PNG raster, not polygon data."
+  }
+]

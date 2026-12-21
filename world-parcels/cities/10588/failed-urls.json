@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://data.changsha.gov.cn/"
+    "url": "https://data.changsha.gov.cn/",
+    "reason": "Prior city research record supplied in queue: unsuccessful route; not retried because the retained failure did not identify a parcel service."
   },
   {
-    "url": "https://zrzyj.changsha.gov.cn/"
+    "url": "https://zrzyj.changsha.gov.cn/",
+    "reason": "Prior city research record supplied in queue: unsuccessful route; not retried because the retained failure did not identify a parcel service."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
@@ -11,5 +13,75 @@
   },
   {
     "url": "https://www.mnr.gov.cn/ and https://data.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior city research record supplied in queue: unsuccessful route; not retried."
+  },
+  {
+    "url": "https://data.gov.cn/",
+    "reason": "Prior city research record supplied in queue: unsuccessful route; not retried."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/map/index.html",
+    "reason": "Anonymous curl probe timed out after 10 seconds of connection timeout; web search indexed the page but no parcel layer was exposed."
+  },
+  {
+    "url": "http://hunan.tianditu.gov.cn/TDTHN/portal/map/index.html",
+    "reason": "Anonymous HTTP curl probe timed out after 8 seconds of connection timeout; no parcel layer was exposed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Anonymous curl probe timed out after 10 seconds of connection timeout; the indexed Hunan platform did not expose a parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/CHANGSHA/CHANGSHA/portal/resources/index.html",
+    "reason": "Anonymous curl probe timed out after 10 seconds of connection timeout; indexed page identifies the Changsha County node and no cadastral layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-tdt/rest/maps/vec.json",
+    "reason": "Anonymous curl probe timed out after 8 seconds of connection timeout; route is a public basemap service, not an evidenced parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-LongHuiXian/rest/maps/VEC/prjCoordSys.html",
+    "reason": "Anonymous web fetch timed out; regional SuperMap metadata route did not yield a Changsha parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/subApp/resources/index.html",
+    "reason": "Anonymous web fetch timed out; indexed service-resource page listed basemap/imagery and thematic services, not a parcel layer."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/",
+    "reason": "Officially linked Hunan one-window real-estate portal; anonymous curl connection timed out after 10 seconds. Official cross-city guidance requires identity authentication."
+  },
+  {
+    "url": "http://nywq.changshabdc.com/",
+    "reason": "Officially linked Changsha real-estate registration application system; anonymous curl connection timed out after 10 seconds. Official cross-city guidance requires identity authentication."
+  },
+  {
+    "url": "https://www.disp.top/",
+    "reason": "Search-indexed Changsha Real Estate Registration Center page; TLS verification failed because the certificate is expired. TLS verification was not disabled."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "Current national catalog migration target; anonymous curl returned HTTP 418 and web fetch reproduced HTTP 418."
+  },
+  {
+    "url": "https://hunan.voc.com.cn/news/202310/22577097.html"
+  },
+  {
+    "url": "https://www.thepaper.cn/newsDetail_forward_25075164"
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/xxgk/gzdt/sxxx/201904/t20190403_5305959.html"
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/bsfw/fwxt/chGIS/"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/CHANGSHA/CHANGSHA/portal/services/index.html"
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/gzdt/zhxw_1/202604/t20260403_33947975.html"
   }
 ]

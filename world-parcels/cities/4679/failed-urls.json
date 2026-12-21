@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://geodata.bucaramanga.gov.co/waportal/apps/webappviewer/index.html?id=9ee1c9a054c34084a27daa3571ea3955",
+    "reason": "Direct HTTPS fetch timed out after 30 seconds while following viewer configuration; no login or bypass attempted."
+  },
+  {
+    "url": "https://vmarcgis01.bucaramanga.gov.co/waserver/rest/services?f=pjson",
+    "reason": "Public ArcGIS service catalog fetch did not complete within the bounded request; indexed reachable layers were inspected separately and were non-cadastral."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9ee1c9a054c34084a27daa3571ea3955?f=pjson",
+    "reason": "ArcGIS Online returned CONT_0001 item inaccessible; item belongs to the municipal geodata portal."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9ee1c9a054c34084a27daa3571ea3955/data?f=json",
+    "reason": "ArcGIS Online returned CONT_0001 item inaccessible; no credentials or bypass attempted."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1/query?f=json&where=1%3D1&geometry=-73.125%2C7.095%2C-73.100%2C7.115&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CCODIGO%2CGlobalID&returnGeometry=false&resultRecordCount=50",
+    "reason": "IGAC returned HTTP 400 because pagination is unsupported; corrected request returned zero features."
+  },
+  {
+    "url": "https://services5.arcgis.com/l23kE3b7uPnZIuaB/ArcGIS/rest/services/Predios_CB/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-73.125%2C7.095%2C-73.100%2C7.115&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CLOTCODIGO%2CLOTDISPERS%2CLOTILDISPE%2CLOTUPREDIA%2CMANZCODIGO%2CLOTDISTRIT&returnGeometry=true&outSR=4326&resultRecordCount=50&orderByFields=FID",
+    "reason": "Request completed with zero features; metadata shows the service footprint is outside Bucaramanga."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1/query?resultRecordCount=50",
+    "reason": "IGAC returned HTTP 400 because pagination is unsupported; corrected request returned zero features."
+  },
+  {
+    "url": "https://services5.arcgis.com/l23kE3b7uPnZIuaB/ArcGIS/rest/services/Predios_CB/FeatureServer/0/query",
+    "reason": "Request returned zero features in the city window; metadata shows the layer is outside Bucaramanga."
+  },
+  {
+    "url": "https://mapa.amb.gov.co/server/rest/services/VISOR/MAPA_BASE_VECTORIAL_105_Definitivo/MapServer/18"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer"
+  },
+  {
+    "url": "https://services5.arcgis.com/l23kE3b7uPnZIuaB/ArcGIS/rest/services/Predios_CB/FeatureServer/0"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer?f=pjson"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4?f=pjson"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4/query"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1/query"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/catastro/Gestores_Catastrales/MapServer/1/query"
+  },
+  {
+    "url": "https://services5.arcgis.com/l23kE3b7uPnZIuaB/ArcGIS/rest/services/Predios_CB/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/l23kE3b7uPnZIuaB/ArcGIS/rest/services/Predios_CB/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c6e6415b4c494bf6bb6a675bc3336572?f=pjson"
+  }
+]

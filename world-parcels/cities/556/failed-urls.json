@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://a3.geosrbija.rs/",
+    "reason": "Current anonymous connection timed out after 5 seconds; no viewer HTML or JS."
+  },
+  {
+    "url": "https://katastar.rgz.gov.rs/eKatastarPublic/PublicAccess.aspx",
+    "reason": "Current anonymous connection timed out after 5 seconds; no public-access response."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/",
+    "reason": "Current anonymous connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/rga-portal-api/gis/wms/proxy?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "Current anonymous connection timed out before WMS capabilities."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/rga-portal-api/gis/wms/proxy?service=WFS&version=1.1.0&request=GetFeature&typeName=dkp%3Adkp_parcels_weekly_only_utm&outputFormat=application%2Fjson&srsName=EPSG%3A32634&bbox=454850%2C4962850%2C454900%2C4962900%2CEPSG%3A32634&maxFeatures=3&propertyName=source_parcel_id%2Ccadmun_code%2Cparcel_num",
+    "reason": "Fresh bounded feature request timed out; HTTP 000 and zero bytes."
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/regdkp/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Current anonymous connection timed out before WFS capabilities."
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/regdkp/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=dkp%3Adkp_parcels_weekly_only_utm&outputFormat=application%2Fjson&srsName=EPSG%3A32634&bbox=454850%2C4962850%2C454900%2C4962900%2CEPSG%3A32634&maxFeatures=3&propertyName=source_parcel_id%2Ccadmun_code%2Cparcel_num",
+    "reason": "Current anonymous bounded feature request timed out; HTTP 000 and zero bytes."
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/novidkp2/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Current indexed alternative DKP route timed out before WFS capabilities."
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/novidkp2/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Current indexed alternative DKP WMS route timed out before capabilities."
+  },
+  {
+    "url": "http://ogc4u.geosrbija.rs/beoland/dkp/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "Current viewer-published WMS route timed out on bounded anonymous request."
+  },
+  {
+    "url": "https://ogc4u.geosrbija.rs/beoland/dkp/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "HTTPS variant of the current viewer-published WMS route timed out."
+  },
+  {
+    "url": "http://ogc4u.geosrbija.rs/beoland/dkp/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "Guessed WFS sibling route timed out; it is not published by the current viewer config."
+  },
+  {
+    "url": "http://ogc4u.geosrbija.rs/beoland/dkp/ows?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "Guessed OGC sibling route timed out; it is not published by the current viewer config."
+  },
+  {
+    "url": "http://93.87.56.87:8080/arcgis/rest/services/kngis/KnGisBeogradUTM34N/MapServer?f=pjson",
+    "reason": "Viewer-exposed ArcGIS parcel alias timed out from this worker."
+  },
+  {
+    "url": "http://93.87.56.87:8080/arcgis/rest/services/kngis/KnGisBeogradMGIB7/MapServer?f=pjson",
+    "reason": "Viewer-exposed ArcGIS parcel alias timed out from this worker."
+  },
+  {
+    "url": "http://93.87.56.37:8399/arcgis/rest/services/Beograd/kngis_service_31277/MapServer?f=pjson",
+    "reason": "Viewer-exposed ArcGIS parcel alias timed out from this worker."
+  },
+  {
+    "url": "https://gis.beoland.com/smartPortal/httpproxy?url=http%3A%2F%2Fogc4u.geosrbija.rs%2Fbeoland%2Fdkp%2Fwms%3FSERVICE%3DWMS%26REQUEST%3DGetCapabilities%26VERSION%3D1.3.0",
+    "reason": "Ordinary proxy attempt returned HTTP 500 after the referer was accepted; no WMS response."
+  },
+  {
+    "url": "https://www.beoland.com/sr-lat/planovi/gis-direkcije.html",
+    "reason": "Direct current request returned HTTP 403; official search result and the live viewer config were used instead."
+  },
+  {
+    "url": "https://sajt.beoland.com/en/plans/gis-beoland.html",
+    "reason": "Direct current request returned HTTP 403; official search result and the live viewer config were used instead."
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/rga-portal-api/gis/wms/proxy"
+  }
+]

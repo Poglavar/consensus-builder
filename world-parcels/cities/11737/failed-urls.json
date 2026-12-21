@@ -11,5 +11,9 @@
   },
   {
     "url": "https://purbabardhaman.nic.in/map-of-district/"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/{z}/{x}/{y}.pbf",
+    "reason": "Live first-party distribution host repeatedly returns HTTP 504 Gateway Timeout for both previously working city tiles. Two exact requested qualifier runs returned zero polygons and failed exactIds/stableGeometry. The actual Bardhaman app independently returns HTTP 504 before live polygon rendering/selection. The publisher alternate PMTiles distribution also returned HTTP 504 to a 127-byte HTTP Range request. Cadastral purpose is confirmed, but current public source availability prevents fresh qu"
   }
 ]

@@ -1,0 +1,54 @@
+[
+  {
+    "url": "http://jiangsu.tianditu.gov.cn/xinghua/",
+    "reason": "HTTP 404; old Xinghua Tianditu route no longer exposes a portal or service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/xinghua/",
+    "reason": "HTTP 404; HTTPS route also has no portal or parcel service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou/backend/",
+    "reason": "Anonymous request redirected to Tianditu OAuth and then received HTTP 418 CloudWAF; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1046",
+    "reason": "Official Taizhou catalogue route timed out/returned HTTP 400 during direct retrieval; indexed content was general mapping, not a verified cadastral parcel service."
+  },
+  {
+    "url": "https://tzxh.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=1132128101442233504000715001007&iddept_yw_inf=113212810144223350400071500100701&ql_kind=07&webId=70",
+    "reason": "Official registration procedure is login-gated and exposes no anonymous parcel layer or geometry."
+  },
+  {
+    "url": "https://xhzrbdc.com/?qgyc=xinghua",
+    "reason": "HTTP 200 returned only the official SPA shell; no anonymous parcel feature response, schema, CRS or safe ID was observed."
+  },
+  {
+    "url": "https://xhzrbdc.com/djtcx?qgyc=xinghua",
+    "reason": "HTTP 200 returned only the cadastral-map SPA shell; the underlying API could not be verified anonymously without credentials or bypassing the service flow."
+  },
+  {
+    "url": "https://www.xinghua.gov.cn/fdzdgknr/jggk/jgzyzn/art/2024/art_84a989c46abc492080301cd2cad34437.html"
+  },
+  {
+    "url": "https://tzxh.jszwfw.gov.cn/col/col173839/"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/server/index"
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/taizhou"
+  },
+  {
+    "url": "https://www.jschy.cn/zxzx/detail.aspx?id=14225&mtt=14"
+  },
+  {
+    "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004006/20260104/25b5c73363b044298a87d7f76efb73b9.html"
+  },
+  {
+    "url": "https://www.taizhou.gov.cn/zfxxgk/fdzdgknr/zcwj/tzsrmzfxxyxgzk/art/2021/art_e632a5cdcaa549939b84d39d2c33335b.html"
+  },
+  {
+    "url": "https://xhzrbdc.com/proxyOnline/xsdjtcx/getConfig"
+  }
+]

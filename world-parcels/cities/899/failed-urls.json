@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://sigi.igac.gov.co/habilitacion/rest/services/sinic/SINIC_DA/FeatureServer?f=pjson",
+    "reason": "Direct HTTPS request timed out after 30 seconds."
+  },
+  {
+    "url": "https://sigi.igac.gov.co/habilitacion/rest/services/sinic/SINIC_DA/FeatureServer/3/query?where=cod_divipola%3D%2776001%27%26geometry=-76.54%2C3.41%2C-76.50%2C3.45%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%2Ccod_divipola%2Cmunicipio%2Cnumero_predial_nacional%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26orderByFields=objectid%26f=geojson",
+    "reason": "Query URL was inaccessible through the public web retrieval route; direct host was also timing out. No response geometry observed."
+  },
+  {
+    "url": "https://sigi.igac.gov.co/habilitacion/rest/services/sinic/SINIC_DA/FeatureServer/3/query?f=pjson",
+    "reason": "Public web retrieval reported the query operation URL as inaccessible."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4/query?where=1%3D1%26geometry=-76.54%2C3.41%2C-76.50%2C3.45%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=FID%2CCODIGO%2CMANZANA_CO%2CNUMERO_SUB%2CCODIGO_ANT%2CGLOBALID_S%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26orderByFields=FID%26f=geojson",
+    "reason": "HTTP 400: Pagination is not supported. The request was corrected by removing resultRecordCount; this failed request yielded no geometry."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1/query?where=CODIGO%20LIKE%20%2776001%25%27%26geometry=-76.65%2C3.25%2C-76.40%2C3.55%26geometryType=esriGeometryEnvelope%26inSR=4686%26spatialRel=esriSpatialRelIntersects%26outFields=FID%2CCODIGO%2CVEREDA_COD%2CNUMERO_SUB%2CCODIGO_ANT%2CGLOBALID_S%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "The service returned an HTML Unauthorized Activity Detected block; no response geometry used."
+  },
+  {
+    "url": "https://geoportal.cali.gov.co/agserver/services/CATASTRO/CATASTRO/MapServer?f=pjson",
+    "reason": "DNS resolution failed for geoportal.cali.gov.co."
+  },
+  {
+    "url": "https://geoportal.cali.gov.co/agserver/services/CATASTRO/CATASTRO/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failed for geoportal.cali.gov.co."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_Alcaldia_Cali/FeatureServer?f=pjson",
+    "reason": "DNS resolution failed for geo.cvc.gov.co."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_Alcaldia_Cali/FeatureServer/0",
+    "reason": "DNS resolution failed for geo.cvc.gov.co."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_Alcaldia_Cali/FeatureServer/1",
+    "reason": "Public web retrieval returned HTTP 502 Bad Gateway; no live feature response."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_Alcaldia_Cali/MapServer/0/iteminfo",
+    "reason": "Public web retrieval returned HTTP 502 Bad Gateway for the indexed iteminfo route."
+  },
+  {
+    "url": "https://datos.cali.gov.co/api/3/action/datastore_search?resource_id=6a21b78f-435c-439c-8b35-91fbe8ffbfb0&limit=1",
+    "reason": "HTTP 404. The municipal predios resource is attribute-only and did not expose a datastore row through this route."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4/query?where=1%3D1&geometry=-76.54%2C3.41%2C-76.50%2C3.45&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 Pagination is not supported; corrected request without resultRecordCount returned zero features."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1/query?where=CODIGO%20LIKE%20%2776001%25%27&geometry=-76.65%2C3.25%2C-76.40%2C3.55&returnGeometry=true&f=geojson",
+    "reason": "HTML Unauthorized Activity Detected block; no geometry used."
+  },
+  {
+    "url": "https://geo.cvc.gov.co/arcgis/rest/services/TERRITORIAL_ADMINISTRATIVA/Catastro_Alcaldia_Cali/FeatureServer/0?f=pjson",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/4"
+  },
+  {
+    "url": "https://mapas.igac.gov.co/server/rest/services/Dato_Fundamental_Catastro/MapServer/1"
+  }
+]

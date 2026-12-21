@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "HTTP 200 with application failure"
+  },
+  {
+    "url": "https://www.map.zj.cn:8899/geoserver/zjplatform/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://data.sx.gov.cn/athena/catalog/pageCounty",
+    "reason": "The searchString=自然资源 catalog POST timed out after 25 seconds; the same official endpoint returned successfully for other search terms and no parcel record was found."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/"
+  }
+]

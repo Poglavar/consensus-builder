@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Buckinghamshire_Council.zip",
+    "reason": "The initial direct anonymous GET without the public catalogue session returned a repeated HTTP 302 self-redirect and curl stopped at its redirect limit. The same official URL succeeded after a catalogue-session GET and returned the signed S3 archive."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Anonymous GET returned HTTP 302 to the same path in this environment; the current HMLR dataset page and GOV.UK guidance supplied the needed GML, purpose and licence evidence."
+  },
+  {
+    "url": "https://maps.buckinghamshire.gov.uk/server/rest/services/BC/BC_Uniform_Services/MapServer/62/query?f=geojson&where=1%3D1&geometry=-0.739700268563005%2C51.6304741781165&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CId%2CStatus%2COption_%2CLabel%2CGlobalID&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "HTTP 200 but zero features at the immutable WUP point. This local SNN Land Parcels layer was not treated as evidence of cadastral absence or as the retained source."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "TLS certificate expired in this environment (curl error 60). The current page was checked over HTTP only; no TLS bypass was used."
+  },
+  {
+    "url": "https://www.ekitigeospatial.com/",
+    "reason": "TLS certificate expired in this environment (curl error 60); no certificate exception was authorized or used."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys",
+    "reason": "HTTP 401 authentication wall; no anonymous survey or parcel geometry response. No login or credentials used."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/search",
+    "reason": "HTTP 401 authentication wall; no anonymous survey or parcel geometry response."
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/docs",
+    "reason": "HTTP 404 route not found; no public API documentation or parcel endpoint."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/ArcGIS/rest/services/PLOTT_EFON/FeatureServer/0/query",
+    "reason": "Bounded Ido Ekiti WGS84 window returned HTTP 200 with zero features; the layer is outside the city and is not cadastral evidence."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/ArcGIS/rest/services/EKITI_NEW_FRAME_gdb/FeatureServer/0/query",
+    "reason": "Bounded Ido Ekiti window returned zero frame features; layer is a mapping frame, not cadastral parcels."
+  },
+  {
+    "url": "https://services3.arcgis.com/od20s3ViWJZ68qsq/ArcGIS/rest/services/EKITI_UPDATED_FRAME_AUGUST/FeatureServer/0/query",
+    "reason": "Bounded Ido Ekiti window returned zero frame features; layer is a mapping frame, not cadastral parcels."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Direct request timed out after 30 seconds with no response body; national provider unavailability only, not evidence of cadastre absence."
+  }
+]

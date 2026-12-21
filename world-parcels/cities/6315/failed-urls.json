@@ -2,5 +2,45 @@
   {
     "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel",
     "reason": "Sampling failed because the provider’s 404 coordinate echo mismatches the adapter’s strict parser. Final fresh-ID reread also failed transport, blocking exact-ID and geometry-stability gates. Requires parser correction and retesting. Candidate/cache hashes verified; five polygons passed metric audit with zero blockers. Source repository unchanged."
+  },
+  {
+    "url": "https://kbs.sahinbey.bel.tr/keos/",
+    "reason": "Official Şahinbey KBS route timed out after bounded anonymous connection attempts; no access control was bypassed."
+  },
+  {
+    "url": "https://kbs.sahinbey.bel.tr/imardurumu/",
+    "reason": "Official Şahinbey E-İmar route timed out after bounded anonymous connection attempts."
+  },
+  {
+    "url": "https://kbs.sahinbey.bel.tr/rehber/",
+    "reason": "Official Şahinbey Kent Rehberi route timed out after bounded anonymous connection attempts."
+  },
+  {
+    "url": "https://keos.sehitkamil.bel.tr/_keos/",
+    "reason": "Official Şehitkamil KBS root returned HTTP 503 Service Unavailable; the reachable E-İmar route was used instead."
+  },
+  {
+    "url": "https://keos.sehitkamil.bel.tr/imardurumu/service/imarsvc.aspx?type=tapuMahalle",
+    "reason": "Initial direct anonymous request without the public page's svc_nonce/X-Service-Nonce context returned HTTP 403. Retried only after reading the current public page configuration and obtained HTTP 200; no access control was bypassed."
+  },
+  {
+    "url": "https://bulutkbs.gov.tr/Rehber/",
+    "reason": "Municipal homepage-linked Bulut KBS route timed out during bounded anonymous retrieval; no login or bypass was attempted."
+  },
+  {
+    "url": "https://keos.sehitkamil.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=4707%2F11",
+    "reason": "Initial direct anonymous request without the current public page's svc_nonce/X-Service-Nonce context returned HTTP 403. The route then succeeded after following the page's current public JavaScript nonce workflow; no access control was bypassed."
+  },
+  {
+    "url": "https://www.sehitkamil.bel.tr/Eportal",
+    "reason": "CLI TLS verification failed because the host certificate chain lacked a local issuer; TLS verification was not disabled. The working keos service was used instead."
+  },
+  {
+    "url": "http://www.sehitkamil.bel.tr/",
+    "reason": "HTTP route returned a 301 redirect to the HTTPS root; the redirected root then hit the same certificate-chain issue. HTTP/HTTPS variants were not treated as separate sources."
+  },
+  {
+    "url": "http://keos.sehitkamil.bel.tr/imardurumu/",
+    "reason": "HTTP route did not return within the bounded timeout; the verified HTTPS public page was used instead. HTTP/HTTPS variants were not treated as separate sources."
   }
 ]

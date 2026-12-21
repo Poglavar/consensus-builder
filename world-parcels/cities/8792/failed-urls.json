@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://dli.gis.yb.gov.ng/MyProperties/login.php",
+    "reason": "promising-source-access-blocked"
+  },
+  {
+    "url": "https://yobegis.com.ng/",
+    "reason": "Current direct fetch returned HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Current anonymous WFS capabilities route was inaccessible through the request path; no layer type or parcel response obtained."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw?service=CSW&version=2.0.2&request=GetCapabilities",
+    "reason": "Current anonymous CSW capabilities route returned a cache miss; no cadastral record obtained."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/datasets",
+    "reason": "GeoNode dataset page was reachable but exposed no Geidam/Yobe cadastral parcel dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/maps",
+    "reason": "GeoNode map page was reachable but exposed no Geidam/Yobe cadastral parcel map."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official national cadastral-purpose page exposed no anonymous parcel polygon service or Geidam endpoint."
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/OSGOF%20CONTROLS%20WEBMAP.html",
+    "reason": "Official map is a control-point web map, not a cadastral parcel polygon layer."
+  },
+  {
+    "url": "https://lga.pfm.yb.gov.ng/geidam-lga/",
+    "reason": "Official Geidam LGA page exposes audit/finance records only; no local cadastral map, API or download."
+  },
+  {
+    "url": "https://saber.pfm.yb.gov.ng/wp-content/uploads/2024/07/YOGIS-Law.pdf"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/"
+  }
+]

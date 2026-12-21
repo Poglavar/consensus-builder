@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Cadastral/MapServer?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/Cadastral_Points/FeatureServer?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/",
+    "reason": "Official interactive-map request timed out with no headers or body; no parcel endpoint or polygon could be inspected."
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/?v=20261019",
+    "reason": "Retry with a query-string cache variation timed out with no headers or body."
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule",
+    "reason": "No-slash HTTPS viewer request timed out."
+  },
+  {
+    "url": "http://emlak.gov.az/mapmodule/",
+    "reason": "HTTP viewer request timed out; no redirect or response body observed."
+  },
+  {
+    "url": "https://www.emlak.gov.az/mapmodule/",
+    "reason": "WWW HTTPS viewer request timed out."
+  },
+  {
+    "url": "http://www.emlak.gov.az/mapmodule/",
+    "reason": "WWW HTTP viewer request timed out."
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/General/Cadastral/MapServer"
+  },
+  {
+    "url": "https://azwatermaps.azwater.gov/arcgis/rest/services/Cadastral_Points/FeatureServer"
+  },
+  {
+    "url": "https://emlak.gov.az/az/news/view/6013-%C6%8Fmlak-M%C9%99s%C9%99l%C9%99l%C9%99ri-D%C3%B6vl%C9%99t-Komit%C9%99sinin-haz%C4%B1rlad%C4%B1%C4%9F%C4%B1-Bak%C4%B1n%C4%B1n-r%C9%99q%C9%99msal-kadastr-x%C9%99rit%C9%99si-%C9%99sas%C4%B1nda-paytaxt%C4%B1n-Ba%C5%9F-Plan%C4%B1-formala%C5%9F%C4%B1r"
+  },
+  {
+    "url": "https://emlak.gov.az/az/news/view/4836-Az%C9%99rbaycanda-da%C5%9F%C4%B1nmaz-%C9%99mlak%C4%B1n-vahid-kadastr%C4%B1%2C-qeydiyyat%C4%B1-v%C9%99-idar%C9%99--edilm%C9%99sin%C9%99-dair-elektron-sistem-yarad%C4%B1l%C4%B1r"
+  },
+  {
+    "url": "https://president.az/az/articles/view/17997/print"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/index.html"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/default.aspx"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/robots.txt"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/favicon.ico"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/Content/"
+  },
+  {
+    "url": "https://emlak.gov.az/mapmodule/Scripts/"
+  },
+  {
+    "url": "https://kadastr.az/"
+  }
+]

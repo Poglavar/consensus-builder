@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.nmgbdcdj.cn/",
+    "reason": "promising-but-blocked; no geometry observed; not a qualification candidate"
+  },
+  {
+    "url": "http://www.nmgbdcdj.cn/",
+    "reason": "HTTP counterpart timed out after 8 seconds; no viewer or service response."
+  },
+  {
+    "url": "https://nmgbdcdj.cn/",
+    "reason": "Bare-host HTTPS request timed out after 8 seconds; no viewer or service response."
+  },
+  {
+    "url": "https://zrzyj.tongliao.gov.cn/bdcdj/bszn/202307/t20230703_682714.html",
+    "reason": "Local direct request encountered DNS resolution timeout; official page content was independently observed through web retrieval and is not treated as absent."
+  },
+  {
+    "url": "https://www.ngcc.cn/zdchgc/tdtjs/"
+  },
+  {
+    "url": "https://z.mnr.gov.cn/"
+  },
+  {
+    "url": "https://zrzyj.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/jgjj/zfzcbm/"
+  },
+  {
+    "url": "https://zrzyj.tongliao.gov.cn/xwzx/jrgz/202306/t20230609_676247.html"
+  }
+]

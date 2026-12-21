@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/oneMapCatalogNew/onlineQueryLayerList",
+    "reason": "400"
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/config/indexlayers/list",
+    "reason": "404"
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/config/indexlayers/query",
+    "reason": "404"
+  },
+  {
+    "url": "https://zrzyj.ordos.gov.cn/tpbc/202412/t20241202_1320558.html",
+    "reason": "Direct local HTTPS request failed certificate verification in the bounded environment; the official search-indexed page was still inspected and its body did not expose a parcel endpoint. TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.nmgbdcdj.cn/iebdc/iebdc/",
+    "reason": "Bounded anonymous request timed out after 30 seconds; no credentials, CAPTCHA bypass, or repeated retry was attempted."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json?catalogType=1",
+    "reason": "HTTP 200 response contained backend TooManyResultsException (found 2) and no usable catalog record or layer identifier."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/catalog/browse/default",
+    "reason": "HTTP 404 for an older catalog route discovered in bundled/alternate route inspection; no parcel source."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/catalog/list.do",
+    "reason": "HTTP 404 for an older catalog route discovered in bundled/alternate route inspection; no parcel source."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/restPublicServiceController/searchPage.json",
+    "reason": "HTTP 200/JSON success but both unfiltered and indexPath=150000 searches returned total=0 and no rows; no public parcel service was obtained."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://zrzyj.ordos.gov.cn/zxgz/bdcdjcth/yshj/202605/t20260514_1652641.html"
+  },
+  {
+    "url": "https://zwfw.ordos.gov.cn/portal/bszn/view.shtml?serviceOid=ff80808175ba741a0175bb7fec341891"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://sogis.org.ng/app/",
+    "reason": "HTTP 200 login page requires email and password; no anonymous parcel map/API/download route was exposed. No account was created or used."
+  },
+  {
+    "url": "https://sogis.org.ng/",
+    "reason": "Official SOGIS land-administration site loaded and established the custodian/purpose, but its public HTML and linked routes exposed no anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://molhs.sk.gov.ng/",
+    "reason": "Official state Ministry site loaded and linked SOGIS, but exposed institutional land/survey information rather than parcel polygons or a public query service."
+  },
+  {
+    "url": "https://surpb.sk.gov.ng/",
+    "reason": "Official state planning/survey site describes cadastral information, boundaries and GIS responsibilities, but exposed no anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://sogis.org.ng/app/appointment/booking",
+    "reason": "Public route is an appointment workflow, not a parcel geometry service; no parcel layer or query endpoint was exposed."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Capabilities returned 26 auxiliary feature types but no cadastral parcel, land-registry, plot or property-boundary layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typenames=csw:Record&elementsetname=full&resulttype=results&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25parcel%25%27&maxrecords=100",
+    "reason": "Official CSW returned Invalid Filter syntax; no parcel catalog result was obtained."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:towns_villages&outputFormat=application/json&srsname=EPSG:4326&bbox=5.27891698301589,13.7085775233944,5.31891698301589,13.7485775233944,EPSG:4326",
+    "reason": "Bounded WUP-centered place-name probe returned numberMatched=0; layer is not cadastral."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=se4allWS:cluster_all_new&outputFormat=application/json&srsname=EPSG:4326&bbox=5.27891698301589,13.7085775233944,5.31891698301589,13.7485775233944,EPSG:4326&maxFeatures=5",
+    "reason": "Bounded probe returned MultiPolygon building/energy clusters with number_of_buildings and grid_dist_km fields, not cadastral parcels; no sample retained."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Official national Surveyor-General site was not reliably fetched in the web check; its indexed service pages describe request-based cadastral surveys but no anonymous Amarawa parcel-vector route was found."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "Official service page describes cadastral/legal surveys and map products as request services, not an anonymous parcel polygon dataset or WFS for Illela."
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping",
+    "reason": "Official national cadastral-mapping service page provides service prose only; no public parcel polygon endpoint or download was exposed."
+  },
+  {
+    "url": "https://sokotostate.gov.ng/wp-content/uploads/2025/01/BPR3-C-BPR-Publication-Q4-2024-cR.pdf",
+    "reason": "Official budget evidence confirms SOGIS LIS digitization and Illela area-office work but publishes no parcel geometry, layer URL, schema or safe IDs."
+  },
+  {
+    "url": "https://mbep.sk.gov.ng/wp-content/uploads/2025/04/2025_Q1_BIR3-C_BPR-Publication_Template_WL_APRIL_2025_2_CN_CR.pdf",
+    "reason": "Official state budget evidence mentions Illela topographic mapping and Sokoto cadastral-map reproduction but provides no accessible parcel dataset."
+  },
+  {
+    "url": "https://mof.sk.gov.ng/wp-content/uploads/2024/11/property-registration.pdf",
+    "reason": "Official SOGIS property-registration procedure confirms the registry workflow but is a procedure PDF, not an accessible parcel polygon dataset."
+  },
+  {
+    "url": "https://sokotostate.gov.ng/"
+  }
+]

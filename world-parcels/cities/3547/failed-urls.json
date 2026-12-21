@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cheshire_East_Council.zip",
+    "reason": "Direct anonymous request returned a same-path HTTP 302/Cloudflare challenge loop; no ZIP body was obtained in this pass."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities",
+    "reason": "Service returned XML exception ServiceUnavailable: Service WFS is disabled."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=inspire%3ACP.CadastralParcel&QUERY_LAYERS=inspire%3ACP.CadastralParcel&STYLES=&CRS=CRS%3A84&BBOX=-2.4525%2C53.0959%2C-2.4515%2C53.0969&WIDTH=256&HEIGHT=256&I=128&J=128&INFO_FORMAT=application%2Fvnd.ogc.gml",
+    "reason": "WMS GetFeatureInfo returned LayerNotQueryable; no geometry was claimed from this route."
+  },
+  {
+    "url": "https://maps.cheshireeast.gov.uk/ce/webmapping/layers.json",
+    "reason": "Viewer route returned HTTP 404; public viewer configuration instead used GetHierarchy and exposed no parcel layer."
+  },
+  {
+    "url": "https://ckan.publishing.service.gov.uk/dataset/property-ownership1/resource/1b7c05a2-ca6f-4b41-9a55-fe0cf0022c5a",
+    "reason": "Indexed resource URL returned HTTP 404; current CKAN API metadata supplied the active WMS resource URL."
+  }
+]

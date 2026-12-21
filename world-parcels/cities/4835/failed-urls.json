@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.leganet.cd/Legislation/JO/2015/Numeros/JO%2015%2009%202015.pdf",
+    "reason": "curl TLS verification failed because the host presented a self-signed certificate; TLS verification was not disabled. The same document was still observed through web search/open metadata and the URL is retained as an attempted route."
+  },
+  {
+    "url": "https://leganet.cd/Legislation/JO/2015/Numeros/JO%2015%2009%202015.pdf",
+    "reason": "Alternate host without www also presented a self-signed certificate; TLS verification was not disabled."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "401"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://anat.gouv.cd/services"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-IGC-GOMA20"
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://service.gov.krd/ar/service/moj-01-ar",
+    "reason": "Direct anonymous GET returned a Cloudflare block page; the indexed official result was used only to establish the Zakho registry procedure, not parcel geometry."
+  },
+  {
+    "url": "https://krso.gov.krd/en/statistics/map",
+    "reason": "Direct anonymous GET returned a Cloudflare block page; official indexed description exposes regional administrative/LULC map information, not an anonymous parcel-vector service."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirected to /Default.aspx; no map layer or parcel service was returned."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/",
+    "reason": "TLS certificate verification failed; TLS verification was not disabled, so no open-data catalog response or parcel source was observed."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/",
+    "reason": "HTTP route redirected to the same HTTPS API, which then failed TLS verification; protocol change is not treated as a new source."
+  },
+  {
+    "url": "https://services8.arcgis.com/z51B3N9zmm7sQ70x/arcgis/rest/services/LIS/FeatureServer/3/query?where=1%3D1&geometry=293450.35%2C4113469.32%2C294450.35%2C4114469.32&geometryType=esriGeometryEnvelope&inSR=32638&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2Csector_Id&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 GeoJSON with 0 features; the bounded window is outside the published agricultural service extent and no parcel layer exists."
+  },
+  {
+    "url": "https://services8.arcgis.com/z51B3N9zmm7sQ70x/arcgis/rest/services/Altas/FeatureServer/12/query?where=1%3D1&geometry=293450.35%2C4113469.32%2C294450.35%2C4114469.32&geometryType=esriGeometryEnvelope&inSR=32638&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_12%2CName&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 returned one Polygon named Zakho, but the layer schema and source configuration identify it as an administrative boundary, not cadastral parcels."
+  },
+  {
+    "url": "https://services8.arcgis.com/z51B3N9zmm7sQ70x/arcgis/rest/services/LIS/FeatureServer"
+  },
+  {
+    "url": "https://services8.arcgis.com/z51B3N9zmm7sQ70x/arcgis/rest/services/Altas/FeatureServer/12"
+  },
+  {
+    "url": "https://geokurd.maps.arcgis.com/apps/webappviewer/index.html?id=873fd880e2fd4ff484754e36c951e5b6"
+  }
+]

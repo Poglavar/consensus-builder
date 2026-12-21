@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "HTTPS connection timed out after bounded connect timeout; no HTTP response or viewer configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "HTTPS connection timed out after bounded connect timeout; official Arabic portal path could not be inspected."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "HTTPS connection timed out; no public parcel endpoint or response."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "HTTP connection timed out; no fallback public service was exposed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/portal/",
+    "reason": "HTTPS connection timed out; guessed portal route was not reachable and was not retried repeatedly."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoportal/",
+    "reason": "HTTPS connection timed out; guessed geoportal route was not reachable."
+  },
+  {
+    "url": "https://r.jina.ai/http://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Public proxy returned HTTP 503 upstream connection termination; proxy output was not treated as official source evidence."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Official geology viewer connection timed out; its indexed advertised layers are non-cadastral 1:200,000 geology/topography and no parcel layer was found."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&num=100&f=json",
+    "reason": "HTTP 200 ArcGIS catalogue response with total=0 cadastral resources."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=parcelle&num=100&f=json",
+    "reason": "HTTP 200 response contained only an Esri attachment-viewer template, not cadastral parcel data."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=Tizi%20Ouzou&num=100&f=json",
+    "reason": "HTTP 200 ArcGIS catalogue response with total=0 Tizi Ouzou items."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "Direct retrieval returned HTTP 503; indexed official content is a cadastral-extract request form, not downloadable parcel polygons."
+  },
+  {
+    "url": "https://dcwtiziouzou.dz/fr/index.php?Itemid=120&id=56&option=com_content&view=article"
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/fr/flash-infos/1915-2024-11-17-17-08-27"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://zrzy.pingliang.gov.cn/",
+    "reason": "Direct fetch timed out; official local custodian was still evidenced by search and linked pages, but no parcel endpoint was obtained."
+  },
+  {
+    "url": "https://www.gssbdcdj.com/",
+    "reason": "HTTP 403; stale alternate registration domain, no parcel geometry."
+  },
+  {
+    "url": "http://www.gsbdcdj.cn:10010/",
+    "reason": "HTTP 400: plain HTTP request was sent to an HTTPS port; no map response."
+  },
+  {
+    "url": "https://www.gsbdcdj.cn:10010/",
+    "reason": "TLS negotiation failed with wrong-version error; no map response and no TLS verification bypass used."
+  },
+  {
+    "url": "http://www.gsbdcdj.cn:10009/internet-zfpt-ui/",
+    "reason": "HTTP 200 complaint/quality-report application, not a cadastral geometry service."
+  },
+  {
+    "url": "https://www.gsbdcdj.cn:10009/internet-zfpt-ui/",
+    "reason": "TLS negotiation failed; HTTP counterpart was wrong-purpose and had no geometry."
+  },
+  {
+    "url": "http://www.gsbdcdj.cn:84/trade-application-ui/",
+    "reason": "HTTP 200 enterprise transaction/filing application, not a cadastral geometry service."
+  },
+  {
+    "url": "https://www.gsbdcdj.cn:84/trade-application-ui/",
+    "reason": "TLS negotiation failed; HTTP counterpart was wrong-purpose and had no geometry."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/pingliang/map/",
+    "reason": "Bounded request timed out; no parcel response."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/pingliang/map-services",
+    "reason": "Bounded request timed out; no parcel response."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/fmserver/dataset/selectbysourceid",
+    "reason": "Anonymous POST returned 403; no dataset schema or geometry."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/fmserver/datasource/selectbyfeaturetypes",
+    "reason": "Anonymous POST returned 403; no datasource schema or geometry."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/fmserverhtml/dataset",
+    "reason": "HTTP 404; engine UI root was available but this guessed route was not."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156620000",
+    "reason": "HTTP 418 CloudWAF block; no bypass attempted."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/portal/thematic?id=1932676536054042626",
+    "reason": "HTTP 404 current portal route; no parcel geometry."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/serviceresource",
+    "reason": "HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/fmuser/token/generateToken",
+    "reason": "No anonymous token response within bounded request; no credentials or private token was used."
+  },
+  {
+    "url": "https://www.gsbdcdj.cn/"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/portal/"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/subjectlayer/layercatalogitem/selectbyfilter"
+  }
+]

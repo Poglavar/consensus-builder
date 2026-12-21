@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://emapa.katowice.eu/arcgis/rest/services/wms_egib_gugik/MapServer?f=pjson",
+    "reason": "HTTP 404; related ArcGIS REST route is not published for this service."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=dzialki&outputFormat=GEOJSON&srsName=EPSG:4326&bbox=18.915,50.275,18.935,50.295,EPSG:4326&count=3",
+    "reason": "HTTP 200 empty FeatureCollection for the WUP-centered WGS84 bbox; not treated as absence."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=dzialki&outputFormat=GEOJSON&srsName=EPSG:4326&bbox=50.275,18.915,50.295,18.935,EPSG:4326&count=3",
+    "reason": "HTTP 200 empty FeatureCollection for reversed-axis trial; not treated as absence."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=dzialki&outputFormat=GEOJSON&srsName=EPSG:2177&bbox=2443046,10049524,2446053,10051402,EPSG:2177&count=3",
+    "reason": "HTTP 200 empty FeatureCollection for a native-CRS bbox trial; service CRS/axis behavior unresolved."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=1.1.0&request=GetFeature&typeName=dzialki&outputFormat=GEOJSON&srsName=EPSG:4326&bbox=18.915,50.275,18.935,50.295,EPSG:4326&maxFeatures=3",
+    "reason": "HTTP 200 OWS exception: outputFormat GEOJSON not supported for WFS 1.1.0."
+  },
+  {
+    "url": "https://emapa.katowice.eu/FileMon/exp_shp/dzialki.zip",
+    "reason": "Initial HEAD request timed out after 20 seconds with no bytes; subsequent bounded GET succeeded with HTTP 200 and 8,087,877 bytes."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=dzialki&outputFormat=GEOJSON&srsName=EPSG:4326&bbox=18.88965243,50.12961774,19.12515905,50.29917238&count=3",
+    "reason": "HTTP 200 empty FeatureCollection for service-extent bbox; unbounded count query and official SHP bounded extraction were positive."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=dzialki&outputFormat=GEOJSON&bbox=2443046,10049524,2446053,10051402&count=3",
+    "reason": "HTTP 200 empty FeatureCollection for native-coordinate bbox without srsName."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer",
+    "reason": "POST GetFeature spatial-filter attempt returned HTTP 404; GET WFS operations are available."
+  },
+  {
+    "url": "https://emapa.katowice.eu/arcgis/rest/services/Katowice_konfig/MapServer/0"
+  },
+  {
+    "url": "https://uldk.gugik.gov.pl/"
+  },
+  {
+    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/EGIB/WFS/UslugaZbiorcza"
+  }
+]

@@ -11,12 +11,36 @@
     "url": "https://cumana.sigat.net/"
   },
   {
-    "url": "https://contribuyentes.sigat.net/?alcaldia=320"
+    "url": "https://contribuyentes.sigat.net/?alcaldia=320",
+    "reason": "Supplied historical taxpayer route; no public parcel-vector route was exposed by the current municipal homepage, so the access-blocked route was not retried."
   },
   {
     "url": "https://contribuyentes.sigat.net/api/v1/alcaldias"
   },
   {
-    "url": "https://www.igvsb.gob.ve/"
+    "url": "https://www.igvsb.gob.ve/",
+    "reason": "Supplied historical national homepage failure; alternative IGVSB geoservice and current secondary catalog route were checked instead."
+  },
+  {
+    "url": "http://igvsb.geoportalsb.gob.ve/cgi-bin/mapserv",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://services8.arcgis.com/2jmdYNQsteiDSgjD/ArcGIS/rest/services/CUMANA_capas_vista_20200218/FeatureServer/0",
+    "reason": "HTTP 200 but the only layer is one urban natural-hazard study boundary, not cadastral parcel fabric; no usable parcel source."
+  },
+  {
+    "url": "https://services8.arcgis.com/2jmdYNQsteiDSgjD/ArcGIS/rest/services/CUMANA_capas_vista_20200218/FeatureServer/0/query",
+    "reason": "HTTP 200 returned the same single study-area Polygon at the exact WUP point and central window; the polygon is not a parcel."
+  },
+  {
+    "url": "https://geoportal.provita.org.ve/",
+    "reason": "HTTP 200, but exposed IGVSB-sourced municipal boundaries and reference files only; no cadastral parcel dataset for Cumaná."
+  },
+  {
+    "url": "https://directory.spatineo.com/service/1536/"
+  },
+  {
+    "url": "https://sucre.gobernacion.web.ve/"
   }
 ]

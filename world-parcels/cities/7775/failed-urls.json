@@ -1,14 +1,78 @@
 [
   {
-    "url": "https://antigo-semf.pmt.pi.gov.br/prefeitura-de-teresina-avanca-para-fase-final-do-novo-sistema-de-informacoes-georreferenciadas/"
+    "url": "https://antigo-semf.pmt.pi.gov.br/prefeitura-de-teresina-avanca-para-fase-final-do-novo-sistema-de-informacoes-georreferenciadas/",
+    "reason": "Prior queue failure; current web result confirms the project but the route was not a usable parcel service."
   },
   {
-    "url": "https://antigo-prodater.pmt.pi.gov.br/prodater-semplan-e-semf-discutem-implantacao-do-sistema-de-informacoes-geograficas-sig-web/"
+    "url": "https://antigo-prodater.pmt.pi.gov.br/prodater-semplan-e-semf-discutem-implantacao-do-sistema-de-informacoes-geograficas-sig-web/",
+    "reason": "Prior queue failure; official notice describes SIG implementation but exposes no parcel endpoint."
   },
   {
-    "url": "https://antigo-semplan.pmt.pi.gov.br/mapas-interativos/"
+    "url": "https://antigo-semplan.pmt.pi.gov.br/mapas-interativos/",
+    "reason": "Prior queue failure; page is discoverable and lists general maps, but the linked shapefile folder was not usable as an observed parcel service."
   },
   {
-    "url": "https://drive.google.com/drive/folders/1oDUOT92kbHTb1gKor9vHOpjAZgK_O_lK?usp=sharing"
+    "url": "https://drive.google.com/drive/folders/1oDUOT92kbHTb1gKor9vHOpjAZgK_O_lK?usp=sharing",
+    "reason": "Prior queue failure; public folder page did not yield an accessible parcel dataset in this run."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas",
+    "reason": "Anonymous municipality-filtered request timed out after 25 seconds; official documentation indicates the API is a Conecta service with access setup requirements."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Anonymous WFS capabilities request timed out after 25 seconds."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/acervo/login.php",
+    "reason": "Current Acervo landing page is a GOV.BR login wall; no anonymous parcel response was obtained from that route."
+  },
+  {
+    "url": "https://certificacao.incra.gov.br/csv_shp/zip/Sigef%20Brasil_PI.zip",
+    "reason": "Official download URL timed out during bounded HEAD probe; no file was retained."
+  },
+  {
+    "url": "https://geo.teresina.pi.gov.br/site/index.php",
+    "reason": "Historical municipal GeoVista route timed out; no current service configuration was obtained."
+  },
+  {
+    "url": "https://geo.teresina.pi.gov.br/alov/",
+    "reason": "Historical municipal GeoVista route timed out; no current service configuration was obtained."
+  },
+  {
+    "url": "https://prodater.pmt.pi.gov.br/mapas-de-teresina/?regiao=",
+    "reason": "Current route returned HTTP 301 to a generic municipal secretariat page, with no parcel data."
+  },
+  {
+    "url": "https://semplan.pmt.pi.gov.br/mapas-interativos/",
+    "reason": "Current route timed out in direct request; the legacy page was separately discoverable through web indexing but did not expose an observed parcel service."
+  },
+  {
+    "url": "https://terras.pi.gov.br/api/alvos",
+    "reason": "Viewer catalog metadata route returned HTTP 500; direct official viewer configuration was used instead."
+  },
+  {
+    "url": "https://sig.interpi.pi.gov.br/api/targets",
+    "reason": "Viewer route returned HTTP 404; not a parcel data route."
+  },
+  {
+    "url": "https://sig.interpi.pi.gov.br/api/maps",
+    "reason": "Viewer route returned HTTP 404; not a parcel data route."
+  },
+  {
+    "url": "https://terras.pi.gov.br/mapa",
+    "reason": "Current route returned HTTP 400 requiring a table parameter; no parcel response was obtained from the unparameterized route."
+  },
+  {
+    "url": "https://terras.pi.gov.br/sig/",
+    "reason": "Current route returned HTTP 404; the current public catalog and SIG iframe routes were used instead."
+  },
+  {
+    "url": "https://terras.pi.gov.br/assets/",
+    "reason": "Current route returned HTTP 404; not a parcel data route."
+  },
+  {
+    "url": "https://portal.teresina.pi.gov.br/",
+    "reason": "Bounded direct request timed out; no parcel endpoint was obtained from the generic municipal portal."
   }
 ]

@@ -1,0 +1,77 @@
+[
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "DNS resolution timeout; no response."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution timeout; no response."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS/connection timeout; no response."
+  },
+  {
+    "url": "https://geoportal.gov.sd/about_en.html",
+    "reason": "DNS/connection timeout; no response."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "Prior current-cohort evidence recorded the linked official host as inaccessible; no current public service metadata was available."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Prior current-cohort evidence recorded the official WFS route as inaccessible; no capabilities document or layer schema was available."
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/wms?service=WMS&request=GetCapabilities",
+    "reason": "Prior current-cohort evidence recorded the official WMS route as inaccessible; no capabilities document or layer schema was available."
+  },
+  {
+    "url": "http://www.eastdarfur.gov.sd/index.php/en/",
+    "reason": "DNS/connection timeout; no response."
+  },
+  {
+    "url": "https://www.eastdarfur.gov.sd/index.php/en/",
+    "reason": "DNS/connection timeout; no response."
+  },
+  {
+    "url": "http://eastdarfur.gov.sd/",
+    "reason": "DNS resolution failure; no response."
+  },
+  {
+    "url": "https://eastdarfur.gov.sd/",
+    "reason": "DNS/connection timeout; no response."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks",
+    "reason": "HTTP 400: Missing fields: neighborhood_id; no anonymous parcel geometry response."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/plot-review",
+    "reason": "Route redirects to login; authenticated plot-review workflow is not a public polygon dataset."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar/search-certificate",
+    "reason": "Route redirects to login; search-certificate workflow is not a public polygon dataset."
+  },
+  {
+    "url": "https://services6.arcgis.com/nEMEkLg8rZV7Ijyb/ArcGIS/rest/services/SudanMap/FeatureServer?f=pjson",
+    "reason": "ArcGIS response error 499 Token Required; no public layer metadata or parcel probe."
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://mapcarta.com/N7737512846"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Sudan%20(parcel%20OR%20cadastral%20OR%20cadastre)%20type:%22Feature%20Service%22"
+  }
+]

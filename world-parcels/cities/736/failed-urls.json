@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://observatoire-territoire.mg/carte/",
+    "reason": "Viewer is reachable, but its current map list and visible/configured layers contain no Ambovombe cadastral parcel source."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/carte/p/oatmap/web/ajax.php",
+    "reason": "Current anonymous configuration returned only PUDI/SAC/SRAT map files and no Ambovombe parcel endpoint or downloadable polygon dataset."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv?MAP=%2Fvar%2Fwww%2Fhtml%2Fsiloat-mada%2Fcarte%2Fp%2Foatmap%2Fmapserv%2Fsiloat%2Fwms_home.map&service=WMS&version=1.1.0&request=GetCapabilities",
+    "reason": "WMS capabilities returned only administrative, roads, settlements, planning and thematic layers; no cadastral parcel layer."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv?MAP=%2Fvar%2Fwww%2Fhtml%2Fsiloat-mada%2Fcarte%2Fp%2Foatmap%2Fmapserv%2Fsiloat%2Fwms_home.map&service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "WFS capabilities returned 36 non-cadastral feature types and no parcel/cadastre/foncier feature type; no parcel probe could be issued."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/thematique/cadastres/",
+    "reason": "Official cadastral category page lists no cadastral map/card or polygon service."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/opt-stat/",
+    "reason": "Ambovombe is listed only for a PSU planning product; the PLOF inventory exposes other places and no Ambovombe polygon data."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/siloat/acceuil.php",
+    "reason": "SILOAT alphanumeric landing page exposes planning/statistical navigation but no public cadastral parcel layer or polygon download."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/siloat/",
+    "reason": "SILOAT planning landing route exposes planning categories and links, not an Ambovombe cadastral parcel source."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cartetm/",
+    "reason": "Official thematic-map route lists categories and planning/service maps; no cadastral parcel layer or Ambovombe polygon service was exposed."
+  },
+  {
+    "url": "https://observatoire-territoire.mg/siloat/outilsregional/SAIC",
+    "reason": "Official intercommunal-planning inventory route; no cadastral parcel geometry or download."
+  },
+  {
+    "url": "https://www.regionandroy.mg/region/communes-srat",
+    "reason": "Regional administrative/planning page; no cadastral parcel geometry, service or download."
+  },
+  {
+    "url": "https://www.regionandroy.mg/region/districts-srat",
+    "reason": "Regional district/planning page; no cadastral parcel geometry, service or download."
+  },
+  {
+    "url": "https://regionandroy.mg/",
+    "reason": "Direct fetch timed out; searchable official regional pages were still checked, but none exposed cadastral parcel polygons."
+  },
+  {
+    "url": "https://torolalana.gov.mg/fr/services/gerer-son-habitation-et-ses-proprietes-foncieres/",
+    "reason": "Official cadastral/parcel procedures only; no anonymous parcel polygons or public geometry endpoint."
+  },
+  {
+    "url": "https://www.e-voary.mg/tgrn/index.php/coba.php/carteIntercative",
+    "reason": "Protected natural-resource/COBA map and login; wrong source purpose and no cadastral parcel geometry."
+  },
+  {
+    "url": "https://www.matsf.gov.mg/",
+    "reason": "Official custodian site identified, but the checked public routes exposed ministry prose/procedures rather than anonymous parcel polygons."
+  }
+]

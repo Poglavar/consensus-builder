@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "Authentication-gated cadastral UI; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://bic.cd/map",
+    "reason": "Public map shell exposed no anonymous Mukanga parcel layer or polygon response."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cterritoire%2Cgps_coordinates&province=eq.Haut-Lomami&limit=1",
+    "reason": "HTTP 200 with zero rows; no city-province parcel geometry."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/rpc/search_parcels_public",
+    "reason": "HTTP 200 with zero rows for the current UI sample parcel; no positive anonymous geometry control."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "Open-data portal claim resolves to a loader/placeholder with no current public geospatial endpoint."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Official request workflow requires identity and documents and returns no public parcel polygons."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records?q=Mukanga&limit=10",
+    "reason": "TLS certificate validation failed; request was not retried with verification disabled."
+  },
+  {
+    "url": "https://acp.cd/province/haut-lomami-la-non-construction-dun-centre-de-sante-dans-la-chefferie-de-kayumba-deploree/"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key%2Cconfig_value&is_active=eq.true"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://geoportal.kendalkab.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 at the unscoped GeoServer root; the documented workspace WFS endpoint was checked separately and returned capabilities without a cadastral layer."
+  },
+  {
+    "url": "https://geoportal.kendalkab.go.id/csw/?service=CSW&version=2.0.2&request=GetRecords&resultType=results&elementSetName=full&maxRecords=10&constraint=AnyText%20LIKE%20%27%25tanah%25%27",
+    "reason": "HTTP response contained the CSW service exception Invalid Filter syntax. Paginated CSW discovery without this filter completed successfully."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "POST for the bounded Kendal map window returned HTTP 401 Unauthorized before any feature or polygon response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404 from the public application route; this is not evidence that the registered layer is absent, because the viewer configuration uses an application proxy."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 transport response contained a WMS ServiceException for an undefined request parameter and no capabilities document."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&INFO_FORMAT=application/json&LAYERS=umum%3APersil&QUERY_LAYERS=umum%3APersil&SRS=EPSG%3A4326&BBOX=110.145%2C-6.957%2C110.166%2C-6.937&WIDTH=512&HEIGHT=512&X=256&Y=256&FEATURE_COUNT=5",
+    "reason": "HTTP 200 transport response contained a WMS ServiceException saying the required layer umum:Persil does not exist at that direct proxy route; no polygon was returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&LAYERS=umum%3APersil",
+    "reason": "HTTP 400 plain-text response; no public WMS capabilities or parcel feature was returned."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/public/wms/7b4058e4-b08a-4ffe-b8d6-af7d01212f51?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 response: Metadata WMS Layer tidak ditemukan."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/25"
+  },
+  {
+    "url": "https://silaper.kendalkab.go.id/assets/maps/data/lp2b.js"
+  }
+]

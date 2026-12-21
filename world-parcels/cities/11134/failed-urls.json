@@ -1,11 +1,69 @@
 [
   {
-    "url": "https://xfj.xinyu.gov.cn/xfj/zcjdx/2019-10/30/content_f1c4f825c0ba438fa17ab086eb859f27.shtml"
+    "url": "https://xfj.xinyu.gov.cn/xfj/zcjdx/2019-10/30/content_f1c4f825c0ba438fa17ab086eb859f27.shtml",
+    "reason": "Prior queue record of an unsuccessful route; not retried because no cause was being fixed."
   },
   {
-    "url": "https://lyj.xinyu.gov.cn/lyj/slyyw/2026-07/24/content_a56572583ec742d4b33a9c6941f7dd1b.shtml"
+    "url": "https://lyj.xinyu.gov.cn/lyj/slyyw/2026-07/24/content_a56572583ec742d4b33a9c6941f7dd1b.shtml",
+    "reason": "Prior queue record of an unsuccessful route; not retried because it is forestry prose, not a parcel service."
   },
   {
-    "url": "https://lyj.xinyu.gov.cn/lyj/zcjdm/2026-07/24/content_8528821369824d259e63bd16987ff827.shtml"
+    "url": "https://lyj.xinyu.gov.cn/lyj/zcjdm/2026-07/24/content_8528821369824d259e63bd16987ff827.shtml",
+    "reason": "Prior queue record of an unsuccessful route; not retried because it is forestry prose, not a parcel service."
+  },
+  {
+    "url": "http://www.xysbdc.cn:9090/",
+    "reason": "Connection timeout after bounded connect/read timeout; official portal link."
+  },
+  {
+    "url": "http://xysbdc.cn:9090/",
+    "reason": "Connection timeout after bounded connect/read timeout."
+  },
+  {
+    "url": "https://www.xysbdc.cn:9090/",
+    "reason": "Connection timeout after bounded connect/read timeout."
+  },
+  {
+    "url": "https://www.xysbdc.cn/",
+    "reason": "Connection timeout after bounded connect/read timeout."
+  },
+  {
+    "url": "https://zrzy.jxggzyjy.cn/",
+    "reason": "Provincial natural-resources map portal connection timeout; no service content observed."
+  },
+  {
+    "url": "http://zrzy.jxggzyjy.cn/",
+    "reason": "Provincial natural-resources map portal connection timeout; no service content observed."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/adf-gis-server/appcatalog/list",
+    "reason": "Returned the public frontend HTML rather than a JSON catalog response; no parcel layer established."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/appcatalog/list",
+    "reason": "Returned HTTP 404 JSON; no parcel layer established."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/config/indexlayers/list",
+    "reason": "Returned HTTP 404 JSON; no parcel layer established."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/config/indexlayers/list",
+    "reason": "Returned HTTP 404 JSON; no parcel layer established."
+  },
+  {
+    "url": "https://bnr.xinyu.gov.cn/"
+  },
+  {
+    "url": "https://bnr.xinyu.gov.cn/xyszrzyj/bdcdj/pc/list.html"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/static/config.js"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/natural/onlineMap"
   }
 ]

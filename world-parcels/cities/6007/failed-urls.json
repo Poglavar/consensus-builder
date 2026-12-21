@@ -1,5 +1,21 @@
 [
   {
-    "url": "https://www.tianshui.gov.cn/zrzy/bsfw/fwzn/td.htm"
+    "url": "https://www.tianshui.gov.cn/zrzy/bsfw/fwzn/td.htm",
+    "reason": "Inherited failed URL supplied by the queue. It was not retried; current official Tianshui/Gansu routes were checked instead."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156620000",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "418"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/azfw/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/subjectlayer/layercataloggroup/selectbyfilter"
   }
 ]

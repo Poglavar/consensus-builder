@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 to Default.aspx; the advertised state-land service did not expose a map, API, or parcel geometry."
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATA.aspx",
+    "reason": "Current official page says spatial links and services are temporarily suspended pending publication approvals."
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATAA.aspx",
+    "reason": "Arabic official page carries the same spatial-service suspension notice; no parcel service is available."
+  },
+  {
+    "url": "http://nogp.gov.iq/api/v1/",
+    "reason": "HTTP 301 redirected to HTTPS; the redirected TLS certificate was not trusted by the default verifier, so no TLS bypass was attempted."
+  },
+  {
+    "url": "https://nogp.gov.iq/api/v1/",
+    "reason": "Independent public fetch returned 502 Bad Gateway; no API dataset response was obtained."
+  },
+  {
+    "url": "https://municipalityfallujah.wuiltweb.com/",
+    "reason": "HTTP 200 municipal page contains land-lot allocation notices but no parcel-vector endpoint or cadastral download."
+  },
+  {
+    "url": "https://www.moj.gov.iq/tashkelat.7/",
+    "reason": "HTTP 200 Ministry directory establishes the Real Estate Registration Directorate and its branches, but exposes no public parcel-vector service."
+  },
+  {
+    "url": "https://moj.gov.iq/view.9289/",
+    "reason": "Official Ministry announcement describes electronic deed/property-map services started in named Baghdad directorates; it does not expose anonymous Fallujah parcel geometry."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "Official deed-and-property-map request is owner/agent and document oriented and explicitly says current electronic availability is Baghdad; no parcel-vector response."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51473/10043/org",
+    "reason": "Survey Authority route is a login-required request for topographic/imagery map products, not a public cadastral parcel dataset."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a",
+    "reason": "Official IGP service list exposes state-land and informal-settlement thematic services only; no cadastral parcel layer."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities response has an empty FeatureTypeList."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/api/v2/resources?filter%7Bresource_type.in%7D=dataset&page_size=100",
+    "reason": "HTTP 200 current catalog contains eight non-cadastral infrastructure/thematic datasets and no parcel layer."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/datasets",
+    "reason": "Current GeoNode dataset page exposes the same eight non-cadastral datasets and no parcel download."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/geoserver/wfs"
+  }
+]

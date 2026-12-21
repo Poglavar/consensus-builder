@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://boavista.rr.gov.br/mapa-cartografico",
+    "reason": "Direct curl attempt timed out after 10 seconds; the official page was subsequently confirmed by web retrieval and the public urbiGIS route worked."
+  },
+  {
+    "url": "https://urbigis.com/services/datasets/",
+    "reason": "HTTP 405; guessed dataset collection route did not support the request."
+  },
+  {
+    "url": "https://urbigis.com/services/datasets/datasets/57af3ee7-51e4-4263-8570-d944c2cf40c0",
+    "reason": "HTTP 404; guessed dataset route."
+  },
+  {
+    "url": "https://urbigis.com/services/datasets/57af3ee7-51e4-4263-8570-d944c2cf40c0",
+    "reason": "HTTP 404; guessed dataset route."
+  },
+  {
+    "url": "https://urbigis.com/services/datasets/dataset/57af3ee7-51e4-4263-8570-d944c2cf40c0",
+    "reason": "HTTP 404; guessed dataset route."
+  },
+  {
+    "url": "https://urbigis.com/uproxy/capproxy/AQF3unG8NG6zozxmNwOl1I8AEVVuSVWvEIX_pzFWvOkD8Ac5ySTdG1ffI2pub2ohnli7T_TnRjDfZMgPzVnAs9Wyxdz7e61e1AqpI967Dsp8M5Lxc?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; invalid/incorrect proxy token trial. The exact current metadata-provided capability URL was then used successfully."
+  },
+  {
+    "url": "https://urbigis.com/uproxy/capproxy/AQG7PfUU8nkiFH5rOhJHnHgaUXbDoSFliqO7NuEkuLZF-9uSSk6FH78aBJYi9lqfHJjDFZKDtE4AowmX_mK1kYxh3cz9PFrfCaGLR4BkkGb0N7IaSFs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nlaiwufy7H:2a561508-e7c3-470e-91b0-32b6238af828&outputFormat=application%2Fjson&resourceId=nlaiwufy7H:2a561508-e7c3-470e-91b0-32b6238af828.32926&srsName=CRS%3A84",
+    "reason": "HTTP 200 but empty FeatureCollection; exact-ID read was unsuccessful and needs qualification."
+  },
+  {
+    "url": "https://urbigis.com/uproxy/capproxy/AQG7PfUU8nkiFH5rOhJHnHgaUXbDoSFliqO7NuEkuLZF-9uSSk6FH78aBJYi9lqfHJjDFZKDtE4AowmX_mK1kYxh3cz9PFrfCaGLR4BkkGb0N7IaSFs?service=WFS&version=1.1.0&request=GetFeature&typeName=nlaiwufy7H:2a561508-e7c3-470e-91b0-32b6238af828&outputFormat=application%2Fjson&featureID=nlaiwufy7H:2a561508-e7c3-470e-91b0-32b6238af828.32926&srsName=CRS%3A84",
+    "reason": "HTTP 200 but empty FeatureCollection; alternate exact-ID read was unsuccessful and needs qualification."
+  }
+]

@@ -1,14 +1,25 @@
 [
   {
-    "url": "https://ide.cucuta.gov.co/geoportal/"
+    "url": "https://ide.cucuta.gov.co/geoportal/",
+    "reason": "Retained prior failed route; not retried because the current IDEC geovisor and municipal routes supplied a live replacement. This is not evidence that Cúcuta lacks cadastre."
   },
   {
-    "url": "https://ide.cucuta.gov.co/ideep_datos_abiertos/"
+    "url": "https://ide.cucuta.gov.co/ideep_datos_abiertos/",
+    "reason": "Current normal-TLS curl failed certificate verification; no certificate exception was used. Search results describe older KML/SHP downloads, but this route was not treated as current polygon evidence."
   },
   {
-    "url": "https://catastro.cucuta.gov.co/descarte-su-carta-catastral/"
+    "url": "https://catastro.cucuta.gov.co/descarte-su-carta-catastral/",
+    "reason": "Retained prior failed route; not retried because it is an older/failed Carta Catastral route and the current IDEC service was available."
   },
   {
     "url": "https://geovisor.idec.cucuta.gov.co/carta-catastral"
+  },
+  {
+    "url": "https://portalarcgis.cucuta.gov.co/",
+    "reason": "HTTP 200 returned a login-oriented ArcGIS portal shell with no anonymous parcel-vector layer exposed; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://idecserver.cucuta.gov.co/arcgis/rest/services/Catastro/Terreno1/FeatureServer/0?f=pjson",
+    "reason": "An initial request using the IDEC API Bearer token returned ArcGIS 498 Invalid Token; the same public metadata URL then succeeded without that header, so this was an auth-transport mismatch rather than a source blocker."
   }
 ]

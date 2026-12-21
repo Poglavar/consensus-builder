@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://myland.gov.my/MyCharting-WebView/Main.aspx",
+    "reason": "The initial direct POST to the page URL returned HTTP 200 HTML instead of the PageMethods JSON response. The correct /Main.aspx/GetDefaultSettingValue route was then followed successfully; this is a request-shape failure, not an access-control blocker."
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1054",
+  "name": "Wien (Vienna)",
+  "countryCode": "AT",
+  "point": [
+    48.1999946432305,
+    16.3628692928117
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "at-wien-stadtarchaeologie-franzkat-wfs",
+      "name": "City of Vienna Stadtarchäologie Franziszeischer Kataster (historical 1817–1832)",
+      "adapter": "wfs",
+      "endpoint": "https://data.wien.gv.at/daten/geo",
+      "version": "1.1.0",
+      "featureType": "ogdwien:FRANZKATOGD",
+      "idField": "OBJECTID",
+      "idType": "integer",
+      "idPrefix": "AT-WIEN-FRANZKAT-OBJECTID-",
+      "geometryField": "SHAPE",
+      "outFields": [
+        "OBJECTID"
+      ],
+      "requestProperties": true,
+      "wgs84RequestCrs": "EPSG:4326",
+      "sortById": false,
+      "pageSize": 100,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 5,
+      "maxConcurrentQueries": 1,
+      "countryCode": "AT",
+      "metricSrid": 32633,
+      "sourceCrs": "EPSG:31256",
+      "returnsWGS84": true,
+      "cityIds": [
+        "1054"
+      ],
+      "defaultForCity": false,
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "temporalStatus": "historical",
+      "historicalPeriod": {
+        "fromYear": 1817,
+        "toYear": 1832
+      },
+      "operator": "Stadt Wien / Open Government Data Wien; Stadtarchäologie Wien",
+      "catalogueUrl": "https://www.wien.gv.at/kultur/kulturgut-plaene-franziszeisch",
+      "attribution": "Stadt Wien / Open Government Data Wien; Stadtarchäologie Wien. Historical cadastral redraw, 1817–1832.",
+      "licenceNote": "WFS capabilities link CC BY 3.0 AT and City of Vienna terms. The discovery portal listing separately states CC BY 4.0 for the WFS service; dataset-specific licence reconciliation remains a second-pass follow-up.",
+      "scope": "Additional historical cadastral parcel layer only. Exact-ID qualification samples and bounded discovery windows do not establish current boundaries or citywide completeness. Preserve the existing current BEV Vienna source.",
+      "precisionNote": "Unchanged provider EPSG:4326 GeoJSON coordinates. Native EPSG:31256 datum operation, grids, wire-axis semantics and survey accuracy remain unverified.",
+      "completenessNote": "Adapter checks matched counts, page cardinality, repeated feature IDs and conflicting same-ID geometry. Unsorted spatial paging and broad completeness remain second-pass questions; query caps are local safeguards, not established provider limits."
+    }
+  ]
+}

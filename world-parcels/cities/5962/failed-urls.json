@@ -1,20 +1,34 @@
 [
   {
-    "url": "https://parselsorguv2.tkgm.gov.tr/"
+    "url": "https://parselsorguv2.tkgm.gov.tr/",
+    "reason": "Supplied prior direct route failure; known TKGM national provider excluded from new-source probing."
   },
   {
-    "url": "https://www.tkgm.gov.tr/projeler/tamamlanan-projeler/megsis"
+    "url": "https://www.tkgm.gov.tr/projeler/tamamlanan-projeler/megsis",
+    "reason": "Supplied prior failure; official TKGM prose was used only for national custodian context."
   },
   {
-    "url": "https://www.tkgm.gov.tr/sivas-bm/ba%C4%9Fl%C4%B1-m%C3%BCd%C3%BCrl%C3%BCkler"
+    "url": "https://www.tkgm.gov.tr/sivas-bm/ba%C4%9Fl%C4%B1-m%C3%BCd%C3%BCrl%C3%BCkler",
+    "reason": "request failed"
   },
   {
-    "url": "https://harita.sivas.bel.tr/"
+    "url": "https://harita.sivas.bel.tr/",
+    "reason": "Supplied prior route failure; current discovery exposed a vector-map shell and tile/style links but no parcel feature layer was evidenced."
   },
   {
-    "url": "https://tucbs.sivas.bel.tr/"
+    "url": "https://tucbs.sivas.bel.tr/",
+    "reason": "Supplied prior route failure; current retry returned HTTP 200, but its WMS capabilities exposed no parcel layer."
   },
   {
-    "url": "https://keos.sivas.bel.tr/imardurumu/"
+    "url": "https://keos.sivas.bel.tr/imardurumu/",
+    "reason": "Initial direct HTTPS attempt failed certificate verification because the server omitted its Sectigo intermediate. The narrow source-specific chain was validated from the official Sectigo/crt.sh certificate records; the same URL then returned HTTP 200 and was used successfully."
+  },
+  {
+    "url": "http://keos.sivas.bel.tr/imardurumu/",
+    "reason": "HTTP returned 301 to the HTTPS viewer; no insecure HTTP service was used for source evidence."
+  },
+  {
+    "url": "https://keos.sivas.bel.tr/imardurumu/service/imarsvc.aspx?type=idariilce",
+    "reason": "A third-party reader proxy could not interpret the source's JSON response; direct first-party HTTPS with the verified public certificate chain succeeded and is the evidence used here."
   }
 ]

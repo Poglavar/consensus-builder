@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://spatialdata.gov.scot/geonetwork/srv/api/records?any=cadastral%20parcels&format=json",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.mapping.glasgow.gov.uk/arcgis_web/services/OPEN_DATA/Community_asset_register_properties/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OPEN_DATA_Community_asset_register_properties%3ACORPDATA.Community_Asset_Properties&outputFormat=application%2Fjson&count=3&bbox=-4.300,55.850,-4.280,55.865,urn:ogc:def:crs:EPSG::4326",
+    "reason": "HTTP 200 WFS exception: outputFormat application/json unsupported. The same layer was subsequently read as GML and excluded as a Point asset register."
+  },
+  {
+    "url": "https://ros-inspire.themapcloud.com/maps/download/ros-cp.cadastralparcel/GLA"
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download"
+  },
+  {
+    "url": "https://services2.arcgis.com/Ne8d9gKn5SJ3eAaw/ArcGIS/rest/services"
+  },
+  {
+    "url": "https://www.mapping.glasgow.gov.uk/arcgis_web/services/OPEN_DATA/Community_asset_register_properties/MapServer/WFSServer"
+  },
+  {
+    "url": "https://spatialdata.gov.scot/geonetwork/srv/api/records"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/cECIr59LclpO818r/ArcGIS/rest/services/ros_cadastral_parcels/FeatureServer"
+  }
+]

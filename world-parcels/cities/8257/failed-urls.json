@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://mapas.serra.es.gov.br/server/rest/services/GeoSerra_v02/Parcelamento_de_Solo/FeatureServer/0?f=pjson",
+    "reason": "HTTP succeeded but returned an empty JSON object; the service currently exposes parcel layer 66, not layer 0."
+  },
+  {
+    "url": "https://mapas.serra.es.gov.br/server/rest/services/GeoSerra_v02/Parcelamento_de_Solo/FeatureServer/1?f=pjson",
+    "reason": "HTTP succeeded but returned an empty JSON object; no layer 1 exists in the current service."
+  },
+  {
+    "url": "https://mapas.serra.es.gov.br/server/rest/services/GeoSerra_v02/Parcelamento_de_Solo/FeatureServer/2?f=pjson",
+    "reason": "HTTP succeeded but returned an empty JSON object; no layer 2 exists in the current service."
+  },
+  {
+    "url": "https://mapas.serra.es.gov.br/server/rest/services/GeoSerra_v02/Parcelamento_de_Solo/FeatureServer/3?f=pjson",
+    "reason": "HTTP succeeded but returned an empty JSON object; no layer 3 exists in the current service."
+  },
+  {
+    "url": "https://mapas.serra.es.gov.br/portal/sharing/rest/content/items/d300dbc7641748906e4fb2b1cbde4?f=pjson",
+    "reason": "HTTP succeeded but returned an empty JSON object; this guessed GeoJSON item ID was not usable. The live portal catalog separately exposed the valid service item and layer."
+  },
+  {
+    "url": "https://geo.app.iema.es.gov.br/indicadores/listagem_camadas.php",
+    "reason": "Official state layer listing was reachable but did not expose an urban cadastral parcel layer for Serra; listed cadastral-like records were CAR/environmental data and were not a valid parcel source."
+  }
+]

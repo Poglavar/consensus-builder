@@ -1,0 +1,89 @@
+[
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer?f=pjson",
+    "reason": "HTTP 200 but JSON status:error: no server computer available."
+  },
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer/17?f=pjson",
+    "reason": "HTTP 200 but JSON status:error: no server computer available."
+  },
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer/18?f=pjson",
+    "reason": "HTTP 200 but JSON status:error: no server computer available."
+  },
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/GenPlanAstana_2020_2024/MapServer?f=pjson",
+    "reason": "HTTP 200 but JSON status:error: no server computer available."
+  },
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Hosted/1/MapServer?f=pjson",
+    "reason": "HTTP 200 but JSON status:error: no server computer available."
+  },
+  {
+    "url": "https://gis.esaulet.kz/portal/sharing/proxy?url=https%3A%2F%2Fgis.esaulet.kz%2Fserver%2Frest%2Fservices%2FSloi_geoportala_otkrytiy_kontur_0702%2FMapServer%2F17%3Ff%3Dpjson",
+    "reason": "HTTP 403 from the official viewer proxy; no access-control bypass attempted."
+  },
+  {
+    "url": "https://gis.esaulet.kz/arcgis/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer/17?f=pjson",
+    "reason": "HTTP 404; current viewer configuration uses /server/rest, so this alternate standard ArcGIS route is unavailable."
+  },
+  {
+    "url": "https://gis.esaulet.kz/arcgis/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer?f=pjson",
+    "reason": "HTTP 404; alternate standard ArcGIS route unavailable."
+  },
+  {
+    "url": "https://portal.giprozem.kz/",
+    "reason": "Bounded ordinary GET timed out; no TLS verification bypass or credentials used."
+  },
+  {
+    "url": "https://portal.giprozem.kz/Proxy/Map/U/MapServer?f=pjson",
+    "reason": "Bounded ordinary GET timed out; advertised land-plot proxy did not return metadata."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer?f=pjson",
+    "reason": "HTTP 404 from the parcel MapServer proxy named by the current AISGZK viewer JavaScript."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZemPnt2/MapServer?f=pjson",
+    "reason": "HTTP 404 from the companion parcel-point MapServer proxy."
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/gzk21/MapServer?f=pjson",
+    "reason": "HTTP 404 from the `/maps/rest/services/` route embedded in the current AISGZK page variables."
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/gzk21/MapServer/33?f=pjson",
+    "reason": "HTTP 404 from the configured service/layer route."
+  },
+  {
+    "url": "https://www.aisgzk.kz/aisgzk/ru/content/maps?type=rst",
+    "reason": "HTTP 301 redirect to the canonical aisgzk.kz host; no separate alias source treated as new."
+  },
+  {
+    "url": "https://www.aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer?f=pjson",
+    "reason": "HTTP 301 redirect to the canonical aisgzk.kz host; no separate alias source treated as new."
+  },
+  {
+    "url": "https://www.goskontrol.iteamsolutions.kz/aisgzk/ru/content/maps?type=rst",
+    "reason": "TLS certificate chain could not be verified; no narrow certificate exception was authorized or used."
+  },
+  {
+    "url": "https://www.goskontrol.iteamsolutions.kz/aisgzk/Proxy/aisgzkZem2/MapServer?f=pjson",
+    "reason": "TLS certificate chain could not be verified; no narrow certificate exception was authorized or used."
+  },
+  {
+    "url": "https://map.gov4c.kz/geoserver/wfs"
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer"
+  },
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer/17"
+  },
+  {
+    "url": "https://portal.giprozem.kz/Proxy/Map/U/MapServer"
+  },
+  {
+    "url": "https://map.gov.kz/geoserver/ows"
+  }
+]

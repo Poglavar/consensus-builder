@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.tver.ru/opendata/datasets/",
+    "reason": "Direct curl failed to connect (HTTP status 000); search results still showed the official municipal open-data index."
+  },
+  {
+    "url": "https://map-gisogd.tverreg.ru/",
+    "reason": "Direct request timed out after 20 seconds; no parcel layer or geometry observed."
+  },
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Direct request timed out after 20 seconds; no direct vector route established."
+  },
+  {
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "Direct request timed out after 20 seconds; no direct vector route established."
+  },
+  {
+    "url": "https://kk.reestr54.ru/tver/",
+    "reason": "West outer point returned HTTP 200 with 'Объект не найден либо сервис Росреестра не доступен.'; ambiguous and not evidence of absence."
+  }
+]

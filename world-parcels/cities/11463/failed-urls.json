@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24310/13993.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24310/13994.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24311/13993.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24311/13994.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24310/13992.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24311/13992.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24312/13993.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24310/13995.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/{z}/{x}/{y}.pbf",
+    "reason": "Fresh normal-TLS reads of the receipt-bound public tile route fail from this environment. Individual first-party provider response records show HTTP 403 with body error code: 1010 on previously positive tile 15/24313/13992.pbf, and HTTP 504 with body Gateway Timeout on previously positive tile 15/24312/13992.pbf with an accurately identifying application User-Agent. Fresh independent qualifier reads and the actual Naugachia browser worker also returned HTTP 504. No live usable polygon was return"
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://www.mun.gov.bh/newportal/ar/municipal-affairs/services/almstkshf-albldy-aljghrafy",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ma-investment.gov.bh/discover_bah_en/",
+    "reason": "403"
+  },
+  {
+    "url": "https://nacsbvm141.execute-api.eu-west-1.amazonaws.com/prd/graphql",
+    "reason": "401"
+  },
+  {
+    "url": "https://gvivnslx9g.execute-api.eu-west-1.amazonaws.com/prd/appfarm/updagis/updagisp/updagisp.ashx?https://appfarm.sdi.gov.bh/arcgiswaappfarm/rest/services/CIO/AdminBoundary_UPDA/MapServer/0/query&f=pjson&where=1%3D1&outFields=*&returnGeometry=false",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.benayat.bh/building-permits/bpmap/getApplnConfig?f=json",
+    "reason": "405"
+  },
+  {
+    "url": "https://www.locatorservices.gov.bh/BPProxy/proxy.ashx",
+    "reason": "400"
+  },
+  {
+    "url": "https://bahrainlocator.gov.bh/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://geofarm.sdi.gov.bh/arcgiswageofarm/rest/services/?f=pjson",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://appfarm.sdi.gov.bh/arcgiswaappfarm/rest/services/CIO/AdminBoundary_UPDA/MapServer?f=pjson",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.benayat.bh/building-permits/bpmap/getApplnConfig",
+    "reason": "HTTP 200 with empty body for the app-shaped anonymous POST; no layer URL or token was returned."
+  },
+  {
+    "url": "https://www.locatorservices.gov.bh/BPProxy/proxy.ashx?https://www.bahrainlocator.gov.bh/igagis10/arcgis_js_v410_api/init.js",
+    "reason": "HTTP 200 but body was Invalid Access; no proxied service configuration was obtained."
+  },
+  {
+    "url": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/ArcGIS/rest/services/Parcels_BH/FeatureServer/0",
+    "reason": "HTTP 200 but wrong extent/purpose: Boyle Heights and Los Angeles County, not Bahrain."
+  },
+  {
+    "url": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/ArcGIS/rest/services/Parcels_BH/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&resultRecordCount=1&f=geojson",
+    "reason": "HTTP 200 sample polygon was Los Angeles County; excluded as wrong geography."
+  },
+  {
+    "url": "https://www.benayat.bh/building-permits/bpmap/bahrainmap"
+  },
+  {
+    "url": "https://services.planning.bh/app/check-project?extLink=tr"
+  }
+]

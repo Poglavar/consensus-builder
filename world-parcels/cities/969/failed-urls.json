@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://kakamega.go.ke/lands-housing-urban-areas-physical-planning/",
+    "reason": "Official local Lands/Physical Planning page reached, but the checked page exposed no anonymous cadastral parcel polygon download or service endpoint."
+  },
+  {
+    "url": "https://kakamega.go.ke/kakamega-county-gis-policy-validation/",
+    "reason": "Official county GIS policy page reached, but it was policy/progress prose and exposed no public parcel polygon service."
+  },
+  {
+    "url": "https://kakamega.go.ke/kakamega-to-develop-a-county-spatial-plan-to-guide-development/",
+    "reason": "Official county spatial-plan announcement reached; no cadastral parcel polygon endpoint was exposed."
+  },
+  {
+    "url": "https://kakamega.go.ke/municipalities/",
+    "reason": "Official municipality route checked; no anonymous cadastral parcel polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.lands.go.ke/land-registries",
+    "reason": "Official national registry route was attempted, but TLS verification failed with a self-signed certificate in the chain; TLS was not bypassed. Kakamega registry evidence was retained from search results, but this request did not provide data."
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/",
+    "reason": "Official public app shell and JavaScript were reachable, but no anonymous spatial parcel polygon layer or public map query route was exposed. No login or parcel-detail request was attempted."
+  },
+  {
+    "url": "https://maps.rcmrd.org/arcgis/rest/services/Kenya?f=pjson",
+    "reason": "National/regional geoportal catalog returned successfully, but its Kenya service list contained no cadastral/parcel/plot polygon service for Kakamega."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services?f=pjson",
+    "reason": "Public ArcGIS service catalog returned successfully; Kakamega-named entries were towns, roads, schools, wards or other thematic layers, with no Kakamega parcel layer."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/KAKAMEGA_TOWNS/FeatureServer?f=pjson",
+    "reason": "The service is a KAKAMEGA_TOWNS point layer, not cadastral parcels."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/parcels/FeatureServer?f=pjson",
+    "reason": "The service is polygonal but its full extent is approximately 5.33–6.56 N and -2.43–-0.79 E, outside Kakamega, Kenya; it was excluded as a wrong-extent non-Kakamega source."
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer/1/query",
+    "reason": "The public Plots polygon layer query returned zero features for the bounded Kakamega envelope. Its service extent is approximately 39.43–39.71 E and -0.01–0.28 N, around a different Kenyan area, so it cannot support Kakamega."
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer?f=pjson",
+    "reason": "The public parcel service metadata was reachable, but its polygon extent is around a different Kenyan area and does not include Kakamega."
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer/1?f=pjson",
+    "reason": "The Plots polygon layer metadata was reachable, but its extent is around a different Kenyan area and does not include Kakamega."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://kakamega.go.ke/download/map-of-kakamega-county/?wpdmdl=5423&refresh=6adcaa28359671792846376",
+    "reason": "Official county download returned map-of-kakamega.png, a raster county map rather than parcel polygons."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data?f=json",
+    "reason": "The f=json variant did not return usable KML/JSON because the item data is a binary KMZ; the same stable item-data URL without f=json succeeded via redirect and was used."
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Arun_District_Council.zip",
+    "reason": "Initial no-cookie GET returned HTTP 302 to the same path/bootstrap page; ordinary anonymous index-cookie bootstrap and signed redirect retry succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception explicitly states Service WFS is disabled."
+  },
+  {
+    "url": "https://www.arun.gov.uk/personal-searches",
+    "reason": "Direct anonymous curl returned an empty reply; the indexed page describes local land-charge inspection, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://arun.cloud.cadcorp.com/webmapping/en-gb/PublicMap",
+    "reason": "Viewer returned HTTP 200 but its current map list/config exposed thematic/general maps and no general cadastral parcel layer or parcel-vector endpoint."
+  },
+  {
+    "url": "https://arun.cloud.cadcorp.com/webmapping/iln8/en-gb",
+    "reason": "Viewer JavaScript/config returned HTTP 200 but exposed no parcel layer or parcel download route."
+  },
+  {
+    "url": "https://www.westsussex.gov.uk/planning/local-land-charges/",
+    "reason": "HTTP 403; regional county local-land-charge/highways/common-land route, not the cadastral parcel custodian; no bypass attempted."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "The verified anonymous authority-download route for Arun packages parcel records in one DEFLATE-compressed GML member of 90,872,687 bytes (14,202,437 compressed bytes; ZIP 14,225,272 bytes). A complete scan of this published member exceeds the task’s 67,108,864-byte total download/extraction cap even before compressed transfer. The publisher supplies no per-parcel/spatial index in this archive. The public WFS returns Service WFS is disabled, and WMS declares the parcel layer non-queryable and re"
+  }
+]

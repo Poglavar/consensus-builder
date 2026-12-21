@@ -1,11 +1,56 @@
 [
   {
-    "url": "https://jalalabad-m.gov.af/index.php/about-city"
+    "url": "https://jalalabad-m.gov.af/index.php/about-city",
+    "reason": "Supplied prior failed municipal route; current municipal alternatives exposed no parcel service."
   },
   {
-    "url": "https://jalalabad-m.gov.af/dr/node/394"
+    "url": "https://jalalabad-m.gov.af/dr/node/394",
+    "reason": "Supplied prior failed municipal route; current municipal alternatives exposed no parcel service."
   },
   {
-    "url": "https://pms.moj.gov.af/"
+    "url": "https://pms.moj.gov.af/",
+    "reason": "Supplied prior failed route; not retried because current MUDL/municipal alternatives were checked."
+  },
+  {
+    "url": "http://lps.dmm.gov.af/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://lps.dmm.gov.af/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://mmis.dmm.gov.af/CMS/RegisterComplaint.aspx",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://afg.gov.af/provinces/nangarhar"
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/dr/%D8%B3%D8%B1%D9%BE%D8%B1%D8%B3%D8%AA-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%B4%D9%87%D8%B1%D8%B3%D8%A7%D8%B2%DB%8C-%D9%88-%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D8%A7%D8%B2-%D9%BE%D8%B1%D9%88%DA%98%D9%87-%D9%87%D8%A7%DB%8C-%D9%86%DA%AF%D8%B1%D9%87%D8%A7%D8%B1-%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%DA%A9%D8%B1%D8%AF"
+  },
+  {
+    "url": "https://www.jalalabad-m.gov.af/ps/node/404"
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/en/dm-land-management-affairs"
+  },
+  {
+    "url": "https://datacatalog.worldbank.org/search/dataset/0059846/afghanistan-provincial-capital-building-footprints"
+  },
+  {
+    "url": "https://geo.nyu.edu/catalog/stanford-sz274ff1708"
+  },
+  {
+    "url": "https://www.jalalabad-m.gov.af/"
+  },
+  {
+    "url": "https://www.terrainstitute.org/pdf/Afghanistan/Stocktaking-31%20July%202016.pdf"
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/Afghanistan_Map/FeatureServer/8"
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/dr/%D8%B3%D8%B1%D9%BE%D8%B1%D8%B3%D8%AA-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%B4%D9%87%D8%B1%D8%B3%D8%A7%D8%B2%DB%8C-%D9%88-%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D8%A7%D8%B2-%D9%BE%D8%B1%D9%88%DA%98%D9%87-%D9%87%D8%A7%DB%8C-%D9%86%D9%86%DA%AF%D8%B1%D9%87%D8%A7%D8%B1-%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%DA%A9%D8%B1%D8%AF"
   }
 ]

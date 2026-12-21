@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/ea580568a6d84bc7b7e33e03efd1305c/data?f=json",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/acl/api/v1/resources/public-resources?filter=&page=1&search=",
+    "reason": "HTTP 403; authentication credentials required."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=",
+    "reason": "HTTP 403; authentication credentials required. Empty parcel number was used; no unsafe parcel lookup was attempted."
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/registrationservice/api/v1/registration-generic/get-parcel-parcel-tenure?parcel_number=",
+    "reason": "HTTP 403; authentication credentials required. Empty parcel number was used; no unsafe parcel lookup was attempted."
+  },
+  {
+    "url": "http://192.168.50.24/",
+    "reason": "Current Ardhisasa viewer configuration points API_WMS_URL to this private address; anonymous request timed out after 8 seconds. This is a provider/service-access blocker, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer/1",
+    "reason": "The service is live and polygon-capable, but its reported extent [39.43159118700004,-0.00949944699993921,39.71322289200004,0.2813525800000736] does not intersect Thika; bounded Thika probes returned zero. Wrong geographic scope, not provider unavailability."
+  },
+  {
+    "url": "https://services2.arcgis.com/hUPR9iC6qnMcwWsa/arcgis/rest/services/Property_Map_Kenya_WFL1/FeatureServer/2",
+    "reason": "Live polygon layer, but its item extent [36.56737403970774,-1.5636513938390164,36.57325101803171,-1.5612130478474295] is outside Thika. Wrong geographic scope."
+  },
+  {
+    "url": "https://services1.arcgis.com/Kw7jGaBPiN3WUAmT/ArcGIS/rest/services/County1/FeatureServer/0/query",
+    "reason": "Bounded queries returned a polygon at Thika, but the actual layer is a Kiambu administrative/demographic boundary, not cadastral parcels."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/4/query",
+    "reason": "Exact-point query returned a Kenya/Thika administrative boundary polygon, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://kiambu.go.ke/municipalities/thika-municipality/",
+    "reason": "Current first-party municipal page exposed documents and contacts but no cadastral viewer, polygon API or download route."
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer/1/query",
+    "reason": "Live parcel-like service, but wrong geographic extent; Thika probes returned zero."
+  }
+]

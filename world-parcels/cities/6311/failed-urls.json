@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Gravesham_Borough_Council.zip",
+    "reason": "Initial no-cookie redirect-follow request returned repeated HTTP 302 to the same ZIP path until the bounded redirect limit; the ordinary public cookie/bootstrap flow then succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML ServiceUnavailable exception: Service WFS is disabled. This is a service limitation, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://www.gravesham.gov.uk/planning",
+    "reason": "First-party planning/application route; no general cadastral parcel-vector layer was evidenced."
+  },
+  {
+    "url": "https://www.gravesham.gov.uk/planning/local-land-charges",
+    "reason": "First-party local-land-charges/deeds-and-boundaries procedure; not an anonymous general cadastral parcel-vector endpoint."
+  }
+]

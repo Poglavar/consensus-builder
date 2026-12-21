@@ -1,14 +1,35 @@
 [
   {
-    "url": "https://www.xinyang.gov.cn/2025/07-11/670182.html"
+    "url": "https://www.xinyang.gov.cn/2025/07-11/670182.html",
+    "reason": "403"
   },
   {
-    "url": "https://zrzyghj.xinyang.gov.cn/ztzl/bdcdjyshjzl/bsznsfbz/"
+    "url": "https://zrzyghj.xinyang.gov.cn/ztzl/bdcdjyshjzl/bsznsfbz/",
+    "reason": "403"
   },
   {
     "url": "https://www.xysbdcdjzx.cn/Home/Index_New4"
   },
   {
-    "url": "https://www.xysbdcdjzx.cn/YWBL/CadastralMap"
+    "url": "https://www.xysbdcdjzx.cn/YWBL/CadastralMap",
+    "reason": "HTTP 302 redirected to a malformed login URL; no anonymous cadastral page or geometry response."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/xinyang/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://www.xysbdcdjzx.cn/YWBL/CadastralMap",
+    "reason": "HTTP 302 redirected to Home/Login; same normalized host/path as HTTPS and no geometry response."
+  },
+  {
+    "url": "https://www.xysbdcdjzx.cn/YWBL/CadastralMap?u=<portal-generated-token>",
+    "reason": "Current portal-generated tokenized route still redirected to the malformed HTTPS login location; token retained only in ignored scratch."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2"
   }
 ]

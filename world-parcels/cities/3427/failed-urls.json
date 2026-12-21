@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://smartkadaster.jupem.gov.my/smartkadaster",
+    "reason": "Official JUPEM SmartKADASTER host timed out after 20 seconds; no service configuration was observed and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://mps.sabah.gov.my/pages/peta-bandar.html",
+    "reason": "HTTP 200 municipal map page; current content is an amenities/location map and no cadastral parcel layer or polygon service was exposed."
+  },
+  {
+    "url": "https://geo.digitalsabah.gov.my/",
+    "reason": "HTTP 200 SuperMap iPortal shell; inspected public catalog content exposed administrative/other maps but no Sandakan cadastral parcel layer or anonymous polygon endpoint."
+  },
+  {
+    "url": "https://www.mygeoportal.gov.my/en/unique-parcel-identifier-upi",
+    "reason": "Official UPI application page; it documents land-administration codes/names and does not display lot-number parcel polygons."
+  }
+]

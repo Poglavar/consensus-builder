@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Basingstoke_and_Deane_Borough_Council.zip",
+    "reason": "Initial no-query command-line request returned a same-path HTTP 302 redirect loop and no archive; the ordinary public session/bootstrap retry with download=1 succeeded, so this was treated as transport/session failure rather than source absence."
+  },
+  {
+    "url": "https://urbangametheory.xyz/data/hmlr/af29bc44f39eefffff610c64df4d14dfe40f64ef94ec9ca4e7e7b0c353af2263/.archives/af29bc44f39eefffff610c64df4d14dfe/a23f723404222a3d615c3798d8a72f4afe49f7e9797f5fc75c45ae33e0cdbb4e.zip",
+    "reason": "Guessed browser-cache archive path returned HTTP 404; it is not a publisher download route and was not used as source evidence."
+  },
+  {
+    "url": "https://www.basingstoke.gov.uk/opendata",
+    "reason": "HTTP 200, but the page documents council land/asset records and OGL publication, not a general cadastral parcel polygon layer."
+  },
+  {
+    "url": "https://www.basingstoke.gov.uk/adopted-policies-map",
+    "reason": "HTTP 200, but the page and linked map/PDFs are planning-policy designations, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.basingstoke.gov.uk/land-and-building-asset-register",
+    "reason": "HTTP 200, but the linked XLSX is a local-authority land/building asset register, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://maps.hants.gov.uk/maps/rest/services",
+    "reason": "Anonymous direct request returned HTTP 403 access denied. Searchable first-party metadata described a general Hampshire GIS directory, not a proven cadastral parcel service; repeated 403 failures were not retried."
+  },
+  {
+    "url": "https://maps.hants.gov.uk/maps/rest/services/Locators/PropertySiteLocator/MapServer/0?f=pjson",
+    "reason": "Anonymous direct request returned HTTP 403 access denied. The service name is a property-site locator, not first-party evidence of cadastral parcel purpose; repeated 403 failures were stopped."
+  }
+]

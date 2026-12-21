@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2767",
+  "name": "Singida",
+  "countryCode": "TZ",
+  "point": [
+    -4.82228125441536,
+    34.752503202644
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "tz-mlhhds-eardhi-taspro-spatial-units",
+      "name": "Tanzania MLHHSD e-Ardhi cadastral spatial units — Singida and Tabora",
+      "adapter": "wfs",
+      "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+      "featureType": "taspro:spatial_units",
+      "version": "2.0.0",
+      "idField": "uid",
+      "idType": "string",
+      "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "idPrefix": "tz-mlhhds-eardhi-taspro-spatial-units/uid/",
+      "sortField": "id",
+      "geometryField": "geom",
+      "requestProperties": true,
+      "outFields": [
+        "uid"
+      ],
+      "pageSize": 250,
+      "idBatchSize": 1,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "timeoutMs": 45000,
+      "minRequestIntervalMs": 150,
+      "maxConcurrentQueries": 6,
+      "countryCode": "TZ",
+      "cityIds": [
+        "tabora",
+        "singida"
+      ],
+      "scope": "Bounded observed parcels in central Tabora and southern Singida near Ng’aida. Neither municipal nor citywide completeness is established.",
+      "operator": "United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD)",
+      "catalogueUrl": "https://eardhi.lands.go.tz/",
+      "attribution": "Tanzania MLHHSD e-Ardhi / TASPRO cadastral spatial units",
+      "licenceNote": "Anonymous public WFS with Fees/AccessConstraints NONE; explicit reuse and redistribution licence remains unverified for second-pass review.",
+      "defaultForCity": true,
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true,
+        "queryGeometry": true
+      },
+      "metricSrid": 32736,
+      "wfsProfile": "taspro-grid-cache-v1",
+      "boundsCacheCellSize": 0.004,
+      "maxResponseBytes": 16777216,
+      "caveats": [
+        "Public cadastral spatial units; registration status of every row and current/historic/version semantics remain unverified.",
+        "Singida proof is about 6.9 km south of the unchanged WUP locator; core/northern coverage and municipal-boundary alignment are unknown.",
+        "Native CRS, datum realization, axis order and operation accuracy require second-pass verification. EPSG:4326 transport only; geometry is preserved.",
+        "Anonymous access does not establish an open redistribution licence."
+      ]
+    }
+  ]
+}

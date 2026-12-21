@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24226/13907.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/15/24225/13908.pbf",
+    "reason": "Parcel provider is unavailable (HTTP 504)."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/bihar/ncog/{z}/{x}/{y}.pbf"
+  }
+]

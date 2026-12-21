@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://carto.arba.gov.ar/cartoArba/CARTO",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://geo.arba.gov.ar/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 exception response: WFS is disabled on the generic GeoServer /ows route. The official geoservices page publishes the working service-specific /geoserver/idera/wfs route instead."
+  },
+  {
+    "url": "https://catalogo.datos.gba.gov.ar/",
+    "reason": "Official PBA open-data catalog search timed out in the web client; no parcel service was obtained from this route."
+  },
+  {
+    "url": "https://geonetwork.ideba.gba.gob.ar/geonetwork/srv/search",
+    "reason": "Official IDEBA metadata search timed out in the web client; ARBA's published geoservices and WFS capabilities supplied the actionable evidence."
+  },
+  {
+    "url": "https://lap-bue-datos.paisdigital.modernizacion.gob.ar/dataset/modernizacion_26f0c7d3-780b-41c9-a79d-b9fd83d8ddd6/resource/modernizacion_e222a690-3b65-4d30-9b7e-911a9a3f5830/download/delegaciones_altos-de-san-lorenzo.pdf",
+    "reason": "Municipal GIS/catastro document route returned HTTP 502 and was a PDF of delegation boundaries, not an accessible parcel polygon dataset."
+  }
+]

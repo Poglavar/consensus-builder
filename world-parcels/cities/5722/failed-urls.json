@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://odsglandministry.org/",
+    "reason": "Landing page is accessible but exposes no public parcel geometry, layer configuration or vector download."
+  },
+  {
+    "url": "https://odsglandministry.org/LandServices/Services",
+    "reason": "Service catalogue describes parcel/search verification but public service entries are restricted and return no polygon response."
+  },
+  {
+    "url": "https://odsglandministry.org/Home/GuestInfo",
+    "reason": "Guest page states that searches and verification require registration; no anonymous parcel response."
+  },
+  {
+    "url": "https://odsglandministry.org/Identity/Account/AccessDenied",
+    "reason": "Live access-denied page says the feature is unavailable to the account or current app edition."
+  },
+  {
+    "url": "https://ondostate.gov.ng/ondo/index",
+    "reason": "Idanre appears only in a state environmental/tourism dashboard; no cadastral layer or parcel endpoint."
+  },
+  {
+    "url": "https://ondostate.gov.ng/services",
+    "reason": "Official state services are procedural land certificate/search/survey entries, not parcel polygons."
+  },
+  {
+    "url": "https://ondostate.gov.ng/mdas",
+    "reason": "MDA directory identifies the Ministry of Lands and Housing but exposes no parcel service."
+  },
+  {
+    "url": "https://ondostate.gov.ng/documents/page/process-of-obtaining-layout-approval/",
+    "reason": "Official planning/layout approval procedure; layout and planning documents are not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://ondostate.gov.ng/wp-content/uploads/2022/12/Survey-Plan-Processess.pdf",
+    "reason": "Official survey-plan procedure; no machine-readable parcel layer or download."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Federal Surveyor-General prose and request links; no anonymous parcel API or vector download."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "Federal cadastral/large-scale map and survey products are described, but no public parcel-vector endpoint is exposed."
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping",
+    "reason": "National cadastral-mapping service description only; no Idanre parcel data route."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/",
+    "reason": "National GeoNode is live, but its current public catalogue is not a cadastral source."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&page=1&page_size=100",
+    "reason": "Returned 27 unrelated energy, utility, settlement, boundary and grid resources; no cadastral/parcel layer."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "Bounded HTTPS request timed out; no national parcel service could be inspected."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Ondo%20parcel&f=json&num=100",
+    "reason": "Public ArcGIS search returned zero Ondo parcel results."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Idanre%20cadastral&f=json&num=100",
+    "reason": "Public ArcGIS search returned zero Idanre cadastral results."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/OWO1_WFL1/FeatureServer",
+    "reason": "Public Owo academic mapping service contains roads, buildings, landuse and other non-cadastral layers and is not Idanre coverage."
+  },
+  {
+    "url": "https://www.ondolandportal.org/",
+    "reason": "Third-party non-government-domain property site; no first-party cadastral authority evidence accepted."
+  },
+  {
+    "url": "https://www.ondolandportal.org/map/",
+    "reason": "Advertised property-map route returned HTTP 500; no geometry observed."
+  },
+  {
+    "url": "https://openadmindata.org/ng/lgas/idanre-ng029008/",
+    "reason": "Administrative LGA/ward data only; excluded as not cadastral parcels."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Live official Ogun cadastral WFS is outside Idanre's longitude: its published bbox ends at 4.375917579317679 while Idanre is at longitude 5.13439238165671. This is a scope mismatch, not evidence of absent Idanre cadastre."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  }
+]

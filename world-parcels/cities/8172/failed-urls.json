@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c30022796a2e4befaaca92135a25447c7?f=pjson",
+    "reason": "The research web client returned an internal error while opening metadata for the rejected services5 alternate. The public services5 FeatureServer itself was readable; this did not block the selected Baltimore City source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c30022796a2e4befaaca92135a25447c7/data?f=pjson",
+    "reason": "The research web client returned an internal error while opening metadata for the rejected services5 alternate. The public services5 FeatureServer itself was readable; this did not block the selected Baltimore City source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c30022796a2e4befaaca92135a25447c?f=pjson",
+    "reason": "Research web client internal error for rejected services5 alternate metadata; the public FeatureServer was readable."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c30022796a2e4befaaca92135a25447c/data?f=pjson",
+    "reason": "Research web client internal error for rejected services5 alternate data metadata; the public FeatureServer was readable."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/64110b108565433d8da40dd0e422064e?f=pjson",
+    "reason": "Research web client internal error for ArcGIS item JSON; first-party metadata HTML and service/layer metadata were accessible."
+  },
+  {
+    "url": "https://geodata.baltimorecity.gov/egis/rest/services/CityView/Realproperty_OB/FeatureServer/0/query?f=geojson%26where=1%3D1%26geometry=-76.62491%2C39.32420%2C-76.62488%2C39.32423%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CBLOCKLOT%26returnGeometry=true%26outSR=4326%26resultRecordCount=3",
+    "reason": "Research web client encoded query separators incorrectly; the ordinary correctly encoded query was verified HTTP 200 and returned the positive central MultiPolygon."
+  }
+]

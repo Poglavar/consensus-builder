@@ -1,8 +1,21 @@
 [
   {
-    "url": "https://job.sicau.edu.cn/job/upload/file/20240522/1716366525271037197.pdf"
+    "url": "https://job.sicau.edu.cn/job/upload/file/20240522/1716366525271037197.pdf",
+    "reason": "Prior retained failed URL supplied in queue context; not repeated. It is registry-custodian prose/evidence, not a parcel geometry service."
   },
   {
     "url": "https://www.nanchong.gov.cn/zrzyghj/"
+  },
+  {
+    "url": "https://scncbdc.cn/estate/config/bdcConfig/configByName",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.rerc.com.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://portal.scgis.net.cn/",
+    "reason": "DNS resolution failed while checking a possible Sichuan GIS portal hostname; no parcel request was made."
   }
 ]

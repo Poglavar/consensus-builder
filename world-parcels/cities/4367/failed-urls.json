@@ -1,0 +1,97 @@
+[
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "http://map137.qazvin.ir:6080/arcgis/rest/services?f=pjson",
+    "reason": "Direct ArcGIS service-directory GET timed out after a bounded 20-second request."
+  },
+  {
+    "url": "http://map137.qazvin.ir:6080/arcgis/rest/services",
+    "reason": "Direct municipal ArcGIS root GET timed out."
+  },
+  {
+    "url": "http://map137.qazvin.ir/arcgis/rest/services?f=pjson",
+    "reason": "HTTP-port fallback timed out."
+  },
+  {
+    "url": "https://map137.qazvin.ir/arcgis/rest/services?f=pjson",
+    "reason": "HTTPS fallback timed out; no certificate exception used."
+  },
+  {
+    "url": "http://map137.qazvin.ir/",
+    "reason": "Municipal GIS host root timed out."
+  },
+  {
+    "url": "https://map137.qazvin.ir/",
+    "reason": "Municipal GIS HTTPS root timed out; no certificate exception used."
+  },
+  {
+    "url": "https://map.qazvin.ir/",
+    "reason": "Search-derived Qazvin map-host alternative timed out."
+  },
+  {
+    "url": "https://gis.qazvin.ir/",
+    "reason": "Search-derived GIS host did not resolve."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTPS certificate verification failed because the certificate is expired; no TLS bypass used."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "HTTPS certificate verification failed because the certificate is expired; no TLS bypass used."
+  },
+  {
+    "url": "https://geoportal.iransdi.ir/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "Official national cadastre host timed out."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Official SSAA Shamim route timed out; no login or credentials used."
+  },
+  {
+    "url": "https://my.ssaa.ir/portal",
+    "reason": "Official SSAA portal timed out; no login or credentials used."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "Official SSAA root timed out."
+  },
+  {
+    "url": "https://ztclock.ir/",
+    "reason": "Search-derived Zamin Tarsim host timed out; no parcel response."
+  },
+  {
+    "url": "http://ztclock.ir/",
+    "reason": "HTTP fallback to Zamin Tarsim host timed out."
+  },
+  {
+    "url": "https://qazvin.ir/",
+    "reason": "Qazvin municipal root timed out in the web fetcher; no parcel service exposed."
+  },
+  {
+    "url": "https://shahrsazi.qazvin.ir/",
+    "reason": "Qazvin municipal urban-planning site timed out in the web fetcher; no parcel service exposed."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/ows"
+  },
+  {
+    "url": "https://dateno.io/registry/catalog/temp00001946/"
+  },
+  {
+    "url": "https://t.me/s/baladieh_news/45639"
+  },
+  {
+    "url": "https://www.heyvalaw.com/web/articles/view/2707/%D8%B3%D8%A7%D9%85%D8%A7%D9%86%D9%87-%D8%B4%D9%85%DB%8C%D9%85.html"
+  },
+  {
+    "url": "https://t.iss.one/s/begtin/4657?q=%23opendata"
+  }
+]

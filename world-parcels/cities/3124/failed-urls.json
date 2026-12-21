@@ -14,5 +14,9 @@
   {
     "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/40.21/29.08",
     "reason": "404"
+  },
+  {
+    "url": "https://parselsorgu.bursa.bel.tr/",
+    "reason": "The separate parcel-search hostname linked by the official Kent Rehberi failed DNS resolution during the anonymous check; no access-control bypass was attempted. This did not block the independent municipal ArcGIS parcel layer."
   }
 ]

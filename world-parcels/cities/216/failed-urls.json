@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?department=DANANE&limit=3&detail=full",
+    "reason": "HTTP 400: bbox is required for map feature loading; department-only request is unsupported, not evidence of absent parcels."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?subPrefecture=DANANE&limit=3&detail=full",
+    "reason": "HTTP 400: bbox is required for map feature loading; sub-prefecture-only request is unsupported, not evidence of absent parcels."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-8.18,7.23,-8.12,7.29&limit=3&detail=full",
+    "reason": "HTTP 200 with zero features in a bounded window containing the exact WUP point; not citywide absence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-8.17,7.24,-8.13,7.28&limit=3&detail=full",
+    "reason": "HTTP 200 with zero features in a smaller exact-centre bounded window; not citywide absence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-8.17,7.24,-8.13,7.28&limit=3&detail=medium",
+    "reason": "HTTP 200 with zero features in the same exact-centre bounded window at medium detail; not citywide absence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-8.17,7.2,-8.13,7.24&limit=3&detail=medium",
+    "reason": "HTTP 200 with zero features in a south-central/east bounded window; not citywide absence."
+  },
+  {
+    "url": "https://www.mairiedanane.ci/",
+    "reason": "HTTP 200 municipal information and city map, but no public parcel polygon API or download was exposed."
+  },
+  {
+    "url": "https://www.regiondutonkpi.ci/",
+    "reason": "HTTP 200 regional portal, but no public cadastral parcel polygon API or download was exposed."
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "Current HTTPS request failed default TLS verification with an untrusted local issuer; no certificate exception was authorized and no parcel response was obtained."
+  },
+  {
+    "url": "http://portail.sigfu.ci/accueil",
+    "reason": "HTTP route returned 404; HTTPS route was not usable under default TLS verification."
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "Current HTTPS request failed default TLS verification with an untrusted local issuer; official prose was available through search, but no polygon response was obtained."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "HTTP 403 Cloudflare challenge; the portal exposed general geographic/administrative layers, not an observed parcel polygon response."
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1/districts",
+    "reason": "DNS resolution failed; the documented route is for administrative districts, not cadastral parcels."
+  },
+  {
+    "url": "https://data.gouv.ci/api/3/action/package_search?q=cadastre",
+    "reason": "HTTP 404 unknown API endpoint; no parcel dataset response."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/",
+    "reason": "HTTP 404 API root is not published; endpoint paths were obtained from the official viewer JavaScript and worked."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map",
+    "reason": "inputs changed during qualification"
+  },
+  {
+    "url": "https://geoportail.afor.ci/",
+    "reason": "Current anonymous viewer-root request timed out after 20 seconds; no bypass or TLS exception used."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-8.25,7.15,-8.05,7.35&limit=3&detail=full",
+    "reason": "Current broader bounded API retry timed out after 20 seconds; no geometry response."
+  },
+  {
+    "url": "https://portail-cadastre.com/e-service.html",
+    "reason": "HTTP 200 official DGI e-service prose describes online cadastral consultation but exposed no Danané parcel polygon response."
+  },
+  {
+    "url": "https://cadastrenational.dgi.gouv.ci/",
+    "reason": "TLS verification failed because the host presented a self-signed certificate chain; no exception was authorized."
+  },
+  {
+    "url": "http://cadastrenational.dgi.gouv.ci/",
+    "reason": "HTTP 301 redirected to the HTTPS viewer; the HTTPS route remained unusable under default TLS verification."
+  },
+  {
+    "url": "https://dananeville.ecommunes.ci/Communication/Index",
+    "reason": "DNS resolution failed; no separate Dananéville E-Commune host was evidenced."
+  },
+  {
+    "url": "https://danane.ecommunes.ci/MapServer/AgentLot.aspx/Query?V=0&S=216&Layer=PARCELLAIRE_COMMERCE&GEOM=POLYGON%20((593672%20802406%2C593772%20802406%2C593772%20802506%2C593672%20802506%2C593672%20802406))",
+    "reason": "HTTP 200 empty result for this layer/window; other Danané parcel layers returned positive polygons, so this is not service-wide absence."
+  }
+]

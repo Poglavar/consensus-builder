@@ -4,6 +4,30 @@
     "reason": "400"
   },
   {
-    "url": "http://www.ycbdc.org.cn/tswebgispublish/"
+    "url": "http://www.ycbdc.org.cn/tswebgispublish/",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://www.ycbdc.org.cn/",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://www.ycbdc.org.cn:9443/tswebgispublish/",
+    "reason": "HTTP connection to the redirected port returned an empty reply; HTTPS is required, but default TLS verification fails on the endpoint certificate."
+  },
+  {
+    "url": "https://www.ycbdc.org.cn:9443/tswebgispublish/",
+    "reason": "TLS verification failed because the endpoint presented a self-signed certificate. No certificate bypass was authorized or used."
+  },
+  {
+    "url": "https://ningxia.tianditu.gov.cn/yinchuan/map",
+    "reason": "Bounded direct fetch timed out. Search-indexed/first-party page content describes general online map and basemap services; no parcel layer or polygon response was observed."
+  },
+  {
+    "url": "https://ningxia.tianditu.gov.cn/yinchuan/tujimain",
+    "reason": "First-party page was reachable through indexed search but the web fetch returned an unexpected status; its indexed content describes standard-map image/export products, not parcel polygons."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
   }
 ]

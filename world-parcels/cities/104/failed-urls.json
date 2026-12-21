@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Current ArcGIS bounded, exact-point and exact-object-ID query forms returned HTTP 200 with JSON error code 400 Failed to execute query; prior successful reads are retained evidence."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "No-www current ArcGIS query forms also returned HTTP 200 with JSON error code 400 Failed to execute query."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/Cadastre/MapServer/0/query",
+    "reason": "Older Cadastre service query route returned HTTP 200 with JSON error code 400; it was not used as the source."
+  },
+  {
+    "url": "https://znsdi.szi.gov.zm/api/records/e6a52b47-0c0a-433b-9fd4-c1222dc3eec2",
+    "reason": "Alternate catalogue API route returned HTTP 500; the working /srv/api/records/...?...format=json metadata route was used instead."
+  }
+]

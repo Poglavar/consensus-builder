@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.sgriv.com/",
+    "reason": "Official landing page has no public parcel map/API or polygon download; only filing/account routes were exposed."
+  },
+  {
+    "url": "https://www.sgriv.com/register",
+    "reason": "Account registration/Turnstile page, not an anonymous parcel source; no registration or CAPTCHA interaction attempted."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/login.html",
+    "reason": "Login wall; inspected JavaScript points to authenticated application APIs and exposes no public parcel geometry route."
+  },
+  {
+    "url": "https://rivgis.gov.ng/",
+    "reason": "DNS resolution timed out and failed again on one bounded retry; no service response available."
+  },
+  {
+    "url": "https://www.rivgis.gov.ng/",
+    "reason": "DNS resolution failed; no service response available."
+  },
+  {
+    "url": "https://rivgis.riversstate.gov.ng/",
+    "reason": "DNS resolution failed; no service response available."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "WFS is available but its current published feature-type list contains no parcel/cadastral layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode%3Atowns_villages&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=7.3561906705702%2C4.66601258164167%2C7.3761906705702%2C4.68601258164167%2CEPSG%3A4326",
+    "reason": "Returned zero features in the bounded Bori window and the described layer is towns/villages Point geometry, not cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Khana%20Rivers%20Nigeria%20(type:%22Feature%20Service%22%20OR%20type:%22Feature%20Collection%22)",
+    "reason": "Public catalog search returned no Khana/Rivers parcel service."
+  },
+  {
+    "url": "https://rivemis.riversstateapps.ng/",
+    "reason": "Current linked site is an education/EMIS portal, not land administration or parcel geometry."
+  },
+  {
+    "url": "https://rsipa.riversstateapps.ng/lands-and-survey/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer/3"
+  }
+]

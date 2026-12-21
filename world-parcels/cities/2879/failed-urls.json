@@ -1,0 +1,97 @@
+[
+  {
+    "url": "https://ignniger.org/sitemap_index.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ignn.net/mission-de-lignn.html",
+    "reason": "Institutional mandate only; no anonymous parcel geometry, stable ID or machine-readable cadastral endpoint."
+  },
+  {
+    "url": "https://www.ignn.net/domaines-de-competences-de-lign-n.html",
+    "reason": "Cadastre/land-evaluation competence prose only; no parcel dataset or endpoint."
+  },
+  {
+    "url": "https://www.ignn.net/service-de-cartographie.html",
+    "reason": "Page JavaScript exposes a base map only; no WFS, ArcGIS, GeoServer or parcel layer."
+  },
+  {
+    "url": "https://www.ignn.net/le-systeme-dinformations-geographiques-sig.html",
+    "reason": "Generic SIG page with Google map centered on Zinder; no Magaria parcel geometry or safe ID."
+  },
+  {
+    "url": "https://www.ignn.net/produits-a-lign-n.html",
+    "reason": "Products are maps/plans/aerial imagery; no downloadable cadastral parcel vector."
+  },
+  {
+    "url": "https://www.ignn.net/produits-a-lign-n-index-2.html",
+    "reason": "Topographic/cartographic products only; no parcel vector."
+  },
+  {
+    "url": "https://www.ignn.net/produits-a-lign-n-plans-de-ville.html",
+    "reason": "City-plan product page, not a cadastral parcel dataset or service."
+  },
+  {
+    "url": "https://www.ignn.net/produits-a-lign-n-cartes-communales.html",
+    "reason": "Communal-map product page, not machine-readable parcel geometry."
+  },
+  {
+    "url": "https://www.ignn.net/le-service-des-archives-et-de-la-documentation.html",
+    "reason": "Archive/documentation access only; no public parcel vector or API."
+  },
+  {
+    "url": "https://www.ignn.net/sitemap.xml",
+    "reason": "Current public sitemap contains no cadastral viewer, OGC service or parcel download route."
+  },
+  {
+    "url": "https://ignniger.org/service-cartographie.html",
+    "reason": "Legacy/alternate page repeats generic SIG prose and a Google base map; no parcel source."
+  },
+  {
+    "url": "https://ignniger.org/le-systeme-dinformations-geographiques-sig.html",
+    "reason": "Legacy/alternate SIG route did not expose a parcel endpoint."
+  },
+  {
+    "url": "https://ansi.ne/?p=1143",
+    "reason": "Official E-Cadastre/NIPU announcement, but no public service URL, schema, safe ID or polygon response."
+  },
+  {
+    "url": "https://www.pvi.ne/poste/avis-de-demande-de-cotation",
+    "reason": "Official datacenter-hosting procurement, not an operational public parcel service."
+  },
+  {
+    "url": "https://www.gouv.ne/index.php/actualite-des-ministeres/879-compte-rendu-de-la-reunion-presidee-par-le-ministre-de-lurbanisme-et-de-lhabitat",
+    "reason": "Official cadastral-digitalisation policy report, not a parcel data endpoint."
+  },
+  {
+    "url": "https://muhbilan2026.online/",
+    "reason": "Officially branded action-balance page mentions Magaria planning and E-Cadastre work but exposes no parcel file or service."
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/direction-services/les-services-techniques-deconcentres/des-services-exterieurs",
+    "reason": "Official route identified, but direct request failed TLS hostname verification; no TLS exception was used."
+  },
+  {
+    "url": "https://demarches.gouv.ne/index.php/direction-services/les-services-techniques-deconcentres/des-services-exterieurs",
+    "reason": "Alternate host DNS resolution failed."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw?service=CSW&version=2.0.2&request=GetCapabilities",
+    "reason": "Working GeoNode catalog is Nigeria-specific, not Niger/Magaria."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw",
+    "reason": "Cadastral query returned an Invalid Filter syntax exception and the catalog is for Nigeria, not Niger."
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner",
+    "reason": "UN SALB exposes administrative-unit polygons only, not cadastral parcels."
+  },
+  {
+    "url": "https://download.geofabrik.de/africa/niger.html",
+    "reason": "OpenStreetMap extract is not an official cadastral parcel dataset; no cadastral parcel layer was used."
+  },
+  {
+    "url": "https://rotabniger.net/wp-content/uploads/2022/04/Rapport_Ge%CC%81ne%CC%81ral_Public_2021.pdf"
+  }
+]

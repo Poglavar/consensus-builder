@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.abiagis.com/search/legal",
+    "reason": "DNS resolution failed after bounded retries; historical ABIAGIS legal-search route could not be inspected."
+  },
+  {
+    "url": "https://abiagis.com/",
+    "reason": "DNS resolution failed; no current ABIAGIS root or alternate public service was available."
+  },
+  {
+    "url": "https://abiastate.gov.ng/ministryoflands",
+    "reason": "HTTP 403 Cloudflare challenge on official Ministry/AbiaGIS MDA route; not bypassed."
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare challenge; no map JavaScript or configuration could be inspected."
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/services/",
+    "reason": "Live fetch returned HTTP 403 Cloudflare challenge; indexed official text describes GIS mapping and survey procedures but no public parcel endpoint."
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/projects/",
+    "reason": "Live fetch returned HTTP 403 Cloudflare challenge; indexed page describes an online land-services portal under development, not parcel geometry."
+  },
+  {
+    "url": "https://ohafia.abiastate.gov.ng/",
+    "reason": "Live fetch returned HTTP 403 Cloudflare challenge; official indexed page exposed local-government information but no cadastral map/API."
+  },
+  {
+    "url": "https://ohafia.abiastate.gov.ng/projects/",
+    "reason": "Live fetch returned HTTP 403 Cloudflare challenge; no Abiriba parcel layer or download was exposed."
+  },
+  {
+    "url": "https://adds.abiastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare challenge. Indexed official material identifies this as an agricultural farmer/farm and state-asset system with GPS farm boundaries, not a cadastral parcel registry; no bypass was attempted."
+  },
+  {
+    "url": "https://abiastate.gov.ng/wp-content/uploads/2025/02/MIN.-OF-LANDS-TOR-ON-DIGITAL-ARCHIVING.pdf",
+    "reason": "HTTP 403 Cloudflare challenge. Search indexing exposes a parcel_id/database-schema excerpt, but no accessible polygon file or public vector route was recovered."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typenames=csw:Record&elementsetname=full&resulttype=results&constraintlanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25parcel%25%27",
+    "reason": "HTTP 200 pycsw InvalidParameterValue / Invalid Filter syntax; direct API pagination and WFS capabilities were used instead."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=se4allWS:nigeria_state_boundaries&outputFormat=json&srsName=EPSG:4326&bbox=7.70,5.67,7.77,5.77&maxFeatures=3",
+    "reason": "HTTP 200 empty administrative FeatureCollection caused by the tested WFS version/axis-order combination; corrected WFS 1.1.0 control request returned Abia/Ebonyi. Not treated as parcel absence."
+  },
+  {
+    "url": "https://abiastate.gov.ng/",
+    "reason": "Official state-site route was unavailable to the live fetch behind HTTP 403 Cloudflare protection during direct inspection; indexed search results were used only as discovery evidence."
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/services/property"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/search"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/developer/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=DescribeFeatureType&typeName=se4allWS:nigeria_state_boundaries"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=se4allWS:nigeria_state_boundaries&outputFormat=application/json&srsName=EPSG:4326&bbox=7.70,5.67,7.77,5.77,EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://osgof.gov.ng/services/"
+  }
+]

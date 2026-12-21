@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://irct.tamaulipas.gob.mx/",
+    "reason": "Official state Instituto Registral y Catastral link timed out; no login or retry bypass was attempted and no parcel endpoint was obtained."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "The unbounded capabilities request timed out after 20 seconds with no response. The concrete layer GetFeature and DescribeFeatureType requests succeeded, so this is a service-discovery failure, not a layer-access failure."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/datasets/?page=1&page_size=10",
+    "reason": "SEDATU dataset API request timed out after 20 seconds with no response. It was not used as evidence; the official metadata page and live WFS were used instead."
+  },
+  {
+    "url": "https://matamoros.gob.mx/tramites-2025/",
+    "reason": "Municipal cadastral procedure page was reachable and evidences Dirección de Catastro, but it exposed procedures/documents rather than an anonymous parcel polygon service."
+  },
+  {
+    "url": "https://www.implanmatamoros.gob.mx/planos/",
+    "reason": "Municipal IMPLAN plans page exposed city/municipality plans, not a verified parcel polygon endpoint."
+  },
+  {
+    "url": "https://sie.tamaulipas.gob.mx/cartografia.html",
+    "reason": "State cartography page exposed municipality PDF maps, not an anonymous cadastral parcel vector service."
+  },
+  {
+    "url": "https://www.tamaulipas.gob.mx/informaciongeografica/wp-content/uploads/sites/41/2018/05/matamoros_localidad.pdf",
+    "reason": "Official Matamoros map PDF shows blocks/streets but is a raster/document map without usable parcel polygons or safe parcel IDs."
+  },
+  {
+    "url": "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/Servicios-Catastrales.php",
+    "reason": "State cadastral attention page was reachable and linked an online payment/attention iframe, but no public parcel geometry endpoint was exposed."
+  },
+  {
+    "url": "https://finanzas.tamaulipas.gob.mx/ingresos/pagosnet/view/opd/opd_13.php?Id=13&Inst=SERVICIOS+CATASTRALES",
+    "reason": "State online cadastral attention/payment page was reachable but provides payment/attention controls, not anonymous parcel polygons."
+  }
+]

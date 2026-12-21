@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://nodoide.misiones.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Timed out on bounded anonymous requests after transient retries; retry later with the official current service route."
+  },
+  {
+    "url": "https://servicios.catastro.misiones.gov.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS certificate hostname mismatch under normal verification; do not disable verification, and use the municipal WFS or a corrected official hostname."
+  }
+]

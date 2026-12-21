@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.ibague.gov.co/app/planeacion/estratificacion/",
+    "reason": "A bounded direct curl request timed out after 25 seconds; the official search result still exposed the current municipal Consulta de Predios page, and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://catastro.ibague.gov.co/",
+    "reason": "A bounded direct curl request timed out after 25 seconds; the municipal news page identifies this as the online cadastral portal, but no retry or bypass was attempted."
+  }
+]

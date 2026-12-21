@@ -5,5 +5,63 @@
   },
   {
     "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do?pageIndex=0&rows=20&status=1&withApplys=true&keyWord=%E5%AE%97%E5%9C%B0",
+    "reason": "blocked-before-layer-identification"
+  },
+  {
+    "url": "https://www.dongyang.gov.cn/art/2024/10/8/art_1229162472_59692027.html",
+    "reason": "HTTP 404 on the indexed individual registration notice; the current official 不动产登记公告 column was reachable instead."
+  },
+  {
+    "url": "https://www.dongyang.gov.cn/art/2025/4/17/art_1229311451_19752.html",
+    "reason": "HTTP 404 on the indexed planning notice; no parcel geometry was expected from the planning document."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/ime-server/rest/xzqh_zj/division/search?withgeometry=false&withparents=true&fullname=%E4%B8%9C%E9%98%B3%E5%B8%82",
+    "reason": "Initial anonymous request returned application code 401 / 未授权. A bounded retry with the official page Referer and dc parameter succeeded for Zhejiang/Jinhua division metadata; no parcel data was returned."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404; current portal configuration advertises the historical route but it is unavailable."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/index.html",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/map/index.html",
+    "reason": "HTTP 404; no current viewer route."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer3d/map/index.do",
+    "reason": "HTTP 404; not a usable parcel viewer route."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 custom-pages/blacklist response; no viewer configuration or parcel service exposed and no access-control bypass attempted."
+  },
+  {
+    "url": "https://open.data.jinhua.gov.cn/jdop_front/channal/data_public.do?domainId=111&deptId=330783ZF150000",
+    "reason": "Catalogue searches for 地籍 and 宗地 returned zero Dongyang natural-resources records and no parcel data links; no geometry was returned."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/index.html"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/mapserver/serverInfo/zjvmap.json"
+  },
+  {
+    "url": "https://open.data.jinhua.gov.cn/jdop_front/channal/data_public.do"
+  },
+  {
+    "url": "https://www.dongyang.gov.cn/col/col1229162472/index.html"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/map/map/index.html?flag=0&areacode=330783&areaname=%E4%B8%9C%E9%98%B3%E5%B8%82&xzjb=4"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
   }
 ]

@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://geoportale.cittametropolitanaroma.it/index.php/catalogo-cartografico?page=3",
+    "reason": "Official catalogue request timed out after 20 seconds during direct curl; web-indexed official page was still reviewed and its Catasto 2020/2025 description was recorded."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/data/qdjango/224/",
+    "reason": "HTTP 404; project API route requires a layer name and the 224 project was not the Catasto 2025 project."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/prjtheme/qdjango/224/",
+    "reason": "HTTP 404; incorrect guessed route."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/ows/qdjango/224/?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 404 HTML response; missing G3W macrogroup path."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/interface/ows/qdjango/224/?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 404 HTML response; not the public project OWS route."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/config/qdjango/125/",
+    "reason": "HTTP 404; layer name is required."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/config/qdjango/125/0/",
+    "reason": "HTTP 500; invalid guessed numeric layer name."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/config/qdjango/125/1/",
+    "reason": "HTTP 500; invalid guessed numeric layer name."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/data/qdjango/125/",
+    "reason": "HTTP 404; layer name is required."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/vector/api/featurecount/qdjango/125/",
+    "reason": "HTTP 404; layer name is required."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/qdjango/api/prjtheme/125/",
+    "reason": "HTTP 404; guessed project-theme route was not exposed at this path."
+  },
+  {
+    "url": "https://g3w-suite.cittametropolitanaroma.it/qdjango/api/config/125/",
+    "reason": "HTTP 404; guessed project-config route was not exposed at this path."
+  },
+  {
+    "url": "https://geoportale.regione.lazio.it/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=geonode%3Aade_catasto_particelle&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=12.5125%2C41.8884%2C12.5140%2C41.8895%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 XML exception: Feature type geonode:ade_catasto_particelle unknown. Current regional WFS capabilities likewise did not advertise a Particelle feature type."
+  }
+]

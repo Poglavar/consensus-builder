@@ -1,9 +1,18 @@
 [
   {
-    "url": "https://csg.dlrrd.gov.za/data.htm"
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Page was reachable and described spatial cadastral data, but this route did not expose an anonymous polygon query/download endpoint in the refreshed attempt; the current CSG viewer route was followed instead."
   },
   {
     "url": "https://services6.arcgis.com/ho5ShYx4j27gPCg4/ArcGIS/rest/services/Map_For_Publishing_Internal_3_WFL1/FeatureServer/11",
     "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "400"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Exact WUP point returned zero features; this is only a centre-point miss, not evidence of citywide absence."
   }
 ]

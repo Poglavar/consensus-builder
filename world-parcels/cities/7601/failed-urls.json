@@ -10,5 +10,38 @@
   },
   {
     "url": "https://map.land.gov.bd/"
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "The direct forMauza request for official Chandanaish code 201506 returned HTTP 200 with an empty array; no city plot layer was available to query."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search-mouzas?search=Chandanaish&page=1&limit=21",
+    "reason": "English-name search returned HTTP 200 with zero rows; the later Bengali location-qualified search found one Chandanaish BRS map document, but no polygons."
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/CHITTAGONG/Chattogram/chandanish/chandanish.jpg",
+    "reason": "Bounded direct image fetch did not complete; the successful directory listing shows only raster JPG products, not parcel vectors."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps/715689936157720000"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200"
+  },
+  {
+    "url": "https://acl.chandanaish.chittagong.gov.bd/pages/static-pages/6990d1dc35ce18e1c071bf23"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200?service=WFS&request=GetCapabilities&version=2.0.0"
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/CHITTAGONG/Chattogram/chandanish/"
   }
 ]

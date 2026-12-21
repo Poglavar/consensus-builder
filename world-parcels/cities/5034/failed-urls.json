@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Initial no-cookie GET returned HTTP 302 to the identical path rather than the download page; ordinary public session/bootstrap was required."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Eastleigh_Borough_Council.zip",
+    "reason": "Initial no-cookie direct GET returned HTTP 302 to the identical ZIP path with no archive; the same official route succeeded after ordinary anonymous cookie/bootstrap and signed redirect follow."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport with exceptionCode ServiceUnavailable and text Service WFS is disabled. The official static GML download is usable."
+  },
+  {
+    "url": "https://emaps.eastleigh.gov.uk/webmaps/Default.aspx",
+    "reason": "HTTP 200 accessible local map directory, but it lists planning, charges, register, hazard and operational maps rather than a general cadastral parcel polygon layer."
+  },
+  {
+    "url": "https://emaps.eastleigh.gov.uk/webmaps/Map.aspx?mapName=LandCharges",
+    "reason": "HTTP 200 accessible Cadcorp configuration; the current page labels it LandCharges maps for Salesforce and exposes charge/planning/register/hazard overlays, not general cadastral parcels."
+  },
+  {
+    "url": "https://maps.hants.gov.uk/maps/rest/services/locators/MapServer?f=pjson",
+    "reason": "Anonymous direct request returned HTTP 403 access denied; no parcel evidence was inferred and repeated denial was stopped."
+  },
+  {
+    "url": "https://maps.hants.gov.uk/maps/rest/services/locators/MapServer/25?f=pjson",
+    "reason": "Anonymous direct request returned HTTP 403 access denied. Indexed first-party metadata describes this as a Land Parcel layer in a Minerals and Waste service, not the general cadastral fabric; repeated denial was stopped."
+  }
+]

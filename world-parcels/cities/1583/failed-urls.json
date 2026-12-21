@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://amenagement.gouv.td/index.php/2015/05/25/curabitur-blandit-tempus-porttitor/",
+    "reason": "Direct fetch returned HTTP 403; indexed content is general ministry/cadastre institutional prose and did not expose a parcel endpoint."
+  },
+  {
+    "url": "https://connect.gouv.td/",
+    "reason": "General government service shell loaded, but its public directions request returned an empty array and no cadastral parcel service or geometry endpoint was exposed."
+  },
+  {
+    "url": "https://lviyvtrodmnqrlkvksuu.supabase.co/rest/v1/directions?select=id%2Cnom%2Cnom_ar%2Csigle%2Cdescription%2Cinstitution_id%2Cactif%2Cinstitution%3Ainstitutions%28id%2Cnom%2Csigle%29&actif=eq.true&order=ordre.asc",
+    "reason": "HTTP 200 empty array; public Gouv-Connect service metadata contained no cadastral/parcel service."
+  },
+  {
+    "url": "https://sigi.finances.gouv.td/portail/",
+    "reason": "Tax-portal landing application loaded, but no anonymous cadastral parcel layer, download, or polygon API was exposed in its current HTML/JavaScript configuration."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page_size=100",
+    "reason": "HTTP 200 with 53 public resources, all resource_type=document; no vector parcel dataset."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?filter%7Bresource_type.in%7D=layer&page_size=100",
+    "reason": "HTTP 200 with total=0; no public vector layer in the current official CDIG catalog."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 capabilities response had no FeatureType entries, so no WFS type name or parcel geometry could be queried."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 200 capabilities response had no named published layers; in any event WMS/raster visibility would not prove accessible parcel polygons."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer",
+    "reason": "ArcGIS service description is a mixed land-ownership/admin-boundary collection; the Chad layer found is DIVA-GIS State L3 administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer/14/query?where=1%3D1&geometry=16.48%2C13.63%2C16.50%2C13.66&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNAME_0%2CNAME_1%2CNAME_2%2CNAME_3%2CTYPE_3&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Returned one Polygon with OBJECTID 70, but its properties identify Chad/Kanem/Barh El Gazel/Moussoro Sub-prefecture; wrong layer, explicitly excluded from parcel evidence."
+  },
+  {
+    "url": "https://semicatchad.com/download/2965/?tmstv=1768912659",
+    "reason": "Petroleum concession/block cadastre map; it depicts oil licences and administrative geography, not cadastral land parcels with parcel identities."
+  },
+  {
+    "url": "https://cad-atlas.com/city/moussoro-chad/",
+    "reason": "Commercial site-plan product advertising buildings, streets, topography, and CAD output; not a first-party cadastral parcel dataset and no safe parcel polygon response was observed."
+  }
+]

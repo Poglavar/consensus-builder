@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/blocks",
+    "reason": "400"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failure/timeout"
+  },
+  {
+    "url": "https://krt.gov.sd/portal/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://khartoum.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.suna.sd/posts/oaly-alkhrtom-ydshn-kraa-tslym-almsakn-lmsthkyn-bmntk-mandela",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "Official national geoportal host failed DNS resolution."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "Historic official about route failed DNS resolution."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id={partner_id}"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/ (linked from https://nic.gov.sd/public/projectDetails/3)"
+  }
+]

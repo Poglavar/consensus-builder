@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Retained prior evidence records a direct anonymous same-path HTTP 302 route; the current catalogue route with ordinary anonymous bootstrap and the East Suffolk ZIP route succeeded. This is a transport failure only, not source absence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled. The official authority GML download remains usable; this is a service limitation, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://mymaps.eastsuffolk.gov.uk/server/rest/services/Public/East_Suffolk_land_ownership_non_housing/MapServer?f=pjson",
+    "reason": "HTTP 200 polygon service is East Suffolk council non-housing asset/land ownership, not the cadastral parcel fabric; it was excluded as wrong source purpose."
+  },
+  {
+    "url": "https://mymaps.eastsuffolk.gov.uk/server/rest/services/Public/East_Suffolk_land_ownership_non_housing/MapServer/0?f=pjson",
+    "reason": "HTTP 200 layer schema confirms an asset/land-ownership Feature Layer with council asset fields, not a general cadastral parcel layer; no feature attributes were requested."
+  },
+  {
+    "url": "https://publicaccess.eastsuffolk.gov.uk/online-applications/",
+    "reason": "HTTP 404 on the attempted route; the service is a planning-application portal, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://www.eastsuffolk.gov.uk/planning/",
+    "reason": "HTTP 405 from the attempted council page route; no parcel source was exposed. This access result is not evidence of absent local cadastre."
+  },
+  {
+    "url": "https://www.eastsuffolk.gov.uk/planning/planning-applications/",
+    "reason": "HTTP 405 from the attempted council planning-applications route; no parcel source was exposed."
+  },
+  {
+    "url": "https://www.eastsuffolk.gov.uk/planning/local-land-charges/",
+    "reason": "HTTP 405 from the attempted council local-land-charges route; land-charge procedure is not a general parcel-vector source and no parcel endpoint was exposed."
+  }
+]

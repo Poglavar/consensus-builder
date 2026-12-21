@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://adgis.adamawastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare challenge prevented anonymous inspection of the official state GIS portal."
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/our-services/",
+    "reason": "HTTP 403 Cloudflare challenge; no public parcel vector route exposed."
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/ova_sev/digital-land-mapping-and-cadastral-services/",
+    "reason": "HTTP 403 Cloudflare challenge; no viewer configuration, layer, CRS or download exposed."
+  },
+  {
+    "url": "https://adgis.adamawastate.gov.ng/wp-json/wp/v2/pages?search=map&per_page=20",
+    "reason": "HTTP 403 Cloudflare challenge blocked public WordPress route discovery."
+  },
+  {
+    "url": "https://das.adamawastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare challenge; indexed page exposes an archive/login description but no anonymous geometry."
+  },
+  {
+    "url": "https://das.adamawastate.gov.ng/login",
+    "reason": "Login-only route; no credentials were used and no anonymous parcel geometry was exposed."
+  },
+  {
+    "url": "https://laas.adamawastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare challenge; land-allocation platform did not expose an anonymous cadastral polygon layer."
+  },
+  {
+    "url": "https://laas.adamawastate.gov.ng/about/",
+    "reason": "HTTP 403 Cloudflare challenge; service purpose is land application/allocation, not an observed parcel geometry endpoint."
+  },
+  {
+    "url": "https://lands.adamawastate.gov.ng/ova_sev/survey-mapping/",
+    "reason": "HTTP 403 Cloudflare challenge; search-indexed survey prose did not expose a vector service."
+  },
+  {
+    "url": "https://lands.adamawastate.gov.ng/ova_doc/lands-record-requiring-update/",
+    "reason": "HTTP 403 Cloudflare challenge; land-record page did not yield parcel geometry."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 mandate page, but no anonymous Gombi parcel layer, download or service endpoint was exposed."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "HTTP 200 catalog/reference page, but no standalone national parcel portal or Gombi geometry was exposed."
+  },
+  {
+    "url": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/ArcGIS/rest/services/eMTC_WFL1/FeatureServer/2",
+    "reason": "Accessible polygon layer is HD Adamawa Region, not cadastral parcels; exact and wider Gombi queries returned zero."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/parcels/FeatureServer/0",
+    "reason": "Accessible generic polygon layer has Ghana extent, no first-party cadastral-purpose evidence and zero Gombi-window features."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/nga_admbnda_adm2_osgof_20190417/FeatureServer",
+    "reason": "Accessible administrative-boundary layer, not cadastral parcels."
+  }
+]

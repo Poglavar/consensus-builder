@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://urbangametheory.xyz/data/hmlr/af29bc44f39eefffff610c64df4d14dfe40f64ef94ec9ca4e7e7b0c353af2263/scopes/56.1147be917f4c8076f345bd0d87215e7e338e6c18fd7f181614760f942395a10.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "The bare prior endpoint returned HTTP 302 to itself and no parcel response. The current ?back=true catalogue route succeeded; this is a session/route behavior, not source absence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/City_of_Lincoln_Council.zip",
+    "reason": "The first direct request returned the ordinary 302 signed redirect but the non-followed body was HTML rather than ZIP. A cookie-backed ordinary retry followed the signed redirect and returned the 5,376,655-byte archive successfully."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport says Service WFS is disabled. The official GML download is usable, so this is a disabled alternative protocol, not a claim of absent cadastre."
+  }
+]

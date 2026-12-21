@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Hinckley_and_Bosworth_Borough_Council.zip",
+    "reason": "Initial no-cookie HTTP 302 returned to the same path with no archive; ordinary anonymous bootstrap retry succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML ServiceUnavailable exception: Service WFS is disabled."
+  },
+  {
+    "url": "https://www.hinckley-bosworth.gov.uk/info/200249/view_planning_applications_and_decisions/507/accessing_planning_applications",
+    "reason": "HTTP 200 planning-application map, not general cadastral parcel vectors."
+  },
+  {
+    "url": "https://www.hinckley-bosworth.gov.uk/info/200427/your_home_advice_and_support/749/property_boundaries",
+    "reason": "HTTP 200 boundary procedure directing private questions to HMLR, but no anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.leicestershire.gov.uk/business-and-consumers/supporting-businesses/property-to-let-or-for-sale",
+    "reason": "HTTP 403 Cloudflare challenge; not bypassed; council-owned/leased-land route rather than general cadastre."
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failed; official NIC-linked Geoportal service could not be reached, so WMS/WFS capabilities and parcel layers were not inspectable."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failed; no current Geoportal response or service configuration."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failed on the documented older Geoportal route; no parcel service response."
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar",
+    "reason": "Official national registry page is reachable but exposes login-linked/user plot workflows, not anonymous parcel polygons for Karora. No login or credential bypass was attempted."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities",
+    "reason": "Official public reference endpoint returned no Karora/قرورة city record and no parcel geometry; it cannot serve as a city parcel source."
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Sudan%20Admin2%2020200831/FeatureServer",
+    "reason": "Public ArcGIS service is OCHA/COD administrative levels 0–2 only; it is not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Sudan%20Admin2%2020200831/FeatureServer/4/query",
+    "reason": "Bounded response returned one administrative polygon identifier (FID 19), not a parcel polygon; administrative boundaries were excluded."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Sudan%20(cadastral%20OR%20parcel)",
+    "reason": "Catalog search returned unrelated land-use/Khartoum LULC items and no actionable Karora/Red Sea parcel source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=title%3A(Sudan%20parcel)",
+    "reason": "Catalog search returned unrelated Khartoum land-use items and no actionable Karora/Red Sea parcel source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Karora%20Sudan",
+    "reason": "Catalog search returned zero results."
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states"
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Sudan%20Admin2%2020200831/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Sudan%20Admin2%2020200831/FeatureServer/4?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Sudan%20Admin2%2020200831/FeatureServer/4/query?where=1%3D1&geometry=38.34%2C17.68%2C38.39%2C17.73&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/f7fe72d3e98741ddb821b50677f7c549?f=pjson"
+  }
+]

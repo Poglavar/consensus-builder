@@ -1,5 +1,41 @@
 [
   {
-    "url": "https://mapas.laserena.cl/"
+    "url": "https://mapas.laserena.cl/",
+    "reason": "Retained prior failed URL from the queue. The current official Geoportal was checked through current indexed content, but no cadastral parcel-vector endpoint was exposed there; this is not evidence that La Serena lacks a cadastre."
+  },
+  {
+    "url": "https://www.ciren.cl/productos/propiedades-rurales/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ide.minagri.gob.cl/geonetwork/srv/api/records/%7BFAE2DCFC-FB88-4760-82B7-B0F8D221EB4F%7D_100184_es",
+    "reason": "HTTP 406 for the anonymous metadata API request; the public Geoportal HTML metadata record was usable, and the working parcel-vector route was obtained from the official CIREN/IDE service catalogue instead."
+  },
+  {
+    "url": "https://geoportal.cl/geoportal/catalog/42653/Catastro%20Gr%C3%A1fico%20de%20la%20Propiedad%20Rural%201%3A10.000%2C%20Regi%C3%B3n%20de%20Coquimbo%2C%20a%C3%B1o%202012"
+  },
+  {
+    "url": "https://esri.ciren.cl/server/rest/services/PROPIEDADES_RURALES_1/MapServer/17"
+  },
+  {
+    "url": "https://esri.ciren.cl/server/rest/services/PROPIEDADES_RURALES_1/MapServer"
+  },
+  {
+    "url": "https://www.ciren.cl/pee-catastros_predial_reg_coquimbo.php"
+  },
+  {
+    "url": "https://www.ciren.cl/productos/propiedades_rurales"
+  },
+  {
+    "url": "https://geoportal.cl/geoportal/catalog/42606/Servicio%20Web%20de%20Mapas%20-%20Propiedades%20Rurales"
+  },
+  {
+    "url": "https://esri.ciren.cl/server/rest/services/PROPIEDADES_RURALES_1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://esri.ciren.cl/server/rest/services/PROPIEDADES_RURALES_1/MapServer/17?f=pjson"
+  },
+  {
+    "url": "https://esri.ciren.cl/server/rest/services/PROPIEDADES_RURALES_1/MapServer/17/query"
   }
 ]

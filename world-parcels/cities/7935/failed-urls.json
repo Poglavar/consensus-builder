@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://carioca.rio/servicos?personas=proprietario-de-imovel&temas=mapa",
+    "reason": "Municipal discovery landing page returned a Request Rejected HTML response to the direct anonymous request; this is not the parcel API and the first-party PGeo3 layer remained accessible."
+  },
+  {
+    "url": "https://www.rj.gov.br/ceperj/IDERJ",
+    "reason": "State IDE page returned an HTTP 500 error page to the direct anonymous request; official search discovery still identified the state portal, and no parcel-source claim was based on this route."
+  }
+]

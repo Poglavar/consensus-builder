@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://bengis.benuestate.gov.ng/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/portal",
+    "reason": "login wall; direct request TLS failure"
+  },
+  {
+    "url": "https://lands.benuestate.gov.ng/department/survey-department/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "http://bengis.benuestate.gov.ng/",
+    "reason": "HTTP route only redirects to the TLS-failing HTTPS host."
+  },
+  {
+    "url": "http://benuegis.org/",
+    "reason": "Legacy official page is static land-administration/application prose with no parcel map, vector service, download or geometry."
+  },
+  {
+    "url": "http://benuegis.org/tor.php",
+    "reason": "Legacy terms-of-reference page exposes only a PDF/procedure route; no parcel layer, service URL or geometry."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/about-us/",
+    "reason": "Official purpose page documents BENGIS but exposes no anonymous parcel endpoint or polygon download."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/scope-of-operations/",
+    "reason": "Official scope page mentions digital cadastral/topographic maps and land records but exposes no public vector service or geometry."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/department/gis-unit/",
+    "reason": "Official GIS-unit page describes collection/management/visualization but exposes no public parcel service."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/department/survey-planning-estate-unit/",
+    "reason": "Official survey/planning page describes site visits and layouts but exposes no parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/application-guidelines/",
+    "reason": "Official application procedure says survey reports are plotted and saved in BENGIS, but it provides no anonymous parcel geometry or API."
+  },
+  {
+    "url": "https://bengis.benuestate.gov.ng/service/survey/",
+    "reason": "Official survey service is an application/procedure page, not an accessible parcel-vector source."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Live WFS capabilities response contained no cadastral, parcel, plot, property or land feature type."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%28Benue%20OR%20Gwer%20OR%20Nigeria%29%20%28parcel%20OR%20cadastral%20OR%20plot%29",
+    "reason": "Public catalog search returned no first-party Benue/Gwer West parcel feature service; unrelated user-hosted and non-cadastral items were excluded."
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/",
+    "reason": "National cadastral mandate page exposed no public Benue/Gwer West parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "National catalog page exposed thematic portals but no cadastral parcel service for Benue/Gwer West."
+  },
+  {
+    "url": "https://mio.benuestate.gov.ng/about-benue/local-governments",
+    "reason": "Local-government administrative listing exposed no local parcel map, API or polygon file."
+  }
+]

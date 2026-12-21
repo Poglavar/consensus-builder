@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1060",
+  "name": "Somerset West",
+  "countryCode": "ZA",
+  "point": [
+    -34.1117110675583,
+    18.8527113403246
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-cct-land-parcels",
+      "name": "City of Cape Town Land Parcels",
+      "adapter": "arcgis",
+      "endpoint": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7",
+      "idField": "SG26_CODE",
+      "idType": "string",
+      "idPattern": "^[A-Z0-9]{26}$",
+      "objectIdField": "OBJECTID",
+      "idPrefix": "ZA-CCT-",
+      "outFields": [
+        "OBJECTID",
+        "SG26_CODE",
+        "SL_LAND_PRCL_KEY"
+      ],
+      "pageSize": 2000,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "countryCode": "ZA",
+      "metricSrid": 32734,
+      "scope": "City of Cape Town cadastral parcel layer. Somerset West initial qualification covers bounded cells around the unchanged WUP locator; citywide completeness, currentness and survey accuracy are unverified.",
+      "attribution": "City of Cape Town, Land Parcels. Adapted to WGS84.",
+      "licenceUrl": "https://odp-cctegis.opendata.arcgis.com/datasets/cctegis::land-parcels/about",
+      "licenceNote": "Public City cadastral service with Development Management attribution. Separate geometry reuse licence and redistribution terms remain unverified.",
+      "catalogueUrl": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "queryFormat": "geojson",
+      "timeoutMs": 45000
+    }
+  ]
+}

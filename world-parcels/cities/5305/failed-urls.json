@@ -1,17 +1,61 @@
 [
   {
-    "url": "https://geo.anapolis.go.gov.br/"
+    "url": "https://geo.anapolis.go.gov.br/",
+    "reason": "Direct anonymous HTTPS request timed out after 20 seconds; web index could only return the JavaScript app shell."
   },
   {
-    "url": "https://www.anapolis.go.gov.br/servico/foto-aerea/"
+    "url": "https://www.anapolis.go.gov.br/servico/foto-aerea/",
+    "reason": "The current municipal page was reachable but only describes an application/document service for official subdivision maps and aerial material; no anonymous parcel-vector route was exposed."
   },
   {
-    "url": "https://www.anapolis.go.gov.br/prefeitura-passa-a-disponibilizar-ficha-cadastral-do-imovel-online/"
+    "url": "https://www.anapolis.go.gov.br/prefeitura-passa-a-disponibilizar-ficha-cadastral-do-imovel-online/",
+    "reason": "The current municipal page was reachable but sends users to an authenticated Portal do Cidadão document service; no public geometry was exposed."
   },
   {
     "url": "https://www.anapolis.go.gov.br/diretoria-de-licenciamento-e-habitacao/"
   },
   {
-    "url": "https://portaldocidadao.anapolis.go.gov.br/"
+    "url": "https://portaldocidadao.anapolis.go.gov.br/",
+    "reason": "Current web fetch exposed no anonymous parcel geometry; the municipal notice describes login-protected property ficha access."
+  },
+  {
+    "url": "https://geo.anapolis.go.gov.br/login",
+    "reason": "Direct anonymous HTTPS request timed out after 12 seconds."
+  },
+  {
+    "url": "https://geo.anapolis.go.gov.br/public",
+    "reason": "Direct anonymous HTTPS request timed out after 12 seconds."
+  },
+  {
+    "url": "https://app.geomais.com.br/",
+    "reason": "Generic provider application returned HTTP 401 with no body; not an Anápolis-specific source."
+  },
+  {
+    "url": "https://dados.sieg.go.gov.br/Sieg/rgg/geoservicos/geoservicos.zip",
+    "reason": "Direct request failed DNS resolution; no state geoservice package was obtained."
+  },
+  {
+    "url": "https://www.sieg.go.gov.br/siegmapas/mapa.php",
+    "reason": "Current web fetch returned 502 Bad Gateway; no layer configuration was exposed."
+  },
+  {
+    "url": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/28971-base-de-faces-de-logradouros-do-brasil.html?edicao=35870",
+    "reason": "Current web fetch returned 403; the indexed product is street-face data rather than cadastral parcels."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/acervo/login.php",
+    "reason": "Current web fetch returned 502; INCRA/SIGEF is also a known source family and was excluded from new-source candidacy."
+  },
+  {
+    "url": "https://goias.gov.br/imb/geoservicos/"
+  },
+  {
+    "url": "https://geo.fbds.org.br/GO/ANAPOLIS/APP/"
+  },
+  {
+    "url": "https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_municipais/colecao_de_mapas_municipais/2022/GO/anapolis/"
+  },
+  {
+    "url": "https://www.gov.br/conecta/catalogo/apis/sigef-geo"
   }
 ]

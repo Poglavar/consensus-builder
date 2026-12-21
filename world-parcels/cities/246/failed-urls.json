@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://domaines.gov.cg/",
+    "reason": "DNS resolution failed (curl error 6); no official host response."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cg/",
+    "reason": "DNS resolution failed (curl error 6); no official host response."
+  },
+  {
+    "url": "https://cadastre.gouv.cg/",
+    "reason": "DNS resolution failed (curl error 6); no official host response."
+  },
+  {
+    "url": "https://foncier.gouv.cg/",
+    "reason": "TLS handshake failed with an unrecognized-name certificate error; TLS verification was not disabled and the route was not bypassed."
+  },
+  {
+    "url": "https://geoportail.gouv.cg/",
+    "reason": "DNS resolution failed (curl error 6); no official host response."
+  },
+  {
+    "url": "https://sig.gouv.cg/",
+    "reason": "DNS resolution failed (curl error 6); no official host response."
+  },
+  {
+    "url": "https://www.finances.gouv.cg/sitemap.xml",
+    "reason": "HTTP 404; site discovery route only, not evidence of absent cadastral records."
+  },
+  {
+    "url": "https://www.sgg.cg/textes-officiels/decrets/2025/congo-decret-2025-119.pdf"
+  }
+]

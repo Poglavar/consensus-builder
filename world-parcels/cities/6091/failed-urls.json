@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Horsham_District_Council.zip",
+    "reason": "Initial anonymous request returned HTTP 302 to the same path with session/bootstrap cookies and no archive body; ordinary cookie-preserving retry succeeded with the signed archive redirect."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception ServiceUnavailable: Service WFS is disabled; no vector WFS response available."
+  },
+  {
+    "url": "https://www.horsham.gov.uk/planning/land-charges",
+    "reason": "Anonymous GET encountered an HTTP 403 Cloudflare challenge; the route is a local-land-charge procedure, not a general cadastral polygon service, and no bypass was attempted."
+  },
+  {
+    "url": "https://public-access.horsham.gov.uk/public-access/spatialDisplay.do?action=display",
+    "reason": "HTTP 200 planning Map Search page; its form and help text describe planning applications/cases, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://experience.arcgis.com/experience/c091cea022284e8b9ec6b13ca3a8bf9a",
+    "reason": "HTTP 200/accessible ArcGIS Experience is Horsham Local Plan policy mapping, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/jaR1x1J0h8sd5Bbg/arcgis/rest/services/HDC_Open_Government_Licence_Map/FeatureServer",
+    "reason": "HTTP 200 service contains built-up-area, Article 4, CONARA, listed-building and TPO layers; no cadastral parcel layer."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/jaR1x1J0h8sd5Bbg/ArcGIS/rest/services/HDC_Open_Government_Licence_Map/FeatureServer/10",
+    "reason": "HTTP 200 Polygon layer is hdc_3825_builtuparea_polygon_OGL with planning-policy fields and ESRI_OID; it is a built-up area boundary, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.westsussex.gov.uk/about-the-council/information-and-data/data-store/",
+    "reason": "HTTP 200 county open-data catalogue; listed categories do not expose general cadastral parcel polygons. County-level material is open data, land charges/highways/property assets and planning-related information, not the cadastral custodian."
+  },
+  {
+    "url": "https://www.data.gov.uk/dataset/e9786191-c1e9-478f-9b8b-be90a7e1e98c/horsham-district-council-built-up-polygon",
+    "reason": "HTTP 200 catalogue record and linked FeatureServer identify built-up-area policy polygons, not cadastral parcels."
+  }
+]

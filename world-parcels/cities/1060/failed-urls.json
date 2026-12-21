@@ -1,27 +1,37 @@
 [
   {
-    "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7"
+    "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7",
+    "reason": "Recorded as unsuccessful in the prior pass; current metadata recheck returned HTTP 200 and identified the usable Land Parcels layer."
   },
   {
     "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1",
     "reason": "First-party Erven query returned two different complete EPSG:32734 polygon geometries for the same native PRCL_KEY WCPTC067002300013260000000 (OBJECTIDs 1166856 and 1313521). The unchanged bounded qualifier sample has 246 material positive-area overlap pairs totaling 31,362.22 m², including nested and exactly duplicate outlines under distinct keys. Native-key conflict and unresolved current/historic semantics prevent a complete, unambiguous parcel adapter result. The existing production ArcGIS a"
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Prior route was recorded unsuccessful; current metadata recheck returned HTTP 200 and the native-CRS query form was usable."
   },
   {
     "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7?f=pjson"
   },
   {
-    "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7/query"
+    "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/Land_Administration/MapServer/7/query",
+    "reason": "Recorded as unsuccessful in the prior pass; current exact-point query returned HTTP 200 and one Polygon."
   },
   {
-    "url": "https://www.capetown.gov.za/Work%20and%20business/Planning-portal/Online-Planning-and-Building-Resources/Online-Zoning-Viewer"
+    "url": "https://www.capetown.gov.za/Work%20and%20business/Planning-portal/Online-Planning-and-Building-Resources/Online-Zoning-Viewer",
+    "reason": "Viewer landing page is not itself the parcel-polygon response; direct City ArcGIS viewer service configuration was followed instead."
   },
   {
-    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1/query"
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1/query",
+    "reason": "Prior query was held on the same-key/multiple-geometry and unresolved current/historic semantics; it was not repeated because the blocker is data semantics rather than access."
   },
   {
-    "url": "https://csg.dlrrd.gov.za/data.htm"
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "National agency data-description page documents spatial cadastral data but is not itself an anonymous parcel-polygon endpoint; the DFFE-hosted ArcGIS layer was used for geometry."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "The attempted inSR=4326 plus outSR=4326/f=geojson point form returned an ArcGIS error code 400 in an HTTP-200 response. A native EPSG:4148 pjson retry succeeded, so this is a request-configuration failure, not source absence."
   }
 ]

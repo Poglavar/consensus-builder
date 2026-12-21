@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://mapas.msj.go.cr/server/rest/services/SIG_CATASTRO/SIG_SER_CATASTRO/MapServer",
+    "reason": "Retained 2026-10-08 city evidence reported bounded calls timing out; no remote outage was inferred and the route was not retried after the novel FeatureServer route returned geometry."
+  },
+  {
+    "url": "https://consultas.registronacional.go.cr/registro_inmobiliario/catastro/",
+    "reason": "Direct TLS-verified curl failed certificate hostname validation for consultas.registronacional.go.cr; TLS verification was not disabled and no credentials/bypass were used."
+  },
+  {
+    "url": "https://geop6.siri.snitcr.go.cr/siri/mapa",
+    "reason": "The official viewer page reports the current IP is blocked for excess OGC data consumption; no access-control bypass or direct parcel read was attempted."
+  },
+  {
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/ArcGIS/rest/services/SIG_SER_NOMENCLATURA_PREDIAL/FeatureServer/0/query?where=1%3D1%26geometry=-84.1100972379198%2C9.94938590845043%2C-84.1060972379198%2C9.95338590845043%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CFINCA%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3",
+    "reason": "Researcher URL-construction error encoded parameter separators inside the where value; service returned the HTML REST directory rather than JSON. The same bounded probe was corrected and returned three polygons."
+  },
+  {
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/ArcGIS/rest/services/SIG_SER_NOMENCLATURA_PREDIAL/FeatureServer/0/query?where=1%3D1%26geometry=-84.1080972379198%2C9.95138590845043%2C-84.1080972379198%2C9.95138590845043%26geometryType=esriGeometryPoint%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CFINCA%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3",
+    "reason": "Researcher URL-construction error encoded parameter separators inside the where value; corrected exact-point request returned one polygon."
+  },
+  {
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/ArcGIS/rest/services/SIG_SER_NOMENCLATURA_PREDIAL/FeatureServer/0/query?where=1%3D1%26geometry=-84.0980972379198%2C9.95138590845043%2C-84.0940972379198%2C9.95538590845043%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CFINCA%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3",
+    "reason": "Researcher URL-construction error encoded parameter separators inside the where value; corrected east-window request returned three polygons."
+  },
+  {
+    "url": "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/ArcGIS/rest/services/SIG_SER_NOMENCLATURA_PREDIAL/FeatureServer/0/query?where=1%3D1%26geometry=-84.1100972379198%2C9.93938590845043%2C-84.1060972379198%2C9.94338590845043%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CFINCA%26returnGeometry=true%26outSR=4326%26f=geojson%26resultRecordCount=3",
+    "reason": "Researcher URL-construction error encoded parameter separators inside the where value; corrected south-window request returned three polygons."
+  },
+  {
+    "url": "https://mapas.msj.go.cr/server/rest/services/SIG_CATASTRO/SIG_SER_PRUEBA3/MapServer/4?f=pjson",
+    "reason": "timeout"
+  }
+]

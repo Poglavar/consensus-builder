@@ -1,27 +1,92 @@
 [
   {
-    "url": "https://www.awma.gov.gh/theassembly.php"
+    "url": "https://www.awma.gov.gh/theassembly.php",
+    "reason": "Direct fetch timed out in this attempt; indexed/current content later confirmed only municipal profile/boundaries and no parcel endpoint."
   },
   {
-    "url": "https://lgs.gov.gh/central/"
+    "url": "https://lgs.gov.gh/central/",
+    "reason": "Direct fetch timed out in this attempt; current indexed content is an MMDA directory with no regional cadastral service."
   },
   {
-    "url": "https://www.lc.gov.gh/"
+    "url": "https://www.lc.gov.gh/",
+    "reason": "Direct fetch timed out in this attempt; official indexed pages provide institutional/procedure evidence but no public polygon endpoint."
   },
   {
-    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/",
+    "reason": "Official SMD page is descriptive/procedural and does not expose a parcel API or download."
   },
   {
-    "url": "https://dlrev.org/"
+    "url": "https://dlrev.org/",
+    "reason": "Reachable, but documents a fiscal/property-rate revenue system rather than a legal cadastral parcel source; no public parcel endpoint is documented."
   },
   {
     "url": "https://igf.dlrev.org/php/dbaction.php",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://igf.dlrev.org/assets/js/portal_new.js"
+    "url": "https://igf.dlrev.org/assets/js/portal_new.js",
+    "reason": "HTTP 200, but the public portal JavaScript exposes account/OTP/property-rate flows and no parcel geometry route."
   },
   {
-    "url": "https://igf.mlgrd.gov.gh/LREinit.php?region=3"
+    "url": "https://igf.mlgrd.gov.gh/LREinit.php?region=3",
+    "reason": "HTTP 404; current production entry point is /LRE/index.php instead."
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/php/dbaction.php",
+    "reason": "HTTP 200 for getdistrictmap, but the response is district boundaries only, not cadastral parcels."
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/login2.php?app=dlplan",
+    "reason": "HTTP 302 to the production login selector; no anonymous GIS layer is exposed."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/",
+    "reason": "Shell fetch timed out; the current portal is reachable through indexed/web access but requires account authentication and sign-up CAPTCHA and exposes no public parcel-polygon route."
+  },
+  {
+    "url": "https://cpsm.cersgis.org/map/",
+    "reason": "HTTP 200, but GHeMMS is a development-activity monitoring map with administrative/project layers, not cadastral parcels."
+  },
+  {
+    "url": "https://cadis.citizen.gov.gh/",
+    "reason": "Fetch timed out; available first-party description identifies CADIS as a CitizenApp data-interoperability service, not a parcel dataset."
+  },
+  {
+    "url": "https://luspa.gov.gh/",
+    "reason": "Fetch timed out; available official description identifies LUSPA as a planning authority and no public parcel layer was found."
+  },
+  {
+    "url": "https://igf.dlrev.org/php/dbaction.php?dbaction=getdistrictmap",
+    "reason": "GET form was not the configured route; the official viewer configuration uses a POST request and the successful POST response is district boundaries only."
+  },
+  {
+    "url": "https://igf.dlrev.org/"
+  },
+  {
+    "url": "https://igf.dlrev.org/login2.php?app=dLRev"
+  },
+  {
+    "url": "https://igf.dlrev.org/portal/index.php"
+  },
+  {
+    "url": "https://igf.dlrev.org/portal/assets/js/portal_new.js"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/index.php"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/login2.php?app=dLRev"
+  },
+  {
+    "url": "https://data.gov.gh/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Ghana%20parcels"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Ghana%20cadastral"
   }
 ]

@@ -1,5 +1,21 @@
 [
   {
     "url": "https://www.city.okayama.jp/kurashi/0000074086.html"
+  },
+  {
+    "url": "https://front.geospatial.jp/moj-chizu-xml-readme/moj-chizu-shp-download/",
+    "reason": "The official documentation page returned HTTP 403 to the web fetcher; the working CKAN API and public S3 resource were used instead."
+  },
+  {
+    "url": "https://f5d44204.viewer.kintoneapp.com/public/internal/api/view/08288fcabb58677c9737844a6a2d9fb4ad2a52184f9f1df8459807124913f3cf/records/all",
+    "reason": "Guessed internal kViewer route returned HTTP 404; the viewer JavaScript's working public records-by-cursor route was followed instead."
+  },
+  {
+    "url": "https://f5d44204.viewer.kintoneapp.com/public/internal/api/records/1/08288fcabb58677c9737844a6a2d9fb4ad2a52184f9f1df8459807124913f3cf",
+    "reason": "Guessed internal kViewer route returned HTTP 404; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://f5d44204.viewer.kintoneapp.com/public/api/records/1/08288fcabb58677c9737844a6a2d9fb4ad2a52184f9f1df8459807124913f3cf",
+    "reason": "Guessed paged public route returned HTTP 404; the current viewer configuration exposes records-by-cursor instead."
   }
 ]

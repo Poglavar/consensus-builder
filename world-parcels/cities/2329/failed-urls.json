@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://geoportal.ancpi.ro/inspireview/rest/services/CP/CP_View/MapServer/1?f=pjson",
+    "reason": "Shell DNS resolution failed after two retries; web fetch of the same service returned 502."
+  },
+  {
+    "url": "https://geoportal.ancpi.ro/inspireview/rest/services/CP/CP_View/MapServer/1",
+    "reason": "Web fetch returned 502 Bad Gateway."
+  },
+  {
+    "url": "https://geoportal.ancpi.ro/inspireview/rest/services/CP/CP_View/MapServer/1/query?f=geojson&where=1%3D1&geometry=26.0996698272704%2C44.4290256362454&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CIFCID%2Cid_localId%2Cid_namespace%2Cid_versionId%2Clabel%2CnationalCadastralRef%2CvalidFrom%2CvalidTo%2CareaValue&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "Web fetch reported URL inaccessible; no response body."
+  },
+  {
+    "url": "https://geoportal.gov.ro/inspireview/rest/services/CP/CP_View/MapServer/1?f=pjson",
+    "reason": "Current migration host timed out after two shell retries and timed out through web fetch."
+  },
+  {
+    "url": "https://geoportal.gov.ro/inspireview/rest/services/CP/CP_View/MapServer/1",
+    "reason": "Web fetch timed out."
+  },
+  {
+    "url": "https://geoportal.gov.ro/inspireview/rest/services/CP/CP_View/MapServer/1/query?f=geojson&where=1%3D1&geometry=26.0996698272704%2C44.4290256362454&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CIFCID%2Cid_localId%2Cid_namespace%2Cid_versionId%2Clabel%2CnationalCadastralRef%2CvalidFrom%2CvalidTo%2CareaValue&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "Web fetch reported URL inaccessible while the current host was timing out."
+  },
+  {
+    "url": "http://geoportal.gov.ro/inspireview/rest/services/CP/CP_View/MapServer/1?f=pjson",
+    "reason": "HTTP port 80 connection timed out after two retries."
+  },
+  {
+    "url": "https://eterra.ancpi.ro/eterra/proxy/parcel",
+    "reason": "Official alternate parcel POST returned HTTP 403; no credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportal.gov.ro/"
+  },
+  {
+    "url": "https://www.pnccf.site/ro/judete/"
+  },
+  {
+    "url": "https://www.pmb.ro/servicii/urbanism"
+  },
+  {
+    "url": "https://data.europa.eu/data/datasets/-b4c66413-3e17-4e33-a4dd-10f49950eb88-"
+  }
+]

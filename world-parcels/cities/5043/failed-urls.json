@@ -1,0 +1,78 @@
+[
+  {
+    "url": "http://geoportal.capmas.gov.eg/EgyGeoInfo/default.html",
+    "reason": "Connection timed out after 25 seconds; historical CAPMAS geoportal route did not return a page or service configuration."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/EgyGeoInfo/default.html",
+    "reason": "Connection timed out after 20 seconds; no current viewer/API response."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=json",
+    "reason": "ArcGIS response code 499 Token Required; folder is not anonymously readable."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Drain?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/DRAIN_2025_F?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GroundWaterSector?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/group_11_3?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GWS_Publisher?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Hosted?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/HSMP_110?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Irr_St_attach?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Ismalia_Suez_PortSaid?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Lakes?f=json",
+    "reason": "ArcGIS response code 499 Token Required."
+  },
+  {
+    "url": "https://www.egn.gov.eg/arcexplorer/arcexplorer.html?origid=ESRI_World&server=http%3A//www.egn.gov.eg&service=PortalBaseMap&usesession=true",
+    "reason": "DNS resolution failed for the historical Egyptian SDI portal host."
+  },
+  {
+    "url": "http://egn.gov.eg/arcexplorer/arcexplorer.html?origid=ESRI_World&server=http%3A//egn.gov.eg&service=PortalBaseMap&usesession=true",
+    "reason": "DNS resolution failed for the historical Egyptian SDI portal host."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26305562c456f8cab04076b9eb100/data?f=json",
+    "reason": "The public user-created Parcels_Egypt item returned HTTP 403 subscription expired; it is not an official Dirin source."
+  }
+]

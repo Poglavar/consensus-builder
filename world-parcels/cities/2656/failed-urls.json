@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://kras.jeonnam-gwangju.go.kr/land_info/",
+    "reason": "TLS connection failed with curl SSL_ERROR_SYSCALL; no parcel response obtained."
+  },
+  {
+    "url": "http://kras.jeonnam-gwangju.go.kr/land_info/",
+    "reason": "HTTP 200 returned only a 67-byte meta-refresh to info/baseInfo/baseInfo.do; no usable parcel geometry service was exposed at this route."
+  },
+  {
+    "url": "https://api.vworld.kr/req/wfs?SERVICE=WFS&REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=lp_pa_cbnd_bubun&MAXFEATURES=3&SRSNAME=EPSG:4326&BBOX=126.867,35.163,126.870,35.166&OUTPUT=json&PROPERTYNAME=pnu",
+    "reason": "Anonymous bounded cadastral WFS request ended with curl connection failure (connection died after retries); no response polygon or schema was observed."
+  },
+  {
+    "url": "https://geomarket.kr/user/dataset/process.html.do",
+    "reason": "POST TP=sample&data_sn=906 returned a message that ZIP attachments do not support public preview; no polygon sample was exposed."
+  },
+  {
+    "url": "https://openapi.nsdi.go.kr/nsdi/eios/ServiceDetail.do?svcSe=F&svcId=F002",
+    "reason": "DNS resolution failed; no HTTP response, download route, or polygon schema was obtained."
+  },
+  {
+    "url": "https://www.vworld.kr/dtna/dtna_apiSvcList_s001.do?searchKeyword=%EC%97%B0%EC%86%8D%EC%A7%80%EC%A0%81%EB%8F%84",
+    "reason": "Connection died after retries; no official VWorld service configuration was obtained."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.ashgabat.gov.tm/",
+    "reason": "Official municipal page did not expose inspectable parcel-map/API configuration or geometry."
+  },
+  {
+    "url": "https://ashgabatcity.gov.tm/ru",
+    "reason": "Official-looking city route returned an internal fetch error; no parcel service was observed."
+  },
+  {
+    "url": "https://gozgalmayanemlakgullugy.gov.tm/addresses",
+    "reason": "Official registry address page confirms Ashgabat custody but exposes no parcel polygons or public spatial endpoint."
+  },
+  {
+    "url": "https://gozgalmayanemlakgullugy.gov.tm/aboutService",
+    "reason": "Official registry procedure page confirms land-parcel registration but is not a vector dataset/service."
+  },
+  {
+    "url": "https://online.gozgalmayanemlakgullugy.gov.tm/services",
+    "reason": "Online service catalogue is a registration/extract workflow; no public map, parcel layer or geometry response."
+  },
+  {
+    "url": "https://minagri.gov.tm/file/D%C3%B6wlet%20%C3%BDer%20kadastry%20hakynda.pdf",
+    "reason": "Official legal PDF, not an accessible parcel dataset or service endpoint."
+  },
+  {
+    "url": "https://www.turkmenistan.gov.tm/en/post/82910/cadastre-accounting-land-resources",
+    "reason": "Official digital-cadastre article provides institutional purpose evidence but no public parcel endpoint or polygon."
+  },
+  {
+    "url": "https://bilim.tm/en/article/1398",
+    "reason": "Official implementation article names an internal Ministry of Agriculture system but exposes no public map/API/download."
+  },
+  {
+    "url": "https://ashgabatyylylyk.gov.tm/news/details/1180",
+    "reason": "Official implementation announcement provides no public parcel endpoint or geometry."
+  },
+  {
+    "url": "https://www.turkmenistan.gov.tm/tk/habar/58709/dowlet-yer-kadastry-hakynda-turkmenistanyn-kanuny",
+    "reason": "Official law describes cadastral maps and Ashgabat records but does not publish a public parcel service."
+  },
+  {
+    "url": "https://gozgalmayanemlakgullugy.gov.tm/",
+    "reason": "Official registry home is institutional/procedural content; no public parcel map or polygon endpoint was exposed."
+  },
+  {
+    "url": "https://online.gozgalmayanemlakgullugy.gov.tm/",
+    "reason": "Official online registry landing page is an appointment/workflow service, not a public parcel-vector service."
+  },
+  {
+    "url": "https://www.turkmenistan.gov.tm/ru/post/58708/zakon-turkmenistana-o-gosudarstvennom-zemelnom-kadastre",
+    "reason": "Official Russian-language law confirms cadastral purpose and Ashgabat administrative coverage but publishes no public parcel endpoint."
+  },
+  {
+    "url": "https://mejlis.gov.tm/single-law/355?lang=tm",
+    "reason": "Official Turkmen-language law page provides cadastral definitions and purpose, not parcel geometry or a service endpoint."
+  }
+]

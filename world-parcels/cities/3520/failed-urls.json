@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://eamana.balady.gov.sa/gis-eexplorer/",
+    "reason": "Official Eastern Province GIS explorer GET timed out after 30 seconds; no HTTP response."
+  },
+  {
+    "url": "http://eamana.balady.gov.sa/gis-eexplorer/",
+    "reason": "HTTP alternate connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://eamana.balady.gov.sa/gis-eexplorer",
+    "reason": "Slash-normalized HTTPS route timed out after 8 seconds."
+  },
+  {
+    "url": "https://eamana.balady.gov.sa/",
+    "reason": "Official municipal host root timed out after 8 seconds."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search?bucket=1&from=1&to=50&fast=index&any=land%20parcels",
+    "reason": "National catalog API path returned HTTP 500 Service not found."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search?bucket=1&from=1&to=50&fast=index&any=%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A",
+    "reason": "Arabic national catalog API query returned HTTP 400 Invalid request."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search?from=1&to=30&any=parcel",
+    "reason": "National catalog legacy search path returned HTTP 500 Service not found."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/records/6f43ab17-a056-422a-8d7a-5594fd1f35d9/formatters/json",
+    "reason": "Template record formatter returned HTTP 400; record was not a published parcel dataset."
+  },
+  {
+    "url": "https://rega.gov.sa/rega-services/platforms/geospatial-real-estate-portal/",
+    "reason": "Official REGA geospatial portal description returned HTTP 503 on direct retrieval; no service endpoint or geometry was exposed."
+  }
+]

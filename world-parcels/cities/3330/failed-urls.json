@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://inmuebles.gov.ar/",
+    "reason": "Direct HTTPS request failed with OpenSSL unsafe legacy renegotiation disabled. TLS verification was not bypassed; official search evidence was recorded, but this route was not used as a source."
+  }
+]

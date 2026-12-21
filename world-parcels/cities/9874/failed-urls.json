@@ -1,8 +1,44 @@
 [
   {
-    "url": "https://zfcg.henan.gov.cn/luohe/list2?bz=0&channelCode=&gglb=&gglx=0&pageNo=186&pageSize=15"
+    "url": "https://zfcg.henan.gov.cn/luohe/list2?bz=0&channelCode=&gglb=&gglx=0&pageNo=186&pageSize=15",
+    "reason": "Queue-supplied prior failed route. It was not retried because the current official procurement pages already established the same project-purpose evidence and no polygon endpoint was published."
   },
   {
     "url": "https://pdsbfx.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/luohe/rootfiles/2025/09/12/6d154ec595cd4fa4b85326e37d4d57f8.pdf"
+  },
+  {
+    "url": "http://zygh.luohe.gov.cn/",
+    "reason": "Anonymous HTTP GET timed out after the bounded request/retry budget with no response headers or viewer content."
+  },
+  {
+    "url": "https://zygh.luohe.gov.cn/",
+    "reason": "Anonymous HTTPS GET with default TLS verification timed out after a bounded 15-second request; no public viewer/API was obtained."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike",
+    "reason": "The official API responded HTTP 200, but cadastral-term filters 地籍, 宗地, 不动产, and 地块 each returned totalElements=0; no parcel service or geometry exists in the returned public catalog."
+  },
+  {
+    "url": "https://tdyxypt.dnr.henan.gov.cn/",
+    "reason": "The indexed official provincial route is a land-offering/planning platform, not cadastral fabric; the live page open timed out and no parcel layer was exposed."
+  },
+  {
+    "url": "https://hngeodata.cn/account/login?client=resUiClientId",
+    "reason": "Login wall with username, password, and captcha. No login or access-control bypass was attempted; no anonymous parcel service was exposed."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "National real-estate-registration center route returned a 502 through the web fetch and exposed no anonymous Luohe parcel endpoint in search results."
+  },
+  {
+    "url": "https://www.hnzwfw.gov.cn/portal/guide/6D47E3C9513ADC5C68A19788890A11EA?region=410505000000",
+    "reason": "Public route returned only a JavaScript application shell; it described an administrative real-estate service workflow and exposed no anonymous parcel geometry, schema, or download."
+  },
+  {
+    "url": "https://pdsbfx.zfcg.henan.gov.cn/cmsweb81e27e6e/nas/webfile2024/luohe/rootfiles/2025/09/12/6d154ec595cd4fa4b85326e37d4d57f8.pdf",
+    "reason": "Queue-supplied prior failed route. The document describes cadastral survey/mapping/database work but is not an accessible parcel-polygon dataset."
+  },
+  {
+    "url": "https://hn.zhiliaobiaoxun.com/article/95889900"
   }
 ]

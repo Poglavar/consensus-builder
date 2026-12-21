@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://geomapas.natal.rn.gov.br/uploads/lotes_zona_sul_12_02_2025_c4ba6dc4ecd731c091a580ac0faaf898.geojson",
+    "reason": "Current viewer link was fetched by the web probe but refused because the body was 27,172,090 bytes; same excluded GeoNatal provider/data family, not a new-source candidate."
+  },
+  {
+    "url": "https://geomapas.natal.rn.gov.br/uploads/lotes_zona_leste_12_02_2025_2b5d592e765e3b339b0c759edb7639a2.geojson",
+    "reason": "Current viewer link was fetched by the web probe but refused because the body was 20,305,906 bytes; same excluded GeoNatal provider/data family, not a new-source candidate."
+  },
+  {
+    "url": "https://geomapas.natal.rn.gov.br/uploads/lotes_zona_oeste_12_02_2025_b7185ed0cfc138c9b4375889c11bdc95.geojson",
+    "reason": "Frozen known endpoint; current web probe refused the 34,970,590-byte body. It is excluded by source ID/provider novelty policy and prior registry evidence already documents its positive polygons and topology hold."
+  },
+  {
+    "url": "https://geomapas.natal.rn.gov.br/uploads/lotes_zona_norte_12_02_2025_59392b65890b37c086b6e34ee9afe933.geojson",
+    "reason": "Current viewer link was fetched by the web probe but refused because the body was 51,945,076 bytes; same excluded GeoNatal provider/data family, not a new-source candidate."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas",
+    "reason": "Anonymous HTTPS GET timed out after 30 seconds with curl exit 28; no response body or geometry."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Natal&uf=RN&page=0&size=3",
+    "reason": "Anonymous bounded Natal/RN request timed out after 30 seconds with curl exit 28; no response body, safe ID or polygon."
+  },
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=NATAL&uf=RN&geometria=SIM&page=0&size=3",
+    "reason": "Anonymous bounded request was not accessible through the web probe and produced no geometry response."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&request=GetCapabilities",
+    "reason": "Anonymous WFS GetCapabilities timed out after 30 seconds with curl exit 28; no layer names, CRS or schema."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&request=GetFeature&typeName=parcelas&outputFormat=GEOJSON&bbox=-35.27,-5.83,-35.20,-5.77",
+    "reason": "Anonymous bounded WFS feature request was not accessible through the web probe and produced no polygon response."
+  },
+  {
+    "url": "https://geomapas.natal.rn.gov.br/"
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php"
+  },
+  {
+    "url": "https://geomapas.natal.rn.gov.br/uploads/quadras_zona_leste_12_02_2025_99d4f2141ab6356e874207a2.geojson"
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/geodownload/geodados.php"
+  },
+  {
+    "url": "https://www.gov.br/conecta/catalogo/apis/sigef-geo"
+  },
+  {
+    "url": "https://www2.natal.rn.gov.br/_anexos/compras/anexo_num_3926.pdf"
+  }
+]

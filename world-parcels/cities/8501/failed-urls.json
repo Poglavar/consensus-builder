@@ -1,0 +1,84 @@
+[
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/",
+    "reason": "500"
+  },
+  {
+    "url": "https://land.kn.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://land.kn.gov.ng/sltr/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.kangis.gov.ng/",
+    "reason": "Official custodian page only; no parcel-vector endpoint or geometry."
+  },
+  {
+    "url": "https://www.kangis.gov.ng/gis.html",
+    "reason": "GIS department page only; no public parcel service."
+  },
+  {
+    "url": "https://www.kangis.gov.ng/maps.html",
+    "reason": "Maps page has no map configuration, layer endpoint or vector response."
+  },
+  {
+    "url": "https://www.kangis.gov.ng/sltr.html",
+    "reason": "Parcel digitization and cadastral procedure prose only; no public polygon service."
+  },
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/about",
+    "reason": "Official Bureau mandate page only; no parcel-vector endpoint."
+  },
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/cofo",
+    "reason": "C of O procedure page only; no parcel-vector endpoint."
+  },
+  {
+    "url": "https://kanogis.com/",
+    "reason": "Enterprise landing page only; no public parcel map, layer or download."
+  },
+  {
+    "url": "https://kangis.ng/",
+    "reason": "Archive showcase page only; no map, search API, polygon geometry or public dataset endpoint."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/",
+    "reason": "National catalog is live but has no cadastral parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100",
+    "reason": "Catalog page 1 of 3; no cadastral parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100&page=2",
+    "reason": "Catalog page 2; no cadastral parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100&page=3",
+    "reason": "Catalog page 3; no cadastral parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "WFS capabilities list only administrative, settlement, energy and infrastructure layers; no cadastral parcel type."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "National cadastral mandate/procedure page only; no public Dambatta parcel geometry service."
+  },
+  {
+    "url": "https://ruraldevelopment.kn.gov.ng/wp-content/uploads/2023/12/KANGIS-BILL-docx.pdf",
+    "reason": "Official KANGIS law/policy document describes cadastral data custody but exposes no downloadable parcel dataset."
+  },
+  {
+    "url": "https://kaninvest.kn.gov.ng/wp-content/uploads/KANO-STATE-BERAP-2024-PROGRESS-REPORT.pdf",
+    "reason": "Official progress report says online access to cadastral maps was a project achievement but supplies no public vector endpoint or parcel response."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=8.50494855739895%2C12.4238053853088%2C8.52494855739895%2C12.4438053853088%2CEPSG%3A4326"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=12.4238053853088%2C8.50494855739895%2C12.4438053853088%2C8.52494855739895%2CEPSG%3A4326"
+  }
+]

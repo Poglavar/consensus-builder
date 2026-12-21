@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Anonymous HTTPS request failed certificate verification with a self-signed certificate before viewer/configuration inspection; no TLS bypass used; no specific Abudwak parcel layer was identified."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Shell HTTPS request failed local CA verification; official catalog page was still reviewed via web search and showed only an out-of-area Bishoftu parcel sample."
+  },
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/",
+    "reason": "Shell DNS resolution failed for the official host; web reader later fetched the page successfully, but it exposed procedure text only and no public parcel polygons."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Shell body request timed out and web open timed out; available current deployment evidence exposed Bishoftu/Adama services, not Abudwak."
+  },
+  {
+    "url": "https://oromialand.org/",
+    "reason": "Official page returned 200 but exposed no Abudwak parcel source; current links are Oromia/Bishoftu/Addama-scoped and geographically inapplicable."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Official parcel viewer control is Adama-scoped; retained capabilities extent is outside Abudwak and no Abudwak polygon response was obtained."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official parcel viewer control is Addis-scoped and no Abudwak layer or extent was exposed."
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "https://moifar.gov.so/en/wp-content/uploads/2022/12/Dastuurka-Dowlad-Goboleedka-Galmudug.pdf"
+  },
+  {
+    "url": "https://srbofed.gov.et/"
+  }
+]

@@ -1,14 +1,29 @@
 [
   {
-    "url": "https://www.sincan.bel.tr/kentrehberi"
+    "url": "https://www.sincan.bel.tr/kentrehberi",
+    "reason": "Direct anonymous GET returned the site's human-verification/CAPTCHA page; no viewer JavaScript, service configuration, schema, or parcel geometry was available."
   },
   {
-    "url": "https://sincan.bel.tr/"
+    "url": "https://sincan.bel.tr/",
+    "reason": "Supplied prior failed URL; not retried. Current official pages were checked through the live www.sincan.bel.tr routes and search results."
   },
   {
-    "url": "https://www.turkiye.gov.tr/sincan-belediyesi-eimar-8569"
+    "url": "https://www.turkiye.gov.tr/sincan-belediyesi-eimar-8569",
+    "reason": "Supplied prior failed URL; not retried. The current Sincan municipal E-İmar index was used as the local first-party route; no public parcel-vector endpoint was evidenced."
   },
   {
-    "url": "https://cbs.sincan.bel.tr/"
+    "url": "https://cbs.sincan.bel.tr/",
+    "reason": "Supplied prior failed URL; not retried because the current official Sincan site and Ankara REST catalog were checked instead."
+  },
+  {
+    "url": "https://www.sincan.bel.tr/imarplanlari",
+    "reason": "Direct anonymous GET returned the site's human-verification/CAPTCHA page; no E-İmar or parcelation service endpoint could be extracted without bypassing access controls."
+  },
+  {
+    "url": "https://planaski.ankara.bel.tr/webgis/rest/services/askidan_inen_planlar/askiTum_inen/MapServer?f=pjson",
+    "reason": "The stale indexed service route returned an HTTP 200 response containing ArcGIS error code 500: service not found/service may be stopped or unconfigured. An earlier bounded request to the same route timed out; no layer metadata or geometry was returned."
+  },
+  {
+    "url": "https://planaski.ankara.bel.tr/webgis/rest/services/mobilServis/adresSorgu/MapServer?f=pjson"
   }
 ]

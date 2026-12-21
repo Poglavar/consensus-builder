@@ -12,9 +12,22 @@
     "reason": "indexed result; direct timeout"
   },
   {
-    "url": "https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/zcfg/btzdgkwj/t18974413.shtml"
+    "url": "https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/zcfg/btzdgkwj/t18974413.shtml",
+    "reason": "Prior attempt recorded as unsuccessful without a more specific retained reason."
   },
   {
     "url": "https://guangxi.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://wz.dnr.gxzf.gov.cn/",
+    "reason": "Current DNS resolution failed; no request was sent."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/mapgxservice/rest/services/TMP/oldTM260414new/MapServer/8/query?f=json&geometry=111.267039426206%2C23.4893972770269&geometryType=esriGeometryPoint&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CZ%20DID&returnGeometry=true&outSR=4490",
+    "reason": "Malformed probe request due to an outFields typo; corrected request succeeded."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/mapgxservice/rest/services/TMP/oldTM260414new/MapServer/8/query?f=json&geometry=111.266%2C23.488%2C111.268%2C23.490&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CZ DID&returnGeometry=false&outSR=4490",
+    "reason": "The unrestricted small central-window request timed out after 25 seconds with no response; a resultRecordCount=10 retry succeeded."
   }
 ]

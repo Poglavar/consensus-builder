@@ -1,17 +1,62 @@
 [
   {
-    "url": "https://geoportal.akt.kz/"
+    "url": "https://geoportal.akt.kz/",
+    "reason": "Current recheck failed DNS resolution; this supplied historical route was not used as an absence claim."
   },
   {
-    "url": "https://map.gov.kz/"
+    "url": "https://map.gov.kz/",
+    "reason": "Supplied historical route was not retried because the national map.gov4c.kz provider is a known source excluded by the new-source policy."
   },
   {
-    "url": "https://magda-minio-web.data.gov.kz/magda-datasets/EKGN_LANDPLOTS/egkn_land_plots/2026Q3_Aktobe_EKGN_LANDPLOTS.csv"
+    "url": "https://magda-minio-web.data.gov.kz/magda-datasets/EKGN_LANDPLOTS/egkn_land_plots/2026Q3_Aktobe_EKGN_LANDPLOTS.csv",
+    "reason": "Supplied historical route was not retried; no new source was manufactured from a known/failed national download route."
   },
   {
-    "url": "https://www.gov.kz/services/5300"
+    "url": "https://www.gov.kz/services/5300",
+    "reason": "Supplied historical route was not retried; current Kazakh eGov land-service material was checked through current indexed routes instead."
   },
   {
-    "url": "https://www.govarch.kz/ru/infosys/info/2249"
+    "url": "https://www.govarch.kz/ru/infosys/info/2249",
+    "reason": "Supplied historical route was not retried; current official Aktobe regional map evidence was available from eaqtobe.kz and eGov."
+  },
+  {
+    "url": "https://giprozem.kz/",
+    "reason": "TLS certificate validation failed; no certificate exception was used."
+  },
+  {
+    "url": "https://portal.giprozem.kz/",
+    "reason": "Connection timed out within the bounded request timeout."
+  },
+  {
+    "url": "http://portal.giprozem.kz/",
+    "reason": "Connection timed out within the bounded request timeout."
+  },
+  {
+    "url": "https://eaqtobe.kz/dutymap/api/layer-groups",
+    "reason": "HTTP 401 Bearer authentication wall; no login or token was attempted."
+  },
+  {
+    "url": "https://eaqtobe.kz/dutymap/api/layers",
+    "reason": "HTTP 401 Bearer authentication wall; no login or token was attempted."
+  },
+  {
+    "url": "https://eaqtobe.kz/map/layer-themes",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://eaqtobe.kz/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gis_aqtobe:gzk_features_moved&outputFormat=application%2Fjson&srsName=EPSG:4326&bbox=57.17,50.28,57.20,50.31,EPSG:4326&propertyName=cad_number,__gid,____gid,layername,srid,shape_area,geom&maxFeatures=3",
+    "reason": "HTTP 200 ServiceException: requested __gid is not available on gzk_features_moved; the layer was not selected."
+  },
+  {
+    "url": "https://eaqtobe.kz/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gis_aqtobe:aisgzk&outputFormat=application%2Fjson&srsName=EPSG:4326&bbox=57.17,50.28,57.20,50.31,EPSG:4326&propertyName=cad_number,__gid,____gid,layername,srid,shape_area,geom&maxFeatures=3",
+    "reason": "HTTP 200 ServiceException: requested ____gid is not available on aisgzk; the layer was not selected."
+  },
+  {
+    "url": "https://eaqtobe.kz/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gis_aqtobe:gzk_features&resultType=hits&bbox=6364135,6494908,6367474,6500136,EPSG:3857",
+    "reason": "HTTP 200 WFS response reported numberOfFeatures=0 even though the same bbox returned three features with a bounded GetFeature request; count-only resultType=hits is treated as unsupported/inconsistent and not used for completeness."
+  },
+  {
+    "url": "https://eaqtobe.kz/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=gis_aqtobe:land_parcels_moved_last&resultType=hits&bbox=6364135,6494908,6367474,6500136,EPSG:3857",
+    "reason": "HTTP 200 WFS response reported numberOfFeatures=0; this count-only behavior was inconsistent with bounded feature responses and the layer was not selected."
   }
 ]

@@ -1,5 +1,25 @@
 [
   {
     "url": "https://m.thepaper.cn/newsDetail_forward_30945429"
+  },
+  {
+    "url": "https://ghzrj.linfen.gov.cn/",
+    "reason": "Bounded HTTPS request timed out after 10 seconds; no first-party local site, viewer configuration, or service endpoint was returned. This is an access failure, not evidence that Linfen has no cadastre."
+  },
+  {
+    "url": "http://ghzrj.linfen.gov.cn/",
+    "reason": "Bounded HTTP request timed out after 10 seconds; no response body or redirect was returned. No TLS bypass or further repeated attempts were made."
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "Bounded direct HTTPS request timed out after 10 seconds from this environment; official search evidence was still available through indexed first-party pages. No repeated probing was used as absence evidence."
+  },
+  {
+    "url": "https://www.webmap.cn/mapDataAction.do?method=Search",
+    "reason": "Two bounded anonymous POST attempts using the official vector-catalog configuration and keyword 地籍 returned HTTP 500; no metadata result, download, layer, or parcel geometry was returned."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=808",
+    "reason": "The first bounded request without a normal browser user-agent returned HTTP 418; the same official page then loaded with a normal browser user-agent and was retained as catalog evidence, so this is not treated as a persistent route blocker."
   }
 ]

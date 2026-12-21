@@ -4,12 +4,62 @@
     "reason": "502"
   },
   {
-    "url": "https://ugi.ru/kartograficheskie_uslugi/gis/municipal_gis/geoinformation_system_mgis/"
+    "url": "https://ugi.ru/kartograficheskie_uslugi/gis/municipal_gis/geoinformation_system_mgis/",
+    "reason": "Supplied prior failed URL; recorded, not retried."
   },
   {
-    "url": "https://egd.ru/about/commission/kompetentsii/16870/"
+    "url": "https://egd.ru/about/commission/kompetentsii/16870/",
+    "reason": "Supplied prior failed URL; recorded, not retried."
   },
   {
-    "url": "https://admgor.nnov.ru/"
+    "url": "https://admgor.nnov.ru/",
+    "reason": "Supplied prior failed URL; unrelated Nizhny Novgorod route; recorded, not retried."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS verification failed because the host presented a self-signed certificate; no exception authorized."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 returned an empty two-byte body, not WFS capabilities."
+  },
+  {
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Timed out after bounded retries; viewer configuration could not be inspected."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?query=66%3A41%3A0512001%3A1054&thematicSearchId=2",
+    "reason": "Timed out before returning the exact Yekaterinburg parcel response."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Current WMS endpoint was inaccessible to the web fetcher; no schema or feature response."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v2/36048/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "Technical alternative was inaccessible to the web fetcher; no schema or feature response."
+  },
+  {
+    "url": "https://maps.rosreestr.ru/ArcGIS/rest/services/CadastreNew/Cadastre/MapServer?f=pjson",
+    "reason": "Legacy ArcGIS metadata request timed out."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1/66%3A41%3A0512001%3A1054",
+    "reason": "Legacy exact parcel request timed out."
+  },
+  {
+    "url": "https://gisogd66.midural.ru/",
+    "reason": "Regional live portal root timed out."
+  },
+  {
+    "url": "https://gisogd66.midural.ru/doc/usages/GISOGD.portal/help.portal_start.html",
+    "reason": "Official documentation page timed out to the live fetcher; search-indexed text was recorded separately."
+  },
+  {
+    "url": "https://xn--80afgznagjs.xn--80acgfbsl1azdqr.xn--p1ai/",
+    "reason": "Official city geoportal root failed DNS resolution."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2"
   }
 ]

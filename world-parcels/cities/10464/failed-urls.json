@@ -1,11 +1,92 @@
 [
   {
-    "url": "https://www.dljp.gov.cn/govxxgk/youyijiedao/2026-03-06/a21d668b-29ee-4080-86ef-8d741be572a7.html"
+    "url": "https://www.dljp.gov.cn/govxxgk/youyijiedao/2026-03-06/a21d668b-29ee-4080-86ef-8d741be572a7.html",
+    "reason": "Queue-supplied prior route; official Youyi scope page, but no parcel geometry endpoint. Not retried because its prior failure was retained and no new route was indicated."
   },
   {
-    "url": "https://www.dljp.gov.cn/dt/001006/001006003/001006003001/001006003001014/20240613/7a64436b-a443-4f14-9c8c-a0a7e164c2c3.html"
+    "url": "https://www.dljp.gov.cn/dt/001006/001006003/001006003001/001006003001014/20240613/7a64436b-a443-4f14-9c8c-a0a7e164c2c3.html",
+    "reason": "Queue-supplied prior route; no usable parcel layer or geometry endpoint. Not retried."
   },
   {
-    "url": "https://liaoning.tianditu.gov.cn/dalian/"
+    "url": "https://liaoning.tianditu.gov.cn/dalian/",
+    "reason": "Official Dalian map portal; direct TLS certificate validation failed and HTTP fallback timed out. Indexed content exposes general map services only, not cadastral parcels."
+  },
+  {
+    "url": "https://www.dljp.gov.cn/",
+    "reason": "Official Jinpu portal over HTTPS failed TLS validation due to an issuer/certificate problem; no TLS exception used. HTTP fallback returned only the site shell, with no parcel source."
+  },
+  {
+    "url": "http://www.dljp.gov.cn/",
+    "reason": "HTTP 200 portal shell, but no anonymous cadastral parcel layer, service endpoint or polygon download."
+  },
+  {
+    "url": "http://www.dljp.gov.cn/jinpuPortal/api/suggest?q=地籍",
+    "reason": "HTTP 401 from the official public-site search suggestion route; no parcel result."
+  },
+  {
+    "url": "http://www.dljp.gov.cn/jinpuPortal/api/suggest?q=宗地",
+    "reason": "HTTP 401 from the official public-site search suggestion route; no parcel result."
+  },
+  {
+    "url": "http://www.dljp.gov.cn/jinpuPortal/api/suggest?q=不动产",
+    "reason": "HTTP 401 from the official public-site search suggestion route; no parcel result."
+  },
+  {
+    "url": "http://www.dljp.gov.cn/jinpuPortal/meili/indexes/news/search",
+    "reason": "HTTP 401 from the official full-site search route; no parcel result. No login or access-control bypass attempted."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services",
+    "reason": "Service-directory inspection was inaccessible through the current fetch route; no parcel service listing obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services/TypicalApp/MapServer",
+    "reason": "Service root was inaccessible through the current fetch route. The indexed layer 26 was inspected separately and is vegetation, not parcels."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services/TypicalApp/MapServer/26",
+    "reason": "Reachable indexed ArcGIS layer, but first-party metadata identifies 大连北三市植被 (vegetation survey), not cadastral parcels; its extent also misses the WUP point."
+  },
+  {
+    "url": "https://zrzy.dl.gov.cn/",
+    "reason": "Dalian Natural Resources Bureau domain identified in search, but DNS resolution failed and no viewer/configuration was obtained."
+  },
+  {
+    "url": "https://www.zrzy.dl.gov.cn/",
+    "reason": "DNS resolution failed; no viewer/configuration or parcel endpoint."
+  },
+  {
+    "url": "http://zwfw.dl.gov.cn/dlPortal/index?areaCode=210213000000",
+    "reason": "Current official Jinpu portal links this service entry, but DNS resolution failed and no parcel geometry was observed."
+  },
+  {
+    "url": "https://www.lnzwfw.gov.cn/cxfw/",
+    "reason": "Official Liaoning query-service page timed out; indexed content exposed no anonymous Youyi parcel geometry route."
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index",
+    "reason": "Official national catalogue route; no Youyi/Dalian cadastral polygon dataset or service was exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Official national catalogue route; indexed resources are general geographic-information products, not an accessible Youyi parcel dataset."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://zwfw.dl.gov.cn/dlPortal/index?areaCode=210213000000"
+  },
+  {
+    "url": "http://www.dljp.gov.cn/_nuxt/OT89qGVv.js"
+  },
+  {
+    "url": "http://www.dljp.gov.cn/jinpuPortal/api/suggest?q=地籍 (and 宗地, 不动产)"
+  },
+  {
+    "url": "https://zrzy.dl.gov.cn/ and https://www.zrzy.dl.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index and https://www.webmap.cn/main.do?method=index1"
   }
 ]

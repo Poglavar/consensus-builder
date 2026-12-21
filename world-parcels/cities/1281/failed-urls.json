@@ -1,24 +1,34 @@
 [
   {
-    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1"
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1",
+    "reason": "Prior attempt on the broader Erven layer produced a repeated native PRCL_KEY with multiple complete geometries; current research uses the distinct Registered Erven layer 12 instead."
   },
   {
-    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/12"
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/12",
+    "reason": "Prior metadata/route attempt was unsuccessful, but the current requalification succeeded with layer metadata and positive Paarl probes."
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Prior attempt was blocked; current requalification succeeded after using the layer's native EPSG:4148 query CRS."
   },
   {
-    "url": "https://www.drakenstein.gov.za/sites/dw/SitePages/Spatial-Planning-Heritage-and-GIS.aspx"
+    "url": "https://www.drakenstein.gov.za/sites/dw/SitePages/Spatial-Planning-Heritage-and-GIS.aspx",
+    "reason": "Official page is accessible but exposes planning-framework documents, not an anonymous cadastral parcel polygon service."
   },
   {
-    "url": "https://gis.westerncape.gov.za/portal/home/item.html?id=134bd00a470b421daa2932095e0f60e8"
+    "url": "https://gis.westerncape.gov.za/portal/home/item.html?id=134bd00a470b421daa2932095e0f60e8",
+    "reason": "Prior portal-item route was unsuccessful; the live REST service and layer endpoint provide the usable evidence instead."
   },
   {
     "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1/query",
     "reason": "The first-party provincial Erven layer returns four distinct complete polygon geometries for one unchanged native PRCL_KEY (W023C055000800016161000001, four OBJECTIDs). The unfiltered bounded qualifier cache also has 35 distinct-ID overlaps above 0.01 m², totaling 1,530,483.9467 m² among 55 polygons; the independent geometry metric fails. Exact-ID reread and forced paging fail closed on the same native-key conflict. No published current/historical selection semantics justify suppressing source r"
   },
   {
-    "url": "https://csg.dlrrd.gov.za/"
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "The CSG homepage documents national cadastral data and links to spatial viewing, but the direct homepage is not itself a polygon API; the DFFE-hosted ArcGIS layer was used for geometry."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=18.9943496682828%2C-33.6952714688879&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&returnTrueCurves=true&f=geojson",
+    "reason": "HTTP 400 from the national layer when queried with inSR=4326 and f=geojson. A retry using source CRS EPSG:4148 and f=pjson returned five positive polygons, so this is recorded as a request-format/CRS failure only."
   }
 ]

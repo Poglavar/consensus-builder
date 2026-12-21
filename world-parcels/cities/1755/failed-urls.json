@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://geoservices.wallonie.be/arcgis/rest/services/PLAN_REGLEMENT/CADMAP_PARCELLES/MapServer/0/query?where=1%3D1&geometry=%7B%22x%22%3A5.56841796604162%2C%22y%22%3A50.6390289102718%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=CAPAKEY&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 but zero features at the immutable exact WUP point; this is a point-level miss only, not a service failure or absence finding."
+  }
+]

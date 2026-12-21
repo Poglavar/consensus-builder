@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://www.albayda.ly/",
+    "reason": "DNS resolution failed; historical municipal domain unavailable for a current parcel-map check."
+  },
+  {
+    "url": "https://albayda.ly/",
+    "reason": "DNS resolution failed; no municipal cadastral route could be inspected."
+  },
+  {
+    "url": "https://web.geodata.ly/",
+    "reason": "Web search observed HTTP 502 and direct request could not resolve the host; GeoDP route unavailable."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LSDI%3Aparcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=21.70%2C32.70%2C21.80%2C32.82%2CEPSG%3A4326",
+    "reason": "Official GeoServer returned ServiceException InvalidParameterValue: Feature type LSDI:parcel unknown; current capabilities contain no parcel type."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/ArcGIS/rest/services/Al_jmail_Cadastral_Plans_WFL1/FeatureServer/3"
+  }
+]

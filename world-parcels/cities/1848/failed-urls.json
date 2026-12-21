@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://gisportal.comune.milano.it/federated/rest/services/I1G/Catasto_Impresa1Giorno/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required. This is the municipal private source referenced by the public Portal item; the Portal description identifies Agenzia delle Entrate as the data owner, so it is an access-blocked known-provider route, not a new candidate. No access controls were bypassed."
+  },
+  {
+    "url": "https://api.us.socrata.com/api/catalog/v1?q=catasto&search_context=dati.lombardia.it",
+    "reason": "HTTP 404 from the generic Socrata catalog route; rerouted to the first-party dati.lombardia.it catalog API."
+  },
+  {
+    "url": "https://dati.lombardia.it/api/views/metadata/v1?search=catasto",
+    "reason": "Timed out after 20 seconds with no response; the first-party dataset and metadata APIs were available through /api/views/{id} and the dataset page."
+  },
+  {
+    "url": "https://gisportal.comune.milano.it/federated/rest/services/I1G/Catasto_Impresa1Giorno/MapServer",
+    "reason": "HTTP 499 Token Required. The Portal item identifies this as a private municipal proxy to the known Agenzia delle Entrate provider; no access controls were bypassed and it is not a candidate."
+  },
+  {
+    "url": "https://www.comune.milano.it/aree-tematiche/edilizia/catasto",
+    "reason": "Fresh direct TLS-verified curl returned HTTP 403. The official page was still evidenced by the current web-search result and prior saved page evidence; no repeated 403 probing was performed."
+  },
+  {
+    "url": "https://dati.lombardia.it/api/views/68w7-gci9/files/c4bcd12b-6a67-4c00-a250-bff8a7de53a3",
+    "reason": "Confirmed agricultural cadastral-reference polygon archive, but the observed public route is a file-only Socrata view. Row access returns HTTP 403 (non-tabular table) and geospatial export HTTP 400 (Unexportable view type: blobby). Its single DEFLATE SHP member expands to 68,875,676 bytes, already beyond the 67,108,864-byte aggregate ceiling before compressed downloads; DBF expands to 191,848,768 bytes. ZIP has SHP/SHX/DBF only, with no spatial/compression seek index. Byte ranges work but do not"
+  }
+]

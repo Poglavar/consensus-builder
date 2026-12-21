@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://nrlais.gov.et/pub-api/v1/parcel-data",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://nrlais.gov.et/pub-api/v1/batch-parcel-export",
+    "reason": "401"
+  },
+  {
+    "url": "https://sidamacomb.gov.et/",
+    "reason": "Official regional communication site only; no local or regional parcel geometry service."
+  },
+  {
+    "url": "https://sidamacomb.gov.et/about.php?lang=en",
+    "reason": "Regional context page only; no cadastral layer, API, or download."
+  },
+  {
+    "url": "https://portal.cheche.et/",
+    "reason": "Digital government land-management workflow; no anonymous parcel geometry and login/API authentication in current JavaScript."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "eLand/CRPRS promotional landing page; deployments shown for other cities, no Chucko parcel endpoint."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Default TLS verification failed on the official geoportal; no trusted parcel response or Chucko layer was obtained."
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/session",
+    "reason": "HTTP 403; anonymous session request requires a cookie/login."
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/admin-unit/search?q=Cheko&levels=WOREDA&limit=10",
+    "reason": "HTTP 403; no administrative identifier or parcel route returned."
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/admin-unit/search?q=Chuko&levels=WOREDA&limit=10",
+    "reason": "HTTP 403; no administrative identifier or parcel route returned."
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/status/aggregated",
+    "reason": "HTTP 403; status endpoint requires a session and is not a parcel geometry endpoint."
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/replication-status",
+    "reason": "HTTP 403; status endpoint requires a session and is not a parcel geometry endpoint."
+  },
+  {
+    "url": "https://nrlais.gov.et/geoserver/nrlais/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Reachable WFS exposes administrative/replication layers only; no parcel feature type."
+  },
+  {
+    "url": "https://nrlais.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Global WFS catalog exposes demo/admin layers only; no parcel feature type."
+  },
+  {
+    "url": "https://nrlais.gov.et/geoserver/nrlais/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=nrlais:v_replication_count_by_woreda&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=38.2332227948893%2C6.48543649798729%2C38.4332227948893%2C6.68543649798729%2CEPSG%3A4326&maxFeatures=10",
+    "reason": "Returned nine administrative/replication MultiPolygons, not cadastral parcels."
+  },
+  {
+    "url": "https://nsis.moa.gov.et/",
+    "reason": "TLS verification failed; no trusted route or parcel response inspected."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=38.3312227948893%2C6.58343649798729%2C38.3352227948893%2C6.58743649798729%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 with zero features because the official parcel layer is Addis-only; not evidence of Chucko absence."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Official parcel service is real but its published extent is Addis Ababa, not Chucko."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  }
+]

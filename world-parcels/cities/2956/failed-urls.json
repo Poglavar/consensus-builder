@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS certificate is self-signed locally; web fetch also timed out. No TLS verification bypass used."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "302 redirect to the same HTTPS host, which failed certificate verification."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS certificate is self-signed locally."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/all",
+    "reason": "Official catalogue route timed out in the current fetch."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS self-signed certificate failure; GetCapabilities not inspected."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/uploaded/documents/Bishoftu_AddressBook.pdf",
+    "reason": "Official PDF route timed out; indexed content is Bishoftu-only and not Aykel."
+  },
+  {
+    "url": "https://data.moa.gov.et/",
+    "reason": "TLS certificate chain could not be verified."
+  },
+  {
+    "url": "https://data.moa.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS unable to get local issuer certificate; GetCapabilities not inspected."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Direct API URL was inaccessible to the current web fetch; no API response observed."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_show?id=bishoft-town-parcel-code-n3",
+    "reason": "Direct API URL was inaccessible to the current web fetch; no API response observed."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoft-town-parcel-code-n3",
+    "reason": "Direct dataset page was inaccessible to the current web fetch; indexed catalogue evidence still showed Bishoftu-only scope."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official viewer fetch timed out; indexed description is Addis Ababa-only and outside Aykel."
+  },
+  {
+    "url": "https://www.data.gov.et/en_GB/",
+    "reason": "Web fetch returned 502; no parcel response observed."
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services"
+  },
+  {
+    "url": "https://amhara.gov.et/"
+  },
+  {
+    "url": "https://amhara.mui.gov.et/"
+  },
+  {
+    "url": "https://amhara.gov.et/api/bureaus"
+  },
+  {
+    "url": "https://amhara.gov.et/api/services"
+  },
+  {
+    "url": "https://amhara.gov.et/api/regional-resources"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://nsis.moa.gov.et/"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  }
+]

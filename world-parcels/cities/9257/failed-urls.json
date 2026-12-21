@@ -4,5 +4,9 @@
   },
   {
     "url": "https://www.dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/422"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/madhya-pradesh/surveys/mpbhulekh/{z}/{x}/{y}.pbf",
+    "reason": "Current live availability from the qualification environment prevents integration: both production exact-ID reads timed out after 20 seconds; a normal-TLS 45-second GET of the known positive tile and of the adjacent tile also timed out with no body. A standard Python GET to the exact provider tile returned HTTP 403 with Cloudflare error 1010. The real Datia browser app loaded but live parcel fetching failed with HTTP 502; no rendering or selection success is claimed. The provider homepage and pu"
   }
 ]

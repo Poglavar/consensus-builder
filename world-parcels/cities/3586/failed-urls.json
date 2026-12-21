@@ -1,14 +1,22 @@
 [
   {
-    "url": "https://data.city.fukuyama.hiroshima.jp/bg/dataset/digital_numbers_map"
+    "url": "https://data.city.fukuyama.hiroshima.jp/bg/dataset/digital_numbers_map",
+    "reason": "This URL was supplied as a prior failed route. The current retry returned HTTP 200 and exposed the 2026 resource, so the historical failure is not treated as a current access blocker."
   },
   {
-    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/shisanzei/351419.html"
+    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/shisanzei/351419.html",
+    "reason": "Supplied prior failed URL; no current successful parcel-vector response was obtained from that historical route. The city catalog's current Asset Tax Division dataset supplied the actionable replacement."
   },
   {
-    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/toshikeikaku/216127.html"
+    "url": "https://www.city.fukuyama.hiroshima.jp/soshiki/toshikeikaku/216127.html",
+    "reason": "The supplied prior route did not expose a machine-readable parcel polygon service. Current page/search evidence describes the fukuyamap viewer, whose displayed 地番検索 is reference-only; the city open-data ZIP was used instead."
   },
   {
-    "url": "https://houmukyoku.moj.go.jp/hiroshima/table/shikyokutou/all/hukuyama.html"
+    "url": "https://houmukyoku.moj.go.jp/hiroshima/table/shikyokutou/all/hukuyama.html",
+    "reason": "Supplied prior failed national/local registry-office route; no direct anonymous polygon response was obtained from that route. National registry-map guidance was treated as custody context, while the city ZIP was the usable source."
+  },
+  {
+    "url": "https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip",
+    "reason": "The official CKAN exact-ID datastore request for this resource (OBJEXOID=306878; only OBJEXOID requested) returns HTTP 404 Resource not found. Fresh official metadata confirms datastore_active=false and publishes only the 136793649-byte ZIP. The accessible ZIP ignores absolute/suffix Range, including If-Range and localized routes: HTTP 200, no Content-Range, body starts with the first ZIP local header. The same-revision sequential probe consumed exactly 16777216 bytes without reaching the polygo"
   }
 ]

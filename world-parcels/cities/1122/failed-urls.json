@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "url": "https://geoserverb.lapaz.gob.mx/geoserver/cartografia/gwc/service/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cartografia%3Apredios2&QUERY_LAYERS=cartografia%3Apredios2&STYLES=&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=3&CRS=EPSG%3A3857&WIDTH=800&HEIGHT=800&BBOX=-12275680%2C2751000%2C-12274080%2C2752600&I=400&J=400",
+    "reason": "HTTP 400 GWC error; the first bounded probe used an incorrect manually supplied BBOX and was not treated as source absence."
+  },
+  {
+    "url": "https://geoserverb.lapaz.gob.mx/geoserver/cartografia/gwc/service/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cartografia%3Apredios2&QUERY_LAYERS=cartografia%3Apredios2&STYLES=&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=3&CRS=EPSG%3A3857&WIDTH=800&HEIGHT=800&BBOX=-12280453.8192857%2C2767418.539437542%2C-12278853.8192857%2C2769018.539437542&I=400&J=400",
+    "reason": "HTTP 400 GWC error for GetFeatureInfo; the same layer worked through the direct WMS endpoint, so this is an endpoint-route limitation rather than a city-coverage rejection."
+  },
+  {
+    "url": "https://geoserverb.lapaz.gob.mx/geoserver/cartografia/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cartografia%3Apredios2adeudo206&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&bbox=-110.315%2C24.118%2C-110.305%2C24.125%2CEPSG%3A4326",
+    "reason": "HTTP 500; GeoServer reported PostgreSQL connection refused at 200.200.200.206:9028. Do not retry repeatedly; qualification should retry once the provider restores the backend or use the working direct WMS path."
+  }
+]

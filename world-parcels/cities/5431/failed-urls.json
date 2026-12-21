@@ -1,5 +1,81 @@
 [
   {
-    "url": "https://acl.belkuchi.sirajganj.gov.bd/"
+    "url": "https://acl.belkuchi.sirajganj.gov.bd/",
+    "reason": "Provided prior failed local route; not retried."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 503."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=89.675,24.259,89.695,24.280,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "GeoServer XML ServiceException: dmms PostgreSQL connection rejected by pg_hba.conf."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "Exact forMauza probe returned HTTP 500 Server Error; separate forPlot probes returned valid empty arrays."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "New and promising official source lead, blocked rather than candidate because no Belkuchi parcel polygon plus safe ID was observed."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Current Sirajganj upazila and Belkuchi mouza requests returned empty arrays; no parcel enumeration."
+  },
+  {
+    "url": "https://data.sob.gov.bd/",
+    "reason": "Reachable only as a login/order portal for Survey of Bangladesh products; no anonymous cadastral parcel route exposed and no login attempted."
+  },
+  {
+    "url": "https://dlrms-stg.land.gov.bd/",
+    "reason": "Reachable staging land-record/mouza-map purchase app; no public parcel-vector endpoint or anonymous polygon response exposed."
+  },
+  {
+    "url": "http://202.40.182.219:8190/iportal/web-ui/resource-center",
+    "reason": "Connection refused from the NSDI landing page's linked resource center; no layer metadata or polygon response."
+  },
+  {
+    "url": "https://belkuchi.sirajganj.gov.bd/",
+    "reason": "Direct curl failed TLS certificate verification; no certificate exception authorized or used. Indexed content showed land-record procedure but no parcel-vector service."
+  },
+  {
+    "url": "https://belkuchisadarup.sirajganj.gov.bd/pages/static-pages/6980024b35ce18e1c06e2371",
+    "reason": "Direct curl failed TLS certificate verification; indexed content showed land-information procedure but no parcel-vector service."
+  },
+  {
+    "url": "https://sirajganj.gov.bd/pages/static-pages/697fd8c935ce18e1c06d6674",
+    "reason": "Direct curl failed TLS certificate verification; indexed content showed Belkuchi mouza/dag/khatian references but no geometry service."
+  },
+  {
+    "url": "https://lged.sirajganj.gov.bd/bn/site/view/office_process_map",
+    "reason": "Direct curl failed TLS certificate verification; indexed page describes GIS-map supply, but no parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200",
+    "reason": "Prior capabilities reachable but wrong purpose: no cadastral parcel layer."
+  },
+  {
+    "url": "https://gis.lged.gov.bd/Map/Public/published-map",
+    "reason": "Prior public map reachable but wrong purpose: infrastructure/thematic content, no cadastral parcel layer."
+  },
+  {
+    "url": "https://sob.gov.bd/pages/static-pages/6922dce0933eb65569e1284b",
+    "reason": "Prior official Survey of Bangladesh page exposed topographic/GIS products and an order route, not an anonymous Belkuchi parcel service."
+  },
+  {
+    "url": "https://settlement.gov.bd/",
+    "reason": "Known-provider route from prior evidence; not retried and excluded by new-source-only policy."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Known-provider route from prior evidence; not retried and excluded by new-source-only policy."
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
   }
 ]

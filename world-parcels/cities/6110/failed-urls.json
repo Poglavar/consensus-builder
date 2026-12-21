@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "A direct anonymous GET returned a same-path HTTP 302 redirect loop; the official ?back=true catalogue route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/",
+    "reason": "Trailing-slash GET returned a same-path HTTP 302 response and no catalogue body."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Peterborough_City_Council.zip",
+    "reason": "The first direct request without the anonymous publisher session returned HTTP 302 to the same path; a session-bootstrapped request to the same official URL succeeded."
+  }
+]

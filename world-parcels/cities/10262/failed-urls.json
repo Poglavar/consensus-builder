@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://jlcity.gov.cn/",
+    "reason": "Official root URL inaccessible in the web fetch; municipal government evidence was obtained from the working www.jlcity.gov.cn and xxgk.jlcity.gov.cn pages."
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/",
+    "reason": "Official provincial root timed out in the web fetch; working provincial subpages were checked instead."
+  },
+  {
+    "url": "https://ghzr.jlcity.gov.cn/",
+    "reason": "DNS resolution failure during direct probe; municipal planning/natural-resources host unavailable from this environment."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json?catalogType=ztml",
+    "reason": "HTTP 404; no public catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json?catalogType=0",
+    "reason": "HTTP 404; no public catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json?catalogType=1",
+    "reason": "HTTP 404; no public catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json?catalogType=2",
+    "reason": "HTTP 404; no public catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/analysisCatalog/listCatalogTree.json?flag=new",
+    "reason": "HTTP 404; no public analysis catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/queryCatalogSchemeIdByUser?catalogType=ztml",
+    "reason": "HTTP 404; no public catalogue route."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/appcatalog/tree/lv1",
+    "reason": "HTTP 404; public GIS catalogue route absent."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/appcatalog/tree",
+    "reason": "HTTP 404; public GIS catalogue route absent."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/appcatalog/list",
+    "reason": "HTTP 404; public GIS catalogue route absent."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/base/map/list",
+    "reason": "HTTP 404; public GIS service route absent."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/config/base/map/extent",
+    "reason": "HTTP 404; public GIS service route absent."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/common/getFile?absolutePath=",
+    "reason": "HTTP 200 application response with FAILURE/inputStream; no public file route usable for data discovery."
+  }
+]

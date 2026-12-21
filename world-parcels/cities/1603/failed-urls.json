@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/",
+    "reason": "Initial direct GET hit a DNS resolution timeout; one later bounded retry returned HTTP 200."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/",
+    "reason": "Returned the default Apache Tomcat page rather than a usable parcel viewer shell; the configured public WFS route was found from the root main.js instead."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=geom,id&cql_filter=id%20IN%20(910044)",
+    "reason": "HTTP 200 but returned zero features; the provider's working exact-ID syntax was later established as cql_filter=id=910044."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=geom,id&cql_filter=id%20IN%20(910043)",
+    "reason": "HTTP 200 but returned zero features; IN syntax was not usable for this layer."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=geom,id&cql_filter=id%20IN%20(989897)",
+    "reason": "HTTP 200 but returned zero features; IN syntax was not usable for this layer."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=geom,id&cql_filter=ID%3D910044",
+    "reason": "HTTP 200 ServiceException: illegal property name ID; field name is case-sensitive and the working field is lowercase id."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=geom,id&featureID=qualified_spatial_units.fid-6adb7e67_1a155cd0651_-57c",
+    "reason": "HTTP 200 but returned zero features; changing GeoServer transport FID is not a safe native identity route."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&resultType=hits&srsName=EPSG%3A4326&bbox=-2.6495567424%2C32.6443597418%2C-2.6495567424%2C32.6443597418%2CEPSG%3A4326",
+    "reason": "Initial probe used latitude,longitude order instead of the service's longitude,latitude BBOX convention and returned a valid empty response; it was corrected."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&resultType=hits&srsName=EPSG%3A4326&bbox=-2.6595567424%2C32.6343597418%2C-2.6395567424%2C32.6543597418%2CEPSG%3A4326",
+    "reason": "Initial centre probe used latitude,longitude order and returned zero; not evidence of absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&resultType=hits&srsName=EPSG%3A4326&bbox=-2.6595567424%2C32.6143597418%2C-2.6395567424%2C32.6343597418%2CEPSG%3A4326",
+    "reason": "Initial west probe used latitude,longitude order and returned zero; not evidence of absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&resultType=hits&srsName=EPSG%3A4326&bbox=-2.6595567424%2C32.6543597418%2C-2.6395567424%2C32.6743597418%2CEPSG%3A4326",
+    "reason": "Initial east probe used latitude,longitude order and returned zero; not evidence of absence."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&resultType=hits&srsName=EPSG%3A4326&bbox=-2.6395567424%2C32.6343597418%2C-2.6195567424%2C32.6543597418%2CEPSG%3A4326",
+    "reason": "Initial north probe in the malformed coordinate order did not complete within the bounded orchestration window; no geometry was used."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=1&startIndex=0&propertyName=id%2Cuid%2Cgeom&CQL_FILTER=uid%3D%27ab1f6225-e004-4143-9a1c-8519e0d7d4a7%27",
+    "reason": "HTTP 400: GeoServer required an explicit sort over existing attributes; the repaired request used sortBy=id and succeeded."
+  },
+  {
+    "url": "https://sengeremadc.go.tz/storage/app/uploads/public/58a/ff8/ca7/58aff8ca7fc13990241576.pdf",
+    "reason": "HTTP 200 but current body was an HTML council shell, not a PDF or usable parcel polygon download."
+  }
+]

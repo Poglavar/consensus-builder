@@ -1,0 +1,125 @@
+[
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.4165&minY=13.5633&maxX=-2.4153&maxY=13.5644&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with EPSG:4326 but zero features in the exact-point micro-window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.421&minY=13.558&maxX=-2.411&maxY=13.568&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the WUP-point window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.431&minY=13.558&maxX=-2.421&maxY=13.568&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the west comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.411&minY=13.558&maxX=-2.401&maxY=13.568&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the east comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.421&minY=13.568&maxX=-2.411&maxY=13.578&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the north comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.421&minY=13.548&maxX=-2.411&maxY=13.558&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the south comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.441&minY=13.568&maxX=-2.431&maxY=13.578&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the northwest comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.401&minY=13.568&maxX=-2.391&maxY=13.578&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the northeast comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.441&minY=13.548&maxX=-2.431&maxY=13.558&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the southwest comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.401&minY=13.548&maxX=-2.391&maxY=13.558&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features in the southeast comparison window."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-2.429&minY=13.585&maxX=-2.419&maxY=13.595&type=PLOT",
+    "reason": "HTTP 200 FeatureCollection with zero features near the official DGI location-center returned by the location metadata endpoint."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson/576?minX=-99999&minY=-99999&maxX=99999&maxY=99999&paging=false",
+    "reason": "HTTP 200 empty FeatureCollection for the Ouahigouya location-id path; the public location metadata still names Ouahigouya id 576 and plot status true."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=cadastre&query_layers=cadastre&info_format=application/json&crs=EPSG:4326&bbox=13.558,-2.421,13.568,-2.411&width=100&height=100&i=50&j=50&feature_count=3",
+    "reason": "HTTP 200 but returned raster band values with null geometry and no parcel identity; not a usable polygon route."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities advertised no feature types; the cadastre2D service is not an actionable vector parcel layer."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=cadastre2D:cadastre&outputFormat=application/json&count=3&bbox=-2.421,13.558,-2.411,13.568,urn:ogc:def:crs:OGC::CRS84",
+    "reason": "HTTP 400 InvalidParameterValue: Feature type cadastre2D:cadastre unknown."
+  },
+  {
+    "url": "https://www.sif.bf/api/public/parcelles/autocomplete?search=OUAHIGOUYA",
+    "reason": "HTTP 400 BAD_REQUEST; public parcel autocomplete did not expose a polygon response."
+  },
+  {
+    "url": "https://sif.bf/geoserver?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 302 redirected to the GeoServer UI; the WFS service endpoint is /geoserver/wfs, which was then followed successfully."
+  },
+  {
+    "url": "https://sif.bf/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=cadastrebf:plan_cadastre_parcelles&outputFormat=application/json&srsName=EPSG:4326&propertyName=icad,commune,nsect,nqart,nstoa,nston,nilota,nilotn,nplea,nplen,estactif,geom&cql_filter=INTERSECTS(geom%2CPOINT(-2.41591710525521%2013.5638530644145))",
+    "reason": "HTTP 200 GeoJSON with zero features at the exact WUP point; this is a local point result, not a citywide absence claim."
+  },
+  {
+    "url": "https://sif.bf/geoserver/wfs",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?format=json&minX=-2.4165&minY=13.5633&maxX=-2.4153&maxY=13.5644",
+    "reason": "Current route without type filter; HTTP 200 FeatureCollection with zero features."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?format=json&minX=-2.421&minY=13.558&maxX=-2.411&maxY=13.568",
+    "reason": "Current center window without type filter; HTTP 200 FeatureCollection with zero features."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?format=json&minX=-2.6&minY=13.4&maxX=-2.3&maxY=13.7",
+    "reason": "Broad current Ouahigouya-area HTTP 200 FeatureCollection with zero features."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson/?format=json&minX=-999999&minY=-999999&maxX=999999&maxY=999999&paging=false",
+    "reason": "HTTP 200 capped control response, but no Ouahigouya feature; first observed page is Kénédougou and cannot establish city coverage."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson/OUAHIGOUYA?format=json&minX=-999999&minY=-999999&maxX=999999&maxY=999999&paging=false",
+    "reason": "HTTP 200 empty response for a name path; no city polygon response."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/576",
+    "reason": "HTTP 404; no current metadata response at this guessed REST path."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/children/576?format=json&minX=-999999&minY=-999999&maxX=999999&maxY=999999&paging=false",
+    "reason": "HTTP 200 empty child list; no parcel polygon response."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/children/O576?format=json&minX=-999999&minY=-999999&maxX=999999&maxY=999999&paging=false",
+    "reason": "HTTP 500 invalid numeric location path; no parcel response."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/cadastre/api/locations/geojson?format=json&minX=-2.421&minY=13.558&maxX=-2.411&maxY=13.568&type=PLOT",
+    "reason": "HTTP 404 path /cadastre/cadastre/api/...; followed the current relative viewer configuration incorrectly and recorded the route failure rather than retrying repeatedly."
+  },
+  {
+    "url": "https://sif.bf/",
+    "reason": "Current anonymous HTTPS connection timed out; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://sif.bf/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Current anonymous HTTPS connection timed out before WFS capabilities could be retrieved."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson"
+  }
+]

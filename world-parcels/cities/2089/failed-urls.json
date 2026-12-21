@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://www.gdtniger.ne/",
+    "reason": "Connection timed out after 10 seconds; historical national geospatial-portal lead unavailable."
+  },
+  {
+    "url": "http://www.gdtniger.ne/",
+    "reason": "Connection timed out after 10 seconds; HTTP variant unavailable."
+  },
+  {
+    "url": "https://www.gdtniger.ne/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Connection timed out after 12 seconds; no current WFS capabilities response."
+  },
+  {
+    "url": "https://www.gdtniger.ne/geonode/",
+    "reason": "Connection timed out after 12 seconds; no current viewer/catalog response."
+  },
+  {
+    "url": "https://risques-niger.org/",
+    "reason": "HTTP 200 but current content is unrelated spam/gaming/travel material rather than the historically referenced Niger geospatial portal; no parcel service exposed."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/",
+    "reason": "TLS certificate validation failed because the certificate is expired; no certificate exception was used."
+  },
+  {
+    "url": "http://www.impots.gouv.ne/",
+    "reason": "HTTP 301 redirected to HTTPS, where certificate validation failed because the certificate is expired; no exception was used."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/Arrete%20N%20231%20MF%20DGI%20DFFC%20du%2025%20juin%202020.pdf",
+    "reason": "TLS certificate validation failed in the direct request; web indexing exposed the official project text, but no polygon dataset or service endpoint was present."
+  },
+  {
+    "url": "https://urbanisme.gouv.ne/",
+    "reason": "Current HTTPS fetch timed out; no public cadastral viewer or parcel API could be inspected."
+  },
+  {
+    "url": "https://www.ignn.ne/",
+    "reason": "Current web fetch was inaccessible; the working IGNN sites were checked instead and exposed no parcel endpoint."
+  },
+  {
+    "url": "https://ignniger.org/service-cartographie.html",
+    "reason": "HTTP 200, but page is generic cartography/SIG prose and does not publish a cadastral parcel service or downloadable polygon file."
+  },
+  {
+    "url": "https://ignniger.org/le-systeme-dinformations-geographiques-sig.html",
+    "reason": "HTTP 200, but page contains generic SIG/cartography information and no cadastral layer, service configuration, or parcel geometry."
+  },
+  {
+    "url": "https://ignniger.org/produits-a-lign-n.html",
+    "reason": "HTTP 200, but catalogue lists maps, aerial photographs, and topographic products; no cadastral parcel polygon dataset."
+  },
+  {
+    "url": "https://www.ignn.net/mission-de-lignn.html",
+    "reason": "HTTP 200, but mission/product page identifies mapping responsibilities and products only; no public parcel layer."
+  },
+  {
+    "url": "https://ignniger.org/nos-projets.html",
+    "reason": "HTTP 404; no project page or parcel service route."
+  },
+  {
+    "url": "https://www.gouv.ne/index.php/actualite-des-ministeres/879-compte-rendu-de-la-reunion-presidee-par-le-ministre-de-lurbanisme-et-de-lhabitat",
+    "reason": "HTTP 200 official announcement confirms ongoing cadastral digitalisation but exposes no parcel layer, endpoint, or geometry."
+  },
+  {
+    "url": "https://ansi.ne/?p=1143",
+    "reason": "HTTP 200 official E-Cadastre/NIPU announcement confirms programme activity but exposes no public parcel endpoint or geometry."
+  },
+  {
+    "url": "https://decentralisation-niger.net/index.php/regions/maradi",
+    "reason": "HTTP 200 regional page contains administrative/population material only; no cadastral custodian endpoint or parcel polygons."
+  },
+  {
+    "url": "https://www.civitac-niger.org/fr/node/266",
+    "reason": "HTTP 200 local municipal page exposes communal-development-plan and deliberation documents only; planning material was excluded as non-cadastral."
+  },
+  {
+    "url": "https://www.nigermarches.com/appel_d_offre/recrutement-dun-cabinet-consortium-charge-de-la-collecte-des-donnees-cadastrales-et-urbanistiques-numeriques-georeferencees-sur-le-site-pilote-des-15-000-parcelles-de-bangoula/"
+  }
+]

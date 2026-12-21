@@ -1,8 +1,26 @@
 [
   {
-    "url": "https://www.hljxinxing.gov.cn/"
+    "url": "https://www.hljxinxing.gov.cn/",
+    "reason": "Prior queue evidence records an unsuccessful municipal-site route; not retried in this attempt because it did not identify a parcel service. This is not evidence that Xinxing lacks a cadastre."
   },
   {
-    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web-ui/resource-center/map"
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web-ui/resource-center/map",
+    "reason": "Prior queue evidence records an unsuccessful resource-center route; current viewer index/configuration was checked instead. This is not evidence that the provincial platform lacks cadastral data."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "418"
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "HTTP 302 to /sso/login; no credentials or access-control bypass attempted."
+  },
+  {
+    "url": "https://www.qthsbdc.org.cn/",
+    "reason": "Bounded anonymous request timed out; the linked service is labelled business registration, not cadastral data."
   }
 ]

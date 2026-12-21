@@ -1,5 +1,22 @@
 [
   {
-    "url": "https://map.ulsan.go.kr/"
+    "url": "https://map.ulsan.go.kr/",
+    "reason": "The queue-supplied prior attempt timed out; the official indexed page describes a continuous cadastral-map layer, but this route was not used as the retained geometry source."
+  },
+  {
+    "url": "https://map.ulsan.go.kr/ide.do",
+    "reason": "Direct anonymous curl failed TLS verification because the server presented an incomplete RapidSSL/DigiCert chain; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30563",
+    "reason": "The national VWorld download page for the continuous-cadastre SHP route timed out/connection-died after bounded retries; no download or polygon response was retained from that route."
+  },
+  {
+    "url": "https://kgeop.go.kr/pmap/mapGale/estate/getJusoList.do",
+    "reason": "Direct POST without the public map's session returned HTTP 403; this route was not used as the retained source."
+  },
+  {
+    "url": "https://www.kgeop.go.kr/geopass/api/getJusoList.do",
+    "reason": "Initial direct anonymous request returned HTTP 403. A normal public K-GeoP viewer session with its ordinary CSRF header then returned code 200 for bounded point requests; this is a session-bootstrap qualification detail, not an access-control bypass."
   }
 ]

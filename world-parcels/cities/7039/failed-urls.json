@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.sgriv.com/",
+    "reason": "HTTP 200 landing page, but no public parcel map, WFS, ArcGIS layer, GeoJSON endpoint, or bounded parcel geometry was exposed."
+  },
+  {
+    "url": "https://www.sgriv.com/register",
+    "reason": "HTTP 200 account-registration page; account/OTP workflow, no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.sgriv.com/login",
+    "reason": "HTTP 200 login page; credentials/Turnstile required, no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.sgriv.com/api/openapi.json",
+    "reason": "HTTP 404; no public API specification or parcel route."
+  },
+  {
+    "url": "https://www.sgriv.com/api/swagger.json",
+    "reason": "HTTP 404; no public API specification or parcel route."
+  },
+  {
+    "url": "https://rivgis.gov.ng/",
+    "reason": "DNS resolution failed; no current public RIVGIS service could be inspected."
+  },
+  {
+    "url": "http://rivgis.gov.ng/",
+    "reason": "DNS resolution failed; no current public RIVGIS service could be inspected."
+  },
+  {
+    "url": "https://www.rivgis.gov.ng/",
+    "reason": "DNS resolution failed; no current public RIVGIS service could be inspected."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/",
+    "reason": "HTTP 200 public ministry page, but only account-based planning/land application procedures; no public parcel geometry."
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/login.html",
+    "reason": "HTTP 200 login wall for the urban service; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://rsipa.riversstateapps.ng/rivers-state-ministry-of-lands-and-survey/",
+    "reason": "HTTP 200 general Ministry description; no concrete parcel endpoint or polygon download."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 official cadastral/legal-survey mandate page; service prose only, no public parcel dataset or geometry."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "HTTP 200 official service directory; request services only, no public parcel dataset or geometry."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities, but no parcel/cadastral/plot feature type is advertised."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=se4allWS:cluster_all_new&outputFormat=application%2Fjson&srsName=EPSG:4326&bbox=6.44,5.06,6.47,5.10,EPSG:4326&count=3",
+    "reason": "HTTP 200 with 3 MultiPolygons, but the layer is explicitly a building/energy cluster layer with number_of_buildings, area_km2, and grid_dist_km fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Akinima",
+    "reason": "HTTP 200, zero public ArcGIS items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Ahoada%20West",
+    "reason": "HTTP 200, zero public ArcGIS items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Rivers%20State%20parcel",
+    "reason": "HTTP 200, generic results were unrelated worldwide layers; no first-party Nigerian parcel source was found."
+  },
+  {
+    "url": "https://nigeria.africageoportal.com/",
+    "reason": "HTTP 200 public portal, but its current public content is a general Africa GeoPortal landing site and did not expose Akinima/Ahoada West cadastral data."
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure during the national-cadastre route check."
+  },
+  {
+    "url": "https://www.cadastre.gouv.cd/",
+    "reason": "DNS resolution failure during the alternate national-cadastre route check."
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "Search-result route timed out when opened; no vector endpoint was obtained."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Carea_sqm%2Cprovince%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude&limit=3",
+    "reason": "Initial anonymous probe returned 401 because of a malformed local request header; corrected retry returned 200. This was not a provider access blocker."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://formation.gouv.cd/geoportail/"
+  }
+]

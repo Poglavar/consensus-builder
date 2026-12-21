@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://ckan.pf-sapporo.jp/dataset/60c30184-fcc8-42bf-bd98-7de3128ba375/resource/4bc3c404-54da-4b0d-861b-6166104621e6/download/sapporoshi_chiban_20260101.zip",
+    "reason": "Current CKAN canonical UUID download route returned HTTP 404 for HEAD and GET despite the live package/resource metadata pointing to it; the official resource-page download route succeeded and is the candidate endpoint."
+  },
+  {
+    "url": "https://ckan.pf-sapporo.jp/dataset/60c30184-fcc8-42bf-b125-7aeb5607dbfe/resource/4bc3c404-54da-4b0d-861b-6166104621e6/download/sapporoshi_chiban_20260101.zip",
+    "reason": "An initial archive-header probe used a mistyped dataset UUID and returned HTTP 404; not a source route and not retried."
+  },
+  {
+    "url": "https://ckan.pf-sapporo.jp/dataset/60c30184-fcc8-42dc-bd98-7de3128ba375/resource/4bc3c404-54da-4b0d-861b-6166104621e6/download/sapporoshi_chiban_20260101.zip",
+    "reason": "Bounded access to this municipal ZIP is unavailable on the tested official routes: canonical and named-dataset requests ignore explicit and suffix byte ranges (HTTP 200 with the ZIP starting bytes, no Content-Range), including valid If-Range and If-Match requests. A saved 16,777,216-byte prefix scan does not reach the required ipitu.shp polygon member. The official CKAN metadata advertises only this 66,983,210-byte ZIP, has datastore_active=false, and the exact resource datastore lookup returns"
+  }
+]

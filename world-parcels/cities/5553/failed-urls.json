@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.minia.gov.eg/",
+    "reason": "Bounded anonymous GET timed out after 20 seconds; no conclusion about registry presence."
+  },
+  {
+    "url": "https://magic.minya.gov.eg/Surveying/Account/Login",
+    "reason": "HTTP 200 login wall; no anonymous parcel layer or geometry response, and no credentials were used."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "HTTP 200 official purchase/request workflow, but no public parcel-vector download or query endpoint."
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx",
+    "reason": "HTTP 200 catalogue exposes scale choices only; the public 1:2500 Dalga postback returned HTTP 500 and no map result."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/State_Property/FeatureServer?f=pjson",
+    "reason": "HTTP 200 metadata returned no layers or usable feature endpoint."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query?where=1%3D1&geometry=30.7172446428694%2C27.6488383874933&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CNAME%2CMARKAZ_NM%2CGOV_NAME&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Request succeeded but returned only an administrative CITY boundary, not a cadastral parcel; excluded as a wrong-layer result."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0?f=pjson",
+    "reason": "Request succeeded but the layer is an agricultural/statistical area polygon layer, not cadastral parcels; excluded as a wrong-layer result."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0?f=pjson",
+    "reason": "Request succeeded but the layer is a governorate boundary polygon layer, not cadastral parcels; excluded as a wrong-layer result."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx (POST scale=1:2500, search=دلجا)"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://magic.minya.gov.eg/Mundc/Home/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/ApplicationSteps.aspx"
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required on the token-free service-root request; the official public-token bootstrap was then followed."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required without the official viewer token; token-authenticated metadata succeeded."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required without the official viewer token; token-authenticated Multan metadata succeeded."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Multan/MDA_Societies/MapServer?f=pjson",
+    "reason": "HTTP 200 ArcGIS error code 499 Token Required without the official viewer token; token-authenticated MDA metadata succeeded."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4692%2C30.1869%2C71.4732%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CDistrict%2CTehsil%2CMouza%2CMouza_ID%2CKhasra_ID%2CKhewat_ID%2CType%2CJoin_Shp&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 empty FeatureCollection for the tiny exact-point-centered window. This is a zero local hit, not evidence of citywide absence."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4812%2C30.1869%2C71.4852%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CDistrict%2CTehsil%2CMouza%2CMouza_ID%2CKhasra_ID%2CKhewat_ID%2CType%2CJoin_Shp&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 ArcGIS error code 400: pagination request required an orderBy field or OID facilitation. No repeated request was made; later native-CRS ID-list queries were used."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4572%2C30.1869%2C71.4612%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CDistrict%2CTehsil%2CMouza%2CMouza_ID%2CKhasra_ID%2CKhewat_ID%2CType%2CJoin_Shp&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 ArcGIS error code 400: pagination request required an orderBy field or OID facilitation. No repeated request was made; later native-CRS ID-list queries were used."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4612%2C30.1989%2C71.4812%2C30.2189&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CDistrict%2CTehsil%2CMouza%2CMouza_ID%2CKhasra_ID%2CKhewat_ID%2CType%2CJoin_Shp&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 ArcGIS error code 400 Unable to complete operation for the WGS84 wide-window query. Native-CRS ID-list probing succeeded afterward."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4612%2C30.1589%2C71.4812%2C30.1789&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CDistrict%2CTehsil%2CMouza%2CMouza_ID%2CKhasra_ID%2CKhewat_ID%2CType%2CJoin_Shp&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 ArcGIS error code 400 Unable to complete operation for the WGS84 wide-window query. Native-CRS ID-list probing succeeded afterward."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Multan/MDA_Societies/MapServer/1/query?where=1%3D1&geometry=7956140%2C3527855%2C7956140%2C3527855&geometryType=esriGeometryEnvelope&inSR=3857&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+    "reason": "HTTP 200 ArcGIS error code 400 Unable to complete operation. The MDA layer metadata did not expose objectIdField at the MapServer layer root; a corrected query using OBJECTID_1>0 returned IDs."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Multan/MDA_Societies/MapServer/1/query?where=1%3D1&geometry=7955640%2C3527355%2C7956640%2C3528355&geometryType=esriGeometryEnvelope&inSR=3857&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+    "reason": "HTTP 200 ArcGIS error code 400 Unable to complete operation. The MDA layer was then queried with its observed OBJECTID_1 field for diagnostic sample reads."
+  },
+  {
+    "url": "https://commercialization.mdamultan.com/owc/appmenu/",
+    "reason": "Cloudflare managed challenge ('Just a moment...'); no access-control bypass was attempted and no parcel geometry was obtained from the local application portal."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4692%2C30.1869%2C71.4732%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 empty exact-point-centered window; wider native-CRS probe returned positive IDs."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4812%2C30.1869%2C71.4852%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS error 400 requiring orderBy/OID pagination support; corrected native-CRS ID-list query succeeded."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4572%2C30.1869%2C71.4612%2C30.1909&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "ArcGIS error 400 requiring orderBy/OID pagination support; corrected native-CRS ID-list query succeeded."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4612%2C30.1989%2C71.4812%2C30.2189&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "ArcGIS error 400 Unable to complete operation for the WGS84 wide-window route."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query?where=1%3D1&geometry=71.4612%2C30.1589%2C71.4812%2C30.1789&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "ArcGIS error 400 Unable to complete operation for the WGS84 wide-window route."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Multan/MDA_Societies/MapServer/1"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/api/gis/token"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/36/query"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Multan/MDA_Societies/MapServer/1/query"
+  }
+]

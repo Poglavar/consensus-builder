@@ -13,5 +13,9 @@
   },
   {
     "url": "https://banglarbhumi.gov.in/BanglarBhumi/"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/west-bengal/urban/wb-amrut/{z}/{x}/{y}.pbf",
+    "reason": "Fresh anonymous access is currently unavailable from this executor. The exact previously positive public tile returned HTTP 403 with Cloudflare error 1010 and a verified TLS connection. The production adapter independent exact reads timed out without source bytes; the real Durgapur app loaded but its tile request returned HTTP 502 and no parcels rendered. Historical positive geometry is not a substitute for current working exact reads. This establishes a current access limitation, not absent cad"
   }
 ]

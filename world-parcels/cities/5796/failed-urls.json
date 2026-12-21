@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://gisogd.stavregion.ru/",
+    "reason": "Official regional GISOGD portal: web fetch timed out; direct curl stopped at TLS certificate verification because of a self-signed certificate in the chain. No TLS exception was authorized and no parcel request was made."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Official federal current public cadastral-map destination: bounded fetch timed out. The viewer JavaScript showed NSPD WMS raster routes, but no verified polygon response was obtained from that host."
+  },
+  {
+    "url": "https://kk.reestr54.ru/stavropol/",
+    "reason": "Initial raw lat/lon POST returned HTTP 403 without current viewer Origin/Referer flow; subsequent raw-coordinate request returned badresponse. Following the downloaded JavaScript's projected-coordinate contract and CSRF/header flow succeeded, so this is an attempted-route failure, not a source blocker."
+  }
+]

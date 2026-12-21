@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&bbox=38.607%2C7.030%2C38.610%2C7.034%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 valid FeatureCollection but zero features in the Basha-centred window; published Addis extent is outside Basha, so this is wrong extent rather than absence evidence."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&bbox=38.607%2C7.030%2C38.610%2C7.034&maxFeatures=3",
+    "reason": "HTTP 200 valid FeatureCollection but zero features in the Basha-centred window; published Adama extent is outside Basha, so this is wrong extent rather than absence evidence."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed: self-signed certificate. The request was not retried with verification disabled."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 302 redirected to the same HTTPS endpoint, which failed normal TLS verification; no capabilities or layer schema was obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "TLS verification failed: unable to get local issuer certificate. The official search result was still readable through web discovery and identified the dataset as Bishoftu-only, not Basha."
+  },
+  {
+    "url": "http://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "HTTP 301 redirected to the HTTPS catalog URL; the redirected HTTPS request failed normal TLS verification."
+  },
+  {
+    "url": "https://sidama.mui.gov.et/en/home/",
+    "reason": "Two bounded anonymous GET attempts timed out after 25 seconds and 20 seconds; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.shashecity.gov.et/",
+    "reason": "HTTP 200 official city portal, but Land Management is an in-page demo/login modal with no WFS, ArcGIS, OGC API, GeoJSON, GML, or downloadable parcel polygon route; the city is also distinct from Basha."
+  },
+  {
+    "url": "https://data.gov.et/api/3/action/package_search?q=Basha",
+    "reason": "Anonymous DNS resolution failed from the request environment; no API response was obtained. The browser-searchable official catalog had no Basha parcel result."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://land.et/"
+  }
+]

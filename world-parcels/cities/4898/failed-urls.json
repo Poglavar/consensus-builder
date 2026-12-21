@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Nuneaton_and_Bedworth_Borough_Council.zip",
+    "reason": "Without the current session/back=true flow, repeated redirects reached the curl redirect limit; the session-aware ?back=true route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-spec/1?back=true",
+    "reason": "HTTP 500 during direct technical-spec probe; the downloaded GML and official GOV.UK guidance supplied the observed schema evidence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "HTTP 302 redirected to the same path in the anonymous fetch; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception: Service WFS is disabled. The static authority ZIP remains usable."
+  },
+  {
+    "url": "https://maps.warwickshire.gov.uk/gs/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 404 after the documented county OGC route; current viewer configuration uses a different test host and does not expose a parcel layer."
+  },
+  {
+    "url": "https://www.nuneatonandbedworth.gov.uk/planning-search",
+    "reason": "Accessible planning application portal, but planning records are not a cadastral parcel-vector source."
+  },
+  {
+    "url": "https://www.nuneatonandbedworth.gov.uk/downloads/file/652/eb4-settlement-boundaries-2023-",
+    "reason": "Accessible settlement-boundary planning document, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://maps.warwickshire.gov.uk/inspire/layers.json",
+    "reason": "Accessible current layer manifest, but its listed thematic layers do not include cadastral parcels."
+  }
+]

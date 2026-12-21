@@ -1,20 +1,34 @@
 [
   {
-    "url": "https://geoportal.cl/geoportal/catalog/35406/Predios"
+    "url": "https://geoportal.cl/geoportal/catalog/35406/Predios",
+    "reason": "Prior city attempt recorded this route as unsuccessful; current recheck used the working index.php route and found the same first-party catalog record."
   },
   {
-    "url": "https://www.sii.cl/destacados/impuesto_territorial/index.html"
+    "url": "https://www.sii.cl/destacados/impuesto_territorial/index.html",
+    "reason": "Prior city attempt recorded this route as unsuccessful; current official SII documentation was used instead and describes fiscal/reference cartography with restricted institutional interoperability access."
   },
   {
-    "url": "https://www.municipalidaddeantofagasta.cl/images/phocadownload/ROLREAVALUO2025.pdf"
+    "url": "https://www.municipalidaddeantofagasta.cl/images/phocadownload/ROLREAVALUO2025.pdf",
+    "reason": "Prior city attempt recorded this PDF route as unsuccessful; it is tax/assessment material rather than an anonymous parcel geometry service."
   },
   {
-    "url": "https://geoportal.cl/geoportal/catalog/download/b77b1e63-742d-335b-8649-04b5bced563e"
+    "url": "https://geoportal.cl/geoportal/catalog/download/b77b1e63-742d-335b-8649-04b5bced563e",
+    "reason": "Prior city attempt recorded this exact archive route as unsuccessful; current bounded recheck returned HTTP 200 and the archive contained PREDIOSANTOFAGASTA."
   },
   {
-    "url": "https://services6.arcgis.com/9yX8xdylSYIPqL3X/ArcGIS/rest/services/Base_de_Datos_Antofagasta_WFL1/FeatureServer/2?f=pjson"
+    "url": "https://services6.arcgis.com/9yX8xdylSYIPqL3X/ArcGIS/rest/services/Base_de_Datos_Antofagasta_WFL1/FeatureServer/2?f=pjson",
+    "reason": "Prior city attempt recorded this route as unsuccessful; it is the Propiedad_Fiscal layer, not a general cadastral parcel source, and was not retried or repackaged."
   },
   {
-    "url": "https://services6.arcgis.com/9yX8xdylSYIPqL3X/ArcGIS/rest/services/Base_de_Datos_Antofagasta_WFL1/FeatureServer/2/query"
+    "url": "https://services6.arcgis.com/9yX8xdylSYIPqL3X/ArcGIS/rest/services/Base_de_Datos_Antofagasta_WFL1/FeatureServer/2/query",
+    "reason": "Prior city attempt recorded this route as unsuccessful; the layer was not retried because it is a fiscal-property context rather than the general parcel source required here."
+  },
+  {
+    "url": "https://app.sitantofagasta.cl/admin/A/getestructuradelarbolpublico",
+    "reason": "Current anonymous request redirected HTTP 302 to /user/login; no login or access-control bypass was attempted."
+  },
+  {
+    "url": "https://app.sitantofagasta.cl/serviciomapaall",
+    "reason": "Current anonymous POST returned HTTP 500 with a server-side missing-parameter error; no repeated retries or bypass were attempted."
   }
 ]

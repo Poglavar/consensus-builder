@@ -4,25 +4,31 @@
     "reason": "400"
   },
   {
-    "url": "https://bukobamc.go.tz/"
+    "url": "https://bukobamc.go.tz/",
+    "reason": "Current direct request failed DNS resolution; official municipal report was found through search results."
   },
   {
-    "url": "https://kagera.go.tz/"
+    "url": "https://kagera.go.tz/",
+    "reason": "Current direct request failed DNS resolution; official Ministry Kagera report was available."
   },
   {
-    "url": "https://eardhi.lands.go.tz/"
+    "url": "https://eardhi.lands.go.tz/",
+    "reason": "Prior queue attempt recorded this root as unsuccessful; refreshed direct request returned HTTP 200."
   },
   {
-    "url": "https://lands.go.tz/index.php/services"
+    "url": "https://lands.go.tz/index.php/services",
+    "reason": "Prior route did not yield usable parcel polygon evidence; current Ministry pages supplied the relevant survey/cadastre prose."
   },
   {
-    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf"
+    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf",
+    "reason": "Prior route did not yield a live Bukoba parcel-vector response; it is Ministry cadastral-procedure material, not a queryable polygon dataset."
   },
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://bukobamc.go.tz/storage/app/media/uploaded-files/TAARIFA%20YA%20MWAKA%202022-2023.pdf"
+    "url": "https://bukobamc.go.tz/storage/app/media/uploaded-files/TAARIFA%20YA%20MWAKA%202022-2023.pdf",
+    "reason": "Prior direct route failed with the municipal host; the same official report was evidenced through current search results but yielded no parcel polygons."
   }
 ]

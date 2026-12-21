@@ -19,5 +19,12 @@
   },
   {
     "url": "https://lsg.urban.rajasthan.gov.in/content/dam/raj/udh/lsgs/lsg-jaipur/Order/order2019/sep/WardParisiman/bandikui.pdf"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/15/23353/13824.pbf",
+    "reason": "Supplemental public tile GET denied; no fresh parcel-category or polygon response. Earlier positive proof remains intact. Origin of denial unresolved."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/{z}/{x}/{y}.pbf"
   }
 ]

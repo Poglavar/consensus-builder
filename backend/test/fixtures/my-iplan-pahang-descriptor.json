@@ -1,0 +1,37 @@
+{
+  "id": "my-planmalaysia-iplan-lot-pahang",
+  "name": "PLANMalaysia iPLAN Lot Pahang",
+  "adapter": "arcgis",
+  "endpoint": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_06/MapServer/0",
+  "idField": "UPI",
+  "objectIdField": "OBJECTID",
+  "idType": "string",
+  "idPattern": "^[0-9A-Za-z]+$",
+  "idPrefix": "MY-IPLAN-PH-UPI-",
+  "outFields": [
+    "OBJECTID",
+    "UPI"
+  ],
+  "queryFormat": "geojson",
+  "boundsQueryMode": "object-ids",
+  "idsQueryMode": "object-ids",
+  "pageSize": 500,
+  "idBatchSize": 80,
+  "maxFeatures": 10000,
+  "maxBboxKm2": 25,
+  "maxConcurrentQueries": 1,
+  "timeoutMs": 40000,
+  "countryCode": "MY",
+  "metricSrid": 32648,
+  "cityIds": [
+    "kuantan"
+  ],
+  "sourceCrs": "EPSG:4742",
+  "operator": "PLANMalaysia; cadastral lots referenced to JUPEM",
+  "catalogueUrl": "https://scharms.planmalaysia.gov.my/arcgis/rest/services/iPLAN/LOT_06/MapServer/0?f=pjson",
+  "attribution": "PLANMalaysia iPLAN; JUPEM cadastral lots",
+  "licenceNote": "Anonymous public query observed. No explicit reuse or redistribution licence established; retain attribution. Terms require second-pass confirmation.",
+  "scope": "Pahang cadastral lot layer; tested bounded Kuantan samples. Full Kuantan/MBK coverage, source currentness, historic validity and long-term UPI continuity are unverified.",
+  "defaultForCity": true,
+  "maxResponseBytes": 16777216
+}
