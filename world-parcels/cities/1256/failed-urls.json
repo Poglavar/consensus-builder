@@ -1,6 +1,0 @@
-[
-  {
-    "url": "https://api.geoportail.afor.ci/parcels/map",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
-  }
-]

@@ -1,6 +1,0 @@
-[
-  {
-    "url": "https://www.arcgis.com/sharing/rest/content/items/f8c028dcde01465fa80f1f73e6f592d7/data?f=json",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
-  }
-]

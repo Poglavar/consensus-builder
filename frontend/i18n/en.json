@@ -4336,6 +4336,10 @@
     },
     "city": {
         "labels": {
+            "hyderabad": "Hyderabad, India",
+            "rio_de_janeiro": "Rio de Janeiro, Brazil",
+            "jakarta": "Jakarta, Indonesia",
+            "sisulu_village": "Sisulu Village, South Africa",
             "mandvi": "Mandvi, India",
             "bhuj": "Bhuj, India",
             "nahariyya": "Nahariyya, Israel",
