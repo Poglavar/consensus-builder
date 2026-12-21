@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://bic.cd/",
+    "reason": "HTTP 200 public homepage, but current provider text says service is available for Nord-Kivu and Sud-Kivu and exposes no Tshela parcel layer or download."
+  },
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "HTTP 200 SPA shell; current route is authentication-gated and no anonymous Tshela geometry was exposed by the viewer."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cparcel_type%2Cprovince%2Cville%2Ccommune%2Cquartier%2Carea_sqm%2Cgps_coordinates%2Clatitude%2Clongitude&ville=ilike.*Tshela*&limit=50",
+    "reason": "HTTP 200 with Content-Range */0; no Tshela rows or polygon was returned."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cparcel_type%2Cprovince%2Cville%2Ccommune%2Cquartier%2Carea_sqm%2Cgps_coordinates%2Clatitude%2Clongitude&province=ilike.*Kongo*&limit=50",
+    "reason": "HTTP 206 count 210, but the observed first page contained Matadi TEST-* fixtures only; no Tshela geometry or real Tshela record was returned."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Cgps_coordinates&parcel_number=not.ilike.*TEST*&limit=1",
+    "reason": "HTTP 200 count 1; the only non-test control row was Goma/Nord-Kivu, outside Tshela."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions",
+    "reason": "Official Tshela jurisdiction directory is accessible but exposes no parcel polygons, map service, or download route."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Official formal search procedure is accessible but requires a user request and personal/identity fields; no anonymous parcel geometry endpoint is exposed and no request was submitted."
+  },
+  {
+    "url": "https://kongocentral.gouv.cd/",
+    "reason": "HTTP 200, but the official Kongo-Central governorate portal states that the site is under construction and exposes no cadastral service or parcel layer."
+  },
+  {
+    "url": "https://www.kongocentral.gouv.cd/",
+    "reason": "TLS verification failed because the certificate subject does not match the www hostname; no TLS exception was used or authorized."
+  },
+  {
+    "url": "https://amenagement.gouv.cd/Fpresse.html",
+    "reason": "Official territorial-planning page mentions the GEO RDC/Data Terra Congolais project but exposes no current cadastral parcel endpoint, layer, or Tshela polygon."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?ville=ilike.*Tshela*",
+    "reason": "HTTP 200, count 0; no Tshela row or polygon."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?province=ilike.*Kongo*",
+    "reason": "HTTP 206, count 210, but observed rows were Matadi TEST-* fixtures rather than Tshela data."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?parcel_number=not.ilike.*TEST*",
+    "reason": "The only non-test control row was Goma/Nord-Kivu, outside Tshela."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://osm2cdr.ru/map/republique-democratique-du-congo/kongo-central/tshela/"
+  },
+  {
+    "url": "https://landapps.tech/"
+  }
+]

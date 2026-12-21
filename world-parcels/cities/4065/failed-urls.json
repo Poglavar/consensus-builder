@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Stafford_Borough_Council.zip",
+    "reason": "Initial direct curl 302 loop; existing anonymous bootstrap succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Official WFS is disabled; static GML ZIP is the usable route."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "CP.CadastralParcel WMS is view-only/queryable=0 and exposes no vector IDs/geometry."
+  },
+  {
+    "url": "https://www.staffordbc.gov.uk/borough-maps",
+    "reason": "Ward/car-parking map, not cadastral parcels."
+  },
+  {
+    "url": "https://www.staffordbc.gov.uk/the-plan-for-stafford-borough",
+    "reason": "Planning/policy map, not cadastral parcels."
+  },
+  {
+    "url": "https://www.staffordbc.gov.uk/planning-datasets",
+    "reason": "Planning/designation layers, not cadastral parcels."
+  },
+  {
+    "url": "https://map.staffordshire.gov.uk/publicmap/en-GB/PublicMap/Boundaries",
+    "reason": "Regional boundary/thematic viewer, no cadastral parcel route evidenced."
+  },
+  {
+    "url": "https://www.staffordshire.gov.uk/Your-council-and-democracy/Transparency/Documents/Parking-data/Staffordshire-Civil-Parking-Enforcement-Annual-Report-2011-12.pdf",
+    "reason": "HTTP 403 and unrelated parking report; no bypass attempted."
+  }
+]

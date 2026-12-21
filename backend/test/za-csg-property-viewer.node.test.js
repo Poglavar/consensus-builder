@@ -14,7 +14,7 @@ const descriptor = {
     idsQueryMode: 'object-ids', pageSize: 1, maxFeatures: 2000, maxBboxKm2: 2
 };
 
-function provider({ incomplete = false, ignoreWhere = false } = {}) {
+function provider({ incomplete = false, ignoreWhere = false, maxResponseBytes } = {}) {
     const rows = structuredClone(fixture.response.features), calls = [];
     const fetchImpl = async (input, init = {}) => {
         const url = new URL(input), params = new URLSearchParams(init.body || url.search);
@@ -36,9 +36,9 @@ function provider({ incomplete = false, ignoreWhere = false } = {}) {
             const objects = params.get('objectIds').split(',').map(Number);
             data = { ...fixture.response, features: rows.filter(row => objects.includes(row.properties.OBJECTID)) };
         }
-        return { ok: true, status: 200, json: async () => structuredClone(data) };
+        return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
     };
-    return { rows, calls, source: createArcgisParcelSource(descriptor, { fetchImpl }) };
+    return { rows, calls, source: createArcgisParcelSource({ ...descriptor, ...(maxResponseBytes === undefined ? {} : { maxResponseBytes }) }, { fetchImpl }) };
 }
 
 test('repeated PRCL_KEY polygons retain distinct full-geometry hashes matching discovery', async () => {
@@ -104,7 +104,18 @@ test('malformed references fail before network I/O and unsafe identity modes are
         await assert.rejects(source.queryIds([bad]), /Invalid|different source/);
     }
     assert.equal(calls.length, 0);
-    for (const extra of [{ queryFormat: 'esri-json' }, { nativeGeometryMode: 'parts' }, { boundsQueryMode: 'offset' }, { overlapResolution: 'derived-ground-v1' }]) {
+    for (const extra of [{ queryFormat: 'pbf' }, { nativeGeometryMode: 'parts' }, { boundsQueryMode: 'offset' }, { overlapResolution: 'derived-ground-v1' }]) {
         assert.throws(() => createArcgisParcelSource({ ...descriptor, ...extra }), /Invalid ArcGIS/);
     }
+});
+
+// The production adapter now supports Esri JSON as well as GeoJSON; PBF remains unsupported.
+test('bounded CSG streaming preserves full GeoJSON and rejects oversized decoded responses', async () => {
+    const bounded = provider({ maxResponseBytes: 16 * 1024 * 1024 });
+    const result = await bounded.source.queryIds([fixture.expectedIds[1]]);
+    assert.equal(result.complete, true);
+    assert.deepEqual(result.features.map(feature => feature.id), [fixture.expectedIds[1]]);
+    assert.deepEqual(result.features[0].geometry, fixture.response.features[1].geometry);
+    const tooSmall = provider({ maxResponseBytes: 1 });
+    await assert.rejects(tooSmall.source.queryIds([fixture.expectedIds[1]]), /byte limit/);
 });

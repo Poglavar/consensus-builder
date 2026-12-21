@@ -1,5 +1,26 @@
 [
   {
-    "url": "https://khulnacity.portal.gov.bd/site/page/fd8b3a16-8c66-4981-b28b-8fa2bcb5a18c/"
+    "url": "https://khulnacity.portal.gov.bd/site/page/fd8b3a16-8c66-4981-b28b-8fa2bcb5a18c/",
+    "reason": "Prior queue failure supplied with the record; not retried because it is not a current parcel service lead."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable; no WFS capabilities response."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 503 Service Unavailable on the viewer-configured HTTP route; no WFS capabilities response."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "POST forMauza diagnostics at the exact WUP point and four bounded windows returned HTTP 500 JSON Server Error each time; no polygon response. This is a service error, not an absence claim."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=89.5363,22.8272,89.5563,22.8472,EPSG:4326&maxFeatures=10&outputFormat=application/json",
+    "reason": "HTTP 200 WFS ServiceException; backend PostgreSQL rejected the GeoServer host in pg_hba.conf, so no geometry was returned. Retry after the service database access is repaired."
+  },
+  {
+    "url": "https://khulnacity.gov.bd/pages/static-pages/6922dc07933eb65569e0e07d",
+    "reason": "Public fetch timed out; no parcel service response."
   }
 ]

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://mlgcda.com.ng/lga/doma",
+    "reason": "Official Doma LGA profile returned administrative/chieftaincy content only; no cadastral parcel route or geometry."
+  },
+  {
+    "url": "https://nagis.na.gov.ng/",
+    "reason": "Official state GIS/land-administration page was reachable, but no anonymous parcel layer, viewer, or polygon endpoint was exposed."
+  },
+  {
+    "url": "https://nagis.na.gov.ng/about-us",
+    "reason": "Official NAGIS agency page documents state GIS responsibility but exposes no parcel service or geometry."
+  },
+  {
+    "url": "https://nagis.na.gov.ng/how-to-register-land",
+    "reason": "Official procedure confirms a GIS Cadastral system but provides no public vector endpoint, schema, or polygon response."
+  },
+  {
+    "url": "https://nagis.na.gov.ng/SRO-application",
+    "reason": "Application page embeds a Google Form; it is not an anonymous parcel dataset or viewer."
+  },
+  {
+    "url": "https://nagis.na.gov.ng/download/documents/rMjzcMKMI7lGjhhBHsOY4v78kTnQK4OnsGeCwrJI.pdf",
+    "reason": "First-party procedure PDF names Doma Urban Area and cadastral workflows but contains no downloadable parcel polygons or public service endpoint."
+  },
+  {
+    "url": "https://nasarawastate.gov.ng/lands-town-planning/",
+    "reason": "Official state land/ministry landing page links to NAGIS but contains no parcel vector service."
+  },
+  {
+    "url": "https://naudb.ng/",
+    "reason": "Official urban-development site exposes planning, development-control, and street-mapping services, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://nasarawastate.gov.ng/map-of-nasarawa-state/",
+    "reason": "Official administrative/LGA map page; Doma is listed but no parcel geometry or safe parcel ID is present."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100&q=cadastral",
+    "reason": "National catalog response contained no cadastral or parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "National WFS capabilities contained no cadastral or parcel feature type."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Federal cadastral-survey request prose only; no anonymous Doma parcel dataset or polygon service."
+  },
+  {
+    "url": "http://nagis.org/",
+    "reason": "Legacy official domain returned an application-instantiation/MySQL connection error."
+  },
+  {
+    "url": "https://nagis.org/",
+    "reason": "Legacy domain TLS handshake failed; no bypass or certificate exception attempted."
+  },
+  {
+    "url": "https://sivandesign.com/company/global-projects/nagis-nasarawa-gis/",
+    "reason": "Vendor project description confirms land-information-system implementation history but is not a first-party parcel service and exposes no current Doma polygons."
+  },
+  {
+    "url": "https://cad-atlas.com/cities/nigeria/nasarawa/",
+    "reason": "Commercial CAD source offers site-plan/linework downloads, not a first-party cadastral parcel dataset; excluded."
+  }
+]

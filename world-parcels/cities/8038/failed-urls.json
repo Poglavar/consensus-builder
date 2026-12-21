@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://www.denpasarkota.go.id/page/peta-denpasar",
+    "reason": "HTTP 200, but inspected page exposed raster planning/administrative/street maps and no parcel polygon service."
+  },
+  {
+    "url": "https://dota.denpasarkota.go.id/id/Peta",
+    "reason": "HTTP 200, but current map exposed kelurahan/admin polygons and markers, not cadastral parcels."
+  },
+  {
+    "url": "https://geoportal.baliprov.go.id/csw?service=CSW&version=3.0.0&request=GetRecords&typeNames=csw30:Record&elementSetName=full&resultType=results&outputFormat=application/json&maxRecords=100",
+    "reason": "HTTP 200 with zero catalog records; no parcel layer returned."
+  },
+  {
+    "url": "https://geoportal.baliprov.go.id/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&elementSetName=full&resultType=results&outputFormat=application/json&maxRecords=100",
+    "reason": "HTTP 200 XML-as-JSON response with numberOfRecordsMatched=0."
+  },
+  {
+    "url": "https://geoportal.baliprov.go.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403; no public provincial parcel capabilities obtained."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 403 from the official host; no polygon capabilities obtained."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds; no response or polygon obtained."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404 Next-app response; current relative map route is not a directly public WMS endpoint."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404 Next-app response; no direct WMS capabilities obtained."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "POST proxy attempt with the direct BHUMI service URL returned HTTP 400 because the target response was HTML rather than expected JSON; a second relative-URL variant returned HTTP 400 because the proxy could not parse a relative URL. No access controls were bypassed."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000",
+    "reason": "HTTP 200 catalog response contained seven resources but none was a Denpasar cadastral parcel polygon dataset."
+  },
+  {
+    "url": "https://satudata.denpasarkota.go.id/dataset/jenis-tanah/resource/e45c67ce-5929-47c1-9582-d28ccc772dbd?inner_span=True",
+    "reason": "Official spatial resource is Jenis Tanah thematic data, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://geoportal.denpasarkota.go.id/id/dataset?_tags_limit=0&res_format=ZIP",
+    "reason": "Official catalogue exposed thematic ZIP/SHP datasets; no parcel dataset was identified."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/22/query?f=pjson&where=1%3D1&returnCountOnly=true&geometry=115.20%2C-8.66%2C115.24%2C-8.62&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+    "reason": "Successful service response with count 0 for the exact-centre bounded window; local miss only, not evidence of citywide absence."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/22/query?f=pjson&where=1%3D1&returnCountOnly=true&geometry=115.15%2C-8.68%2C115.23%2C-8.60&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects",
+    "reason": "Successful service response with count 0 for the central bounded window; central coverage remains unresolved."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/22"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/22?f=pjson"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer?f=pjson"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/info/iteminfo?f=pjson"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/22/query"
+  },
+  {
+    "url": "https://damamandala.denpasarkota.go.id/prasantiadmin/api/persil"
+  }
+]

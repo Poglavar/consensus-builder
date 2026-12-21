@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Hartlepool_Borough_Council.zip",
+    "reason": "Initial direct anonymous route returned HTTP 302 to the identical ZIP path/self-redirect behavior; the ordinary public session-cookie flow later succeeded."
+  },
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "Three current anonymous/configuration-specific POST attempts (without Origin, with Origin, and with Origin plus the manifest ETag) returned HTTP 403. The official direct session flow succeeded, so this is a relay/deployment transport blocker rather than evidence against the source."
+  }
+]

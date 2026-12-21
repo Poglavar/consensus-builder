@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "The first browser/web retrieval reported a same-path redirect loop; the current ordinary anonymous HMLR session flow reached the catalogue successfully."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cheltenham_Borough_Council.zip",
+    "reason": "The first browser/web retrieval reported a same-path redirect loop; the current ordinary session/bootstrap flow reached the signed publisher archive successfully."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?Request=Getcapabilities&Service=WMS",
+    "reason": "The web retrieval could not consume the XML content type. A direct versioned WMS GetCapabilities request succeeded and listed inspire:CP.CadastralParcel."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception response stated Service WFS is disabled; the downloadable Cheltenham GML archive is the usable vector route."
+  }
+]

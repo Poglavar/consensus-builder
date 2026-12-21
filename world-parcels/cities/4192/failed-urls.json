@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Saved endpoint without back=true returned HTTP 302 to the identical path; the current back=true catalogue route was usable. This is a route/session failure, not source absence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "HTTP 302 to the identical path. The current download catalogue and concrete authority archive remained independently usable."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cannock_Chase_District_Council.zip",
+    "reason": "The first response was HTTP 302 self-redirect followed by a signed public redirect; the ordinary anonymous follow-up returned HTTP 200 and the archive was SHA-256 verified."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled. The official static ZIP remained a usable polygon route."
+  },
+  {
+    "url": "https://www.cannockchasedc.gov.uk/residents/other/online-mapping",
+    "reason": "The first-party local page exposes council property/service mapping and a public ArcGIS organization link, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://cannockchasedc.maps.arcgis.com/home/index.html",
+    "reason": "The public route resolved to a generic ArcGIS organization home; no Cannock cadastral parcel layer or concrete parcel feature service was evidenced."
+  },
+  {
+    "url": "https://cannockchasedc.maps.arcgis.com/home/js/arcgisonline/config.js",
+    "reason": "The public configuration was generic ArcGIS Online portal configuration and exposed no Cannock parcel item or layer URL."
+  },
+  {
+    "url": "https://www.cannockchasedc.gov.uk/council/about-us/transparency-open-data",
+    "reason": "The first-party transparency page describes public land/building layers and other open-data subjects, not a general cadastral parcel-vector dataset."
+  },
+  {
+    "url": "https://www.staffordshire.gov.uk/environment/map",
+    "reason": "The first-party regional map index exposes boundaries, land charges, planning, rights of way, heritage and environmental maps, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.staffordshire.gov.uk/environment/environmental-maps-plans-and-aerial-photos",
+    "reason": "The first-party county page exposes environmental, heritage, access and aerial/map facilities, not a general cadastral parcel-vector dataset; regional cadastre is inapplicable because HMLR is the England-and-Wales custodian."
+  },
+  {
+    "url": "https://www.staffordshire.gov.uk/council-and-democracy/open-data-and-access-information",
+    "reason": "The first-party county open-data page exposed general information-access/open-data material, not an anonymous cadastral parcel-vector service."
+  }
+]

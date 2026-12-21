@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Halton_Borough_Council.zip",
+    "reason": "Initial direct no-cookie follow returned repeated HTTP 302/self-redirect until the ordinary source-scoped anonymous session/bootstrap flow was used; the later bounded retry succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: ServiceUnavailable, Service WFS is disabled. Static GML archive remains usable."
+  },
+  {
+    "url": "https://www4.halton.gov.uk/Pages/councildemocracy/onlinemapping.aspx",
+    "reason": "HTTP 200 local map portal, but listed layers are planning/wards/environmental/council infrastructure rather than general cadastral parcel polygons."
+  },
+  {
+    "url": "https://www4.halton.gov.uk/Pages/councildemocracy/gis-data.aspx",
+    "reason": "HTTP 200 published-GIS page, but no general cadastral parcel-vector download was evidenced in the inspected page."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Official guidance fetch encountered a redirect loop in the browser/search route; search-indexed official guidance and the live GML archive supplied the required CRS/format evidence."
+  }
+]

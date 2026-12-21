@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "Self-signed TLS certificate; verification was not bypassed."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/map/tiles/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=agate_ivanovgo:agate_ivanovgo_geo_gkn_parcel_exist_88519c4d&outputFormat=application/json&srsName=EPSG:4326&bbox=40.969,56.989,40.989,57.009,EPSG:4326&maxFeatures=5",
+    "reason": "Current WFS did not recognize the layer hash from the positive spatial-search record."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/map/tiles/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=agate_ivanovgo:agate_ivanovgo_geo_gkn_parcel_exist_7ad5bb4e&outputFormat=application/json&srsName=EPSG:4326&bbox=40.969,56.989,40.989,57.009,EPSG:4326&maxFeatures=5",
+    "reason": "Backend database connection timeout returned as XML exception."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/map/tiles/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=agate_ivanovgo:agate_ivanovgo_geo_gkn_parcel_exist_7ad5bb4e&outputFormat=application/json&srsName=EPSG:4326&bbox=40.975,56.993,40.985,57.003,EPSG:4326&resultType=hits",
+    "reason": "One retry produced the same backend database connection timeout; retries stopped."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/map/tiles/wfs?request=GetFeature&typeName=agate_ivanovgo:agate_ivanovgo_geo_gkn_parcel_exist_88519c4d&outputFormat=application/json&cql_filter=key%20in%20(1000230001066355)",
+    "reason": "Old layer hash was unknown to current WFS."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/map/tiles/wfs?service=WFS&version=1.1.0&request=DescribeFeatureType&typeName=agate_ivanovgo:agate_ivanovgo_geo_gkn_parcel_exist_7ad5bb4e",
+    "reason": "Bounded request timed out without a schema response."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/api/v1/spatialsearch/agate_ivanovgo/docs/4561786.242482354/7759667.473795648",
+    "reason": "Exact WUP point returned no parcel; point miss only."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/api/v1/spatialsearch/agate_ivanovgo/docs/4561705.753472161/7759587.274038666",
+    "reason": "West bounded point returned no parcel; point miss only."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/api/v1/spatialsearch/agate_ivanovgo/docs/4561783.677115717/7759505.523662816",
+    "reason": "South bounded point returned no parcel; point miss only."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/api/v1/spatialsearch/agate_ivanovgo/docs/4562985.927616284/7760118.672902451",
+    "reason": "Separate north/east bounded point returned no parcel; point miss only."
+  },
+  {
+    "url": "https://agate-gisogd.ivanovoobl.ru/api/v1/spatialsearch/agate_ivanovoobl/docs/4561783.677115717/7759505.523662816",
+    "reason": "Regional-schema alternative returned no parcel at the bounded point; not used as Ivanovo city coverage."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "The web fetcher observed a redirect loop on this bare route; the official ?back=true download index and ordinary anonymous bootstrap route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/North_Northamptonshire_Council.zip",
+    "reason": "Initial no-cookie GET returned HTTP 302 back to the same path and no archive body; ordinary anonymous session/bootstrap retry succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML ServiceUnavailable: Service WFS is disabled. Static first-party GML archive remains usable."
+  },
+  {
+    "url": "https://www.northnorthants.gov.uk/applications-appeals-and-enforcement/view-planning-applications-and-mapping/view-local-plan-mapping",
+    "reason": "First-party planning/local-plan map, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://www.northnorthants.gov.uk/planning-strategies-and-plans/kettering-site-specific-part-2-local-plan",
+    "reason": "Kettering policy/planning map and allocations, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://experience.arcgis.com/experience/2bc9f688b5444d74a4a9b73e83ce10c8",
+    "reason": "Council ArcGIS planning experience; no anonymous general cadastral parcel layer was evidenced."
+  }
+]

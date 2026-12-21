@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1%26geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CNOMDEPTO%2CNRO_PADRON%26returnGeometry=true%26outSR=4326%26f=geojson",
+    "reason": "Malformed probe: ampersands were encoded into the where value; the endpoint returned an HTML error page rather than JSON."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1%26geometry=-56.20%2C-34.93%2C-56.14%2C-34.84%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%2CNOMDEPTO%2CNRO_PADRON%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26f=geojson",
+    "reason": "Malformed probe: ampersands were encoded into the where value; the endpoint returned an HTML error page rather than JSON."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 and parcel attributes were returned, but every tested feature had geometry null; not usable as the retained polygon response."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.20%2C-34.93%2C-56.14%2C-34.84&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 and three parcel attributes were returned, but all feature geometries were null."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "HTTP 200 and three parcel attributes were returned, but no geometry members were present."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&resultRecordCount=1&f=json",
+    "reason": "HTTP 200 exact-window response returned attributes only; no geometry member was present."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=5382&resultRecordCount=1&f=json",
+    "reason": "HTTP 200 native-CRS response returned attributes only; no geometry member was present."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=4326&resultRecordCount=1&f=pjson",
+    "reason": "HTTP 200 pretty-JSON response returned attributes only; no geometry member was present."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?objectIds=208506&outFields=*&returnGeometry=true&f=pjson",
+    "reason": "HTTP 200 exact OBJECTID response returned attributes only; no geometry was present."
+  },
+  {
+    "url": "https://web.snig.gub.uy/arcgisserver/rest/services/Uruguay/SNIG_Catastro?f=pjson",
+    "reason": "HTTP 200 ArcGIS error payload code 400 Invalid URL; the working service path is the MapServer URL listed in the candidate."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&outSR=4326&resultRecordCount=1&f=json",
+    "reason": "HTTP 200 exact-window response returned attributes only; no geometry member was present."
+  },
+  {
+    "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/CATASTRO/MapServer/3/query?where=1%3D1&geometry=-56.1715939930456%2C-34.8675939930456%2C-56.1695939930456%2C-34.8655939930456&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNOMDEPTO%2CPADRON&returnGeometry=true&resultRecordCount=1&f=pjson",
+    "reason": "HTTP 200 pretty-JSON response returned attributes only; no geometry member was present."
+  },
+  {
+    "url": "https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_mdg_parcelas_geom&tipo=gis",
+    "reason": "HTTP 200 HTML generator page, not the parcel bytes; the page's form action was followed to the documented ZIP URL, which succeeded."
+  }
+]

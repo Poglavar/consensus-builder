@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Projectos/Corredorzambezia_Duats/FeatureServer/0",
+    "reason": "promising-access-blocked"
+  },
+  {
+    "url": "https://www.cmmilange.gov.mz/",
+    "reason": "Official municipal home is reachable but exposes no public parcel vector, map API or download."
+  },
+  {
+    "url": "https://www.cmmilange.gov.mz/servicos",
+    "reason": "Lists land/legalization services but exposes no anonymous parcel geometry or parcel IDs."
+  },
+  {
+    "url": "https://www.cmmilange.gov.mz/servicos/urbanizacao",
+    "reason": "Urbanization page lists lot plans and approvals as services but has no public cadastral layer or download."
+  },
+  {
+    "url": "https://municipe.cmmilange.gov.mz/",
+    "reason": "Anonymous portal is a service/news entry point with login functionality; no parcel map or public vector endpoint was exposed."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Município_de_Milange/MapServer",
+    "reason": "Current official municipal MapServer is thematic only: health units, markets, terminals, neighborhoods and risk polygons; no cadastral parcel layer."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/CMCMPlanCadastroLayersVisualizacao/FeatureServer",
+    "reason": "Real parcel layer, but service description and extent identify Matola municipal cadastre, not Milange."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/CMCV/CMCVPlanCadastroLayersOperacionais/FeatureServer",
+    "reason": "Real parcel/talhão layer, but service description identifies Vilankulo municipal cadastre, not Milange."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/MEF/RCSNIPPlanCadastroLayersOperacionais/FeatureServer",
+    "reason": "Polygon layer is a project-coordinate collection for MEF/e-SNIP, not a cadastral parcel layer, and its extent is outside Milange."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Projectos/CorredorMaputoPlanCadastroDuats/FeatureServer",
+    "reason": "DUAT polygons are explicitly limited to the Maputo corridor and do not cover Milange."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Projectos/Corredorzambezia_Duats/FeatureServer/0",
+    "reason": "Same official Zambézia DUAT route returns 499 Token Required; no access-control bypass attempted."
+  },
+  {
+    "url": "https://gis.fnds.gov.mz/server/rest/services/Plataforma/Dados_Gerais1/MapServer",
+    "reason": "HTTPS certificate chain is not trusted by the current client; TLS verification was not disabled. The exposed service is mining-cadastre context, not land parcels."
+  },
+  {
+    "url": "https://gis.fnds.gov.mz/server/rest/services/Sustenta/DUATs/FeatureServer/0",
+    "reason": "Child DUAT service metadata timed out without bytes; the public parent SUSTENTA layer was used instead."
+  },
+  {
+    "url": "http://gis.fnds.gov.mz/server/rest/services/Sustenta/DELCOM/FeatureServer",
+    "reason": "Child service metadata timed out; parent metadata identifies DELCOM as community delimitation, not parcel cadastre."
+  },
+  {
+    "url": "https://www.dppfz.co.mz/admin/php/files/Balanco_Anual_2023_CEP%5B1%5D.pdf",
+    "reason": "Official provincial report URL was returned by search evidence, but the direct client request failed DNS resolution; no unsupported direct extraction was claimed."
+  },
+  {
+    "url": "http://gis.fnds.gov.mz/server/rest/services/Sustenta/SUSTENTA/FeatureServer/5/query?where=distrito%3D%27Milange%27&returnCountOnly=true&f=pjson",
+    "reason": "Successful anonymous query returned count=0; this is a bounded source-scope result, not evidence that Milange has no cadastre."
+  },
+  {
+    "url": "http://gis.fnds.gov.mz/server/rest/services/Sustenta/SUSTENTA/FeatureServer/5"
+  },
+  {
+    "url": "http://gis.fnds.gov.mz/server/rest/services/geomapMADER_MIL1/FeatureServer"
+  }
+]

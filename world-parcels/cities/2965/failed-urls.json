@@ -1,0 +1,134 @@
+[
+  {
+    "url": "https://gis.esaulet.kz/server/rest/services/Sloi_geoportala_otkrytiy_kontur_0702/MapServer/53/query",
+    "reason": "HTTP 200 with zero parcel features for three bounded Almaty windows; metadata/keywords identify an Astana-focused service."
+  },
+  {
+    "url": "https://mapalmaty.kz/",
+    "reason": "HTTP 500 at the official map entrypoint; ArcGIS REST routes on the same host remained reachable."
+  },
+  {
+    "url": "http://mapalmaty.kz/",
+    "reason": "Connection refused on HTTP."
+  },
+  {
+    "url": "https://mapalmaty.kz/index.html",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://mapalmaty.kz/api",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://mapalmaty.kz/geoserver",
+    "reason": "HTTP 404; the working public service is ArcGIS REST."
+  },
+  {
+    "url": "https://map.almobl.kz/",
+    "reason": "Regional portal returned 502/timeout; it describes Almaty Region, which is not the separately administered city of Almaty."
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/dataset/magda-ds-91243404-79a7-4274-9f85-bba1bbfaf981",
+    "reason": "Official page exposed a JavaScript-only shell in the inspected route; no anonymous polygon response, download or API was established."
+  },
+  {
+    "url": "https://www.gov.kz/org/almaty-zher/activities/10963?lang=kk",
+    "reason": "The web reader could not fetch the Kazakh-language page directly; search results and the Russian official page exposed the same municipal map link."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer",
+    "reason": "blocked-before-polygon-observation"
+  },
+  {
+    "url": "https://alag.kz/",
+    "reason": "Empty reply from server (curl status 52) on two ordinary TLS/HTTP1.1 requests; no public viewer or parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; current official viewer parcel MapServer unavailable."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZem2/MapServer/",
+    "reason": "HTTP 404 HTML; trailing slash did not restore the same service."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkZemPnt2/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; official parcel-point fallback unavailable."
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/gzk21/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; current page configuration's alternate service route unavailable."
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/aisgzkZem/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; historical/current-folder parcel service unavailable."
+  },
+  {
+    "url": "https://aisgzk.kz/arcgis/rest/services/aisgzkZem2/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; direct ArcGIS path not exposed."
+  },
+  {
+    "url": "https://aisgzk.kz/arcgis/rest/services/gzk21/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; direct alternate service path unavailable."
+  },
+  {
+    "url": "https://aisgzk.kz/aisgzk/Proxy/aisgzkTopo2/MapServer?f=pjson",
+    "reason": "HTTP 404 HTML; official viewer service host route unavailable."
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/api/v0/registry/records/magda-ds-91243404-79a7-4274-9f85-bba1bbfaf981?aspect=dcat-dataset-strings&aspect=dataset-distributions&aspect=dcat-distribution-strings&aspect=source&aspect=publishing",
+    "reason": "HTTP 404 JSON for the requested public record aspects; page/API metadata did not expose a polygon distribution."
+  },
+  {
+    "url": "https://magda-minio-web.data.gov.kz/magda-datasets/EKGN_LANDPLOTS/egkn_land_plots/2026Q3_p1_Almaty_EKGN_LANDPLOTS.csv",
+    "reason": "TLS verification failed due to a self-signed certificate; TLS was not disabled and no exact certificate exception was authorized."
+  },
+  {
+    "url": "https://portal.giprozem.kz/",
+    "reason": "Connection timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://portal.giprozem.kz/readme",
+    "reason": "Connection timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://portal.giprozem.kz/api/geoserver/status",
+    "reason": "Connection timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/aisgzkTopo/MapServer?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://aisgzk.kz/maps/rest/services/aisgzkPch/MapServer?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://aisgzk.kz/arcgis/rest/services/aisgzkTopo2/MapServer?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://aisgzk.kz/arcgis/rest/services/aisgzkoz/MapServer?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/api/v0/registry-read-only/records/magda-ds-91243404-79a7-4274-9f85-bba1bbfaf981?aspect=dcat-dataset-strings&aspect=dataset-distributions&aspect=dcat-distribution-strings&aspect=source&aspect=publishing",
+    "reason": "404"
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/api/v0/search/?q=Земельные%20Участки%20Алматы",
+    "reason": "400"
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/api/v0/search/?q=Almaty",
+    "reason": "404"
+  },
+  {
+    "url": "https://ashyq.data.gov.kz/api/v0/search/?query=Almaty",
+    "reason": "404"
+  }
+]

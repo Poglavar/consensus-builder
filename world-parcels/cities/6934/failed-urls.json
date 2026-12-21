@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://catastro.sf.tabasco.gob.mx/cartografia/visor-cartografico-de-tabasco/",
+    "reason": "Official viewer page did not yield a response: HTTP/2 PROTOCOL_ERROR, HTTP/1.1 DNS timeout, and IP-pinned empty reply."
+  },
+  {
+    "url": "https://catastro.sf.tabasco.gob.mx/wp-content/uploads/mapas/centro1/data/ZONA1_2.js",
+    "reason": "Direct static parcel-layer request returned an empty reply; no geometry or attributes were available."
+  },
+  {
+    "url": "http://catastro.sf.tabasco.gob.mx/",
+    "reason": "HTTP fallback returned an empty reply."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 403 on two anonymous attempts; probing stopped after repeated access denial."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/cgi-bin/mapserv?map=/wms/ran_wfs.map"
+  },
+  {
+    "url": "https://visortabasco.com/"
+  },
+  {
+    "url": "https://www.datos.gob.mx/dataset/inventario_inmuebles/resource/28f9d9b1-e367-4304-bd4b-6e18c37a5ebc"
+  },
+  {
+    "url": "https://www.gob.mx/ran/es/articulos/ya-conoces-el-sistema-de-informacion-geoespacial-sig"
+  },
+  {
+    "url": "https://situ.sedatu.gob.mx/veide"
+  }
+]

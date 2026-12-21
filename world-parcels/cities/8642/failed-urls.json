@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404 from the current BHUMI application; no public GeoServer capabilities."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/proxy/http://10.20.20.142:80/geoserver/umum/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 308 normalization followed by HTTP 404 current application page; internal upstream was not reached and no bypass attempted."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/umum/wms?layer=Persil&filter=&BBOX=15232959.120151553,-511503.86966673087,15242977.87432295,-504803.49069767713",
+    "reason": "HTTP 404 body Forbidden; no bounded Timika map or feature response."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 body Forbidden; no capabilities or extent."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 404 body Forbidden; app tile proxy did not expose capabilities."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "Anonymous bounded POST returned HTTP 404 body Forbidden; no parcel polygon or safe ID."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi",
+    "reason": "Public proxy returned HTTP 400 after upstream returned Forbidden text; no feature geometry."
+  },
+  {
+    "url": "https://geosvc.atrbpn.go.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Timed out after 30 seconds with TLS verification enabled; service availability/extent unresolved."
+  },
+  {
+    "url": "https://sigma.mimikakab.go.id/",
+    "reason": "TLS certificate expired; verification failure recorded and no certificate bypass used."
+  },
+  {
+    "url": "http://sigma.mimikakab.go.id/",
+    "reason": "HTTP 301 redirect to the expired HTTPS endpoint."
+  },
+  {
+    "url": "https://geoportal.mimikakab.go.id/",
+    "reason": "TLS certificate expired; GeoNode download/API route could not be reached safely."
+  },
+  {
+    "url": "https://geoserver.cirebonkota.go.id/geoserver/bpn/ows"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/13"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter%5Bdefault%5D%5B_eq%5D=true&filter%5Bstatus%5D%5B_eq%5D=published&fields=*,fields.*"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources?format=json&page_size=1000"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta"
+  },
+  {
+    "url": "https://sigma.mimikakab.go.id/layanan"
+  },
+  {
+    "url": "https://www.atrbpn.go.id/berita/mengenal-bhumi-atrbpn-cara-menelusuri-informasi-pertanahan"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
+  }
+]

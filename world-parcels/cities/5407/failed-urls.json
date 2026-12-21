@@ -1,20 +1,111 @@
 [
   {
-    "url": "https://kot-bandarlampung.atrbpn.go.id/"
+    "url": "https://kot-bandarlampung.atrbpn.go.id/",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://bandarlampungkota.ina-sdi.or.id/"
+    "url": "https://bandarlampungkota.ina-sdi.or.id/",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=persil"
+    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=persil",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=pertanahan"
+    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=pertanahan",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=tanah"
+    "url": "https://satudata.bandarlampungkota.go.id/api/public/v1/dataset-records?per_page=100&search=tanah",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://sippn.menpan.go.id/api/api/v1/layanan-publik/8105875/pdf"
+    "url": "https://sippn.menpan.go.id/api/api/v1/layanan-publik/8105875/pdf",
+    "reason": "Supplied prior failed URL; the retained search result establishes a local BPN procedure, not parcel geometry."
+  },
+  {
+    "url": "https://smarttani.bandarlampungkota.go.id/api/v1/gis/layers?layer=all",
+    "reason": "HTTP 401 INVALID_API_KEY; no key was guessed or requested."
+  },
+  {
+    "url": "https://smarttani.bandarlampungkota.go.id/api/v1/gis/boundary",
+    "reason": "HTTP 401 INVALID_API_KEY."
+  },
+  {
+    "url": "https://tataruang.bandarlampungkota.go.id/api/wms?LAYER=tataruang_bandarlampung%3Apola_ruang_rtrw_bandar_lampung&bbox=105.20,-5.45,105.32,-5.34&width=256&height=256",
+    "reason": "HTTP 200 GeoServer ServiceException from an incomplete exploratory WMS request; layer is planning, not cadastral."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0&STYLES=",
+    "reason": "HTTP 403 Forbidden."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 403 Forbidden; no vector capabilities."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WFS&VERSION=2.0.0&REQUEST=DescribeFeatureType&typeName=bhumi_persil&outputFormat=application/json",
+    "reason": "HTTP 403 Forbidden; no vector schema."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&INFO_FORMAT=application/json&FORMAT=image/png&TRANSPARENT=true&QUERY_LAYERS=bhumi_persil&LAYERS=bhumi_persil&STYLES=&SRS=EPSG:4326&BBOX=105.23,-5.43,105.30,-5.36&WIDTH=256&HEIGHT=256&X=133&Y=125&FEATURE_COUNT=5",
+    "reason": "HTTP 403 Forbidden; no parcel feature-info geometry or attributes."
+  },
+  {
+    "url": "https://geoportal.lampungprov.go.id/home/",
+    "reason": "HTTP 403 Cloudflare managed challenge; no bypass attempted."
+  },
+  {
+    "url": "https://geoportal.lampungprov.go.id/gis/rest/services?f=pjson",
+    "reason": "HTTP 403 Cloudflare managed challenge."
+  },
+  {
+    "url": "https://geoportal.lampungprov.go.id/gis/rest/services",
+    "reason": "HTTP 403 Cloudflare managed challenge."
+  },
+  {
+    "url": "https://www.geoportal.lampungprov.go.id/home/",
+    "reason": "Connection failed while following the public provincial portal route; no bypass attempted."
+  },
+  {
+    "url": "https://geoportal.lampungprov.go.id/gis/sharing/rest/content/items/1d5dd707d437472eab1341f6145b44a9/data?f=json",
+    "reason": "HTTP 403 Cloudflare managed challenge."
+  },
+  {
+    "url": "https://geoportal.lampungprov.go.id/gis/sharing/rest/content/items/a1e5a623070548178a7f40323ecf90cf/data?f=json",
+    "reason": "HTTP 403 Cloudflare managed challenge."
+  },
+  {
+    "url": "https://smarttani.bandarlampungkota.go.id/peta"
+  },
+  {
+    "url": "https://tataruang.bandarlampungkota.go.id/peta"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/panel/items/layers?filter%5Bdefault%5D%5B_eq%5D=true&filter%5Bstatus%5D%5B_eq%5D=published&fields=*,fields.*"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer"
+  },
+  {
+    "url": "https://tataruang.bandarlampungkota.go.id/api/legend?LAYER=tataruang_bandarlampung%3Apola_ruang_rtrw_bandar_lampung"
+  },
+  {
+    "url": "https://tataruang.bandarlampungkota.go.id/api/wfs?LAYER=tataruang_bandarlampung%3Apola_ruang_rtrw_bandar_lampung&bbox=105.20,-5.45,105.32,-5.34"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/peta"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=bhumi_persil&STYLES=&SRS=EPSG:4326&BBOX=105.23,-5.43,105.30,-5.36&WIDTH=256&HEIGHT=256"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=bhumi_persil&STYLES=&SRS=EPSG:4326&BBOX=105.22,-5.47,105.29,-5.40&WIDTH=256&HEIGHT=256"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum"
   }
 ]

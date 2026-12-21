@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "url": "https://map.comune.catania.it/index.php/view/map?project=Catasto_Georef&repository=sit",
+    "reason": "Initial default-CA curl failed because the provider omitted its intermediate certificate; the route was later rechecked through the public indexed page and the service was accessed with a source-specific validated intermediate. TLS verification was not disabled."
+  },
+  {
+    "url": "https://map.comune.catania.it/index.php/lizmap/service?repository=sit&project=Catasto_Georef&SERVICE=WFS&VERSION=1.0.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 403 ServiceException: Access forbidden to the service."
+  },
+  {
+    "url": "https://etnaopen.comune.catania.it/dataset/e57d9719-cf07-421b-bc25-ace0cc6aeb87/resource/b7e8c0b9-ae30-4bcf-a2c7-97f57239f44c/download/getcapabilities_1.3.0.xml",
+    "reason": "HTTP 403 from the municipal open-data resource download; the dataset page itself remains accessible."
+  },
+  {
+    "url": "http://etnaopen.comune.catania.it/dataset/e57d9719-cf07-421b-bc25-ace0cc6aeb87/resource/b7e8c0b9-ae30-4bcf-a2c7-97f57239f44c/download/getcapabilities_1.3.0.xml",
+    "reason": "HTTP route timed out; no TLS bypass used."
+  },
+  {
+    "url": "http://sit.comune.catania.gov.it/clientweb?codiceente=C351&longt=2523640.036105&latd=4147459.98123&baselayer=ortofoto2012&zoomlevel=2&wmsLogicalName=Particelle%20catasto%20terreni",
+    "reason": "DNS resolution failed; this older viewer route was not retried."
+  }
+]

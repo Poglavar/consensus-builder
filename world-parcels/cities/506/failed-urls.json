@@ -1,14 +1,67 @@
 [
   {
-    "url": "https://geoportal.portovelho.ro.gov.br/"
+    "url": "https://geoportal.portovelho.ro.gov.br/",
+    "reason": "Carried-forward failed URL from the queue; not retried because current official index and service metadata supplied the updated route."
   },
   {
-    "url": "https://geoportal.portovelho.ro.gov.br/geosservicos.html"
+    "url": "https://geoportal.portovelho.ro.gov.br/geosservicos.html",
+    "reason": "Carried-forward failed URL from the queue; current search/index evidence confirms the page and its WFS/WMS description, but direct fetch was not used for geometry."
   },
   {
-    "url": "https://portovelho-portal-geo360.portovelho.ro.gov.br/"
+    "url": "https://portovelho-portal-geo360.portovelho.ro.gov.br/",
+    "reason": "Carried-forward failed URL from the queue; public search result showed the portal route, but it did not yield an anonymous parcel geometry response."
   },
   {
-    "url": "https://geoportal.portovelho.ro.gov.br/mapas_municipais.html"
+    "url": "https://geoportal.portovelho.ro.gov.br/mapas_municipais.html",
+    "reason": "Carried-forward failed URL from the queue; current search result showed municipal thematic layers but not cadastral parcel polygons."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/",
+    "reason": "Two direct HTTPS GET attempts, including IPv4, timed out after 10 seconds; stopped retries."
+  },
+  {
+    "url": "http://tiles-portovelho-geo360.portovelho.ro.gov.br/",
+    "reason": "HTTP 404; plain HTTP virtual host does not expose pg_tileserv."
+  },
+  {
+    "url": "http://tiles-portovelho-geo360.portovelho.ro.gov.br/index.json",
+    "reason": "HTTP 404; plain HTTP does not expose the catalog route."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.lote.json?bbox=-63.88,-8.79,-63.85,-8.75&limit=3",
+    "reason": "The public web retrieval tool reported the query URL inaccessible; direct HTTPS access to the same host timed out. No zero-result inference was made."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.lote.json?bbox=-63.88,-8.79,-63.85,-8.75&limit=1",
+    "reason": "The public web retrieval tool reported the query URL inaccessible; no feature response was obtained."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.lote.json?bbox=-63.95,-8.84,-63.72,-8.67&limit=3",
+    "reason": "The public web retrieval tool reported the broad bounded query URL inaccessible; no absence inference was made."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.lote/14/5285/8592.pbf",
+    "reason": "The public web retrieval tool could not access the binary tile URL; no polygon was inferred."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/geom.lote.html",
+    "reason": "Alternative first-party lot preview route returned a cache miss and no geometry."
+  },
+  {
+    "url": "https://geo360.portovelho.ro.gov.br/",
+    "reason": "Direct HTTPS GET timed out after 10 seconds; the official viewer could not be used to reach the configured parcel service."
+  },
+  {
+    "url": "https://geoportal.portovelho.ro.gov.br/download.html",
+    "reason": "Direct web fetch timed out; search-index evidence later confirmed the official page exists, but no parcel download was obtained."
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.lote.json"
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/index.json"
+  },
+  {
+    "url": "https://tiles-portovelho-geo360.portovelho.ro.gov.br/cadastro.imobiliario.json"
   }
 ]

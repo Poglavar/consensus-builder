@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.catastro.gov.py/api/v1/public/departamentos",
+    "reason": "Official viewer public lookup endpoint returned HTTP 500. This prevented decoding the observed dpto codes; it did not block the WFS geometry route."
+  },
+  {
+    "url": "https://www.catastro.gov.py/geoserver/ows",
+    "reason": "One repaired WFS request combining bbox and CQL_FILTER=dpto='A' returned an OGC exception stating bbox and CQL_FILTER are mutually exclusive. The route was then used successfully with bbox-only queries; no access control was bypassed."
+  },
+  {
+    "url": "https://geoportal.paraguay.gov.py/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw%3ARecord&constraintLanguage=CQL_TEXT&constraint=AnyText%20LIKE%20%27%25catastro%25%27",
+    "reason": "The official national Geoportal CSW route could not be resolved by the direct request (DNS failure in this environment). The web-indexed Geoportal and developer page were still reviewed; no cadastral polygon layer from that catalogue was used."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer/32/query",
+    "reason": "Exact WUP point query and a 6 m WGS84 centre window both returned HTTP 200 with zero features. This is an empty probe, not evidence of citywide absence; a wider 1 km window returned 662 polygons."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer",
+    "reason": "The ArcGIS service-directory root redirected the web fetch to a login page, although the public layer metadata and query endpoints remained anonymously readable."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/wp-content/uploads/2026/02/CIUDAD_DE_ASUNCION_CATASTRAL_A0_VER_02_02_2026.pdf",
+    "reason": "The official downloadable cadastral map was indexed but the fetch exceeded the tool content-size limit. It was treated as map evidence only, not as a parcel-vector source."
+  },
+  {
+    "url": "https://www.catastro.gov.py/visor/?snc=geo",
+    "reason": "The initial HTML is only a JavaScript application shell and did not itself contain geometry. The current bundled JavaScript was then inspected and successfully followed to the public WFS configuration."
+  },
+  {
+    "url": "https://geoportal.paraguay.gov.py/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords",
+    "reason": "Direct request failed DNS resolution in this environment."
+  },
+  {
+    "url": "https://www.catastro.gov.py/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=snc%3Aparcelas_activas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=443638.625%2C7200840%2C444038.625%2C7201240%2CEPSG%3A32721&propertyName=id%2Cshape&maxFeatures=3",
+    "reason": "Current WFS refresh was not readable through the available HTTPS fetch because of the same expired certificate/access failure; no TLS verification was disabled."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer/32/query?f=json&where=1%3D1&geometry=-57.5499415260112%2C-25.3178298972871&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=catastro.sigasu.Lote.objectid_1&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 with zero features at the exact immutable WUP point; point-level miss only, not evidence of citywide absence."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer/32/query?f=json&where=1%3D1&geometry=-57.551%2C-25.319%2C-57.549%2C-25.316&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=catastro.sigasu.Lote.objectid_1&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "HTTP 200 with zero features in a small window near the exact WUP point; bounded empty probe only."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer/32/query?f=geojson&where=1%3D1&geometry=-57.636%2C-25.2871%2C-57.6357%2C-25.2867&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=catastro.sigasu.Lote.objectid_1&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "HTTP 400: ArcGIS reported the requested output format is unsupported. The same query succeeded with f=json and was converted only for the retained sample without simplifying geometry."
+  },
+  {
+    "url": "https://www.asuncion.gov.py/arcgis/rest/services/Mapa_Web/Mapa_General/MapServer/32/query?f=geojson&...",
+    "reason": "HTTP 400: requested output format unsupported; f=json succeeded."
+  }
+]

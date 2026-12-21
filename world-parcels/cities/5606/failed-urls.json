@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "TLS certificate subject-name mismatch for the requested host; no service response accepted and TLS verification was not disabled."
+  },
+  {
+    "url": "http://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failed for the www HTTP alternate host."
+  },
+  {
+    "url": "http://geoportal.gov.sd/",
+    "reason": "No response within the bounded request attempt; the geoportal host was not usable."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed before WFS capabilities could be retrieved."
+  },
+  {
+    "url": "http://kassalastate.gov.sd/",
+    "reason": "DNS resolution failed; the state site was not available for a parcel-service inspection."
+  },
+  {
+    "url": "https://kassalastate.gov.sd/",
+    "reason": "DNS resolution failed; the state site was not available for a parcel-service inspection."
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://ggim.un.org/country-reports/documents/Sudan-2024-Country-Report.pdf"
+  },
+  {
+    "url": "https://tahapress.net/?p=7061"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://geoportal.icpac.net/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://maps.rcmrd.org/arcgis/rest/services/Sudan"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  }
+]

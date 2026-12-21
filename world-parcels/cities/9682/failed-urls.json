@@ -1,11 +1,50 @@
 [
   {
-    "url": "https://fcglzx.nanyang.gov.cn/"
+    "url": "https://fcglzx.nanyang.gov.cn/",
+    "reason": "Direct HTTPS GET returned HTTP 403 from the first-party registration-centre site; public search indexing and the separate nybdc.cn hall were used instead."
   },
   {
     "url": "https://nygtzy.nanyang.gov.cn/ztzl/bdcdj/"
   },
   {
     "url": "https://fcglzx.nanyang.gov.cn/2024/05-31/410740.html"
+  },
+  {
+    "url": "http://222.143.63.46:8090/portal-servicemanager/resource/data/full",
+    "reason": "401"
+  },
+  {
+    "url": "http://222.143.63.46:7080/mainframe/servicehome",
+    "reason": "404"
+  },
+  {
+    "url": "https://fcglzx.nanyang.gov.cn/2023/07-21/322601.html",
+    "reason": "Official page was visible in search indexing, but direct page fetch returned HTTP 403; no service configuration was obtained from it."
+  },
+  {
+    "url": "http://111.6.77.71:8090/",
+    "reason": "Current public viewer redirect target timed out twice before HTTP headers/body; repeated access was stopped. Concrete retry action: retry the same signed redirect from the current nybdc.cn hall when this host is reachable, then inspect its viewer configuration and bounded parcel query."
+  },
+  {
+    "url": "https://hnsgis.cn/",
+    "reason": "TLS certificate validation failed because the certificate was expired; no source-specific TLS exception was authorized, so no insecure retry was made."
+  },
+  {
+    "url": "http://www.nybdc.cn/"
+  },
+  {
+    "url": "http://www.nybdc.cn/YWBL/CadastralMap"
+  },
+  {
+    "url": "https://fcglzx.nanyang.gov.cn/zwxxgk/znjs/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2"
   }
 ]

@@ -1,14 +1,51 @@
 [
   {
-    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/F6F07B3A976F4126A6198D06D437A63A/index.shtml"
+    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/F6F07B3A976F4126A6198D06D437A63A/index.shtml",
+    "reason": "Prior route recorded as unsuccessful; current official evidence is available through the related provincial article, but this URL did not yield a public parcel service endpoint."
   },
   {
-    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/C5608CC6D147485E98A81D4006ED2201/index.shtml"
+    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/C5608CC6D147485E98A81D4006ED2201/index.shtml",
+    "reason": "Article is accessible as registry prose and parcel-count evidence only; no public polygon endpoint or download is exposed."
   },
   {
-    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/39E5A03A52EA4CEE893814D503CF5EB4/index.shtml"
+    "url": "https://ysj.ln.gov.cn/ysj/gdgz/jz/39E5A03A52EA4CEE893814D503CF5EB4/index.shtml",
+    "reason": "Prior route recorded as unsuccessful and did not yield a public parcel geometry endpoint."
   },
   {
-    "url": "http://www.jzsbdc.com/"
+    "url": "http://www.jzsbdc.com/",
+    "reason": "Connection timed out during bounded current probe; no response body or service configuration."
+  },
+  {
+    "url": "https://www.jzsbdc.com/",
+    "reason": "Connection timed out during bounded current probe; no response body or service configuration."
+  },
+  {
+    "url": "https://www.lhsbdc.com/",
+    "reason": "Direct TLS request failed certificate verification; public fetch also returned 502. No TLS bypass or login was attempted."
+  },
+  {
+    "url": "https://gtj.jz.gov.cn/",
+    "reason": "Current DNS lookup failed; the historical natural-resources host is not reachable."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "Current public route timed out / certificate validation failed in direct access, and the accessible evidence describes standard maps rather than cadastral polygons."
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/zdxx/land-publish/home/internet-page",
+    "reason": "Provincial land-acquisition information route timed out; no parcel geometry service was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "National catalog request returned an HTTP 418 WAF interception; no Jinzhou cadastral endpoint was obtained."
+  },
+  {
+    "url": "https://www.jz.gov.cn/"
+  },
+  {
+    "url": "https://zrzyj.jz.gov.cn/"
+  },
+  {
+    "url": "https://www.echinagov.com/info/366639"
   }
 ]

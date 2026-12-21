@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer/layers?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer/0?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3d8da1e4795d4c24a57390c33d56aa59?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3d8da1e4795d4c24a57390c33d56aa59/data?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=Vihiga&srid=4326",
+    "reason": "403"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/registrationservice/api/v1/registration-generic/get-parcel-parcel-tenure?parcel_number=Vihiga",
+    "reason": "403"
+  },
+  {
+    "url": "http://192.168.50.24/",
+    "reason": "timeout; private internal WMS host from the public viewer configuration"
+  },
+  {
+    "url": "http://192.168.50.24/wms",
+    "reason": "timeout; private internal WMS host from the public viewer configuration"
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data"
+  }
+]

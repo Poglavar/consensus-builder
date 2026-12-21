@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed; legacy Osun Land Parcel Information System hostname from the Osun state directory. Also not the applicable Ekiti custodian."
+  },
+  {
+    "url": "https://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed; legacy hostname variant."
+  },
+  {
+    "url": "http://ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed; legacy HTTP hostname variant."
+  },
+  {
+    "url": "https://surv.gen.ekitistate.gov.ng/",
+    "reason": "TLS certificate hostname mismatch; no certificate exception was used. The official Ekiti directory currently provides the state custodian but this subdomain was not safely usable."
+  },
+  {
+    "url": "https://www.ekitigeospatial.com/",
+    "reason": "TLS certificate expired; no certificate exception was used. The same official/state-linked site was read over its ordinary HTTP route only to inspect the public links, and it led to the staging LMIS."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/swagger.json",
+    "reason": "HTTP 404 Not Found; current service documents its API at /openapi.json instead."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/api",
+    "reason": "HTTP 404 Not Found; no API namespace at this route."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/api/docs",
+    "reason": "HTTP 404 Not Found; current service exposes Swagger UI at /docs and schema at /openapi.json."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/applications/applications/00000000-0000-0000-0000-000000000000/map_points",
+    "reason": "HTTP 401 Not Authenticated; the documented map-points route is protected by OAuth2. No credentials, login, or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/about-ekiti/local-government/efon"
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/openapi.json"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=1.1.0"
+  },
+  {
+    "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0"
+  },
+  {
+    "url": "https://cofo.osunstate.gov.ng/"
+  },
+  {
+    "url": "https://www.ekitistate.gov.ng/executive-council/mdas/ministry-of-housing-and-urban-development"
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/"
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/signin"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/developer/"
+  },
+  {
+    "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?where=1%3D1&geometry=4.92293230639645%2C7.66586891413838&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cfull_name%2Cadm1%2Cfc&returnGeometry=true&outSR=4326&f=geojson"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/directory/links/"
+  }
+]

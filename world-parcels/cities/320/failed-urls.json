@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://land.ub.gov.mn/egazar",
+    "reason": "Direct request timed out after 20 seconds; official indexed discovery result remained usable as authority evidence."
+  },
+  {
+    "url": "https://egazar.gov.mn/js/script/cadastre/baselayers.js",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoware%3Ageo_view_parcel_soum_egazar_01119_2026-10-20&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5&bbox=106.8600%2C47.9200%2C106.8800%2C47.9400%2CEPSG%3A4326",
+    "reason": "HTTP 200 with zero features in a window containing the WUP point; not evidence of citywide absence."
+  },
+  {
+    "url": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoware%3Ageo_view_parcel_soum_egazar_01125_2026-10-20&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&bbox=106.8600%2C47.9200%2C106.8800%2C47.9400%2CEPSG%3A4326",
+    "reason": "HTTP 200 with zero features in a window containing the WUP point; not evidence of citywide absence."
+  },
+  {
+    "url": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoware%3Ageo_view_parcel_soum_egazar_01125_2026-10-20&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&CQL_FILTER=BBOX%28geometry%2C106.86%2C47.92%2C106.88%2C47.94%29",
+    "reason": "HTTP 200 with zero features; CQL bounded attempt was not used for the positive sample."
+  },
+  {
+    "url": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoware%3Ageo_view_parcel_soum_egazar_01125_2026-10-21&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&propertyName=parcel_id%2Cgeometry&bbox=106.8600%2C47.9200%2C106.8800%2C47.9400%2CEPSG%3A4326",
+    "reason": "Current dated layer returned zero features in the exact WUP point-containing window; bounded miss only, not citywide absence."
+  },
+  {
+    "url": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoware%3Ageo_view_parcel_soum_egazar_01119_2026-10-21&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&propertyName=parcel_id%2Cgeometry&bbox=106.8600%2C47.9200%2C106.8800%2C47.9400%2CEPSG%3A4326",
+    "reason": "Current dated layer returned zero features in the exact WUP point-containing window; the layer extent does not contain the point, and no absence inference is made."
+  },
+  {
+    "url": "https://en.gazar.gov.mn/",
+    "reason": "Web discovery result was found but direct page fetch timed out; Mongolian first-party pages and current e-gazar viewer supplied the authority evidence."
+  }
+]

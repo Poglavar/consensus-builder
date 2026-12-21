@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://rgis71.tularegion.ru/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTPS connection timed out after 25 seconds despite two bounded transient retries; no capability document or parcel layer response was obtained."
+  },
+  {
+    "url": "http://rgis71.tularegion.ru/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP connection timed out after 8 seconds; no fallback or TLS bypass was used."
+  },
+  {
+    "url": "https://rgis71.tularegion.ru/geoserver/",
+    "reason": "Regional GeoServer root also timed out in the live fetch; the service is documented by discovery metadata but was not treated as a working candidate."
+  },
+  {
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Official national map timed out after an 8-second connection bound; no direct vector response was obtained."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=71:30",
+    "reason": "Public search route was not accessible through the bounded fetch; no anonymous geometry response was obtained."
+  },
+  {
+    "url": "https://kk.reestr54.ru/tula/",
+    "reason": "North bounded coordinate probe returned HTTP 200 but the service message 'Объект не найден либо сервис Росреестра не доступен.'; this is a point/service non-positive result, not an absence claim."
+  }
+]

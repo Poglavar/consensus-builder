@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://avoindata.suomi.fi/data/fi/apiset/helsingin-kaupungin-wfs-palvelu",
+    "reason": "The web fetch of this catalog page returned HTTP 403. The official Helsinki WFS endpoint itself was reachable anonymously and used for the parcel evidence."
+  },
+  {
+    "url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?request=GetFeature&service=WFS&version=2.0.0&typenames=cp:CadastralParcel&count=10&bbox=386?,EPSG:3067&srsName=EPSG:4326&outputFormat=application%2Fjson",
+    "reason": "Malformed exploratory bbox; HTTP 400. No access-control or service failure is inferred; valid NLS requests were subsequently made."
+  },
+  {
+    "url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?request=GetFeature&service=WFS&version=2.0.0&typenames=cp%3ACadastralParcel&count=3&bbox=24.9209563703619%2C60.2141504892048%2C24.9249563703619%2C60.2161504892048%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 with zero returned features; exact/bounded zero is not evidence of citywide absence and the national alternative was not used as the candidate."
+  },
+  {
+    "url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?request=GetFeature&service=WFS&version=2.0.0&typenames=cp%3ACadastralParcel&count=3&bbox=3977577.93%2C3216236.09%2C3977777.93%2C3216436.09%2CEPSG%3A3067&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 with zero features from an initially axis-incorrect projected bbox; it was not treated as an absence result."
+  },
+  {
+    "url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?request=GetFeature&service=WFS&version=2.0.0&typenames=cp%3ACadastralParcel&count=3&bbox=384813.148%2C6677083.151%2C385013.148%2C6677283.151%2CEPSG%3A3067&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 with zero returned features from the corrected EPSG:3067 WUP-centered window; no national polygon was retained."
+  },
+  {
+    "url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?request=GetFeature&service=WFS&version=2.0.0&typenames=cp%3ACadastralParcel&count=3&bbox=60.2141504892048%2C24.9209563703619%2C60.2161504892048%2C24.9249563703619%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 with zero returned features from the alternate EPSG:4326 axis-order window; service presence and national coverage remain unresolved for this probe."
+  }
+]

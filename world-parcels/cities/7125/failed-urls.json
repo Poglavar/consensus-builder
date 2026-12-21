@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Official NSDI root failed local TLS verification with a self-signed certificate; no certificate exception was used. Web discovery described the portal but its current viewer/configuration could not be inspected locally."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP redirected to the HTTPS NSDI root and produced no parcel service response."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "The alternate official GeoServer route returned an empty reply; no capabilities, layer schema, CRS, or Kobo parcel response was obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=Kobo",
+    "reason": "Official catalog route was not locally fetchable because its TLS chain failed verification; indexed catalog searches exposed no Kobo parcel dataset."
+  },
+  {
+    "url": "http://data.moa.gov.et/dataset/?q=Kobo",
+    "reason": "HTTP redirected to HTTPS; no direct catalog response was obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Official parcel-vector catalog record is wrong extent: advertised bbox [38.9378680227,8.7503702805,38.9422426330,8.7547832050] is Bishoftu, not Kobo. No Kobo polygon can be derived from it."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official e-Land viewer is explicitly Addis Ababa-only in its current public configuration (cityCode AA-ADS); it is not a Kobo registry source."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel",
+    "reason": "Concrete official cadastral WFS was inspected and confirmed usable in Addis controls, but its Kobo bounded windows returned zero features and its source scope is Addis."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish",
+    "reason": "Second concrete official Addis parcel layer was inspected; its bounded Kobo window returned zero features and its source scope is Addis."
+  },
+  {
+    "url": "https://www.amhara.gov.et/",
+    "reason": "Official Amhara regional portal was reachable but exposed no Kobo parcel viewer, API, layer, or polygon download."
+  },
+  {
+    "url": "https://www.anrsbopd.gov.et/wp-content/uploads/2024/05/2006-Amhara-region-Statistical-Abstract.pdf",
+    "reason": "Official regional statistical material confirms Kobo Town Administration context but contains no accessible cadastral parcel-vector source."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=39.6274%2C12.1477%2C39.6374%2C12.1577%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=39.6374%2C12.1477%2C39.6474%2C12.1577%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=39.6274%2C12.1377%2C39.6374%2C12.1477%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=39.6274%2C12.1477%2C39.6374%2C12.1577%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=38.745%2C9.005%2C38.75%2C9.01%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uniqueparcelid%2Cgeometry&bbox=38.745%2C9.005%2C38.75%2C9.01%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_registered_parcel"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/main.3f0e1b16e4e2b93c.js"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://lz.data.gxzf.gov.cn/lz/catalog/index?domainId=domain-13&page=1",
+    "reason": "HTTPS connection/SSL timed out; no catalog response."
+  },
+  {
+    "url": "http://lz.data.gxzf.gov.cn/lz/catalog/index?domainId=domain-13&page=1",
+    "reason": "HTTP connection timed out; no catalog response."
+  },
+  {
+    "url": "http://lztdmap.gov.cn/",
+    "reason": "DNS resolution failed; historical city map host unavailable."
+  },
+  {
+    "url": "https://www.mapgx.com/ime-server/rest/tdtgx_vec/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "HTTPS GetCapabilities timed out after the HTTP route redirected to HTTPS; no service metadata or parcel layer."
+  },
+  {
+    "url": "http://www.mapgx.com/ime-server/rest/tdtgx_vec/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "HTTP 302 redirect to HTTPS; redirected service timed out and the route is a base-map WMTS, not an evidenced parcel source."
+  },
+  {
+    "url": "http://https--www--lzbdc--gov--cn-1a777c5728.zipv6.gxzf.gov.cn/",
+    "reason": "HTTP 403; registration portal did not expose a public parcel service."
+  },
+  {
+    "url": "https://https--www--lzbdc--gov--cn-1a777c5728.zipv6.gxzf.gov.cn/",
+    "reason": "TLS certificate expired; no certificate exception was authorized or used."
+  },
+  {
+    "url": "http://www.lzfcjys.com/wspsp/web/mains/query_center.jsp",
+    "reason": "HTTP connection timed out; HTTPS page was separately reachable but CAPTCHA-backed and non-geometric."
+  },
+  {
+    "url": "http://lztc.yun.liuzhou.gov.cn/",
+    "reason": "HTTP 403; official land-transaction/offerings route, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://www.mapgx.com/ime-server/rest/tdtgx_vec/wmts"
+  },
+  {
+    "url": "https://www.lzfcjys.com/wspsp/web/mains/query_center.jsp"
+  },
+  {
+    "url": "http://www.liuzhou.gov.cn/sjzt/sjfb/"
+  },
+  {
+    "url": "http://www.liuzhou.gov.cn/sjzt/sjfb/data.shtml?v=5"
+  },
+  {
+    "url": "http://lz.dnr.gxzf.gov.cn/"
+  }
+]

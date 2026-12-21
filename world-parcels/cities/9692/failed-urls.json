@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.hrbbdc.org.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.harbin.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://www.hrbbdc.org.cn/",
+    "reason": "HTTP variant also timed out/failed to return a response; no access-control bypass attempted."
+  },
+  {
+    "url": "http://data.harbin.gov.cn/odweb/map/index.htm",
+    "reason": "Official open-data map link timed out before a response."
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services/Basemap/HRB_VEC_BaseMap_WGS84/MapServer?f=pjson",
+    "reason": "Known current map basemap route did not return within the bounded request; it is a basemap route, not parcel evidence."
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services/Basemap/HRB_VEC_Anno_WGS84/MapServer?f=pjson",
+    "reason": "Known current map annotation route did not return within the bounded request; it is not parcel evidence."
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn/server/rest/services/Utilities/Geometry/GeometryServer?f=pjson",
+    "reason": "Known current geometry utility route did not return within the bounded request; it is not a parcel source."
+  },
+  {
+    "url": "https://hrbkcyonline.hrbmap.org.cn:8899/iportal/sharing/rest/portals/self?f=pjson",
+    "reason": "Harbin portal REST self-description request timed out; no public layer inventory was obtained."
+  },
+  {
+    "url": "https://hrbgtj.gov.cn/",
+    "reason": "Historical Harbin land/resources URL was inaccessible; current first-party Tian Map and registration routes were checked instead."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National Tian Map root returned HTTP 418 from the public fetch; no Hulan parcel route was obtained and no bypass was attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "National geospatial catalogue root returned no usable page content from the bounded fetch; no Hulan parcel route was obtained."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/haerbin/Portal/main/newServices.html",
+    "reason": "Guessed resource detail route returned HTTP 404; current resource shell was checked separately."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/haerbin/Portal/main/main.action",
+    "reason": "Guessed public resource action returned HTTP 404; no parcel metadata response."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/haerbin/Portal/main/service.action",
+    "reason": "Guessed public resource action returned HTTP 404; no parcel metadata response."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/haerbin/Portal/main/index.action",
+    "reason": "Guessed public resource action returned HTTP 404; no parcel metadata response."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://maps.sterling-heights.net/arcgis/rest/services/GIS_Maps/City_Base_Map_CW/MapServer?f=pjson",
+    "reason": "Direct HTTPS metadata request timed out after 30 seconds; no TLS bypass or repeated retry was used. The official REST directory was still documented by the search result and web fetch."
+  },
+  {
+    "url": "https://maps.sterling-heights.net/arcgis/rest/services/GIS_Maps/City_Base_Map_CW/MapServer/9?f=pjson",
+    "reason": "Direct HTTPS layer metadata request timed out after 30 seconds on two bounded attempts; no parcel geometry was obtained from the city-host route."
+  },
+  {
+    "url": "https://services6.arcgis.com/K0qS4r8AEJxrE8em/ArcGIS/rest/services/Macomb_County_Parcel_Data/FeatureServer/0?f=pjson",
+    "reason": "The service root exposed the actual Macomb County Tax Parcels layer as layer 10; layer 0 was not a usable feature-layer schema. The route was not used as the candidate after the official county viewer exposed Parcels_Web."
+  },
+  {
+    "url": "https://services6.arcgis.com/K0qS4r8AEJxrE8em/ArcGIS/rest/services/Macomb_County_Parcel_Data/FeatureServer/10/query",
+    "reason": "Valid exact-point query at the unchanged WUP point returned zero IDs. This is a local point miss, not evidence of absent citywide coverage; five nearby bounded windows returned positive IDs."
+  },
+  {
+    "url": "https://gis.macombgov.org/arcgis1/rest/services/PARCEL_FABRIC/Parcels_Web/FeatureServer/0/query",
+    "reason": "Valid exact-point query at the unchanged WUP point returned no object IDs. This is a local point miss, not a service failure; five nearby bounded windows returned positive IDs."
+  }
+]

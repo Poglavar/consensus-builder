@@ -1,5 +1,25 @@
 [
   {
     "url": "https://nabchelny.ru/company/3756"
+  },
+  {
+    "url": "https://rosreestr.tatarstan.ru/index.htm/news/2373794.htm",
+    "reason": "Official Tatarstan Rosreestr notice was found in discovery, but the direct live page fetch timed out; its search result was used only as contextual evidence, not as the parcel geometry source."
+  },
+  {
+    "url": "https://admininvmap.tatarstan.ru/resource/104",
+    "reason": "Official/first-party NextGIS public cadastral-map resource returned HTTP 403 to the anonymous page fetch; no access control was bypassed."
+  },
+  {
+    "url": "https://karta.tatar.ru/gis/ajax/profile",
+    "reason": "The first direct request without a viewer-issued anonymous session returned literal null; the current viewer page was then fetched and the same endpoint succeeded with its public GISSESSID session."
+  },
+  {
+    "url": "https://karta.tatar.ru/gis/ajax/info?lon=5831384.362235&lat=7503270.817309&section=11",
+    "reason": "CadastreNew section probe returned HTTP 500 with an empty body; repeated retries were stopped. Section 4 is the working layer contract."
+  },
+  {
+    "url": "https://karta.tatar.ru/gis/ajax/info?lon=52.3842170017091&lat=55.7219960248535&section=4",
+    "reason": "WGS84 coordinate-order probe returned an empty array. The viewer's EPSG:900913 projected coordinate contract returned the positive parcel response; no point was shifted to force a hit."
   }
 ]

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/MapViewerPublico/FeatureServer?f=pjson",
+    "reason": "Shell HTTPS connection timed out after the bounded connect timeout; official metadata was separately observed through the web index."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/MapViewerPublico/FeatureServer/3?f=pjson",
+    "reason": "Shell HTTPS connection timed out; no response body."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/MapViewerPublico/FeatureServer/3/query?where=1%3D1&outFields=codigolote%2Cinscricaoloteponto&returnGeometry=true&geometry=-5698874%2C-3397982%2C-5696874%2C-3395982&geometryType=esriGeometryEnvelope&inSR=3857&spatialRel=esriSpatialRelIntersects&outSR=4326&f=geojson",
+    "reason": "Web reader marked the ArcGIS query URL inaccessible and shell access to the host timed out; no count, geometry or safe ID was returned."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/Hosted/hub_cadastro_parcelamento/FeatureServer?f=pjson",
+    "reason": "Shell HTTPS connection timed out; no response body."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/Hosted/hub_cadastro_parcelamento/FeatureServer/20?f=pjson",
+    "reason": "Shell HTTPS connection timed out; no response body. Official layer metadata was separately observed through the web index."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/Hosted/hub_cadastro_parcelamento/FeatureServer/20/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=1&f=pjson",
+    "reason": "Web reader marked the query URL inaccessible and shell access timed out; no response body or attributes were retained."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/Cadastro_Territorial/MapServer/3/query",
+    "reason": "Identified as an alternate official cadastral map layer, but no anonymous geometry query was attempted after the same gis.caxias.rs.gov.br host timeout; retained as a concrete retry route rather than claimed absent."
+  },
+  {
+    "url": "https://gis.caxias.rs.gov.br/server/rest/services/Hosted/hub_cadastro_parcelamento/FeatureServer/20",
+    "reason": "blocked"
+  }
+]

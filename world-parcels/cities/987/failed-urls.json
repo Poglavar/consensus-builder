@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://cadastre.kg/svc-portal/property/searchPage.do",
+    "reason": "Known frozen source route; anonymous request reached an authentication/login wall, so it is excluded by the new-source policy."
+  },
+  {
+    "url": "https://cadastre.kg/svc-portal/main/index.do",
+    "reason": "Known source route; web request timed out and was not retried."
+  },
+  {
+    "url": "https://geoaymak.gov.kg/",
+    "reason": "One web fetch timed out; later direct access showed only a municipal resource portal, with no parcel polygon service."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/",
+    "reason": "HTTP 404; no public API root."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/docs",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/openapi.json",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/api",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/api/docs",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/swagger",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/swagger.json",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/api/services",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://api.geoaymak.gov.kg/services",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "http://darek.kg/Map/GetFeatureByPropCode?propcode=1-04-01-0008-0001",
+    "reason": "HTTP 200 empty FeatureCollection for the tested property code; no geometry was returned."
+  },
+  {
+    "url": "http://darek.kg/Map/SearchAddresses",
+    "reason": "Anonymous POST probes returned empty lists; no parcel geometry."
+  },
+  {
+    "url": "http://darek.kg/Map/SearchAddressesWMS",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "http://darek.kg/Scripts/Shared/SearchAddressPanel.js",
+    "reason": "HTTP 404; stale viewer asset path."
+  },
+  {
+    "url": "http://map.darek.kg/",
+    "reason": "HTTP 302 to /dashboard/; no parcel data at the root route."
+  },
+  {
+    "url": "http://map.darek.kg/dashboard/",
+    "reason": "HTTP 200 dashboard HTML; no WMS/WFS/OGC parcel endpoint was embedded."
+  },
+  {
+    "url": "http://map.darek.kg/dashboard/javascripts/all.js",
+    "reason": "HTTP 200 JavaScript asset; no GISAR/WMS parcel service reference was present."
+  },
+  {
+    "url": "http://map.darek.kg/qgis/qgis_mapserv.fcgi.exe?MAP=C%3A%2FOSGeo4W64%2Fprojects%2F%D0%93%D0%98%D0%A1%D0%90%D0%A0%2F%D0%93%D0%98%D0%A1%D0%90%D0%A0.qgz&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&WITH_GEOMETRY=true&LAYERS=%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B8+%D0%95%D0%9D%D0%98&QUERY_LAYERS=%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B8+%D0%95%D0%9D%D0%98&FEATURE_COUNT=10&INFO_FORMAT=application%2Fgeo%2Bjson&CRS=EPSG%3A3857&WIDTH=1000&HEIGHT=1000&I=500&J=500&BBOX=8302100%2C5291500%2C8303300%2C5293000",
+    "reason": "HTTP 200 empty FeatureCollection because the chosen GetFeatureInfo pixel was north of the exact WUP parcel; a centered retry returned a positive polygon. This is not evidence of absence."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Direct request returned HTTP 302 to the identical path; the ordinary cookie-aware route succeeded when followed through the current download catalogue."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct no-cookie request returned HTTP 302 to the identical path; ?back=true returned the current catalogue."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cheshire_West_and_Chester_Council.zip",
+    "reason": "Initial direct no-cookie request returned HTTP 302 to the identical archive path; the repaired anonymous session/bootstrap flow then returned HTTP 200 archive."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Following redirects reached the same-path redirect loop and stopped at the bounded 50-redirect limit; GOV.UK guidance and the actual GML response supplied the required purpose/format evidence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled. This blocks the WFS route only; the official authority ZIP/GML route is usable."
+  },
+  {
+    "url": "https://maps.cheshirewestandchester.gov.uk/cwac/webmapping",
+    "reason": "The public viewer was accessible, but the current page/configuration exposed council service, planning, environmental, highway, address and boundary layers rather than a cadastral parcel vector layer."
+  },
+  {
+    "url": "https://maps.cheshirewestandchester.gov.uk/cwac/webmapping/api/mappingapi/GetHierarchy?ispublic=true",
+    "reason": "HTTP 200 layer hierarchy contained no cadastral parcel layer or parcel WFS."
+  },
+  {
+    "url": "https://www.cheshirewestandchester.gov.uk/residents/planning-and-building-control/local-land-charges/submission-of-local-authority-searches",
+    "reason": "Official procedure requires an address and compliant search plan; it is not a general parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.data.gov.uk/dataset/7ed417cf-c599-4273-8548-49e2b27328ce/cheshirewestandchester-inspire",
+    "reason": "Current refresh returned HTTP 404; no parcel download was available from that older council catalogue route."
+  }
+]

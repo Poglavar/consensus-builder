@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "An initial anonymous curl follow-redirect attempt hit the service's redirect loop limit (50 redirects). The same official route succeeded after retaining the anonymous session cookies and following the signed object redirect; no access control was bypassed."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The web fetch reported an HTTP 400 redirect loop while opening the technical-guidance page; this was a guidance-page access issue, not evidence against the accessible official Rugby parcel archive."
+  },
+  {
+    "url": "https://maps.warwickshire.gov.uk/gs/ows",
+    "reason": "Warwickshire's advertised OGC route returned HTTP 404. The regional viewer remained a non-actionable general GIS route; the official national HMLR authority archive supplied the usable parcel source."
+  }
+]

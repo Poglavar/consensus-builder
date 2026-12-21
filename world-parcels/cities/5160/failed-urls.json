@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Wakefield_Metropolitan_District_Council.zip",
+    "reason": "The first direct shell request with automatic redirect following did not complete: the service repeatedly redirected the request and curl stopped after its redirect limit. Repeating the same official route after first obtaining the anonymous session cookies produced a 302 signed-download redirect and the ZIP fetched successfully; this is recorded as a transport/session issue, not source rejection."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://maps.hastings.gov.uk/portal/apps/experiencebuilder/experience/?id=4b53216e67874fc1928f36898341f231",
+    "reason": "Official Hastings Borough Council land-ownership viewer route returned 502 to the anonymous fetch. The linked page describes municipal/council ownership, not the national cadastral parcel layer, so this is an access failure for a non-cadastral candidate rather than evidence of absent cadastre."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "The web-page fetch reported a redirect loop. The official download page and the local-authority ZIP route remained reachable, so the dataset was rechecked through the working download route."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Hastings_Borough_Council.zip",
+    "reason": "An initial curl HEAD request with redirect-following looped on the cookie-seeding route. A bounded ordinary anonymous GET with a cookie jar then followed the service redirect to the signed S3 object and succeeded; this URL is retained as the working endpoint."
+  }
+]

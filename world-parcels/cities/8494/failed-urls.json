@@ -1,11 +1,69 @@
 [
   {
-    "url": "https://www.online.maceio.al.gov.br/6/ver_servico/21/unidade/buscar%2Binscri%C3%A7ao%2Bimobiliaria/"
+    "url": "https://www.online.maceio.al.gov.br/6/ver_servico/21/unidade/buscar%2Binscri%C3%A7ao%2Bimobiliaria/",
+    "reason": "Prior failed route supplied by the queue; current search evidence describes a public fiscal-property lookup and links an older service, but it was not a usable parcel-polygon endpoint and was not retried as a source."
   },
   {
-    "url": "https://www.iplam.maceio.al.gov.br/servicos/servicos"
+    "url": "https://www.iplam.maceio.al.gov.br/servicos/servicos",
+    "reason": "Prior queue route did not expose a public parcel-vector endpoint; current page was rechecked for first-party custodian/procedure evidence and succeeded as HTML, not as a parcel source."
   },
   {
-    "url": "https://semecmaceio.com/maceio-geo/home/23/"
+    "url": "https://semecmaceio.com/maceio-geo/home/23/",
+    "reason": "Prior queue failure supplied in retained settings; not retried because the official Massayó 360 route provided a concrete parcel-vector lead."
+  },
+  {
+    "url": "https://semecmaceio.com/buscaimoveis.php",
+    "reason": "Prior failed route supplied by the queue; not retried because the current Massayó 360 source provided an official, concrete parcel-vector route."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=place-data%3Amco_relation_lotes_legislation&TILEMATRIX=EPSG%3A900913%3A15&TILEMATRIXSET=EPSG%3A900913&FORMAT=application%2Fvnd.mapbox-vector-tile&TILECOL=13126&TILEROW=15517",
+    "reason": "WMTS row convention error; server returned TileOutOfRange (minimum row 17239, maximum 17272). The viewer XYZ row was subsequently used successfully."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=place-data%3Amco_relation_lotes_legislation&TILEMATRIX=EPSG%3A900913%3A15&TILEMATRIXSET=EPSG%3A900913&FORMAT=application%2Fvnd.mapbox-vector-tile&TILECOL=13139&TILEROW=15508",
+    "reason": "WMTS row convention error; server returned TileOutOfRange. This was corrected using the viewer XYZ row and the east tile returned parcel features."
+  },
+  {
+    "url": "https://www.online.maceio.al.gov.br/6/ver_servico/21/unidade/buscar%2Binscri%C3%A7%C3%A3o%2Bimobiliaria/",
+    "reason": "Prior queue failure: public fiscal-property lookup with map UI, not a usable parcel-polygon endpoint; not retried as a source."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Current recheck returned HTTP 403 Access Denied from the OSPA GeoServer/Cloudflare path; service schema could not be refreshed anonymously."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=place-data%3Amco_relation_lotes_legislation&outputFormat=application%2Fjson&bbox=-35.75%2C-9.62%2C-35.735%2C-9.595%2CEPSG%3A4326&count=100",
+    "reason": "Current bounded central recheck returned HTTP 403 Access Denied; no new response geometry was obtained."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=place-data%3Amco_relation_lotes_legislation&TILEMATRIX=EPSG%3A900913%3A15&TILEMATRIXSET=EPSG%3A900913&FORMAT=application%2Fvnd.mapbox-vector-tile&TILECOL=13130&TILEROW=17262",
+    "reason": "Current viewer-style center tile recheck returned HTTP 403 Access Denied; repeated 403s stopped further probing."
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/wfs"
+  },
+  {
+    "url": "https://maceio.al.gov.br/noticias/iplam/prefeitura-de-maceio-lanca-massayo-360-plataforma-integrada-de-inteligencia-territorial-para-consultas-urbanisticas"
+  },
+  {
+    "url": "https://massayo360.iplam.maceio.al.gov.br/"
+  },
+  {
+    "url": "https://app.ospa.place/projetos/massayo360"
+  },
+  {
+    "url": "https://dados.al.gov.br/catalogo/"
+  },
+  {
+    "url": "https://dados.al.gov.br/catalogo/dataset/d042b88d-6ed7-4ba6-9b2a-879887a00ff2/resource/2a99df73-2e3e-44a4-a48b-57cb15a71e95/download/analisedaredereferencialcadastralnomunicipiodemaceioalcorrigido.pdf"
+  },
+  {
+    "url": "https://sigef.incra.gov.br/"
+  },
+  {
+    "url": "https://sigef.incra.gov.br/documentos/manual/"
+  },
+  {
+    "url": "https://geoserver.ospa.place/geoserver/gwc/service/wmts"
   }
 ]

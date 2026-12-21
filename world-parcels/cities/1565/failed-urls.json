@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://kima.gov.gh/",
+    "reason": "Current municipal site exposed no anonymous cadastral parcel layer, polygon download or geometry API."
+  },
+  {
+    "url": "https://kima.gov.gh/wp-content/uploads/2023/09/MTDP-2022-2025.pdf",
+    "reason": "Planning PDF mentions a unique parcel-number map and site plans but contains no accessible parcel-vector dataset or geometry response."
+  },
+  {
+    "url": "https://lgs.gov.gh/bono-east-2/",
+    "reason": "Regional directory/administrative page; no cadastral parcel endpoint or download."
+  },
+  {
+    "url": "http://bonoeastrcc.gov.gh/",
+    "reason": "HTTP 301 redirected to HTTPS; the final regional host was not usable because its certificate was expired."
+  },
+  {
+    "url": "https://bonoeastrcc.gov.gh/",
+    "reason": "TLS certificate expired; no certificate exception was authorized or used."
+  },
+  {
+    "url": "https://www.lc.gov.gh/",
+    "reason": "Official institutional home; no anonymous parcel-vector service exposed."
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/",
+    "reason": "Official custody/purpose page; no public geometry endpoint."
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/",
+    "reason": "Paid cadastral/registry-map service and fee information only; no anonymous polygon dataset."
+  },
+  {
+    "url": "https://elis.lc.gov.gh/",
+    "reason": "Login wall; no anonymous parcel map or API."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/oFF9_bEy",
+    "reason": "Login-gated application/payment/status workflow; no public parcel geometry."
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/index.php",
+    "reason": "dLRev landing page advertises dLPlan GIS tools but requires sign-in; no anonymous layer configuration or geometry."
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/login2.php?app=dlplan",
+    "reason": "Returned the same sign-in selector; no anonymous dLPlan parcel response."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Kintampo%20(parcel%20OR%20cadastral%20OR%20land)",
+    "reason": "HTTP 200 catalog response with total=0."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Ghana%20(parcel%20OR%20cadastral%20OR%20land)",
+    "reason": "Ghana catalog hits were not a first-party Kintampo parcel source; relevant items were wrong-purpose, wrong-extent, administrative, land-cover or non-authoritative."
+  },
+  {
+    "url": "https://ghlandcommission.org/",
+    "reason": "Unverified non-official host; HTML is a client-side registry-style form with no map, polygon, WFS, ArcGIS or GeoJSON source."
+  },
+  {
+    "url": "https://www.lc.gov.gh/2025/08/15/land-act-2020-act-1036-notice-of-application-for-registration-of-deed-to-land-3/",
+    "reason": "Official Kintampo North deed notice contains registration context but no accessible parcel polygon or vector download; unsafe raw attributes were not retained."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search"
+  }
+]

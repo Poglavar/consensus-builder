@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://home.gis.gov.gh/",
+    "reason": "TLS certificate verification failed because the certificate was expired; verification was not disabled. No parcel response or configuration was obtained."
+  },
+  {
+    "url": "https://elis.lc.gov.gh/",
+    "reason": "HTTP 200 credentialed ELIS login wall; no anonymous parcel viewer, API, layer metadata or geometry response. No login or credential bypass was attempted."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/",
+    "reason": "HTTP 200 public landing/login workflow; no anonymous parcel polygon service was exposed."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/vDW0_zcD",
+    "reason": "HTTP 200 job-number/status search workflow; not a parcel geometry endpoint and no polygon response."
+  },
+  {
+    "url": "https://lmkma.gov.gh/physical-planning/",
+    "reason": "HTTP 200 official municipal planning page; no cadastral parcel viewer, API, WFS, ArcGIS service or polygon download."
+  },
+  {
+    "url": "https://luspa.gov.gh/",
+    "reason": "HTTP 200 official planning authority page; LUPMIS redevelopment/spatial-planning references only, with no current public parcel-vector route."
+  },
+  {
+    "url": "https://luspa.gov.gh/eastern-regional-office-2/",
+    "reason": "HTTP 200 Eastern regional planning-office page; office map/contact information only, no cadastral parcel service."
+  },
+  {
+    "url": "https://luspa.gov.gh/wp-json/wp/v2/search?search=LUPMIS&per_page=20",
+    "reason": "HTTP 200 search response returned no public LUPMIS viewer/service route or parcel geometry."
+  },
+  {
+    "url": "https://gis.berryict.com/gis/gis/ama/propertyidentification.php",
+    "reason": "HTTP 200 Accra Metro-specific property app; published/current configured extent is outside Odumase and official cadastral authority is unconfirmed."
+  },
+  {
+    "url": "https://ghlandcommission.org/",
+    "reason": "HTTP 200 non-first-party registry/demo domain; browser-storage user-created records, no parcel geometry and no verified Ghana Lands Commission service binding."
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  }
+]

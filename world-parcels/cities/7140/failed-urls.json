@@ -15,6 +15,59 @@
     "url": "https://avval.ir/profile/b73c9/%D8%A7%D8%AF%D8%A7%D8%B1%D9%87-%DA%A9%D9%84-%D8%AB%D8%A8%D8%AA-%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88-%D8%A7%D9%85%D9%84%D8%A7%D9%83-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86"
   },
   {
-    "url": "https://kateb.ir/"
+    "url": "https://kateb.ir/",
+    "reason": "Prior supplied failure: unsuccessful route; not retried; not an observed public parcel-vector service."
+  },
+  {
+    "url": "https://hormoz.simac.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://bandarabbas.ir/",
+    "reason": "Bounded HTTPS request timed out with no HTTP response."
+  },
+  {
+    "url": "http://bandarabbas.ir/",
+    "reason": "Bounded HTTP request timed out with no usable response."
+  },
+  {
+    "url": "https://hormozgan.ir/",
+    "reason": "Web fetch timed out; no public parcel service response."
+  },
+  {
+    "url": "https://www.hormozgan.ir/",
+    "reason": "Web fetch reported the URL was not accessible."
+  },
+  {
+    "url": "http://hormoz.simac.ir/",
+    "reason": "HTTP connection timed out; no service response."
+  },
+  {
+    "url": "https://iraneland.ir/",
+    "reason": "Returned a redirect to zamin.gov.ir and then the connection reset; no public parcel vector response."
+  },
+  {
+    "url": "http://zamin.gov.ir/",
+    "reason": "Returned an application shell but reset before any parcel service could be inspected."
+  },
+  {
+    "url": "https://my.ssaa.ir/portal",
+    "reason": "Prior supplied failure: bounded request did not complete; not retried."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "Prior Iran research failure: DNS/unavailable route; not retried."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "Prior Iran research failure: expired TLS certificate; no certificate bypass authorized and not retried."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "Prior Iran research timeout; sectoral mining cadastre and wrong purpose for ordinary land parcels."
+  },
+  {
+    "url": "https://mcs.mimt.gov.ir/",
+    "reason": "Prior Iran research timeout; sectoral mining cadastre and wrong purpose for ordinary land parcels."
   }
 ]

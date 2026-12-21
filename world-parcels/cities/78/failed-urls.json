@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://pamapserver.pa.org.mt/Map/",
+    "reason": "Anonymous web fetch returned HTTP 403. This dynamic Planning Authority viewer was not used as the parcel API; the official linked WFS service at haleconnect.com was independently accessible."
+  }
+]

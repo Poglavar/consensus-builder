@@ -2,5 +2,56 @@
   {
     "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey",
     "reason": "500"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Current viewer-configured replacement host returned HTTP 503 Service Unavailable; no capabilities or parcel response."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS%3Aglobal_search&BBOX=89.89,24.88,90.00,24.97,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "HTTP 200 XML ServiceExceptionReport: provider dmms PostgreSQL connection rejected by pg_hba.conf before feature return."
+  },
+  {
+    "url": "https://jamalpur.gov.bd/",
+    "reason": "Direct HTTPS request failed local certificate verification with a self-signed certificate; no TLS bypass was used."
+  },
+  {
+    "url": "https://jamalpurpourashava.org/map-of-bhaluka-pourashava/",
+    "reason": "HTTP 200 generic marker/map page; no cadastral parcel layer, public vector endpoint, polygon or safe parcel ID."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search-mouzas?search=Jamalpur&page=1&limit=21",
+    "reason": "HTTP 200 but zero results because the English-name search did not expose the Bengali Jamalpur records; the localized location hierarchy was then used."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/districts?division=%E0%A6%AE%E0%A7%9F%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9",
+    "reason": "HTTP 200 empty list for an incorrectly encoded/localized division spelling; the catalogue's exact Mymensingh value was then read and used successfully."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows"
+  },
+  {
+    "url": "https://map.land.gov.bd/"
+  },
+  {
+    "url": "https://map.land.gov.bd/assets/js/main.js"
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/divisions"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/mouzas?division=%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9&district=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0&upazila=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search?division=%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%B9&district=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0&upazila=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0%20%E0%A6%B8%E0%A6%A6%E0%A6%B0&mouza=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0&page=1&limit=21"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps/715725403737616000"
   }
 ]

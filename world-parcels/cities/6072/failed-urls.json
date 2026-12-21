@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Retained prior evidence recorded a same-path redirect loop on the base catalogue route. The current session-aware catalogue page and St Albans authority ZIP route succeeded, so this is a transport-route failure rather than source absence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: ServiceUnavailable, Service WFS is disabled. Use the official authority GML download or the existing browser/relay adapter route."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The public documentation route returned a redirect-loop response in the web fetch. GOV.UK purpose evidence and the downloaded archive were sufficient; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://gis.stalbans.gov.uk/webmap9/map.aspx?mapname=stalbans",
+    "reason": "HTTP 404 stale/lower-case viewer route. The current case-sensitive Cadcorp route succeeded and exposed no cadastral parcel layer."
+  },
+  {
+    "url": "https://gis.stalbans.gov.uk/WebMap9/JavascriptHandler.axd?seed=1e7525c9-6ebe-45b3-9bc3-475dbb95ceaf&param=addtionalurls&s=ec71ce23cb17994f2a018e22ff86b9225f2b4938",
+    "reason": "HTTP 200 with an empty JavaScript response; no public parcel layer or API route was exposed."
+  },
+  {
+    "url": "https://gis.stalbans.gov.uk/WebMap9/JavascriptHandler.axd?seed=ecaf9652-6370-4c9a-8c90-6b7eb1eeba2c&s=245be2c6f8d12347d9543232652bb99d8d95a8ac",
+    "reason": "HTTP 200 with an empty JavaScript response; no public parcel layer or API route was exposed."
+  },
+  {
+    "url": "https://www.stalbans.gov.uk/polling-stations-districts-and-boundaries",
+    "reason": "Accessible local page, but its map product is electoral/administrative boundaries and not cadastral parcel polygons; excluded as wrong purpose."
+  },
+  {
+    "url": "https://gisinfo.hertfordshire.gov.uk/GISdata/dldata.htm",
+    "reason": "Accessible county GIS catalogue, but the public downloads are selected county datasets such as landscape and rights of way, not cadastral parcel polygons; regional level is inapplicable because HM Land Registry is the England-and-Wales cadastral publisher."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/St_Albans_City_and_District_Council.zip",
+    "reason": "The verified first-party authority ZIP is 10,047,020 bytes and contains a single DEFLATE GML member expanding to 64,955,179 bytes. Their combined 74,995,899 bytes exceed the 67,108,864-byte city download/extraction ceiling. HTTP ranges address compressed bytes, not arbitrary parcel records. The checked bounded vector alternative returns Service WFS is disabled; the advertised inspire:CP.CadastralParcel WMS layer is queryable=0 and GetFeatureInfo returns OperationNotSupported. No bounded exact-ID"
+  }
+]

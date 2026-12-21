@@ -1,14 +1,50 @@
 [
   {
-    "url": "https://acapulco.gob.mx/transparencia/descargar.php?d=%2Ftransparencia%2Fwp-content%2Fuploads%2Ffinanzas%2Finfofinanciera%2FPeriodico_Oficial_Ley_Ingresos_2026.pdf"
+    "url": "https://acapulco.gob.mx/transparencia/descargar.php?d=%2Ftransparencia%2Fwp-content%2Fuploads%2Ffinanzas%2Finfofinanciera%2FPeriodico_Oficial_Ley_Ingresos_2026.pdf",
+    "reason": "Queue-provided prior failed route; not retried because it is a legal/finance document rather than a polygon service."
   },
   {
-    "url": "https://acapulco.gob.mx/transparencia/wp-content/uploads/marcojuridico/leyes/Ley_266_Catastro_Municipal_Guerrero.pdf"
+    "url": "https://acapulco.gob.mx/transparencia/wp-content/uploads/marcojuridico/leyes/Ley_266_Catastro_Municipal_Guerrero.pdf",
+    "reason": "Queue-provided prior failed route; not retried because it is legislation rather than a polygon service."
   },
   {
-    "url": "https://acapulco.gob.mx/pcivil/mapa_atlasdigital.html"
+    "url": "https://acapulco.gob.mx/pcivil/mapa_atlasdigital.html",
+    "reason": "Queue-provided prior route did not establish a parcel service; the current Atlas Digital route is a hazard/risk viewer, not cadastral polygons."
   },
   {
-    "url": "https://acapulco.gob.mx/predial/"
+    "url": "https://acapulco.gob.mx/predial/",
+    "reason": "Queue-provided prior failed municipal predial route; no public polygon service established."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/visor/",
+    "reason": "HTTP 302 to the PNIRC login page; no anonymous parcel response."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/lib/funciones_login.php?task=AccesoUsuario",
+    "reason": "HTTP 200 returned {\"estatus\":\"FAIL\"} without credentials; login was not attempted."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/",
+    "reason": "HTTP 403 Access Denied from the official RAN SIG host; the official RAN description also says the current SIG requires an account."
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "HTTP 403 Access Denied; no public polygon download was obtained."
+  },
+  {
+    "url": "https://gaia.inegi.org.mx/NLB/tunnel/wfs/wfs61?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 404; the public MDM WFS route was not available at the viewer-configured host/path."
+  },
+  {
+    "url": "https://gaia.inegi.org.mx/cgi-bin/ms74/mapserv?map=/opt/map/mdm60/mdm61vector-produccion.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "reason": "HTTP 200 MapServer exception: WFS request not enabled."
+  },
+  {
+    "url": "https://geomaticasig1.semarnat.gob.mx/arcgis/rest/services/zofem/Delimitaciones_ZOFEMAT/MapServer?f=pjson",
+    "reason": "Bounded HTTPS request timed out; web-indexed first-party layer metadata was available, but the service is ZOFEMAT delimitation rather than cadastral parcels."
+  },
+  {
+    "url": "https://geomaticasig1.semarnat.gob.mx/arcgis/rest/services/zofem/Delimitaciones_ZOFEMAT/MapServer/layers?f=pjson",
+    "reason": "Bounded HTTPS request timed out in curl; indexed first-party metadata was reviewed through the official service page."
   }
 ]

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.mf.gov.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Official cadastral-document portal connection timed out before any response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Official cadastral-document portal connection timed out before any response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Public land-document application route timed out before any response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/index.html",
+    "reason": "Public land-document application route timed out before any response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/login",
+    "reason": "Login route timed out; no login or credentials were attempted."
+  },
+  {
+    "url": "https://www.an-cadastre.dz/wathikacad/WathikaCad.php",
+    "reason": "DNS resolution timed out; no official cadastral-document response."
+  },
+  {
+    "url": "https://an-cadastre.dz/wathikacad/WathikaCad.php",
+    "reason": "DNS resolution timed out on the non-www alternate."
+  },
+  {
+    "url": "https://www.dzds.dz/",
+    "reason": "DNS resolution failure for the www alternate."
+  },
+  {
+    "url": "https://mfdgi.gov.dz/",
+    "reason": "TLS certificate verification failed; no source-specific exception was authorized."
+  },
+  {
+    "url": "https://www.mfdgi.gov.dz/",
+    "reason": "TLS certificate verification failed; no source-specific exception was authorized."
+  },
+  {
+    "url": "https://mf.gov.dz/",
+    "reason": "DNS resolution failure for the non-www alternate."
+  },
+  {
+    "url": "https://fadael-djazair.mf.gov.dz/",
+    "reason": "DNS resolution failure for an older hyphenated spelling found in web discovery."
+  }
+]

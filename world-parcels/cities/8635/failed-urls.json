@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://land.jigawastate.gov.ng/parcel/1",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/search/results?plot_no=__probe_no_such_plot__",
+    "reason": "HTTP 200 safe no-match JSON (count=0); no parcel polygon or ID."
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/search/results?property_unique_id=__probe_no_such_property__",
+    "reason": "HTTP 200 safe no-match JSON (count=0); no parcel polygon or ID."
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/search/results?file_no=__probe_no_such_file__",
+    "reason": "HTTP 200 safe no-match JSON (count=0); no parcel polygon or ID."
+  },
+  {
+    "url": "https://land.jg.gov.ng/map",
+    "reason": "HTTP 404; no public map route."
+  },
+  {
+    "url": "https://land.jg.gov.ng/gis",
+    "reason": "HTTP 404; no public GIS route."
+  },
+  {
+    "url": "https://land.jg.gov.ng/api",
+    "reason": "HTTP 404; no public API root."
+  },
+  {
+    "url": "https://land.jg.gov.ng/parcel/1",
+    "reason": "HTTP 404; no public parcel detail route."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "Bounded HTTPS request timed out; no parcel service configuration recovered."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "HTTP 200 official service prose only; no public polygon dataset."
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping",
+    "reason": "HTTP 200 official service prose only; no public polygon dataset."
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/search/results"
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/search"
+  },
+  {
+    "url": "https://land.jigawastate.gov.ng/dashboard"
+  }
+]

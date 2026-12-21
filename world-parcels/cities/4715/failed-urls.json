@@ -1,5 +1,54 @@
 [
   {
-    "url": "https://www.torreon.gob.mx/"
+    "url": "https://www.torreon.gob.mx/",
+    "reason": "Provided prior failed-URL entry; not treated as evidence that Torreón lacks a cadastre."
+  },
+  {
+    "url": "http://www.catastrodecoahuila.gob.mx/sitio/municipios/cartografia.htm",
+    "reason": "Official transparency pointer; current DNS resolution failed, so no cartography viewer/service could be inspected."
+  },
+  {
+    "url": "https://www.catastrodecoahuila.gob.mx/sitio/municipios/cartografia.htm",
+    "reason": "HTTPS retry of the official transparency pointer; DNS resolution failed."
+  },
+  {
+    "url": "https://catastrodecoahuila.gob.mx/sitio/municipios/cartografia.htm",
+    "reason": "Apex-host variant tested to rule out the www host; DNS resolution failed."
+  },
+  {
+    "url": "https://trcimplan.maps.arcgis.com/sharing/rest/content/items/65b75d9528e442929ab927565bea05f/data?f=json",
+    "reason": "The older/currently referenced web-map item was inaccessible with anonymous GET (ArcGIS CONT_0001); current Experience configuration was still readable and its organization catalog was searched."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/65b75d9528e442929ab927565bea05f/data?f=json",
+    "reason": "Same web-map item checked through the public ArcGIS host; item inaccessible (CONT_0001), not a parcel-source failure."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP request timed out after 25 seconds with no response body; layer-specific DescribeFeatureType and GetFeature requests succeeded, so this is a capabilities transport limitation rather than a source rejection."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aa__05_PARCELAS_RAN_2020&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&count=3&bbox=-103.4405%2C25.5475%2C-103.4395%2C25.5488%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84",
+    "reason": "HTTP 200 with numberMatched=0 in the narrow unchanged-WUP-point window; point/window miss only, not evidence of absent Torreón cadastre."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aa__05_PARCELAS_RAN_2020&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&count=3&bbox=-103.52%2C25.46%2C-103.48%2C25.50%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84",
+    "reason": "HTTP 200 with numberMatched=0 in a bounded southwest window; local coverage miss only."
+  },
+  {
+    "url": "http://catastrodecoahuila.gob.mx/sitio/municipios/cartografia.htm",
+    "reason": "Current bounded HTTP probe failed DNS resolution; HTTP retry did not expose a service."
+  },
+  {
+    "url": "https://trcimplan.maps.arcgis.com/sharing/rest/content/items/65b75d9528e442929ab927565bea05f/data?f=pjson",
+    "reason": "Current anonymous recheck returned ArcGIS CONT_0001 item inaccessible. The current IMPLAN Experience configuration and public organization catalog were still readable; the inaccessible web map was not treated as a parcel-source failure."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/65b75d9528e442929ab927565bea05f/data?f=pjson",
+    "reason": "Public ArcGIS-host variant also returned ArcGIS CONT_0001; no parcel geometry was obtained from this historical web-map item."
+  },
+  {
+    "url": "https://www.irycdecoahuila.gob.mx:8081/",
+    "reason": "The current portal loaded as a Blazor registration/tele-tramites application, but no anonymous cadastral polygon service or viewer configuration was exposed by the reachable shell. No login or credentials were used."
   }
 ]

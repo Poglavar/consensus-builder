@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/",
+    "reason": "HTTP 403 fetch failure from the official root; no public portal/viewer configuration."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Home/",
+    "reason": "HTTP 403 maintenance gateway."
+  },
+  {
+    "url": "https://ancfcc.gov.ma/Home/",
+    "reason": "HTTP 403 maintenance gateway."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "HTTP 403; title-specific workflow, no anonymous geometry."
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/",
+    "reason": "HTTP 403 official professional portal."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/efoncier/sigest.aspx",
+    "reason": "Historical route inaccessible."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "TLS verification failure/direct web 502; indexed forest extent outside Khenifra."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer/11?f=pjson",
+    "reason": "Endpoint inaccessible and indexed extent outside Khenifra."
+  },
+  {
+    "url": "https://dmcm.mem.gov.ma/cadastre/regions",
+    "reason": "HTTP 503; mining titles, not ordinary parcels."
+  },
+  {
+    "url": "https://communekhenifra.ma/%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D9%85%D8%AA%D9%84%D9%83%D8%A7%D8%AA/",
+    "reason": "HTTP 401; municipal property procedure only."
+  },
+  {
+    "url": "https://benimellalkhenifra.ma/",
+    "reason": "HTTP 500 regional home; no parcel route."
+  },
+  {
+    "url": "https://www.data.gov.ma/data/fr/dataset/?_tags_limit=0&tags=cadastre",
+    "reason": "HTTP 200, No datasets found."
+  },
+  {
+    "url": "https://www.data.gov.ma/data/fr/dataset/?_tags_limit=0&tags=parcellaire",
+    "reason": "HTTP 200, No datasets found."
+  },
+  {
+    "url": "https://www.data.gov.ma/data/fr/dataset/?_tags_limit=0&tags=Kh%C3%A9nifra",
+    "reason": "HTTP 200, No datasets found."
+  },
+  {
+    "url": "https://www.arcgis.com/home/item.html?id=9d0320df4e254745ac7b0ddf9dba84fc",
+    "reason": "Khénifra urban-planning map, not cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9d0320df4e254745ac7b0ddf9dba84fc/data?f=json",
+    "reason": "Planning layers only."
+  },
+  {
+    "url": "https://services3.arcgis.com/hjUMsSJ87zgoicvl/arcgis/rest/services/ANCFCC/FeatureServer?f=pjson",
+    "reason": "Third-party wrong-scope service."
+  },
+  {
+    "url": "https://services3.arcgis.com/hjUMsSJ87zgoicvl/arcgis/rest/services/ANCFCC/FeatureServer/3?f=pjson",
+    "reason": "Third-party agricultural layer outside Khenifra."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCartographie/"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/cartographieThematique/"
+  },
+  {
+    "url": "https://communekhenifra.ma/"
+  },
+  {
+    "url": "https://communekhenifra.ma/%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D8%B1-%D9%88%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%A8/"
+  },
+  {
+    "url": "https://benimellalkhenifra.ma/sites/default/files/fichier/ETIC-M.66.AREP_.BK_.2022-PDR-2022.2027-Ph2-Rapport%203-Arabe-Vf.pdf"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9d0320df4e254745ac7b0ddf9dba84fc?f=pjson"
+  }
+]

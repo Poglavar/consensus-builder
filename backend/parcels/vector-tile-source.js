@@ -8,6 +8,10 @@ import { HttpError } from '../utils/helpers.js';
 import { providerHttpError, upstreamError, validateBounds, validateGeometry } from './source-contract.js';
 import { geometryParcelFeature, parseGeometryParcelId, geometryLookupBounds, GEOMETRY_IDENTITY_KIND } from './geometry-identity.js';
 import { OVERLAP_GROUND_POLICY, withOverlapGround } from './overlap-ground.js';
+import { createNativeInteriorTileSource } from './vector-tile-native-source.js';
+import { createGeographicInteriorTileSource } from './vector-tile-geographic-source.js';
+import { createNcaParcelSource, isNcaSource } from './by-nca-source.js';
+import { concatBytes } from './byte-utils.js';
 
 const columnName = value => typeof value === 'string' && /^[A-Za-z_][A-Za-z0-9_.()]{0,63}$/.test(value);
 const overlaps = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
@@ -89,7 +93,25 @@ function connectedParts(fragments) {
 }
 
 export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThis.fetch } = {}) {
-    const { id, endpoint, idPrefix, layer, groupFields, outFields, parcelNumberField } = descriptor;
+    if (descriptor.tileMatrix === 'geographic-2x1') return createGeographicInteriorTileSource(descriptor, { fetchImpl });
+    if (descriptor.identityKind === 'native' && descriptor.geometryMode === 'interior-only') {
+        if (isNcaSource(descriptor)) return createNcaParcelSource(descriptor, { fetchImpl });
+        return createNativeInteriorTileSource(descriptor, { fetchImpl });
+    }
+    const { id, endpoint, idPrefix, layer, groupFields, parcelNumberField } = descriptor;
+    const gujaratParcels = id === 'in-gj-ncog-tiles' && layer === 'NCOG_Gujarat_Cadastrals';
+    // Existing Gujarat bindings use kid; this snapshot also publishes survey numbers as sno.
+    const parcelNumberFallbackFields = descriptor.parcelNumberFallbackFields ?? (gujaratParcels ? ['sno'] : []);
+    const outFields = gujaratParcels && Array.isArray(descriptor.outFields)
+        ? [...new Set([...descriptor.outFields, 'sno'])] : descriptor.outFields;
+    // This mixed cadastral snapshot also contains roads, water and settlement polygons.
+    // Category is a source schema rule, including for existing catalog entries: unknown is not Parcel.
+    const kgisParcels = id === 'in-ka-kgis-tiles' && layer === 'KGISMAPS_KN_Cadastrals';
+    const ncogParcels = id === 'in-up-ncog-tiles' && layer === 'NCOG_UttarPradesh_Cadastrals';
+    const apsacParcels = id === 'in-ap-apsac-tiles' && layer === 'APSAC_AP_Cadastrals';
+    const tngisParcels = id === 'in-tn-tngis-tiles' && layer === 'TNGIS_TN_Cadastrals';
+    const preserveSourceGeometry = kgisParcels || ncogParcels || apsacParcels || gujaratParcels || tngisParcels;
+    const tileGridOverlap = ncogParcels || apsacParcels || gujaratParcels || tngisParcels;
     const zoom = descriptor.zoom, extent = descriptor.extent ?? 4096;
     const maxTiles = descriptor.maxTiles ?? 36, maxFeatures = descriptor.maxFeatures ?? 4000;
     const maxBboxKm2 = descriptor.maxBboxKm2 ?? 1, lookupCellSize = descriptor.lookupCellSize ?? 0.002;
@@ -103,6 +125,7 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
         || !Array.isArray(outFields) || !outFields.length || !outFields.every(columnName)
         || !groupFields.every(field => outFields.includes(field))
         || (parcelNumberField !== undefined && !outFields.includes(parcelNumberField))
+        || !Array.isArray(parcelNumberFallbackFields) || !parcelNumberFallbackFields.every(field => columnName(field) && outFields.includes(field))
         || !Number.isSafeInteger(maxTiles) || maxTiles < 1 || maxTiles > 64
         || !Number.isSafeInteger(maxFeatures) || maxFeatures < 1 || maxFeatures > 10000
         || !Number.isFinite(maxBboxKm2) || maxBboxKm2 <= 0 || maxBboxKm2 > 9
@@ -113,6 +136,12 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
     const gridPoint = ([lon, lat]) => [(lon + 180) / 360 * scale,
         (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * scale];
     const wgsPoint = ([x, y]) => [x / scale * 360 - 180, 180 / Math.PI * Math.atan(Math.sinh(Math.PI * (1 - 2 * y / scale)))];
+    const toWgs = coordinates => typeof coordinates[0] === 'number' ? wgsPoint(coordinates) : coordinates.map(toWgs);
+    // NCOG and APSAC neighbours share straight edges in the published tile grid. Projecting each vertex
+    // first bends collinear edges with extra vertices in latitude, creating microscopic slivers
+    // and unstable overlays. Compute derived ground in that original grid, without rounding or
+    // changing source outlines; retain its geometry privately, outside serialized parcel facts.
+    const overlayGeometries = new WeakMap();
     // The snapshot does not change between reads, so decoded tiles are shared across queries.
     const tiles = new Map();
 
@@ -128,9 +157,20 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
         // An empty tile is answered with 404 or 204 and holds no parcels.
         if (response.status === 404 || response.status === 204) return new Uint8Array();
         if (!response.ok) throw providerHttpError(response);
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.byteLength > 16 * 1024 * 1024) throw upstreamError('Parcel tile exceeds the byte limit.');
-        return bytes;
+        const reader = response.body?.getReader();
+        if (!reader) throw upstreamError('Parcel tile has no readable body.');
+        const chunks = [];
+        let size = 0;
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                size += value.byteLength;
+                if (size > 16 * 1024 * 1024) throw upstreamError('Parcel tile exceeds the byte limit.');
+                chunks.push(value);
+            }
+        } finally { await reader.cancel(); reader.releaseLock(); }
+        return concatBytes(chunks, size);
     }
 
     function decode(bytes, x, y) {
@@ -145,6 +185,7 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
         for (let i = 0; i < source.length; i++) {
             const part = source.feature(i);
             if (part.type !== 3) continue;
+            if (kgisParcels && part.properties.Category !== 'Parcel') continue;
             // A row missing its key is grouped by its whole attribute set, which its fragments share.
             let key = groupFields.map(field => part.properties[field]);
             if (key.some(value => value === undefined || value === null || value === '')) {
@@ -160,7 +201,13 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
             try { clipped = intersect(multiPolygon(polygons), core); } catch { throw upstreamError('Parcel tile geometry could not be clipped.'); }
             if (!clipped) continue;
             const properties = Object.fromEntries(outFields.map(field => [field, part.properties[field] ?? null]));
-            fragments.push({ key: JSON.stringify(key), x, y, extent, geometry: clipped, bounds: geometryBbox(clipped), properties });
+            // Keep a whole supported cadastral row exactly as decoded. Hash canonicalization is an
+            // identity recipe, not permission to round or reorder its source outline.
+            const sourceGeometry = preserveSourceGeometry && polygons.every(polygon => polygon.every(ring => ring.every(point =>
+                point[0] > x * extent && point[0] < (x + 1) * extent
+                && point[1] > y * extent && point[1] < (y + 1) * extent)))
+                ? part.toGeoJSON(x, y, zoom).geometry : undefined;
+            fragments.push({ key: JSON.stringify(key), x, y, extent, geometry: clipped, bounds: geometryBbox(clipped), properties, sourceGeometry });
         }
         return fragments;
     }
@@ -231,12 +278,17 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
             let merged = fragments[0].geometry;
             try { for (const part of fragments.slice(1)) merged = union(merged, part.geometry) || merged; }
             catch { throw upstreamError('Parcel tile fragments could not be joined.'); }
-            const toWgs = coordinates => typeof coordinates[0] === 'number' ? wgsPoint(coordinates) : coordinates.map(toWgs);
-            const geometry = { type: merged.geometry.type, coordinates: toWgs(merged.geometry.coordinates) };
+            const geometry = fragments.length === 1 && fragments[0].sourceGeometry
+                ? fragments[0].sourceGeometry
+                : { type: merged.geometry.type, coordinates: toWgs(merged.geometry.coordinates) };
             if (!validateGeometry(geometry) || !booleanIntersects(geoFeature(geometry), view)) continue;
             const parcel = geometryParcelFeature(descriptor, { type: 'Feature', geometry, properties: {} });
+            if (preserveSourceGeometry) parcel.geometry = geometry;
+            if (tileGridOverlap) overlayGeometries.set(parcel, merged.geometry);
             const properties = fragments[0].properties;
-            const label = parcelNumberField ? String(properties[parcelNumberField] ?? '') : '';
+            const labelField = [parcelNumberField, ...parcelNumberFallbackFields]
+                .find(field => field && properties[field] != null && String(properties[field]).trim() !== '');
+            const label = labelField ? String(properties[labelField]) : '';
             const previous = byId.get(parcel.id);
             if (previous) {
                 // Two rows with one outline keep one reference and both labels.
@@ -272,5 +324,9 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
     }
 
     const adapter = Object.freeze({ queryBounds, queryIds, queryGeometry });
-    return descriptor.overlapResolution === OVERLAP_GROUND_POLICY ? withOverlapGround(adapter, { maxBboxKm2 }) : adapter;
+    return descriptor.overlapResolution === OVERLAP_GROUND_POLICY ? withOverlapGround(adapter, { maxBboxKm2,
+        ...(tileGridOverlap ? {
+            overlayGeometry: feature => overlayGeometries.get(feature),
+            geographicGeometry: geometry => ({ type: geometry.type, coordinates: toWgs(geometry.coordinates) })
+        } : {}) }) : adapter;
 }

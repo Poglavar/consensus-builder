@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=895",
+    "reason": "418"
+  },
+  {
+    "url": "https://lybnrp.ly.gov.cn/",
+    "reason": "Connection timed out after 20 seconds; no parcel response."
+  },
+  {
+    "url": "https://www.henanditu.cn/",
+    "reason": "TLS certificate verification failed; verification was not disabled."
+  },
+  {
+    "url": "https://hnsgis.com/",
+    "reason": "TLS certificate had expired; verification was not disabled."
+  },
+  {
+    "url": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/ArcGIS/rest/services/China_BGIS/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 metadata, but the layer is esriGeometryPoint with gazetteer fields, not cadastral parcels."
+  },
+  {
+    "url": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/ArcGIS/rest/services/China_BGIS/FeatureServer/0/query?f=geojson&geometry=112.413619190637%2C34.665049724558&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 with zero exact-point features from a wrong-purpose point layer; not evidence of citywide absence."
+  },
+  {
+    "url": "https://www.hnsditu.cn/iserver/services/map-agscache-jibennongtian/wmts100?SERVICE=WMTS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 WMTS capabilities identify a SuperMap sample-data/thematic land-use service, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.ly.gov.cn/2026/07-03/1070983.html",
+    "reason": "HTTP 200 procedure page; the controlled real-estate query guide exposes no anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.ly.gov.cn/zdlyxxgk/ggjg/bhbbszn/szrzyhghj/",
+    "reason": "HTTP 200 municipal registry page; no parcel-vector endpoint or download was exposed."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/map/threeDimensional"
+  },
+  {
+    "url": "https://www.hnsditu.cn/iserver/services/map-agscache-jibennongtian/wmts100"
+  },
+  {
+    "url": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/ArcGIS/rest/services/China_BGIS/FeatureServer/0"
+  }
+]

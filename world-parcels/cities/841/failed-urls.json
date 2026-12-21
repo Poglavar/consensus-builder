@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://kayanza.gov.bi/",
+    "reason": "Maintenance page; no map, API or parcel download."
+  },
+  {
+    "url": "https://kayanza.gov.bi/category/appel-doffre/",
+    "reason": "Maintenance page; no parcel source."
+  },
+  {
+    "url": "https://www.pms.gov.bi/",
+    "reason": "Procedure-only public page; no anonymous geometry."
+  },
+  {
+    "url": "https://pms.gov.bi/Login",
+    "reason": "Login wall; no credentials used."
+  },
+  {
+    "url": "https://www.igebu.bi/nos-services-de-topographie-et-cartographie/",
+    "reason": "Official catalog has no cadastral parcel vector layer."
+  },
+  {
+    "url": "https://www.igebu.bi/mapviewer/",
+    "reason": "Viewer exposes non-parcel public layers only."
+  },
+  {
+    "url": "https://www.igebu.bi/api/datasets/",
+    "reason": "Live catalog returned no parcel/cadastral/Kayanza layer."
+  },
+  {
+    "url": "https://georisques.ub.edu.bi/",
+    "reason": "Anonymous request timed out."
+  },
+  {
+    "url": "https://georisques.ub.edu.bi/datasets/",
+    "reason": "Anonymous dataset page timed out."
+  },
+  {
+    "url": "https://georisques.ub.edu.bi/api/layers/?page=1&page_size=100",
+    "reason": "Anonymous layer API request timed out."
+  },
+  {
+    "url": "https://georisques.ub.edu.bi/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Anonymous WFS capabilities request timed out; no layer or polygon response."
+  },
+  {
+    "url": "https://www.georisquesburundi.org/",
+    "reason": "BCG-linked alternate host did not resolve."
+  },
+  {
+    "url": "https://georisquesburundi.org/",
+    "reason": "BCG-linked alternate host did not resolve."
+  },
+  {
+    "url": "https://primature.gov.bi/le-premier-ministre-lance-le-rppcub-2026-une-reforme-majeure-pour-la-securisation-fonciere-et-la-transformation-numerique-du-burundi/",
+    "reason": "Registry reform announcement; no Kayanza vector route."
+  },
+  {
+    "url": "https://www.undp.org/fr/burundi/actualites/pnud-quand-un-certificat-foncier-procure-du-bonheur-a-la-communaute-et-aux-familles",
+    "reason": "Kayanza land-office report/photo; no geometry download."
+  }
+]

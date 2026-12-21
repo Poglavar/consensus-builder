@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://eblands.online/",
+    "reason": "blocked_promising_state_registry"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/resources/?type=vector&limit=100",
+    "reason": "HTTP 404; deprecated/nonexistent GeoNode API route. The current /api/v2/resources/ route was then checked."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/layers/?limit=100",
+    "reason": "HTTP 404; deprecated/nonexistent GeoNode layer API route. The current /api/v2/resources/ and GeoServer WFS capabilities were then checked."
+  },
+  {
+    "url": "https://www.eblands.online/property.php",
+    "reason": "HTTP 200 page, but anonymous property search is unusable for parcel discovery: it requires a paid security number and serial number and exposes no anonymous geometry/bbox route. No payment or credentials used."
+  },
+  {
+    "url": "https://www.eblands.online/beacon.php",
+    "reason": "HTTP 200 page, but the approved-beacon register requires username and password and exposes no public parcel polygons. No login or credentials used."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+]

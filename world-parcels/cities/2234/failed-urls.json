@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=6.6066591%2C-5.9233671%2C6.6266591%2C-5.9033671&limit=10&detail=full",
+    "reason": "Wrong axis order exploratory request; queue point is latitude/longitude and this scratch request used longitude/latitude incorrectly. Not used as geographic evidence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=6.5166591%2C-6.0133671%2C6.7166591%2C-5.8133671&limit=10&detail=full",
+    "reason": "Wrong axis order exploratory request; not used as geographic evidence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=6.1166591%2C-6.4133671%2C7.1166591%2C-5.4133671&limit=10&detail=full",
+    "reason": "Wrong axis order exploratory request; not used as geographic evidence."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?q=SINFRA&limit=10&detail=full",
+    "reason": "HTTP 400: bbox is required for map feature loading."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-5.9233671%2C6.6066591%2C-5.9033671%2C6.6266591&limit=10&detail=full",
+    "reason": "HTTP 200 FeatureCollection with zero features in the exact-point 20 km window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-6.0133671%2C6.5166591%2C-5.8133671%2C6.7166591&limit=10&detail=full",
+    "reason": "HTTP 200 FeatureCollection with zero features in the bounded Sinfra window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-6.1633671%2C6.3666591%2C-5.6633671%2C6.8666591&limit=10&detail=full",
+    "reason": "HTTP 200 FeatureCollection with zero features in the bounded Sinfra-area window."
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-6.0133671%2C6.5166591%2C-5.8133671%2C6.7166591&limit=10&detail=full&q=SINFRA",
+    "reason": "HTTP 200 FeatureCollection with zero features; the text-filtered bounded Sinfra window is empty."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "TLS certificate chain verification failed; no certificate exception used."
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS certificate chain verification failed; no certificate exception used."
+  },
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles",
+    "reason": "TLS certificate chain verification failed; no certificate exception used."
+  },
+  {
+    "url": "http://sigfu.gouv.ci/parcelles",
+    "reason": "HTTP 301 redirected to the TLS-blocked official URL."
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "HTTP 403 Forbidden; viewer could not be inspected."
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "HTTP 403 Cloudflare challenge; no CAPTCHA or access-control bypass attempted."
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1",
+    "reason": "DNS resolution failure from the workspace."
+  },
+  {
+    "url": "https://sinfra.ecommunes.ci/Communication/Index",
+    "reason": "DNS resolution failure; no city-specific E-Commune host found."
+  },
+  {
+    "url": "https://cadastrenational.dgi.gouv.ci/",
+    "reason": "TLS self-signed certificate in chain; no certificate exception used."
+  },
+  {
+    "url": "http://cadastrenational.dgi.gouv.ci/",
+    "reason": "HTTP 301 redirected to the TLS-blocked official URL."
+  },
+  {
+    "url": "https://econsultation.dgi.gouv.ci/life_beta/accueil.jsp",
+    "reason": "TLS certificate chain verification failed; official result describes an authenticated/paid electronic land-book service, not anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "Web fetch timed out; search result was informational about the national parcel identifier and did not expose geometry."
+  },
+  {
+    "url": "https://www.construction.gouv.ci/"
+  },
+  {
+    "url": "https://geoportail.afor.ci/"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/filters"
+  }
+]

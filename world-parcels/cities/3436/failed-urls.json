@@ -6,5 +6,25 @@
   {
     "url": "http://gis.ciudaddecorrientes.gov.ar/geoservicios.php",
     "reason": "403"
+  },
+  {
+    "url": "https://geoportal.corrientes.gov.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed because the server did not provide a locally trusted certificate chain; TLS verification was not bypassed. Indexed service evidence was retained, but no parcel geometry was accepted from this route."
+  },
+  {
+    "url": "http://geoportal.corrientes.gov.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://dgc.corrientes.gob.ar/webapp/",
+    "reason": "HTTP redirected to HTTPS, whose certificate chain was not locally trusted; official search results show GeoSIT is a login-oriented system. No credentials were used and no anonymous parcel geometry was established."
+  },
+  {
+    "url": "https://ide.corrientes.gob.ar/inta/",
+    "reason": "Anonymous POST parcel probes for adrema values Y10000733, V10000733, A11593, A10015903, A11031021 and A10447401 each returned HTTP 200 with “Adrema no localizado”; these public examples were stale/not found in the current SAEPGa dataset."
+  },
+  {
+    "url": "https://gisdesa.ciudaddecorrientes.gov.ar:8282/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 ServiceException: Service WFS is disabled. The live WMS GetFeatureInfo route was used instead."
   }
 ]

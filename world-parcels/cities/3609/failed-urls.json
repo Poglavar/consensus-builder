@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://gs.geoportal.cm/geoserver/cameroon/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed for the current WFS host named by the live Geoportal JavaScript; no capabilities or parcel layer could be inspected."
+  },
+  {
+    "url": "https://api.geoportal.cam/cameroon/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404 JSON Not Found; API host is not the configured GeoServer WFS route."
+  },
+  {
+    "url": "https://services1.arcgis.com/31jFBv7Ds3VnVoYf/ArcGIS/rest/services/Cameroon_Admin_Layers/FeatureServer/1/query?f=geojson&geometry=10.3408591834038%2C15.2304089553831&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326",
+    "reason": "Returned 0 because the initial provider x/y probe used the WUP coordinates in the wrong order; the unchanged WUP point was then correctly queried as x=longitude, y=latitude. Not an absence claim."
+  },
+  {
+    "url": "https://services1.arcgis.com/31jFBv7Ds3VnVoYf/ArcGIS/rest/services/Cameroon_Admin_Layers/FeatureServer/1/query?f=geojson&geometry=15.2304089553831%2C10.3408591834038&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2Cadm3_name%2Cadm3_pcode%2Cadm2_name%2Cadm1_name&returnGeometry=true&outSR=4326",
+    "reason": "Returned a positive polygon, but layer schema and fields prove it is an ADM3 administrative boundary, not a cadastral parcel."
+  },
+  {
+    "url": "https://services1.arcgis.com/31jFBv7Ds3VnVoYf/ArcGIS/rest/services/Cameroon_Admin_Layers/FeatureServer/1/query?f=geojson&geometry=15.1904089553831%2C10.3008591834038%2C15.2704089553831%2C10.3808591834038&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2Cadm3_name%2Cadm3_pcode%2Cadm2_name%2Cadm1_name&returnGeometry=true&outSR=4326",
+    "reason": "Returned two polygons, but both are ADM3 administrative boundaries from a non-cadastral layer."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=133&type_logement=parcelle_securisees&parcelles_info=tf&realisation_logements_construits=false&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 with zero records for Yagoua; current viewer code shapes this route as point-oriented housing records, not parcel polygons."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=133&type_logement=parcelle_securisees&parcelles_info=arret_municipal&realisation_logements_construits=false&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 with zero records for Yagoua; no polygon response."
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/publications/395/",
+    "reason": "Official digitalization publication describes a future land-chain platform/roadmap but exposes no current anonymous parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/docs/",
+    "reason": "Official procedures/documents route; no machine-readable Yagoua parcel layer or download."
+  },
+  {
+    "url": "https://www.mairies.cm/commune/yagoua",
+    "reason": "Municipal profile/extent page only; no cadastral viewer, service configuration or parcel geometry."
+  },
+  {
+    "url": "https://www.armp.cm/details?id_publication=4690&type_publication=AMI",
+    "reason": "Yagoua-specific cadastral-plan procurement notice only; no parcel plans, polygons, API or downloadable dataset."
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/metadata.json"
+  },
+  {
+    "url": "https://geoportal.cam/assets/index-BZEXrla7.js"
+  },
+  {
+    "url": "https://services1.arcgis.com/31jFBv7Ds3VnVoYf/ArcGIS/rest/services/Cameroon_Admin_Layers/FeatureServer/1"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/listcoms?search=Yagoua"
+  },
+  {
+    "url": "https://services1.arcgis.com/31jFBv7Ds3VnVoYf/ArcGIS/rest/services/Cameroon_Admin_Layers/FeatureServer/1/query"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement"
+  }
+]

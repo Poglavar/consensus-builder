@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://ancfcc.gov.ma/",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://ancfcc.gov.ma/ar",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://ancfcc.gov.ma/Home/CartographiePage",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page; viewer configuration unavailable."
+  },
+  {
+    "url": "https://ancfcc.gov.ma/Home/PlanCadastral",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page; indexed workflow is title-specific, not anonymous polygon access."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page, although indexed official content identifies the local office."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciersAr/",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page; indexed form requires title/cadastre references, personal data, CAPTCHA and payment."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "HTTP 403; current response is the ANCFCC maintenance page."
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/",
+    "reason": "HTTP 403; no anonymous professional parcel service or layer was exposed."
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "Connection failed/timed out; no portal configuration or geometry response."
+  },
+  {
+    "url": "https://account.taamir.gov.ma/karazal/",
+    "reason": "Connection failed; no portal response."
+  },
+  {
+    "url": "https://www.taamir.gov.ma/karazal/index.jsp",
+    "reason": "Connection timed out/no response."
+  },
+  {
+    "url": "https://www.provincesidislimane.ma/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.provincesidislimane.ma/ar/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://98.71.11.165:8080/EnquetePDigitale/",
+    "reason": "Connection timed out; no HTTPS service response."
+  },
+  {
+    "url": "https://communesidislimane.ma/"
+  },
+  {
+    "url": "https://communesidislimane.ma/ar/"
+  },
+  {
+    "url": "https://www.auks.ma/"
+  },
+  {
+    "url": "https://www.auks.ma/aukss-geoportail/"
+  },
+  {
+    "url": "https://aukenitra.org/qgis2web_2024_10_23-17_07_51_413094/"
+  },
+  {
+    "url": "http://98.71.11.165:8080/EnquetePDigitale/"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=cadastre&rows=20"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=parcelle&rows=20"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=Sidi%20Slimane&rows=20"
+  }
+]

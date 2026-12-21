@@ -1,5 +1,18 @@
 [
   {
-    "url": "https://nspd.gov.ru/map?thematic=PKK"
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Inherited failed URL from the queue; prior timeout was not retried under the new-source policy. It is not evidence of absent cadastral coverage."
+  },
+  {
+    "url": "https://open.gisogd73.ru/",
+    "reason": "Official 2025 regulation names this public portal, but the bounded web open reported inaccessible and the approved shell GET failed DNS resolution. No vector response was obtained; this is a portal availability blocker, not evidence that GISOGD lacks parcel data."
+  },
+  {
+    "url": "https://mia73.ru/site/deyatelnost/gisogd/",
+    "reason": "Official ministry page was found in search, but direct bounded fetch/open was unavailable (web open 502 and shell DNS failure). Official regulation and search evidence were retained instead."
+  },
+  {
+    "url": "https://kk.reestr54.ru/ulyanovskaya-oblast/",
+    "reason": "Initial POST returned HTTP 403 because the request omitted the same-origin Referer required by the viewer's CSRF protection; the corrected bounded request with page cookie, CSRF header and Referer returned HTTP 200."
   }
 ]

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/search?q=Ilawe-Ekiti&page=1&limit=5",
+    "reason": "401"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/validated",
+    "reason": "401"
+  },
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "blocked_promising_state_registry"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/stats",
+    "reason": "401"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/applications/search?query=Ilawe-Ekiti&page=1&limit=5",
+    "reason": "401"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://sbsopendata.ekitistate.gov.ng/api/3/action/package_search",
+    "reason": "502/http; https_unavailable"
+  },
+  {
+    "url": "https://www.ekitigeospatial.com/map",
+    "reason": "Direct HTTPS certificate verification failed; no public map route could be inspected without bypassing TLS verification."
+  },
+  {
+    "url": "https://www.ekitigeospatial.com/gis",
+    "reason": "Direct HTTPS certificate verification failed; no public GIS route could be inspected without bypassing TLS verification."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+]

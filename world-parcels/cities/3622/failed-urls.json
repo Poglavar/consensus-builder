@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=Dadaab&srid=4326",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3d8da1e4795d4c24a57390c33d56aa59?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://gis.garissa.go.ke/server/rest/services/Hosted?f=pjson",
+    "reason": "HTTP 499 Token Required; no token requested or used."
+  },
+  {
+    "url": "https://gis.garissa.go.ke/portal/sharing/rest/search?f=json&q=type%3A%22Feature%20Service%22",
+    "reason": "HTTP 200 but total=0; no public Feature Service item was returned."
+  },
+  {
+    "url": "https://gis.garissa.go.ke/portal/sharing/rest/search?f=json&q=Garissa%20OR%20Dadaab",
+    "reason": "HTTP 200 but total=0; no public Garissa/Dadaab item was returned."
+  },
+  {
+    "url": "https://garissa.go.ke/download/consultancy-services-for-cadastral-surveying-and-registration-of-titles-of-dadaab-town/"
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/DadaabCamps/FeatureServer/0/query"
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/DadaabCamps/FeatureServer/1/query"
+  }
+]

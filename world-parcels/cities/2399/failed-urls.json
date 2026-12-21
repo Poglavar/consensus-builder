@@ -1,0 +1,85 @@
+[
+  {
+    "url": "http://sigf.domainetat.tn/geoserver/",
+    "reason": "blocked-before-parcel-probe"
+  },
+  {
+    "url": "https://www.otc.nat.tn/geoportail",
+    "reason": "HTTP 200 official page, but it is project/prose-only; no public viewer, service URL, download, parcel layer or geometry response was exposed."
+  },
+  {
+    "url": "https://www.otc.nat.tn/district",
+    "reason": "HTTP 200 official district/contact page; Monastir arrondissement is listed, but no regional parcel API or downloadable polygons are exposed."
+  },
+  {
+    "url": "https://commune-ksar-hellal.gov.tn/",
+    "reason": "HTTP 200 municipal home page; no GIS, cadastre map, parcel download or feature service was exposed."
+  },
+  {
+    "url": "https://commune-ksar-hellal.gov.tn/?p=581",
+    "reason": "HTTP 200 municipal citizen-services page; it documents building/subdivision procedures, not a parcel dataset or polygon service."
+  },
+  {
+    "url": "https://geopau.gov.tn/",
+    "reason": "HTTP 200 MEHAT PAU landing page; this is an urban-planning viewer, not a cadastral parcel source."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/pau/pau_valides/MapServer?f=pjson",
+    "reason": "HTTP 200 JSON error code 499 Token Required. The current viewer configuration identifies this as PAU planning content, and no cadastral parcel layer is configured."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/pau/pau_valides/MapServer/103?f=pjson",
+    "reason": "HTTP 200 JSON error code 499 Token Required; configured layer name is Lotissement, a planning/subdivision layer and not an established cadastral parcel layer."
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSite/Arabe/SrvEnLigne.php",
+    "reason": "Public property-registry service route could not be fetched with ordinary TLS verification: curl certificate verification failed. No TLS bypass or login was attempted; the service page exposes no parcel geometry endpoint in the observed search result."
+  },
+  {
+    "url": "https://data.gov.tn/fr/datasets/search/?q=cadastre",
+    "reason": "Public national open-data search route failed ordinary curl TLS verification and was inaccessible to the web fetch; no dataset response was obtained."
+  },
+  {
+    "url": "https://data.gov.tn/fr/datasets/search/?q=parcelle",
+    "reason": "Public national open-data search route failed ordinary curl TLS verification and was inaccessible to the web fetch; no dataset response was obtained."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/dataset/?q=cadastre",
+    "reason": "Public catalogue search route failed ordinary curl TLS verification and was inaccessible to the web fetch; no dataset response was obtained."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/dataset/?q=parcelle",
+    "reason": "Public catalogue search route failed ordinary curl TLS verification and was inaccessible to the web fetch; no dataset response was obtained."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Tunisia%20cadastre",
+    "reason": "Public ArcGIS search returned total 0; it did not identify a Tunisia cadastral parcel service."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=1&q=Ksar%20Hellal",
+    "reason": "Public ArcGIS search returned one unrelated training StoryMap and no parcel service."
+  },
+  {
+    "url": "http://sigf.domainetat.tn/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Official government-linked WMS capabilities request returned an empty HTTP reply (curl exit 52); no XML capabilities, layer, CRS or feature evidence was obtained."
+  },
+  {
+    "url": "http://sigf.domainetat.tn/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Official government-linked WFS capabilities request returned an empty HTTP reply (curl exit 52); no feature type, CRS, ID field or geometry response was obtained."
+  },
+  {
+    "url": "http://sigf.domainetat.tn/geoserver/web/",
+    "reason": "Official government-linked GeoServer UI route returned an empty HTTP reply (curl exit 52)."
+  },
+  {
+    "url": "https://sigf.domainetat.tn/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTPS capabilities request failed ordinary TLS verification because the host certificate chain was not trusted; TLS verification was not disabled."
+  },
+  {
+    "url": "https://sigf.domainetat.tn/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTPS capabilities request failed ordinary TLS verification because the host certificate chain was not trusted; TLS verification was not disabled."
+  },
+  {
+    "url": "http://sigf.domainetat.tn/geoserver/web/wicket/bookmarkable/org.geoserver.web.sigf.Map"
+  }
+]

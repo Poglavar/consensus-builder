@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 to /Default.aspx; the state-land service did not expose a map or geometry response."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/maps/",
+    "reason": "HTTP 404; no map route at the guessed path."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/layers/",
+    "reason": "HTTP 404; no layer route at the guessed path."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/api/layers/?limit=100",
+    "reason": "HTTP 404 HTML response; no public layer API at this route."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25parcel%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25cadastral%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25land%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25plot%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25%D8%B9%D9%82%D8%A7%D8%B1%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://mowr-anbar.ur.gov.iq/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&elementSetName=full&constraintLanguage=CQL_TEXT&constraint=AnyText%20like%20%27%25%D9%82%D8%B7%D8%B9%D8%A9%25%27&maxRecords=50",
+    "reason": "HTTP 400 Invalid Filter syntax; the unfiltered catalogue was checked afterward."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8562120580f94bef8f07326941014086?f=pjson",
+    "reason": "HTTP 403 because the ArcGIS subscription was disabled; result was outside Ramadi and not a first-party Iraqi cadastral source."
+  }
+]

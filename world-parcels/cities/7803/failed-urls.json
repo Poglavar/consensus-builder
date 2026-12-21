@@ -1,0 +1,145 @@
+[
+  {
+    "url": "https://lands.im.gov.ng/portal",
+    "reason": "HTTP 404; no portal route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/map",
+    "reason": "HTTP 404; no map route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/gis",
+    "reason": "HTTP 404; no GIS route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/igis",
+    "reason": "HTTP 404; no IGIS route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/imlisc",
+    "reason": "HTTP 404; no IMLISC route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/api",
+    "reason": "HTTP 404; no public API route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/api/",
+    "reason": "HTTP 404; no public API route."
+  },
+  {
+    "url": "https://lands.im.gov.ng/sitemap.xml",
+    "reason": "HTTP 404; no sitemap exposing a parcel service."
+  },
+  {
+    "url": "https://lands.im.gov.ng/robots.txt",
+    "reason": "HTTP 404; no route information."
+  },
+  {
+    "url": "https://imogis.com/",
+    "reason": "HTTP 200 parked-page placeholder redirecting to a GoDaddy domain-sale page."
+  },
+  {
+    "url": "https://www.imogis.com/",
+    "reason": "HTTP 200 parked-page placeholder redirecting to a GoDaddy domain-sale page."
+  },
+  {
+    "url": "https://imogis.com/lander",
+    "reason": "Redirected to GoDaddy for-sale page; HTTP 403."
+  },
+  {
+    "url": "https://www.imogis.com/lander",
+    "reason": "Redirected to GoDaddy for-sale page; HTTP 403."
+  },
+  {
+    "url": "http://imogis.com/lander",
+    "reason": "Redirected to GoDaddy for-sale page; HTTP 403."
+  },
+  {
+    "url": "https://lands.imo.gov.ng/portal",
+    "reason": "DNS resolution failure; apparent typo/retired alternate domain."
+  },
+  {
+    "url": "https://lands.imo.gov.ng/map",
+    "reason": "DNS resolution failure; apparent typo/retired alternate domain."
+  },
+  {
+    "url": "https://lands.imo.gov.ng/gis",
+    "reason": "DNS resolution failure; apparent typo/retired alternate domain."
+  },
+  {
+    "url": "https://lands.imo.gov.ng/igis",
+    "reason": "DNS resolution failure; apparent typo/retired alternate domain."
+  },
+  {
+    "url": "https://lands.imo.gov.ng/imlisc",
+    "reason": "DNS resolution failure; apparent typo/retired alternate domain."
+  },
+  {
+    "url": "https://igis.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://imogis.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://imlisc.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://lis.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://landinfo.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://landservice.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://imolands.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://landregistry.im.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://gis.imostate.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://imogis.gov.ng/",
+    "reason": "DNS resolution failure; no public host."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/maps/?q=parcel",
+    "reason": "HTTP 200 but zero maps returned for parcel search."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode%3Atowns_villages&outputFormat=json&srsName=EPSG%3A4326&bbox=7.32,5.80,7.36,5.88",
+    "reason": "HTTP 200 but the queried layer is a Point place-name layer and returned zero features; not a parcel source."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official cadastral-function page reachable, but no anonymous polygon service, layer, or download was exposed."
+  },
+  {
+    "url": "https://lands.im.gov.ng/"
+  },
+  {
+    "url": "https://axxpoint.imostate.gov.ng/pdf/IMSG_Lands_Administration_and_Geographic_Law.pdf"
+  },
+  {
+    "url": "https://mdeeg.im.gov.ng/news/governor-hope-uzodinma-commissions-imo-state-land-information-service-centre"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/datasets/?q=parcel"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  }
+]

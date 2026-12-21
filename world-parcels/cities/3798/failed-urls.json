@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET returned HTTP 302 to the identical path; the current ?back=true catalogue route returned HTTP 200. The self-redirect is a transport/session behavior, not a source absence claim."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Burnley_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path; the ordinary anonymous HMLR session-cookie flow then followed the public signed publisher redirect and returned HTTP 200."
+  }
+]

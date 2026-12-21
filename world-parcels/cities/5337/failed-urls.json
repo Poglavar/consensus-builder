@@ -8,18 +8,78 @@
     "reason": "401"
   },
   {
-    "url": "https://stadt.muenchen.de/infos/portrait-geodatenservice.html"
+    "url": "https://stadt.muenchen.de/infos/portrait-geodatenservice.html",
+    "reason": "Supplied prior URL was unsuccessful; current municipal geodata page was used instead."
   },
   {
-    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/wfs_alkis"
+    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/wfs_alkis",
+    "reason": "Supplied prior route was unsuccessful; current official page now documents the same authenticated/framework-only vector WFS."
   },
   {
-    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/wms_alkis_parzellarkarte"
+    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/wms_alkis_parzellarkarte",
+    "reason": "Supplied prior route was unsuccessful; current Geoportal metadata identifies the public replacement as raster-only parcel cartography."
   },
   {
-    "url": "https://geodatenonline.bayern.de/opengeodata/OpenDataDetail.html?pn=parzellarkarte"
+    "url": "https://geodatenonline.bayern.de/opengeodata/OpenDataDetail.html?pn=parzellarkarte",
+    "reason": "Supplied prior route was unsuccessful; current OpenData metadata confirms GeoTIFF/raster output, not parcel polygons."
   },
   {
-    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/dienste/rest_flurstueck.html"
+    "url": "https://geodatenonline.bayern.de/geodatenonline/seiten/dienste/rest_flurstueck.html",
+    "reason": "Supplied prior route was unsuccessful; current BayernAtlas search route was inspected instead and returns locator IDs/points only."
+  },
+  {
+    "url": "https://services.atlas.bayern.de/search/type/cp/searchText/M%C3%BCnchen%202916%2F0",
+    "reason": "HTTP 404 for encoded-slash form; corrected first-party query without slash returned a locator result but no geometry."
+  },
+  {
+    "url": "https://services.atlas.bayern.de/getFeature/113490284",
+    "reason": "Documented BayernAtlas feature-info POST returned HTTP 204; no polygon or feature content."
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 OWS ExceptionReport: Service WFS is disabled."
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/g_stadtkarte_gesamt/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 OWS ExceptionReport: Service WFS is disabled for the city-map layer."
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/ogc/features/v1/",
+    "reason": "HTTP 404 JSON: no OGC API Features endpoint at the current workspace route."
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/ogc/features/v1/collections",
+    "reason": "HTTP 404 JSON: no OGC API Features collections endpoint."
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/ogc/features/v1/collections",
+    "reason": "HTTP 404 JSON: no server-level OGC API Features collections endpoint."
+  },
+  {
+    "url": "https://geoservices.bayern.de/wfs/v1/ogc_alkis_ave.cgi"
+  },
+  {
+    "url": "https://services.atlas.bayern.de/search/type/cp/searchText"
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/g_stadtkarte_gesamt/wms"
+  },
+  {
+    "url": "https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte_2026"
+  },
+  {
+    "url": "https://services.atlas.bayern.de/search/type/cp/searchText/M%C3%BCnchen%20S.2%202916"
+  },
+  {
+    "url": "https://geoportal.muenchen.de/geoserver/gsm/g_stadtkarte_gesamt/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte_2026?service=WMS&version=1.3.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://services.atlas.bayern.de/georesources/all"
+  },
+  {
+    "url": "https://opendata.muenchen.de/api/3/action/package_search?q=Flurstück"
   }
 ]

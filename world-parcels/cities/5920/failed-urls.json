@@ -1,0 +1,95 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id,parcel_number,province,ville,territoire,gps_coordinates,parcel_type&latitude=eq.-5.38571993385417&longitude=eq.25.7488735228566&deleted_at=is.null&limit=10",
+    "reason": "HTTP 200 empty array; no Lubao polygon or feature."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id,parcel_number,province,ville,territoire,gps_coordinates,parcel_type&latitude=gte.-5.40571993385417&latitude=lte.-5.36571993385417&longitude=gte.25.7288735228566&longitude=lte.25.7688735228566&deleted_at=is.null&limit=50",
+    "reason": "HTTP 200 empty array for bounded Lubao center window."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id,parcel_number,province,ville,territoire,gps_coordinates,parcel_type&latitude=gte.-5.40571993385417&latitude=lte.-5.36571993385417&longitude=gte.25.6888735228566&longitude=lte.25.7288735228566&deleted_at=is.null&limit=50",
+    "reason": "HTTP 200 empty array for bounded west window."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id,parcel_number,province,ville,territoire,gps_coordinates,parcel_type&latitude=gte.-5.40571993385417&latitude=lte.-5.36571993385417&longitude=gte.25.7688735228566&longitude=lte.25.8088735228566&deleted_at=is.null&limit=50",
+    "reason": "HTTP 200 empty array for bounded east window."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id,parcel_number,province,ville,territoire,gps_coordinates,parcel_type&deleted_at=is.null&limit=3",
+    "reason": "HTTP 200 empty array for unfiltered limited safe-field query."
+  },
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "HTTP 200 shell but cadastral map route is auth-gated and yielded no anonymous geometry."
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "First-party cadastral service explicitly scoped to Nord-Kivu and Sud-Kivu, not Lubao in Lomami."
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.cadastre.gouv.cd/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "http://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://cadastre.193.203.191.123.sslip.io/",
+    "reason": "Self-signed TLS certificate; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/",
+    "reason": "Default WordPress backend/placeholder; no parcel or geographic feature endpoint."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "HTTP 200 placeholder geospatial service with no concrete parcel endpoint."
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie",
+    "reason": "HTTP 200 cartography page says GIS is in development; no parcel layer."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/BE-RMCA-EARTHS-039433",
+    "reason": "Administrative Lubao map catalog record, hardcopy distribution; not parcel polygons."
+  },
+  {
+    "url": "https://data.amerigeoss.org/dataset/drc-second-level-administrative-boundaries",
+    "reason": "Administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://grid3.org/geospatial-data-drc",
+    "reason": "General DRC geospatial layers; no cadastral parcel layer."
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671",
+    "reason": "Cadastral/land-register consultation procedure only; no geometry."
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/5177",
+    "reason": "Parcel-numbering procedure only; no geometry."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Official land request form/procedure only; no parcel geometry or public download."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions",
+    "reason": "Official circonscription list only; no parcel geometry or public download."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/functions/v1/home-bic-counts"
+  }
+]

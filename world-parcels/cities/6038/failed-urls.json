@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://kentrehberi.hatay.bel.tr/",
+    "reason": "Official HBB viewer timed out after 25 seconds on anonymous HTTPS; no HTML, JavaScript, configuration, layer, or polygon response was obtained."
+  },
+  {
+    "url": "https://cbs.hatay.bel.tr/",
+    "reason": "Official HBB KBS host timed out after 20 seconds on anonymous HTTPS; no configuration or parcel endpoint was obtained."
+  },
+  {
+    "url": "http://kentrehberi.hatay.bel.tr/",
+    "reason": "HTTP fallback returned HTTP 504 after a bounded request; HTTP/HTTPS variants are the same normalized host/path, not a new source."
+  },
+  {
+    "url": "https://keos.iskenderun.bel.tr:8787/imardurumu/index.aspx",
+    "reason": "Exact E-İmar path published by the current official İskenderun JavaScript returned HTTP 404."
+  },
+  {
+    "url": "https://keos.iskenderun.bel.tr:8787/imardurumu/",
+    "reason": "Directory fallback returned HTTP 404; no viewer or parcel layer was exposed."
+  },
+  {
+    "url": "http://keos.iskenderun.bel.tr:8787/imardurumu/index.aspx",
+    "reason": "HTTP fallback to the same normalized host/path timed out after 20 seconds with no response body."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/trk_cbsgm_std_il_wfs?service=WFS&request=GetCapabilities",
+    "reason": "Official public WFS capabilities request timed out after 25 seconds; no feature type or parcel geometry was established."
+  },
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/36.1711530066539/36.5792338938787",
+    "reason": "Known TKGM/MEGSIS route from the source snapshot; not retried under the new-source-only policy. Prior queue failures for this provider are not evidence of absent cadastre."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/trk_cbsgm_std_il_wfs"
+  }
+]

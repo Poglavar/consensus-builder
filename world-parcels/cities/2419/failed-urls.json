@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://api.oromialand.et/",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:_4191_368_epsg4326&outputFormat=application/json&bbox=38.937,8.750,38.943,8.755,EPSG:4326&maxFeatures=3",
+    "reason": "TLS verification failed: self-signed certificate. No bypass; no response geometry or schema accepted."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Agaro",
+    "reason": "Local TLS client rejected the certificate chain. Current indexed first-party catalog results returned no Agaro parcel dataset."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Direct page open timed out; indexed first-party metadata still established a Bishoftu-only extent."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Timeout; official Addis-only service outside Agaro jurisdiction."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/oromia-regional-state-administrative-boundary"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://www.ofag.gov.et/ofag/?wpfb_dl=121"
+  }
+]

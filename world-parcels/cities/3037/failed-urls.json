@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/hiroshimacity/PositionSelect?mid=4&nm=%E9%83%BD%E5%B8%82%E8%A8%88%E7%94%BB%E6%83%85%E5%A0%B1&ctnm=%E9%83%BD%E5%B8%82%E8%A8%88%E7%94%BB%E6%83%85%E5%A0%B1",
+    "reason": "HTTP 404; incorrect legacy path and not a usable parcel endpoint."
+  },
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/hiroshimacity/Map?mpx=132.45216492325&mpy=34.4082401125981",
+    "reason": "HTTP 404; incorrect legacy path and not a usable parcel endpoint."
+  },
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/PositionSelect?mid=4&nm=%E9%83%BD%E5%B8%82%E8%A8%88%E7%94%BB%E6%83%85%E5%A0%B1&ctnm=%E9%83%BD%E5%B8%82%E8%A8%88%E7%94%BB%E6%83%85%E5%A0%B1",
+    "reason": "HTTP 200 redirected to an agreement page for the city-planning map; no cadastral parcel layer or polygon response."
+  },
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/Map?mpx=132.45216492325&mpy=34.4082401125981",
+    "reason": "HTTP 200 map page at the exact WUP point, but current configuration exposes background/planning layers and no cadastral parcel polygon response."
+  },
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/OpenData?mids=1&pno=1",
+    "reason": "HTTP 200; current downloadable entries are public facilities and school-related layers, not cadastral parcels."
+  },
+  {
+    "url": "https://www2.wagmap.jp/hiroshimacity/OpenData?mids=4&pno=1",
+    "reason": "HTTP 200; no cadastral parcel download was listed for the city-planning map."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2026-1-1584",
+    "reason": "Web discovery fetch returned cache miss; the current CKAN API package route succeeded and was used instead."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2025-1-1584",
+    "reason": "HTTP 403 in the web fetch; this is the already-known Naka Ward route and was not used as the new candidate."
+  }
+]

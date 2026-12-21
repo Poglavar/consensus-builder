@@ -1,14 +1,57 @@
 [
   {
-    "url": "https://galsup.gov.ye/"
+    "url": "https://galsup.gov.ye/",
+    "reason": "Supplied historical failure; current recheck succeeded with HTTP 200, but no public parcel-vector route was exposed."
   },
   {
-    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/ArcGIS/rest/services/Yemen_IDR_Map_WFL1/FeatureServer/7?f=pjson"
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/ArcGIS/rest/services/Yemen_IDR_Map_WFL1/FeatureServer/7?f=pjson",
+    "reason": "Supplied prior failure; administrative/IDP route, not evidenced cadastral parcel data."
   },
   {
-    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/ArcGIS/rest/services/Yemen_IDR_Map_WFL1/FeatureServer/7/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson"
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/ArcGIS/rest/services/Yemen_IDR_Map_WFL1/FeatureServer/7/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Supplied prior failure; no parcel response and route purpose is not cadastral."
   },
   {
-    "url": "https://althawrah.ye/wp-content/uploads/2021/04/30-4-2021.pdf"
+    "url": "https://althawrah.ye/wp-content/uploads/2021/04/30-4-2021.pdf",
+    "reason": "Supplied prior failure; registration notice PDF, not a parcel-vector service."
+  },
+  {
+    "url": "https://galsup.gov.ye/wp-json/",
+    "reason": "404"
+  },
+  {
+    "url": "https://galsup.gov.ye/wp-json/wp/v2/search?search=%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9&per_page=20",
+    "reason": "404"
+  },
+  {
+    "url": "https://galsup.gov.ye/wp-json/wp/v2/posts?search=%D8%B0%D9%85%D8%A7%D8%B1&per_page=20",
+    "reason": "404"
+  },
+  {
+    "url": "https://yemen.dainst.org/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Connection timeout on two bounded GET attempts; no capabilities or parcel layer returned."
+  },
+  {
+    "url": "https://yemen.dainst.org/api/layers/",
+    "reason": "Connection timeout; no layer catalog returned."
+  },
+  {
+    "url": "https://survey-authority.gov.ye/",
+    "reason": "DNS resolution timeout; no service route could be inspected."
+  },
+  {
+    "url": "https://26sep.net/index.php/more/reports/108569-20-22"
+  },
+  {
+    "url": "https://galsup.gov.ye/?p=2002"
+  },
+  {
+    "url": "https://agoye.gov.ye/page.php?id=374"
+  },
+  {
+    "url": "https://yemen.dainst.org/geoserver/ows"
+  },
+  {
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/ArcGIS/rest/services/Yemen_IDR_Map_WFL1/FeatureServer/7"
   }
 ]

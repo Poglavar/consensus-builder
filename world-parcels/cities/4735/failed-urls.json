@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/DataBase_Wasit_MP/FeatureServer?f=pjson",
+    "reason": "HTTP 499 JSON error: Token Required; no service metadata or layer list."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/DataBase_Wasit_MP/FeatureServer/0?f=pjson",
+    "reason": "HTTP 499 Token Required; layer metadata unavailable."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/Layer_Wasit/FeatureServer?f=pjson",
+    "reason": "HTTP 499 Token Required; separate Wasit layer service metadata unavailable."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/2PjtR3SeQlb7BYG8/arcgis/rest/services/Layer_Wasit/FeatureServer/0?f=pjson",
+    "reason": "HTTP 499 Token Required; layer metadata unavailable."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/763d0398d53a445db2fed171b0c3a80e/data?f=json",
+    "reason": "HTTP 403: subscription disabled / item not accessible; no service configuration."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/49ebfae9db5b49ad86dd06505ca8d269/data?f=json",
+    "reason": "HTTP 403: subscription disabled / item not accessible; no web-map layer configuration."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "Returned the IGP portal shell without a usable map/API configuration for the state-land service."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=31b6e9e7-0e1e-4637-b31e-cd3a96b0d9be",
+    "reason": "Linked IGP view was an unrelated election-centre dashboard, not cadastral parcels."
+  },
+  {
+    "url": "https://wasit.gov.iq/",
+    "reason": "HTTP 200 but only a Google Maps embed was exposed; no cadastral service."
+  },
+  {
+    "url": "https://wasitic.gov.iq/",
+    "reason": "HTTP 200 but only investment/planning content and no parcel-vector service."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "Direct request returned HTTP 418; current official description is a procedure, not an anonymous polygon service, and says online availability is currently Baghdad-only."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51472/1/org",
+    "reason": "Official authenticated survey/boundary-fixing workflow; no anonymous parcel geometry endpoint."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51473/10043/org",
+    "reason": "Official map-production request workflow; no anonymous parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Wasit%20cadastral",
+    "reason": "Search returned no indexed cadastral parcel layer for Wasit."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Wasit%20parcels",
+    "reason": "Search returned master-plan/utility items but no verified cadastral parcel layer."
+  }
+]

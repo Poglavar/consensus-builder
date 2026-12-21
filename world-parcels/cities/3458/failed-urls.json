@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/services.aspx",
+    "reason": "Official services page has no anonymous parcel vector route."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Digital map access is a request/inspection/cost/payment/delivery workflow; no public parcel endpoint or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts.aspx",
+    "reason": "Fayoum directorate is listed, but the page exposes contact/selection only, not parcel geometry."
+  },
+  {
+    "url": "http://fayoum.gov.eg/Pages/Default.aspx",
+    "reason": "Governorate portal returned no cadastral viewer, API or parcel download."
+  },
+  {
+    "url": "https://gopp.gov.eg/توقيع-لوحات-الحصر-والاستدلال-المحدثة/",
+    "reason": "Official Itsa route concerns urban inventory/indication boards, not cadastral parcels; direct request also hit expired TLS certificate."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=parcel%20OR%20cadastral%20OR%20%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6&num=100&f=json",
+    "reason": "IDSC portal search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=land%20registry%20OR%20real%20estate%20registry&num=100&f=json",
+    "reason": "IDSC portal search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=title%3A*parcel*&num=100&f=json",
+    "reason": "IDSC title search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=title%3A*land*&num=100&f=json",
+    "reason": "IDSC title search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=title%3A*%D9%85%D8%B3%D8%A7%D8%AD*&num=100&f=json",
+    "reason": "IDSC Arabic title search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=title%3A*%D8%A3%D8%B1%D8%B6*&num=100&f=json",
+    "reason": "IDSC Arabic land-title search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer",
+    "reason": "Returned a non-cadastral agriculture/statistical layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "Polygon schema has no cadastral parcel semantics or safe parcel key."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query?geometry=30.688%2C29.145%2C30.708%2C29.155&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=objectid_1%2Cgov_name%2Csec_name&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson",
+    "reason": "Zero features and candidate extent miss; not a citywide absence claim."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=owner%3AIDSC.Admin&num=100&start=1&f=json"
+  }
+]

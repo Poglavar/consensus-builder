@@ -1,6 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+// Exercise the same strict reader assertions in admission and independent city checks.
+import { expect, vi } from 'vitest';
 import { parseEsriParcelCollection } from '../parcels/esri-parcel-reader.js';
 import { createArcgisParcelSource } from '../parcels/arcgis-source.js';
+
+const { describe, it } = process.env.NODE_TEST_CONTEXT
+    ? await import('node:test')
+    : await import('vitest');
 
 const exterior = [[0, 0], [0, 4], [4, 4], [4, 0], [0, 0]];
 const hole = [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]];
@@ -24,7 +29,7 @@ describe('straight-ring Esri cadastral reader', () => {
         const empty = { ...collection([]), features: [], exceededTransferLimit: true };
         expect(parseEsriParcelCollection(empty)).toEqual({ type: 'FeatureCollection', features: [], exceededTransferLimit: true });
     });
-    it.each([
+    [
         raw => { raw.geometryType = 'esriGeometryPolyline'; },
         raw => { delete raw.spatialReference; },
         raw => { raw.spatialReference = { wkid: 3857 }; },
@@ -43,11 +48,11 @@ describe('straight-ring Esri cadastral reader', () => {
         raw => { raw.features[0].geometry.rings = [second, hole]; },
         raw => { raw.features[0].geometry.rings = [exterior, [[0, 1], [1, 1], [1, 2], [0, 2], [0, 1]]]; },
         raw => { raw.features[0].attributes = null; }
-    ])('fails closed on unsupported CRS, curves, rings, hole assignments or attributes', mutate => {
+    ].forEach((mutate, index) => it(`fails closed on unsupported CRS, curves, rings, hole assignments or attributes (${index + 1})`, () => {
         const raw = collection([exterior]);
         mutate(raw);
         expect(() => parseEsriParcelCollection(raw)).toThrow();
-    });
+    }));
 });
 
 describe('explicit Esri JSON ArcGIS parcel format', () => {
@@ -90,7 +95,7 @@ describe('explicit Esri JSON ArcGIS parcel format', () => {
             .rejects.toMatchObject({ code: 'parcel-source-unavailable' });
         raw.exceededTransferLimit = false; raw.features[0].geometry.curveRings = [exterior];
         await expect(createArcgisParcelSource(descriptor, { fetchImpl }).queryBounds(bounds))
-            .rejects.toMatchObject({ code: 'parcel-source-unavailable' });
+            .rejects.toMatchObject({ code: 'parcel-source-geometry-unsupported' });
         expect(() => createArcgisParcelSource({ ...descriptor, queryFormat: 'guess' })).toThrow();
     });
 });

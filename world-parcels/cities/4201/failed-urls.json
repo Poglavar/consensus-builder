@@ -2,5 +2,38 @@
   {
     "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://moxico.gov.ao/web/provincias-detalhes/22"
+  },
+  {
+    "url": "https://governo.gov.ao/provincia/moxico-leste"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/web/contactos"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/f9876ea431bc402eb282dcedf78a9159?f=pjson"
+  },
+  {
+    "url": "https://igca.gov.ao/"
+  },
+  {
+    "url": "https://ggpen.gov.ao/public/index.php"
+  },
+  {
+    "url": "https://gedae.ggpen.gov.ao/"
+  },
+  {
+    "url": "https://portaldocontribuinte.minfin.gov.ao/impostos-e-taxas/imposto-predial-urbano"
+  },
+  {
+    "url": "https://www.governo.gov.ao/provincia/moxico-leste"
+  },
+  {
+    "url": "https://ggpen.gov.ao/solucoes/gedae"
+  },
+  {
+    "url": "https://www.agt.minfin.gov.ao/"
   }
 ]

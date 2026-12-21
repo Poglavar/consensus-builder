@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://adwa.gov.et/",
+    "reason": "DNS resolution failed; no city portal response."
+  },
+  {
+    "url": "https://tg.gov.et/",
+    "reason": "DNS resolution failed; no regional government response."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "HEAD request returned HTTP 502 Bad Gateway; no portal HTML was obtained by the CLI request."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:tigray_regional_state&outputFormat=application/json&srsname=EPSG:4326",
+    "reason": "TLS verification failed because the server presented a self-signed certificate; no WFS response was used."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Direct catalog API request failed TLS verification; no live API response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastral",
+    "reason": "Direct catalog API request failed TLS verification; no live API response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Adwa",
+    "reason": "Direct catalog API request failed TLS verification; no live API response."
+  },
+  {
+    "url": "https://lis.ipdc.gov.et/api/v1/parcels",
+    "reason": "HTTP 403 JSON response: No token provided. No credentials or bypass was attempted."
+  },
+  {
+    "url": "https://lis.ipdc.gov.et/api/v1/parcels/",
+    "reason": "HTTP 403 JSON response: No token provided. No credentials or bypass was attempted."
+  },
+  {
+    "url": "https://www.ungm.org/Public/Notice/DownloadDocument?documentId=1802757&noticeId=260836",
+    "reason": "The official UNOPS page listed the cadastral-map attachment, but the public document fetch returned a cache miss; no polygon data was available."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.8883,14.1647,38.8983,14.1747,EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.744,9.001,38.754,9.011,EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsname=EPSG:4326&bbox=38.8883,14.1647,38.8983,14.1747,EPSG:4326&maxFeatures=3&propertyName=uniqueparcelid,geometry,citycode"
+  },
+  {
+    "url": "https://www.ungm.org/Public/Notice/260836"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?tags=tigray_regional_state"
+  },
+  {
+    "url": "https://lis.ipdc.gov.et/service/service/10/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_registered_parcel"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish"
+  }
+]

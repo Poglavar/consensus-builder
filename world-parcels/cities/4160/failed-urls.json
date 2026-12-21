@@ -1,20 +1,42 @@
 [
   {
-    "url": "https://www.tkgm.gov.tr/eskisehir-bm/bagli-mudurlukler"
+    "url": "https://www.tkgm.gov.tr/eskisehir-bm/bagli-mudurlukler",
+    "reason": "Supplied prior unsuccessful route; not retried."
   },
   {
-    "url": "https://www.tkgm.gov.tr/eskisehir-bm/iletisim"
+    "url": "https://www.tkgm.gov.tr/eskisehir-bm/iletisim",
+    "reason": "Supplied prior unsuccessful route; not retried."
   },
   {
-    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful route; known TKGM provider excluded from new-source probing."
   },
   {
-    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/39.7626964176253/30.5498458711481"
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/39.7626964176253/30.5498458711481",
+    "reason": "Supplied prior unsuccessful request; known TKGM provider excluded."
   },
   {
-    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/0/0"
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/0/0",
+    "reason": "Supplied prior unsuccessful request; known TKGM provider excluded."
   },
   {
-    "url": "https://parselsorgu.tkgm.gov.tr/"
+    "url": "https://parselsorgu.tkgm.gov.tr/",
+    "reason": "Supplied prior unsuccessful route; known TKGM provider excluded."
+  },
+  {
+    "url": "https://odunpazari.bel.tr/projeler/dijital-projeler/kent-rehberi-haritasi",
+    "reason": "Official page returned 502 in web fetch and DNS/connection timeout in the bounded shell request; map description was still evidenced by search results."
+  },
+  {
+    "url": "https://keos.odunpazari.bel.tr/keos/",
+    "reason": "Official Odunpazarı viewer timed out; no public configuration was recovered."
+  },
+  {
+    "url": "http://kentrehberi.tepebasi.bel.tr:81//Kentrehberiapp/Index",
+    "reason": "Connection reset by peer."
+  },
+  {
+    "url": "https://kent.tepebasi.bel.tr:8181/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Direct WFS certificate chain failed local TLS verification; no TLS verification bypass was used. The official HTTPS viewer proxy succeeded for the same service."
   }
 ]

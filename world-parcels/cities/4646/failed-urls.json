@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "Direct HTTPS returned HTTP 403 with an ANCFCC portal-maintenance page; no public parcel endpoint or geometry response."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastre/",
+    "reason": "Direct HTTPS returned HTTP 403 maintenance page; indexed description is product prose only and exposes no vector endpoint."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "Direct HTTPS returned HTTP 403 maintenance page; Arabic product description exposes no anonymous parcel-vector route."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/",
+    "reason": "Direct HTTPS returned HTTP 403 maintenance page, although the official indexed page evidenced a Guercif cadastral office."
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "Direct HTTPS returned HTTP 403 maintenance page; indexed service is a per-title/request workflow requiring unsafe requester fields and CAPTCHA, not bulk vector data."
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "Bounded HTTPS request failed to connect within the timeout; no public viewer configuration or parcel geometry response."
+  },
+  {
+    "url": "https://www.taamir.gov.ma/karazal/",
+    "reason": "Alternate HTTPS hostname request timed out; no public viewer configuration or parcel geometry response."
+  },
+  {
+    "url": "https://www.guercif.ma/",
+    "reason": "Direct bounded HTTPS request timed out; indexed/current page review showed a civic/news site with no public parcel-vector route."
+  },
+  {
+    "url": "https://www.aunador.ma/index.php/fr/planification-urbaine/etat-des-documents-d-urbanisme",
+    "reason": "HTTP 200 planning-status page, but no cadastral parcel layer, geometry endpoint or safe parcel ID."
+  },
+  {
+    "url": "https://www.aunador.ma/fr/Présentation/carte-interactive-des-documents-durbanisme",
+    "reason": "HTTP 200 interactive urban-planning page links to taamir.gov.ma and exposes no parcel-vector service."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "Indexed forestry GIS parcel control is outside Guercif and not an ANCFCC/Guercif registry source; direct TLS verification failed."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer/11?f=pjson",
+    "reason": "Direct TLS verification failed; no metadata or geometry response was obtained."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer/11/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "Direct TLS verification failed before the anonymous geometry query; no insecure retry was made."
+  },
+  {
+    "url": "http://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer/11?f=pjson",
+    "reason": "Plain HTTP request timed out; no fallback geometry response."
+  },
+  {
+    "url": "https://data.gov.ma/api/3/action/package_search?q=cadastre",
+    "reason": "The attempted CKAN-style catalogue API returned HTTP 404 and no dataset response."
+  },
+  {
+    "url": "https://data.gov.ma/api/3/action/package_search?q=parcelle",
+    "reason": "The attempted CKAN-style catalogue API returned HTTP 404 and no dataset response."
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer/11"
+  }
+]

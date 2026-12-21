@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Exeter_City_Council.zip",
+    "reason": "Initial curl follow-redirect attempt without a cookie jar looped on HTTP 302 to the same relative download path and stopped after 50 redirects. A bounded retry using the service's anonymous public session-cookie flow succeeded with HTTP 200 and the same URL; no access control was bypassed."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OGC exception response: ServiceUnavailable / Service WFS is disabled. The official static local-authority GML download remains usable."
+  }
+]

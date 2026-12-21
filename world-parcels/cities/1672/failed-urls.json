@@ -1,0 +1,130 @@
+[
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items?f=json&bbox=17.9991771855,59.33082211399,18.0131771855,59.33282211399&limit=5",
+    "reason": "HTTP 401 Unauthorized; public API landing, collection metadata and schema were available, but item geometry access requires authorization."
+  },
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items?f=json&bbox=17.98,59.32,18.04,59.36&limit=20",
+    "reason": "HTTP 401 Unauthorized; no anonymous parcel item response."
+  },
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items?f=json&bbox=17.90,59.30,17.97,59.36&limit=20",
+    "reason": "HTTP 401 Unauthorized; no anonymous parcel item response."
+  },
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items?f=json&bbox=18.05,59.30,18.14,59.36&limit=20",
+    "reason": "HTTP 401 Unauthorized; no anonymous parcel item response."
+  },
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items?f=json&bbox=17.98,59.37,18.08,59.43&limit=20",
+    "reason": "HTTP 401 Unauthorized; no anonymous parcel item response."
+  },
+  {
+    "url": "https://api.lantmateriet.se/ogc-features/v1/fastighetsindelning/collections/registerenhetsomradesytor/items",
+    "reason": "401"
+  },
+  {
+    "url": "https://openmap.stockholm.se/bios/webquery/app/baggis/web/web_query?section=search%2Aall&resulttype=json",
+    "reason": "HTTP 200 with an empty body; no parcel feature response."
+  },
+  {
+    "url": "https://openmap.stockholm.se/bios/webquery/app/baggis/web/web_query?section=search%2Amap&resulttype=map&x=154000&y=6578800",
+    "reason": "HTTP 200 with an empty body; no parcel feature response."
+  },
+  {
+    "url": "https://openmap.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STOCKHOLMSKARTA_GRA_FORENKLAD?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "reason": "HTTP 200, but the route is raster WMS only: image output formats and no cadastral polygon feature layer."
+  },
+  {
+    "url": "https://gis.stockholm.se/server/rest/services",
+    "reason": "Host did not resolve during the route check; no service response."
+  },
+  {
+    "url": "https://geodata.stockholm.se/server/rest/services",
+    "reason": "Host did not resolve during the route check; no service response."
+  },
+  {
+    "url": "https://kartor.stockholm.se/arcgis/rest/services?f=json",
+    "reason": "HTTP 404; no ArcGIS service endpoint at this path."
+  },
+  {
+    "url": "https://geodata-svoa-extern.stockholm.se/Geodata/arcgis/rest/services/StockholmStad?f=json",
+    "reason": "HTTP 404; no parcel service response at this folder path."
+  },
+  {
+    "url": "https://geodata-svoa-extern.stockholm.se/Geodata/arcgis/rest/services/AdminOmr?f=json",
+    "reason": "HTTP 404; no parcel service response at this folder path."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportalen/srv/api/search?any=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportalen/srv/api/search?_content=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportalen/srv/api/search?query=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportalen/srv/api/search/records/_search",
+    "reason": "HTTP 400 on the attempted public POST catalog searches; no usable parcel record was returned."
+  },
+  {
+    "url": "https://maps.lantmateriet.se/vt/fastighetsindelning/v1/wmts?request=GetCapabilities&version=1.0.0&service=wmts",
+    "reason": "HTTP 401 Unauthorized; the official vector-tile capabilities endpoint requires authorization."
+  },
+  {
+    "url": "https://maps.lantmateriet.se/capabilities/inspire/fastighet/wms/v1.1?request=GetCapabilities&version=1.1.1",
+    "reason": "HTTP 404 Not Found; the older open-capabilities path published in regional metadata is not available at this current URL."
+  },
+  {
+    "url": "https://maps.lantmateriet.se/fastighet/wms/v1.1?request=GetCapabilities&version=1.1.1",
+    "reason": "HTTP 401 Unauthorized; the ordinary Fastighetsindelning Visning WMS capabilities endpoint requires authorization."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportal/srv/api/search?any=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportal/srv/api/search?_content=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportal/srv/api/search?query=fastighet&from=1&to=20",
+    "reason": "HTTP 500 Service not found; this guessed GeoNetwork search route did not return catalog data."
+  },
+  {
+    "url": "https://dataportalen.stockholm.se/dataportal/srv/api/search/records/_search",
+    "reason": "HTTP 400 on attempted public catalog searches; no usable parcel record was returned."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STADSKARTA?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=pc_1380&QUERY_LAYERS=pc_1380&STYLES=&SRS=EPSG:3008&BBOX=406320%2C6588260%2C406420%2C6588360&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=10",
+    "reason": "HTTP 200 ServiceException InvalidFormat for the attempted EPSG:3008 JSON query; the service accepts the layer but this request variant was not usable."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STADSKARTA?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=pc_1380&QUERY_LAYERS=pc_1380&STYLES=&SRS=EPSG:3008&BBOX=406320%2C6588260%2C406420%2C6588360&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text%2Fhtml&FEATURE_COUNT=10",
+    "reason": "HTTP 200 ServiceException InvalidFormat for the attempted EPSG:3008 HTML query; the service accepts the layer but this request variant was not usable."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/webquery/app/baggis/web/web_query?section=search%2Amap&resulttype=map&1=&x=154000&y=6578800",
+    "reason": "HTTP 200 with an empty body after adding the viewer's input parameter; no parcel geometry response."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/webquery/app/baggis/web/web_query?section=search%2Amap&resulttype=map&1=Drottninggatan%201",
+    "reason": "HTTP 200 with an empty body; the map-search route returned no parcel geometry."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STADSKARTA?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=pc_1380&QUERY_LAYERS=pc_1380&STYLES=&SRS=EPSG:3011&BBOX=150301%2C6579583%2C150401%2C6579683&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text%2Fhtml&FORMAT=image%2Fpng&FEATURE_COUNT=10",
+    "reason": "HTTP 200 empty HTML result at the unchanged exact WUP-point click; exact-point miss is not absence evidence."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STADSKARTA?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=pc_1380&QUERY_LAYERS=pc_1380&STYLES=&SRS=EPSG:3011&BBOX=153080%2C6580719%2C153180%2C6580819&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text%2Fhtml&FORMAT=image%2Fpng&FEATURE_COUNT=10",
+    "reason": "HTTP 200 empty HTML result; no feature at this bounded north window click."
+  },
+  {
+    "url": "https://kartor.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_STADSKARTA?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=pc_1380&QUERY_LAYERS=pc_1380&STYLES=&SRS=EPSG:3011&BBOX=154221%2C6577712%2C154321%2C6577812&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text%2Fhtml&FORMAT=image%2Fpng&FEATURE_COUNT=10",
+    "reason": "HTTP 200 empty HTML result; no feature at this bounded east window click."
+  }
+]

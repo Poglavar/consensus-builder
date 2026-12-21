@@ -12,6 +12,23 @@
     "url": "https://www.cabq.gov/gis/geographic-information-systems-metadata"
   },
   {
-    "url": "https://www.bernco.gov/planning/gis.aspx"
+    "url": "https://www.bernco.gov/planning/gis.aspx",
+    "reason": "Official county GIS link returned HTTP 403 when fetched."
+  },
+  {
+    "url": "https://dmdmaps.cabq.gov/serverext/rest/services/Public/Base_Map/MapServer",
+    "reason": "Anonymous HTTPS request timed out after 20 seconds; stopped without retrying this host."
+  },
+  {
+    "url": "https://dmdmaps.cabq.gov/",
+    "reason": "Anonymous HTTPS diagnostic request timed out after 10 seconds."
+  },
+  {
+    "url": "https://abqgis01.cabq.gov/datadownload/CityParcels.zip",
+    "reason": "Official City download link timed out when fetched; no archive was retained."
+  },
+  {
+    "url": "https://gis.ose.nm.gov/server_s/rest/services/Parcels/County_Parcels_2025/MapServer/0/query",
+    "reason": "One initial follow-up count request failed with a transient TCP connection error; the permitted bounded retry later succeeded, so the source is not blocked."
   }
 ]

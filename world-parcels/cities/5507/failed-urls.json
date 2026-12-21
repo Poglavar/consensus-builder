@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Timeout/self-signed certificate; no TLS bypass."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/",
+    "reason": "Verified TLS failed on self-signed certificate."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Verified TLS failed; no capabilities."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Direct catalog API blocked by untrusted certificate; indexed catalog inspected instead."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Boditi",
+    "reason": "Direct catalog API inaccessible; no indexed Boditi parcel item."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Bishoftu",
+    "reason": "Direct catalog API inaccessible; indexed catalog exposed Bishoftu parcel datasets only."
+  },
+  {
+    "url": "https://wolaita.gov.et/en/city_links/",
+    "reason": "Direct anonymous request HTTP 403; indexed page had no parcel service."
+  },
+  {
+    "url": "https://wolaita.gov.et/en/addresses/",
+    "reason": "Direct anonymous request HTTP 403; no parcel service."
+  },
+  {
+    "url": "https://wolaita.gov.et/en/structure/",
+    "reason": "Direct anonymous request HTTP 403; no parcel service."
+  },
+  {
+    "url": "https://wolaita.gov.et/structure/",
+    "reason": "Direct anonymous request HTTP 403; no parcel service."
+  },
+  {
+    "url": "https://justice.gov.et/am/law/urban-cadastral-surveying-council-of-ministers-regulation-council-of-ministers-regulation-no-323-2014/",
+    "reason": "Direct request timed out; legal context only."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsName=EPSG:4326&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Returned XML/non-JSON error; no feature used."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=37.8569,6.9521,37.8589,6.9541&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Initial WGS84 bbox used wrong native CRS and returned zero; corrected native-CRS probes also returned zero."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=37.848,6.944,37.866,6.962&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Initial wider WGS84 bbox used wrong native CRS and returned zero; corrected native-CRS wider probe also returned zero."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=373737.9,768509.5,373759.9,768531.5,EPSG:20137&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Correct native-CRS exact-point Boditi probe returned HTTP 200 with numberMatched=0; service wrong extent, not citywide absence."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=373627.2043,768398.79,373848.7048,768619.3924,EPSG:20137&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Correct native-CRS centre Boditi probe returned HTTP 200 with numberMatched=0; not evidence of citywide absence."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=372626.8,767288.4,374848.9,769729.8,EPSG:20137&maxFeatures=3&propertyName=id,parcelid,uniqueparcelid,geometry,spatialunitid,parcel_uniqueparcelid,citycode",
+    "reason": "Correct native-CRS wider Boditi probe returned HTTP 200 with numberMatched=0; published Addis extent excludes Boditi."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  }
+]

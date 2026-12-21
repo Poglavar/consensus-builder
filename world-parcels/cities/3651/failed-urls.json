@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical path; the current ?back=true index route succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Hyndburn_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path; ordinary anonymous session setup and the signed redirect later returned HTTP 200."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled."
+  },
+  {
+    "url": "https://www.lancashire.gov.uk/council/strategies-policies-plans-and-reports/maps-and-geographic-information/",
+    "reason": "HTTP 404; no current regional cadastral route was established from this Lancashire County URL."
+  },
+  {
+    "url": "https://mario.lancashire.gov.uk/",
+    "reason": "HTTP 302 to the current Lancashire MARIO hub; the redirected regional mapping portal was checked but did not evidence a general cadastral parcel layer."
+  },
+  {
+    "url": "https://www.hyndburnbc.gov.uk/search-for-planning-information-using-online-mapping-2/",
+    "reason": "HTTP 200, but the page and linked map are explicitly for planning applications/constraints; they are not general cadastral parcel geometry."
+  },
+  {
+    "url": "https://map.hyndburnbc.gov.uk/geoserver/hyndburn/wms",
+    "reason": "HTTP 200 WMS capabilities expose a Hyndburn basemap and planning/environmental layers; no verified general cadastral parcel layer was found."
+  }
+]

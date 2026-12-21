@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed because the server presented a self-signed certificate; no official portal HTML was obtained by the CLI request."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP returned a 302 redirect to HTTPS, so it did not provide the portal or data service."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP route returned a redirect/empty reply toward HTTPS; no WFS capabilities response."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:_4191_368_epsg4326&outputFormat=application/json&bbox=38.937,8.750,38.943,8.756,EPSG:4326&maxFeatures=3",
+    "reason": "HTTP route returned a redirect/empty reply toward HTTPS; no feature response."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed because the server presented a self-signed certificate; no WFS capabilities response."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:_4191_368_epsg4326&outputFormat=application/json&bbox=37.970,8.535,37.985,8.550,EPSG:4326&maxFeatures=3",
+    "reason": "TLS verification failed before the bounded Waliso WFS request could return a feature response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Direct catalog API request failed TLS verification; no live API response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=cadastral",
+    "reason": "Direct catalog API request failed TLS verification; no live API response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Waliso",
+    "reason": "Direct catalog API request failed TLS verification; no live API response; web/catalog discovery yielded no Waliso parcel record."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Direct CLI page request failed TLS verification. Indexed metadata was still available through web discovery and showed Bishoftu-only extent, so the source was excluded as wrong city scope."
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromialand.org/resources"
+  },
+  {
+    "url": "https://oromialand.org/services"
+  },
+  {
+    "url": "https://www.oromiaurbanplanning.gov.et/en"
+  },
+  {
+    "url": "https://www.uds.gov.et/index"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://zambezia.dndt.gov.mz/lims",
+    "reason": "Current official national-portal link; web fetch reported URL inaccessible and bounded public curl failed DNS resolution. No parcel layer or geometry response could be inspected."
+  },
+  {
+    "url": "https://geoportal.dndt.gov.mz/",
+    "reason": "Current official national portal was readable through web indexing but direct bounded curl failed DNS resolution in this environment; the public dashboard exposed aggregate statistics and links, not parcel geometry."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services",
+    "reason": "Official national ArcGIS REST catalog root timed out through the web fetch route; targeted catalog searches and the direct Gurué service were still inspected."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Munic%C3%ADpio_de_Guru%C3%A9/MapServer/5?f=pjson"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Munic%C3%ADpio_de_Guru%C3%A9/MapServer/5/query"
+  }
+]

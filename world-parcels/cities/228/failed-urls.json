@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/kadastralepercelen/records/145071",
+    "reason": "HTTP 404; the Opendatasoft record-by-objectid route is not available for this dataset. objectid remains transport-only."
+  },
+  {
+    "url": "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/kadastralepercelen/records?limit=3&select=objectid,kadaand_id,kadaand_volgnummer,kadaand,eigendomssituatie,apartementssituatie,oppervl_grond,soort_grootte,geo_shape&geofilter.bbox=4.30,52.04,4.33,52.07",
+    "reason": "HTTP 200 but geofilter.bbox was ignored; total_count remained 104238 and the first records were not bounded. Corrected by using documented ODSQL where=in_bbox."
+  },
+  {
+    "url": "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/kadastralepercelen/records?limit=3&select=objectid,kadaand_id,kadaand_volgnummer,kadaand,eigendomssituatie,apartementssituatie,oppervl_grond,soort_grootte,geo_shape&geofilter.bbox=4.22,52.05,4.25,52.08",
+    "reason": "HTTP 200 but geofilter.bbox was ignored; corrected by using ODSQL where=in_bbox."
+  },
+  {
+    "url": "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/kadastralepercelen/records?limit=3&select=objectid,kadaand_id,kadaand_volgnummer,kadaand,eigendomssituatie,apartementssituatie,oppervl_grond,soort_grootte,geo_shape&geofilter.bbox=4.28,52.01,4.31,52.04",
+    "reason": "HTTP 200 but geofilter.bbox was ignored; corrected by using documented ODSQL where=in_bbox."
+  },
+  {
+    "url": "https://geodata.zuid-holland.nl/geoserver/kadaster/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=kadaster%3AKADASTER_EINDSTAND_2021_EIGENDOM_PZH&propertyName=KAARTPERCE%2CADMINPERCE%2CShape&bbox=4.30%2C52.04%2C4.33%2C52.07%2CEPSG%3A4326&count=1&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "reason": "HTTP 200 FeatureCollection with numberMatched=0 and no geometry; the tested WFS CRS/bbox interpretation did not yield a positive city response."
+  },
+  {
+    "url": "https://geodata.zuid-holland.nl/geoserver/kadaster/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=kadaster%3AKADASTER_EINDSTAND_2021_EIGENDOM_PZH&propertyName=KAARTPERCE%2CADMINPERCE%2CShape&bbox=52.04%2C4.30%2C52.07%2C4.33%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326&count=1&outputFormat=application%2Fjson&srsName=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326",
+    "reason": "HTTP 200 FeatureCollection with numberMatched=0 and no geometry; alternate axis-order/CRS request did not yield a positive city response."
+  }
+]

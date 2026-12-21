@@ -20715,6 +20715,2634 @@
             parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'na-windhoek-cadastral1-public-arcgis', idPrefix: 'NA-WINDHOEK-CADASTRAL1-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Windhoek municipality (origin claimed by Cadastral1 publisher); public hosted copy attributed to 2013, with positional and attribute inaccuracies.' },
             buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
         },
+        sisulu_village: {
+            id: 'sisulu_village', wupCityCode: '3008',
+            label: translateCityText('city.labels.sisulu_village', 'Sisulu Village, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-32.9409772812421, 27.7340419384007], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-32.9409772812421, 27.7340419384007], fallbackDataset: [27.7340419384007, -32.9409772812421] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-property-viewer-erven', idPrefix: 'ZA-CSG-PV-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        jakarta: {
+            id: 'jakarta', wupCityCode: '5590',
+            label: translateCityText('city.labels.jakarta', 'Jakarta, Indonesia'),
+            currency: { locale: 'id-ID', code: 'IDR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-6.32413937217468, 106.818948660662], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-6.32413937217468, 106.818948660662], fallbackDataset: [106.818948660662, -6.32413937217468] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'id-jakarta-satu-bpn-persil-2021-map', idPrefix: 'ID-JAKARTA-BPN-L9-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Jakarta Satu / Pemerintah Provinsi DKI Jakarta; BPN parcel service' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        rio_de_janeiro: {
+            id: 'rio_de_janeiro', wupCityCode: '7935',
+            label: translateCityText('city.labels.rio_de_janeiro', 'Rio de Janeiro, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-22.84580558584, -43.3667336343256], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-22.84580558584, -43.3667336343256], fallbackDataset: [-43.3667336343256, -22.84580558584] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-rio-pgeo3-imoveis-territoriais', idPrefix: 'BR-RIO-IMOVEIS-TERRITORIAIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura da Cidade do Rio de Janeiro — IMOVEIS_TERRITORIAIS / Polígonos Parcelamento' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        hyderabad: {
+            id: 'hyderabad', wupCityCode: '9913',
+            label: translateCityText('city.labels.hyderabad', 'Hyderabad, India'),
+            currency: { locale: 'en-IN', code: 'INR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [17.4165008146067, 78.4763701379343], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [17.4165008146067, 78.4763701379343], fallbackDataset: [78.4763701379343, 17.4165008146067] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-tg-tgrac-hydra-fourth-window-cadastral-parcels', idPrefix: 'tgrac-hydra-fourth-window:OBJECTID_12=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Telangana Remote Sensing Applications Centre (TGRAC), Government of Telangana — Hydra Cadastral Parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        joao_teves: {
+            id: 'joao_teves', wupCityCode: '204',
+            label: translateCityText('city.labels.joao_teves', 'João Teves, Cape Verde'),
+            currency: { locale: 'pt-CV', code: 'CVE' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [15.0638094222344, -23.5950028346745], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [15.0638094222344, -23.5950028346745], fallbackDataset: [-23.5950028346745, 15.0638094222344] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cv-ingt-planta-pre-cadastro', idPrefix: 'CV-INGT-PRE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Instituto Nacional de Gestão do Território (INGT), Cabo Verde. Preliminary cadastre; source geometry retained.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        choma: {
+            id: 'choma', wupCityCode: '710',
+            label: translateCityText('city.labels.choma', 'Choma, Zambia'),
+            currency: { locale: 'en-ZM', code: 'ZMW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-16.8095488756458, 26.9843616973629], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-16.8095488756458, 26.9843616973629], fallbackDataset: [26.9843616973629, -16.8095488756458] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'zm-szi-zilmis-parcels-wfs', idPrefix: 'ZM-SZI-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Zambia NSDI / Smart Zambia Institute; MLNR Land Cadastre.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        segou: {
+            id: 'segou', wupCityCode: '1033',
+            label: translateCityText('city.labels.segou', 'Ségou, Mali'),
+            currency: { locale: 'fr-ML', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [13.4286099987787, -6.25080382642436], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [13.4286099987787, -6.25080382642436], fallbackDataset: [-6.25080382642436, 13.4286099987787] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ml-sprdf-ninacad-parcelle-wfs', idPrefix: 'ML-NINACAD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'SPRDF / NINACAD cadastral parcels; adapted to WGS84. See publisher conditions.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sikasso: {
+            id: 'sikasso', wupCityCode: '1363',
+            label: translateCityText('city.labels.sikasso', 'Sikasso, Mali'),
+            currency: { locale: 'fr-ML', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [11.3136054897523, -5.66973498556137], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [11.3136054897523, -5.66973498556137], fallbackDataset: [-5.66973498556137, 11.3136054897523] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ml-sprdf-ninacad-parcelle-wfs', idPrefix: 'ML-NINACAD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'SPRDF / NINACAD cadastral parcels; adapted to WGS84. See publisher conditions.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        whydah: {
+            id: 'whydah', wupCityCode: '1370',
+            label: translateCityText('city.labels.whydah', 'Whydah, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.36521247398017, 2.08072638707345], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.36521247398017, 2.08072638707345], fallbackDataset: [2.08072638707345, 6.36521247398017] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        chilanga: {
+            id: 'chilanga', wupCityCode: '1594',
+            label: translateCityText('city.labels.chilanga', 'Chilanga, Zambia'),
+            currency: { locale: 'en-ZM', code: 'ZMW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-15.5418921428215, 28.2573091534986], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-15.5418921428215, 28.2573091534986], fallbackDataset: [28.2573091534986, -15.5418921428215] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'zm-szi-zilmis-parcels-wfs', idPrefix: 'ZM-SZI-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Zambia NSDI / Smart Zambia Institute; MLNR Land Cadastre.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kapiri_mposhi: {
+            id: 'kapiri_mposhi', wupCityCode: '2183',
+            label: translateCityText('city.labels.kapiri_mposhi', 'Kapiri Mposhi, Zambia'),
+            currency: { locale: 'en-ZM', code: 'ZMW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-13.9721581932875, 28.6836406822377], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-13.9721581932875, 28.6836406822377], fallbackDataset: [28.6836406822377, -13.9721581932875] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'zm-szi-zilmis-parcels-wfs', idPrefix: 'ZM-SZI-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Zambia NSDI / Smart Zambia Institute; MLNR Land Cadastre.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        porto_novo: {
+            id: 'porto_novo', wupCityCode: '2241',
+            label: translateCityText('city.labels.porto_novo', 'Porto-Novo, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.50766879735021, 2.62222651952885], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.50766879735021, 2.62222651952885], fallbackDataset: [2.62222651952885, 6.50766879735021] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        parakou: {
+            id: 'parakou', wupCityCode: '2317',
+            label: translateCityText('city.labels.parakou', 'Parakou, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [9.3503067221846, 2.62184184014862], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [9.3503067221846, 2.62184184014862], fallbackDataset: [2.62184184014862, 9.3503067221846] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pobe: {
+            id: 'pobe', wupCityCode: '2542',
+            label: translateCityText('city.labels.pobe', 'Pobè, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.9765206823812, 2.6571185386098], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.9765206823812, 2.6571185386098], fallbackDataset: [2.6571185386098, 6.9765206823812] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bloemfontein_za: {
+            id: 'bloemfontein_za', wupCityCode: '2556',
+            label: translateCityText('city.labels.bloemfontein_za', 'Bloemfontein (2556), South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-29.1652013339971, 26.2428621568224], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-29.1652013339971, 26.2428621568224], fallbackDataset: [26.2428621568224, -29.1652013339971] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-dffe-erven', idPrefix: 'ZA-CSG-DFFE-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · DFFE hosted Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        reeston: {
+            id: 'reeston', wupCityCode: '3067',
+            label: translateCityText('city.labels.reeston', 'Reeston, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-33.0021744275905, 27.8660738634439], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-33.0021744275905, 27.8660738634439], fallbackDataset: [27.8660738634439, -33.0021744275905] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-csggis-property-viewer-erven', idPrefix: 'ZA-CSG-CSGGIS-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mohadin: {
+            id: 'mohadin', wupCityCode: '3184',
+            label: translateCityText('city.labels.mohadin', 'Mohadin, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-26.7245308836029, 27.0331580659226], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-26.7245308836029, 27.0331580659226], fallbackDataset: [27.0331580659226, -26.7245308836029] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-csggis-property-viewer-erven', idPrefix: 'ZA-CSG-CSGGIS-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        edendale: {
+            id: 'edendale', wupCityCode: '5008',
+            label: translateCityText('city.labels.edendale', 'Edendale, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-29.6564531242963, 30.3431977067269], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-29.6564531242963, 30.3431977067269], fallbackDataset: [30.3431977067269, -29.6564531242963] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-dffe-erven', idPrefix: 'ZA-CSG-DFFE-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · DFFE hosted Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kanyamazane: {
+            id: 'kanyamazane', wupCityCode: '5368',
+            label: translateCityText('city.labels.kanyamazane', 'Kanyamazane, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-25.3932903572785, 31.1640581037001], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-25.3932903572785, 31.1640581037001], fallbackDataset: [31.1640581037001, -25.3932903572785] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-dffe-erven', idPrefix: 'ZA-CSG-DFFE-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · DFFE hosted Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        joao_pessoa: {
+            id: 'joao_pessoa', wupCityCode: '8550',
+            label: translateCityText('city.labels.joao_pessoa', 'João Pessoa, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-7.14544434305855, -34.8805157633982], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-7.14544434305855, -34.8805157633982], fallbackDataset: [-34.8805157633982, -7.14544434305855] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-infrasa-sigef-incra-parcels', idPrefix: 'BR-INFRASA-SIGEF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INCRA / SIGEF · Infra S.A. Geoportal' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        seoul: {
+            id: 'seoul', wupCityCode: '332',
+            label: translateCityText('city.labels.seoul', 'Seoul, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.4888394650353, 126.945208841006], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.4888394650353, 126.945208841006], fallbackDataset: [126.945208841006, 37.4888394650353] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-seoul-smap-cadastral-lp-pa-cbnd', idPrefix: 'KR-SEOUL-SMAP-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Seoul Metropolitan Government · S-MAP continuous cadastral map' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        krung_thep_maha_nakhon_bangkok: {
+            id: 'krung_thep_maha_nakhon_bangkok', wupCityCode: '2286',
+            label: translateCityText('city.labels.krung_thep_maha_nakhon_bangkok', 'Krung Thep Maha Nakhon (Bangkok), Thailand'),
+            currency: { locale: 'th-TH', code: 'THB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [13.7627110228256, 100.553838182764], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [13.7627110228256, 100.553838182764], fallbackDataset: [100.553838182764, 13.7627110228256] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'th-bma-cpudgi-bma-parcel-01', idPrefix: 'TH-BMA-BMA_PARCEL_01|fid=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Bangkok Metropolitan Administration / BMA GIS Portal, BMA_PARCEL_01' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        taipei: {
+            id: 'taipei', wupCityCode: '12128',
+            label: translateCityText('city.labels.taipei', 'Taipei, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.0220284820622, 121.463758329509], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.0220284820622, 121.463758329509], fallbackDataset: [121.463758329509, 25.0220284820622] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tw-taipei-udd-tpgos-cadastral-parcels', idPrefix: 'TW-TAIPEI-TPGOS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Taipei City Government TPGOS / Information Bureau; Taipei City Land Administration' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kuala_lumpur: {
+            id: 'kuala_lumpur', wupCityCode: '1629',
+            label: translateCityText('city.labels.kuala_lumpur', 'Kuala Lumpur, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [3.10136688137099, 101.643811960075], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [3.10136688137099, 101.643811960075], fallbackDataset: [101.643811960075, 3.10136688137099] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-planmalaysia-iplan-lot-wp-kuala-lumpur', idPrefix: 'MY-PLANMALAYSIA-IPLAN-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'PLANMalaysia iPLAN; JUPEM cadastral lots' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        guayaquil: {
+            id: 'guayaquil', wupCityCode: '772',
+            label: translateCityText('city.labels.guayaquil', 'Guayaquil, Ecuador'),
+            currency: { locale: 'es-EC', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-2.15752353268075, -79.9155807838126], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-2.15752353268075, -79.9155807838126], fallbackDataset: [-79.9155807838126, -2.15752353268075] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ec-guayaquil-urban-predios-official', idPrefix: 'EC-GYE-URBAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'M.I. Municipalidad de Guayaquil / Geoportal Catastro' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pune: {
+            id: 'pune', wupCityCode: '8616',
+            label: translateCityText('city.labels.pune', 'Pune, India'),
+            currency: { locale: 'en-IN', code: 'INR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [18.5340124107567, 73.8646449028678], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [18.5340124107567, 73.8646449028678], fallbackDataset: [73.8646449028678, 18.5340124107567] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-pune-pmc-revenue-survey', idPrefix: 'in-pune-pmc-revenue-survey:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Pune Municipal Corporation · Revenue survey polygons (AutoDCR:Revenue_1) · bounded initial qualification; currentness and reuse terms unverified' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        salvador: {
+            id: 'salvador', wupCityCode: '8374',
+            label: translateCityText('city.labels.salvador', 'Salvador, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-12.9357592354111, -38.4490712151309], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-12.9357592354111, -38.4490712151309], fallbackDataset: [-38.4490712151309, -12.9357592354111] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-salvador-geosalvador-sefaz-parcelamentos-lotes', idPrefix: 'BR-SALVADOR-SEFAZ-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Salvador / SEFAZ / GeoSalvador — Parcelamentos (Acervo SEFAZ), Lotes.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        brahmanbaria: {
+            id: 'brahmanbaria', wupCityCode: '6721',
+            label: translateCityText('city.labels.brahmanbaria', 'Brahmanbaria, Bangladesh'),
+            currency: { locale: 'en-BD', code: 'BDT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.022258208919, 90.9748658017877], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.022258208919, 90.9748658017877], fallbackDataset: [90.9748658017877, 24.022258208919] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bd-minland-smart-bhumi-naksha-brahmanbaria-plot-geometry', idPrefix: 'bd-map-land:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '<a href="https://map.land.gov.bd/">Ministry of Land, Bangladesh · Smart Bhumi Naksha</a> · 071-Brahmanbaria mouza survey plots only; citywide coverage unverified' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        yogyakarta: {
+            id: 'yogyakarta', wupCityCode: '7035',
+            label: translateCityText('city.labels.yogyakarta', 'Yogyakarta, Indonesia'),
+            currency: { locale: 'id-ID', code: 'IDR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-7.77496371723721, 110.428772528777], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-7.77496371723721, 110.428772528777], fallbackDataset: [110.428772528777, -7.77496371723721] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'id-jogjaprov-dispertaru-tanah-desa-diy', idPrefix: 'ID-JOGJAPROV-TANAH-DESA-DIY-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'DISPERTARU DIY / Geoportal Jogjaprov — Tanah Desa/Kalurahan village-land parcel inventory; partial coverage.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bursa: {
+            id: 'bursa', wupCityCode: '3124',
+            label: translateCityText('city.labels.bursa', 'Bursa, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [40.2050411327084, 29.0470015858534], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [40.2050411327084, 29.0470015858534], fallbackDataset: [29.0470015858534, 40.2050411327084] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-bursa-bbbcbsgateway-kadastro-parseller', idPrefix: 'TR-BBB-KADASTRO-ID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Bursa Büyükşehir Belediyesi / Coğrafi Bilgi Sistemleri Şube Müdürlüğü' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kaohsiung: {
+            id: 'kaohsiung', wupCityCode: '12135',
+            label: translateCityText('city.labels.kaohsiung', 'Kaohsiung, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [22.6347645343725, 120.331923920849], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [22.6347645343725, 120.331923920849], fallbackDataset: [120.331923920849, 22.6347645343725] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'TW-KAOHSIUNG-QIJIN-ARC-SAMPLE', idPrefix: 'TW-KAOHSIUNG-QIJIN-ARC-SAMPLE/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '高雄旗津_地籍圖範例, public ArcGIS item b47bd4cd146e46e38407c207c0cde370. Kaohsiung City Land Bureau provides section context only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        wuxi: {
+            id: 'wuxi', wupCityCode: '11580',
+            label: translateCityText('city.labels.wuxi', 'Wuxi, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.5816517797207, 120.28928545311], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.5816517797207, 120.28928545311], fallbackDataset: [120.28928545311, 31.5816517797207] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-wuxi-djt-wxbdc-djsj', idPrefix: 'CN-WUXI-DJSJ-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Wuxi Municipal Natural Resources and Planning Bureau / Wuxi cadastral-map public viewer' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        milan: {
+            id: 'milan', wupCityCode: '1848',
+            label: translateCityText('city.labels.milan', 'Milan, Italy'),
+            currency: { locale: 'it-IT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.5213937062048, 9.19245993714288], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.5213937062048, 9.19245993714288], fallbackDataset: [9.19245993714288, 45.5213937062048] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'it-lombardia-siar-particelle-agricole-provincia-milano', idPrefix: 'IT-LOM-SIARL-MI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Regione Lombardia — SIARL/SISCO' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        roma_rome: {
+            id: 'roma_rome', wupCityCode: '4156',
+            label: translateCityText('city.labels.roma_rome', 'Roma (Rome), Italy'),
+            currency: { locale: 'it-IT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [41.8887787574096, 12.5141147622555], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [41.8887787574096, 12.5141147622555], fallbackDataset: [12.5141147622555, 41.8887787574096] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'it-roma-metropolitana-sit-cadastral-parcels', idPrefix: 'IT-ROMA-SIT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Città metropolitana di Roma Capitale · Geoportale cartografico / SIT · Catasto Totale' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        almaty: {
+            id: 'almaty', wupCityCode: '2965',
+            label: translateCityText('city.labels.almaty', 'Almaty, Kazakhstan'),
+            currency: { locale: 'ru-KZ', code: 'KZT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [43.2612968331175, 76.909491597618], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [43.2612968331175, 76.909491597618], fallbackDataset: [76.909491597618, 43.2612968331175] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kz-almaty-mapalmaty-gzk', idPrefix: 'KZ-ALMATY-GZK-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Almaty municipal land-cadastral map / GZK' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        minsk: {
+            id: 'minsk', wupCityCode: '704',
+            label: translateCityText('city.labels.minsk', 'Minsk, Belarus'),
+            currency: { locale: 'ru-BY', code: 'BYN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.8927246139033, 27.5823741253305], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.8927246139033, 27.5823741253305], fallbackDataset: [27.5823741253305, 53.8927246139033] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'by-nca-public-cadastral-map', idPrefix: 'BY-NCA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'National Cadastral Agency of Belarus / State Property Committee' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        porto_alegre: {
+            id: 'porto_alegre', wupCityCode: '5995',
+            label: translateCityText('city.labels.porto_alegre', 'Porto Alegre, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-30.0547897995897, -51.1513513865416], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-30.0547897995897, -51.1513513865416], fallbackDataset: [-51.1513513865416, -30.0547897995897] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-poa-smamus-phc-lotes', idPrefix: 'BR-POA-SMAMUS-PHC-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura de Porto Alegre / SMAMUS · Lotes - Patrimônio Histórico · partial heritage-lot reference' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        vancouver: {
+            id: 'vancouver', wupCityCode: '341',
+            label: translateCityText('city.labels.vancouver', 'Vancouver, Canada'),
+            currency: { locale: 'en-CA', code: 'CAD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [49.2485786477943, -123.033703171079], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [49.2485786477943, -123.033703171079], fallbackDataset: [-123.033703171079, 49.2485786477943] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ca-vancouver-opendata-property-parcel-polygons', idPrefix: 'CA-VANCOUVER-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Vancouver; Engineering Services. Property parcel polygons. Open Government Licence - Vancouver.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        johor_bahru: {
+            id: 'johor_bahru', wupCityCode: '2974',
+            label: translateCityText('city.labels.johor_bahru', 'Johor Bahru, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [1.51437766777779, 103.755955802362], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [1.51437766777779, 103.755955802362], fallbackDataset: [103.755955802362, 1.51437766777779] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-iplan-johor-lot', idPrefix: 'MY-IPLAN-JOHOR-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'PLANMalaysia / i-PLAN — Lot Johor' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        daegu: {
+            id: 'daegu', wupCityCode: '2915',
+            label: translateCityText('city.labels.daegu', 'Daegu, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.8589361554858, 128.593469060585], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.8589361554858, 128.593469060585], fallbackDataset: [128.593469060585, 35.8589361554858] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-daegu-gis-go-kr-dg-lsmd-cont-ldreg', idPrefix: 'KR-DAEGU-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Daegu Metropolitan City / Daegu Map Portal (gis.go.kr); dg:LSMD_CONT_LDREG.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        goiania: {
+            id: 'goiania', wupCityCode: '4862',
+            label: translateCityText('city.labels.goiania', 'Goiânia, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-16.7044742060347, -49.2865080463885], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-16.7044742060347, -49.2865080463885], fallbackDataset: [-49.2865080463885, -16.7044742060347] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-goiania-siggo-feature-base-divisas-lote', idPrefix: 'BR-GOIANIA-SIGGO-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Goiânia / SIGGO · Divisas de Lote. Municipal cadastral lot boundaries.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        belem: {
+            id: 'belem', wupCityCode: '4497',
+            label: translateCityText('city.labels.belem', 'Belém, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-1.38970580631718, -48.4396741951685], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-1.38970580631718, -48.4396741951685], fallbackDataset: [-48.4396741951685, -1.38970580631718] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-pa-iterpa-sigef-brasil-pa-layer98', idPrefix: 'BR-PA-ITERPA-SIGEF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ITERPA · SIGEF Brasil (PA) / INCRA · bounded rural land parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        puebla: {
+            id: 'puebla', wupCityCode: '5915',
+            label: translateCityText('city.labels.puebla', 'Puebla, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [19.0430350801074, -98.2032596830628], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [19.0430350801074, -98.2032596830628], fallbackDataset: [-98.2032596830628, 19.0430350801074] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-puebla-aguapuebla-predios', idPrefix: 'MX-PUE-PREDIO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Agua de Puebla · Produccion/General PREDIOS' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        san_jose: {
+            id: 'san_jose', wupCityCode: '346',
+            label: translateCityText('city.labels.san_jose', 'San José, Costa Rica'),
+            currency: { locale: 'es-CR', code: 'CRC' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [9.95138590845043, -84.1080972379198], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [9.95138590845043, -84.1080972379198], fallbackDataset: [-84.1080972379198, 9.95138590845043] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cr-msj-nomenclatura-predial', idPrefix: 'CR-MSJ-NOMENCLATURA-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipalidad de San José, Dpto. Información Catastral y Geográfica, Sección de Información Geográfica' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sapporo: {
+            id: 'sapporo', wupCityCode: '334',
+            label: translateCityText('city.labels.sapporo', 'Sapporo, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [43.0693433603804, 141.369701152661], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [43.0693433603804, 141.369701152661], fallbackDataset: [141.369701152661, 43.0693433603804] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-sapporo-city-chibanzu-2026', idPrefix: 'jp-sapporo-city-chibanzu-2026:geometry-sha256-v1:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Sapporo City · 札幌市地番図データ (2026-01-01) · CC-BY-SA 4.0. Adapted to WGS84; geometry-derived references. Reference use only; no boundary or rights guarantee.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ranchi: {
+            id: 'ranchi', wupCityCode: '11291',
+            label: translateCityText('city.labels.ranchi', 'Ranchi, India'),
+            currency: { locale: 'en-IN', code: 'INR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.3684663759766, 85.3229434254194], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.3684663759766, 85.3229434254194], fallbackDataset: [85.3229434254194, 23.3684663759766] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-jharkhand-gail-bapl-ranchi-cadastral-mapserver-25', idPrefix: 'IN-JH-RANCHI-GAIL-BAPL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Jharkhand cadastral map / RANCHI layer · GAIL/BAPL service at pitarcgis.pipetrakit.com' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        daejeon: {
+            id: 'daejeon', wupCityCode: '2214',
+            label: translateCityText('city.labels.daejeon', 'Daejeon, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.3461964380978, 127.39195575042], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.3461964380978, 127.39195575042], fallbackDataset: [127.39195575042, 36.3461964380978] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-daejeon-city-o2map-cadastral-wfs', idPrefix: 'KR-DAEJEON-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Daejeon Metropolitan City Spatial Information Portal / 대전광역시 공간정보포털 · LSMD_CONT_LDREG_2024' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        jinan: {
+            id: 'jinan', wupCityCode: '9912',
+            label: translateCityText('city.labels.jinan', 'Jinan, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.6624669903557, 117.021636599086], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.6624669903557, 117.021636599086], fallbackDataset: [117.021636599086, 36.6624669903557] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-jinan-nrp-zd0824-dj', idPrefix: 'CN-JINAN-ZD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Jinan Natural Resources and Planning Bureau / Jinan Real Estate Registration Center · public cadastral-map viewer' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ouagadougou: {
+            id: 'ouagadougou', wupCityCode: '1748',
+            label: translateCityText('city.labels.ouagadougou', 'Ouagadougou, Burkina Faso'),
+            currency: { locale: 'fr-BF', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [12.363621967135, -1.52961682751207], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [12.363621967135, -1.52961682751207], fallbackDataset: [-1.52961682751207, 12.363621967135] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bf-dgi-ecadastre-public-geojson', idPrefix: 'BF-ECADASTRE:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Direction générale des Impôts du Burkina Faso — eCadastre' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        fortaleza: {
+            id: 'fortaleza', wupCityCode: '8285',
+            label: translateCityText('city.labels.fortaleza', 'Fortaleza, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-3.77755534613031, -38.5613197865727], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-3.77755534613031, -38.5613197865727], fallbackDataset: [-38.5613197865727, -3.77755534613031] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-fortaleza-sefin-fiscal-lots-maps-wfs', idPrefix: 'BR-FORTALEZA-SEFIN-LF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Fortaleza / SEFIN; Fortaleza em Mapas / IPPLAN.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mwanza: {
+            id: 'mwanza', wupCityCode: '1868',
+            label: translateCityText('city.labels.mwanza', 'Mwanza, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-2.5351793407139, 32.92965227765], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-2.5351793407139, 32.92965227765], fallbackDataset: [32.92965227765, -2.5351793407139] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhh_eardhi-qualified-spatial-units', idPrefix: 'tz-mlhh_eardhi-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD) / e-Ardhi' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        taichung: {
+            id: 'taichung', wupCityCode: '12126',
+            label: translateCityText('city.labels.taichung', 'Taichung, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.1538291726609, 120.672380870346], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.1538291726609, 120.672380870346], fallbackDataset: [120.672380870346, 24.1538291726609] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tw-taichung-gismap-cadastral-parcels', idPrefix: 'TW-TC-GISMAP-G67:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Taichung City Government GIS / Land Administration services' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        arusha: {
+            id: 'arusha', wupCityCode: '3133',
+            label: translateCityText('city.labels.arusha', 'Arusha, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-3.37643947086754, 36.6941032162482], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-3.37643947086754, 36.6941032162482], fallbackDataset: [36.6941032162482, -3.37643947086754] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-spatial-units37', idPrefix: 'tz-mlhhds-eardhi-taspro-spatial-units37/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO cadastral spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        adama: {
+            id: 'adama', wupCityCode: '7000',
+            label: translateCityText('city.labels.adama', 'Adama, Ethiopia'),
+            currency: { locale: 'am-ET', code: 'ETB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [8.54130493885564, 39.2731731762384], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [8.54130493885564, 39.2731731762384], fallbackDataset: [39.2731731762384, 8.54130493885564] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'et-ada-eland-registered-parcels', idPrefix: 'ET-ADA-ELAND-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Adama City Administration e-Land / Land Office, registered cadastral parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mbeya: {
+            id: 'mbeya', wupCityCode: '2187',
+            label: translateCityText('city.labels.mbeya', 'Mbeya, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-8.9114119975848, 33.4790065137258], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-8.9114119975848, 33.4790065137258], fallbackDataset: [33.4790065137258, -8.9114119975848] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-taspro-eardhi-survey-spatial-units', idPrefix: 'tz-taspro-eardhi-survey-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania Ministry of Lands, Housing and Human Settlements Development / e-Ardhi; taspro surveyed spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        asuncion: {
+            id: 'asuncion', wupCityCode: '202',
+            label: translateCityText('city.labels.asuncion', 'Asunción, Paraguay'),
+            currency: { locale: 'es-PY', code: 'PYG' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-25.3178298972871, -57.5499415260112], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-25.3178298972871, -57.5499415260112], fallbackDataset: [-57.5499415260112, -25.3178298972871] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'py-asuncion-municipal-sigasu-lote', idPrefix: 'asuncion-municipal-datos-catastrales/objectid_1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipalidad de Asunción · Datos Catastrales' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sendai: {
+            id: 'sendai', wupCityCode: '5593',
+            label: translateCityText('city.labels.sendai', 'Sendai, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [38.2731458211357, 140.907061123702], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [38.2731458211357, 140.907061123702], fallbackDataset: [140.907061123702, 38.2731458211357] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-sendai-miyagino-registered-map-2025', idPrefix: 'JP-MOJ-SENDAI-MIYAGINO-2025-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '登記所備付地図データ 仙台市宮城野区（法務省）; G-spatial Information Center, 2025 edition (used 2026-10-24). Adapted from Map XML to WGS84. https://www.geospatial.jp/ckan/dataset/908edd07-4618-4631-a69d-c70dc6fbf520' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kigoma: {
+            id: 'kigoma', wupCityCode: '114',
+            label: translateCityText('city.labels.kigoma', 'Kigoma, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-4.88342756153032, 29.6523006847059], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-4.88342756153032, 29.6523006847059], fallbackDataset: [29.6523006847059, -4.88342756153032] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO qualified spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        moshi: {
+            id: 'moshi', wupCityCode: '3247',
+            label: translateCityText('city.labels.moshi', 'Moshi, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-3.35251428743016, 37.3439049969071], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-3.35251428743016, 37.3439049969071], fallbackDataset: [37.3439049969071, -3.35251428743016] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO qualified spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tanga: {
+            id: 'tanga', wupCityCode: '3619',
+            label: translateCityText('city.labels.tanga', 'Tanga, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-5.09096192967613, 39.0986679278526], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-5.09096192967613, 39.0986679278526], fallbackDataset: [39.0986679278526, -5.09096192967613] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-taspro-eardhi-survey-spatial-units', idPrefix: 'tz-taspro-eardhi-survey-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania Ministry of Lands, Housing and Human Settlements Development / e-Ardhi; taspro surveyed spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        paarl: {
+            id: 'paarl', wupCityCode: '1281',
+            label: translateCityText('city.labels.paarl', 'Paarl, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-33.6952714688879, 18.9943496682828], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-33.6952714688879, 18.9943496682828], fallbackDataset: [18.9943496682828, -33.6952714688879] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-wc-sg-registered-erven', idPrefix: 'ZA-WC-SG-REGISTERED-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Western Cape Government Spatial Data Warehouse; Surveyor General' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        arua: {
+            id: 'arua', wupCityCode: '843',
+            label: translateCityText('city.labels.arua', 'Arua, Uganda'),
+            currency: { locale: 'en-UG', code: 'UGX' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [3.0184197396955, 30.9109543412382], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [3.0184197396955, 30.9109543412382], fallbackDataset: [30.9109543412382, 3.0184197396955] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ug-mlhud-ugnlis-nalisep-arua-parcel-search', idPrefix: 'UG-UGNLIS-ARUA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Uganda Ministry of Lands, Housing & Urban Development — Uganda National Land Information System / NaLISEP' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        botshabelo_n: {
+            id: 'botshabelo_n', wupCityCode: '2694',
+            label: translateCityText('city.labels.botshabelo_n', 'Botshabelo-N, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-29.2462514325934, 26.7023396885052], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-29.2462514325934, 26.7023396885052], fallbackDataset: [26.7023396885052, -29.2462514325934] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-csggis-property-viewer-erven', idPrefix: 'ZA-CSG-CSGGIS-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tabora: {
+            id: 'tabora', wupCityCode: '1781',
+            label: translateCityText('city.labels.tabora', 'Tabora, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-5.02184443320171, 32.8110587839918], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-5.02184443320171, 32.8110587839918], fallbackDataset: [32.8110587839918, -5.02184443320171] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO cadastral spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        gulu: {
+            id: 'gulu', wupCityCode: '1778',
+            label: translateCityText('city.labels.gulu', 'Gulu, Uganda'),
+            currency: { locale: 'en-UG', code: 'UGX' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [2.7704215068283, 32.2973429302325], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [2.7704215068283, 32.2973429302325], fallbackDataset: [32.2973429302325, 2.7704215068283] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ug-mlhud-ugnlis-nalisep-gulu-parcel-search', idPrefix: 'UG-UGNLIS-GULU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Uganda Ministry of Lands, Housing & Urban Development — Uganda National Land Information System / NaLISEP' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        motherwell: {
+            id: 'motherwell', wupCityCode: '2330',
+            label: translateCityText('city.labels.motherwell', 'Motherwell, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-33.7987454080493, 25.590346840885], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-33.7987454080493, 25.590346840885], fallbackDataset: [25.590346840885, -33.7987454080493] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-csggis-property-viewer-erven', idPrefix: 'ZA-CSG-CSGGIS-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kahama: {
+            id: 'kahama', wupCityCode: '1508',
+            label: translateCityText('city.labels.kahama', 'Kahama, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-3.83066706677158, 32.602700620422], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-3.83066706677158, 32.602700620422], fallbackDataset: [32.602700620422, -3.83066706677158] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhh_eardhi-qualified-spatial-units', idPrefix: 'tz-mlhh_eardhi-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD) / e-Ardhi' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        george: {
+            id: 'george', wupCityCode: '1767',
+            label: translateCityText('city.labels.george', 'George, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-33.9918929277208, 22.4783828288181], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-33.9918929277208, 22.4783828288181], fallbackDataset: [22.4783828288181, -33.9918929277208] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-wc-sg-registered-erven', idPrefix: 'ZA-WC-SG-REGISTERED-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Western Cape Government Spatial Data Warehouse; Surveyor General' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        wajir: {
+            id: 'wajir', wupCityCode: '3304',
+            label: translateCityText('city.labels.wajir', 'Wajir, Kenya'),
+            currency: { locale: 'en-KE', code: 'KES' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [1.75335206188523, 40.052422710595], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [1.75335206188523, 40.052422710595], fallbackDataset: [40.052422710595, 1.75335206188523] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ke-wajir-county-geonode-municipality-parcels', idPrefix: 'wajir_municipality_parcels.', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Wajir County Government / Wajir County Integrated GIS System, gis.wajir.go.ke' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bukoba: {
+            id: 'bukoba', wupCityCode: '963',
+            label: translateCityText('city.labels.bukoba', 'Bukoba, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-1.32865546759468, 31.8092415566566], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-1.32865546759468, 31.8092415566566], fallbackDataset: [31.8092415566566, -1.32865546759468] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhh_eardhi-qualified-spatial-units', idPrefix: 'tz-mlhh_eardhi-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD) / e-Ardhi' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mufulira: {
+            id: 'mufulira', wupCityCode: '1862',
+            label: translateCityText('city.labels.mufulira', 'Mufulira, Zambia'),
+            currency: { locale: 'en-ZM', code: 'ZMW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-12.5603415838874, 28.2479184318728], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-12.5603415838874, 28.2479184318728], fallbackDataset: [28.2479184318728, -12.5603415838874] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'zm-mlg-land-portal-mufulira-parcels-wfs', idPrefix: 'ZM-MLG-MUF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Zambia Ministry of Local Government Land Portal / MLG GeoServer. Informational parcel map; not legal title or survey accuracy.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        djougou: {
+            id: 'djougou', wupCityCode: '529',
+            label: translateCityText('city.labels.djougou', 'Djougou, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [9.70492594544747, 1.6649553342533], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [9.70492594544747, 1.6649553342533], fallbackDataset: [1.6649553342533, 9.70492594544747] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ilaro: {
+            id: 'ilaro', wupCityCode: '925',
+            label: translateCityText('city.labels.ilaro', 'Ilaro, Nigeria'),
+            currency: { locale: 'en-NG', code: 'NGN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.89029060003692, 3.01207953933757], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.89029060003692, 3.01207953933757], fallbackDataset: [3.01207953933757, 6.89029060003692] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ng-ogun-sdi-geonode-parcels', idPrefix: 'NG-OGUN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Ogun State Spatial Data Infrastructure / Bureau of Lands and Survey (BLS). Source catalogue declares public_domain and No Constraints. Full geographic response polygons retained unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        riebeeckstad: {
+            id: 'riebeeckstad', wupCityCode: '2948',
+            label: translateCityText('city.labels.riebeeckstad', 'Riebeeckstad, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-27.9662344821935, 26.8147489748905], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-27.9662344821935, 26.8147489748905], fallbackDataset: [26.8147489748905, -27.9662344821935] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-property-viewer-erven', idPrefix: 'ZA-CSG-PV-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        musanze: {
+            id: 'musanze', wupCityCode: '280',
+            label: translateCityText('city.labels.musanze', 'Musanze, Rwanda'),
+            currency: { locale: 'en-RW', code: 'RWF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-1.50199527385739, 29.6398405531819], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-1.50199527385739, 29.6398405531819], fallbackDataset: [29.6398405531819, -1.50199527385739] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'rw-naeb-musanze-parcels-arcgis', idPrefix: 'RW-NAEB-MUSANZE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Rwanda NAEB GIS, Musanze_Parcels.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        embalenhle: {
+            id: 'embalenhle', wupCityCode: '4728',
+            label: translateCityText('city.labels.embalenhle', 'eMbalenhle, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-26.5505380330907, 29.0792274481313], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-26.5505380330907, 29.0792274481313], fallbackDataset: [29.0792274481313, -26.5505380330907] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-dffe-erven', idPrefix: 'ZA-CSG-DFFE-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · DFFE hosted Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        buligenyi: {
+            id: 'buligenyi', wupCityCode: '2700',
+            label: translateCityText('city.labels.buligenyi', 'Buligenyi, Uganda'),
+            currency: { locale: 'en-UG', code: 'UGX' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [1.28060100617235, 34.3348687694403], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [1.28060100617235, 34.3348687694403], fallbackDataset: [34.3348687694403, 1.28060100617235] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ug-mlhud-ugnlis-nalisep-bulegeni-parcel-search', idPrefix: 'UG-UGNLIS-BULEGENI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Uganda Ministry of Lands, Housing & Urban Development — Uganda National Land Information System / NaLISEP' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bombay_heights: {
+            id: 'bombay_heights', wupCityCode: '5106',
+            label: translateCityText('city.labels.bombay_heights', 'Bombay Heights, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-29.567660491012, 30.411953219533], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-29.567660491012, 30.411953219533], fallbackDataset: [30.411953219533, -29.567660491012] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-kzncogta-surveyor-general-cadastral-2026', idPrefix: 'ZA-KZNCOGTA-SG2026-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'KwaZulu-Natal COGTA · ILIS Land tenure component · Surveyor General cadastral (March 2026)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        thika: {
+            id: 'thika', wupCityCode: '2495',
+            label: translateCityText('city.labels.thika', 'Thika, Kenya'),
+            currency: { locale: 'en-KE', code: 'KES' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-1.05581885409847, 37.0906067272474], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-1.05581885409847, 37.0906067272474], fallbackDataset: [37.0906067272474, -1.05581885409847] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ke-arcgis-thika-rim-webmap-plots', idPrefix: 'arcgis-webmap:ea580568a6d84bc7b7e33e03efd1305c/plots:fid=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Thika_RIM, published by KiplimoC on the gegis-jkuat ArcGIS organization; original RIM authority unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        seweding: {
+            id: 'seweding', wupCityCode: '2483',
+            label: translateCityText('city.labels.seweding', 'Seweding, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-25.8660980158163, 25.6094579612092], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-25.8660980158163, 25.6094579612092], fallbackDataset: [25.6094579612092, -25.8660980158163] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-mahikeng-landinformation-cadastre', idPrefix: 'ZA-MAHIKENG-LANDINFORMATION-CADASTRE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Mahikeng Local Municipality GIS / Land Information System; Chief Surveyor-General cadastral provenance' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        abengourou: {
+            id: 'abengourou', wupCityCode: '3649',
+            label: translateCityText('city.labels.abengourou', 'Abengourou, Côte d’Ivoire'),
+            currency: { locale: 'fr-CI', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.73099190007859, -3.49838850498311], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.73099190007859, -3.49838850498311], fallbackDataset: [-3.49838850498311, 6.73099190007859] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ci-abengourou-ecommunes-parcellaire', idPrefix: 'ci-abengourou-ecommunes/Parcellaire_DIOULAKRO_2_(2A)/feature-id/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Commune d\'Abengourou / E-Commune; CNTIG platform.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        lucapa: {
+            id: 'lucapa', wupCityCode: '4030',
+            label: translateCityText('city.labels.lucapa', 'Lucapa, Angola'),
+            currency: { locale: 'pt-AO', code: 'AOA' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-8.44031054049308, 20.7260297443997], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-8.44031054049308, 20.7260297443997], fallbackDataset: [20.7260297443997, -8.44031054049308] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ao-agt-lunda-norte-agt-layer-0', idPrefix: 'AO-LUNDA-NORTE-AGT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANGOLA_GGPEN — Lunda_Norte_AGT_gdb / Lunda_Norte_AGT layer 0; AGT property-registration context. Exact IGCA/AGT/GGPEN maintenance responsibilities are unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ga_rankuwa: {
+            id: 'ga_rankuwa', wupCityCode: '4076',
+            label: translateCityText('city.labels.ga_rankuwa', 'Ga-Rankuwa, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-25.6024894237392, 27.9690664592921], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-25.6024894237392, 27.9690664592921], fallbackDataset: [27.9690664592921, -25.6024894237392] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-csggis-property-viewer-erven', idPrefix: 'ZA-CSG-CSGGIS-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · Property Viewer Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        solwezi: {
+            id: 'solwezi', wupCityCode: '573',
+            label: translateCityText('city.labels.solwezi', 'Solwezi, Zambia'),
+            currency: { locale: 'en-ZM', code: 'ZMW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-12.179874493285, 26.3946184624536], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-12.179874493285, 26.3946184624536], fallbackDataset: [26.3946184624536, -12.179874493285] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'zm-szi-zilmis-parcels-wfs', idPrefix: 'ZM-SZI-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Zambia NSDI / Smart Zambia Institute; MLNR Land Cadastre.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sengerema: {
+            id: 'sengerema', wupCityCode: '1603',
+            label: translateCityText('city.labels.sengerema', 'Sengerema, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-2.64955674242765, 32.6443597417617], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-2.64955674242765, 32.6443597417617], fallbackDataset: [32.6443597417617, -2.64955674242765] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO qualified spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mtwara: {
+            id: 'mtwara', wupCityCode: '3721',
+            label: translateCityText('city.labels.mtwara', 'Mtwara, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-10.2869187959648, 40.1796412441869], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-10.2869187959648, 40.1796412441869], fallbackDataset: [40.1796412441869, -10.2869187959648] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO qualified spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        shinyanga: {
+            id: 'shinyanga', wupCityCode: '2264',
+            label: translateCityText('city.labels.shinyanga', 'Shinyanga, Tanzania'),
+            currency: { locale: 'sw-TZ', code: 'TZS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-3.66540303247698, 33.4206960755592], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-3.66540303247698, 33.4206960755592], fallbackDataset: [33.4206960755592, -3.66540303247698] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units', idPrefix: 'tz-mlhhds-eardhi-taspro-qualified-spatial-units/uid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tanzania MLHHSD e-Ardhi / TASPRO qualified spatial units' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        idi_iroko: {
+            id: 'idi_iroko', wupCityCode: '56',
+            label: translateCityText('city.labels.idi_iroko', 'Idi-Iroko, Nigeria'),
+            currency: { locale: 'en-NG', code: 'NGN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.64250332772369, 2.75421560154201], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.64250332772369, 2.75421560154201], fallbackDataset: [2.75421560154201, 6.64250332772369] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ng-ogun-sdi-geonode-parcels', idPrefix: 'NG-OGUN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Ogun State Spatial Data Infrastructure / Bureau of Lands and Survey (BLS). Source catalogue declares public_domain and No Constraints. Full geographic response polygons retained unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        danane: {
+            id: 'danane', wupCityCode: '216',
+            label: translateCityText('city.labels.danane', 'Danané, Côte d’Ivoire'),
+            currency: { locale: 'fr-CI', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [7.25889141864977, -8.15101450726094], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [7.25889141864977, -8.15101450726094], fallbackDataset: [-8.15101450726094, 7.25889141864977] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ci-danane-ecommunes-parcellaire', idPrefix: 'ci-danane-ecommunes/feature-id/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Commune de Danané / E-Commune; CNTIG platform.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kandi: {
+            id: 'kandi', wupCityCode: '2680',
+            label: translateCityText('city.labels.kandi', 'Kandi, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [11.1285399256351, 2.93479418804951], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [11.1285399256351, 2.93479418804951], fallbackDataset: [2.93479418804951, 11.1285399256351] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        paardekraal_ext_2: {
+            id: 'paardekraal_ext_2', wupCityCode: '3401',
+            label: translateCityText('city.labels.paardekraal_ext_2', 'Paardekraal Ext 2, South Africa'),
+            currency: { locale: 'en-ZA', code: 'ZAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-25.6209313148614, 27.2695405341925], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-25.6209313148614, 27.2695405341925], fallbackDataset: [27.2695405341925, -25.6209313148614] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'za-csg-dffe-erven', idPrefix: 'ZA-CSG-DFFE-ERVEN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Chief Surveyor-General · DFFE hosted Erven · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        aplahoue: {
+            id: 'aplahoue', wupCityCode: '670',
+            label: translateCityText('city.labels.aplahoue', 'Aplahoué, Benin'),
+            currency: { locale: 'fr-BJ', code: 'XOF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.94683964645383, 1.71108546167032], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.94683964645383, 1.71108546167032], fallbackDataset: [1.71108546167032, 6.94683964645383] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bj-andf-efoncier-geoserver', idPrefix: 'BJ-ANDF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; adapted to WGS84. Verified Cotonou samples only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        xangongo: {
+            id: 'xangongo', wupCityCode: '2755',
+            label: translateCityText('city.labels.xangongo', 'Xangongo, Angola'),
+            currency: { locale: 'pt-AO', code: 'AOA' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-16.7479046011355, 14.9761625433827], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-16.7479046011355, 14.9761625433827], fallbackDataset: [14.9761625433827, -16.7479046011355] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ao-agt-cunene-agt-layer-0', idPrefix: 'AO-CUNENE-AGT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANGOLA_GGPEN — Cunene_AGT_gdb / Cunene_AGT layer 0; AGT property-registration workflow. IGCA/AGT/GGPEN maintenance responsibilities are unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kakamega: {
+            id: 'kakamega', wupCityCode: '969',
+            label: translateCityText('city.labels.kakamega', 'Kakamega, Kenya'),
+            currency: { locale: 'en-KE', code: 'KES' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [0.287014404891848, 34.7488417467106], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [0.287014404891848, 34.7488417467106], fallbackDataset: [34.7488417467106, 0.287014404891848] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ke-kakamega-arcgis-kmz-parcels', idPrefix: 'ke-kakamega-arcgis-kmz-parcels:OBJECTID_1=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kakamega Parcels / Kakamega Land Information, ArcGIS Online publisher Ombuitau. Official county custody unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        nzagi: {
+            id: 'nzagi', wupCityCode: '4158',
+            label: translateCityText('city.labels.nzagi', 'Nzagi, Angola'),
+            currency: { locale: 'pt-AO', code: 'AOA' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-7.68899761064913, 21.364067681208], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-7.68899761064913, 21.364067681208], fallbackDataset: [21.364067681208, -7.68899761064913] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ao-agt-lunda-norte-agt-layer-0', idPrefix: 'AO-LUNDA-NORTE-AGT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ANGOLA_GGPEN — Lunda_Norte_AGT_gdb / Lunda_Norte_AGT layer 0; AGT property-registration context. Exact IGCA/AGT/GGPEN maintenance responsibilities are unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        samarinda: {
+            id: 'samarinda', wupCityCode: '8199',
+            label: translateCityText('city.labels.samarinda', 'Samarinda, Indonesia'),
+            currency: { locale: 'id-ID', code: 'IDR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-0.495342688995459, 117.146215066518], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-0.495342688995459, 117.146215066518], fallbackDataset: [117.146215066518, -0.495342688995459] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ID-SAMARINDA-KANTAH-GEOTAS-WFS-BIDANG-TERDAFTAR', idPrefix: 'ID-SAMARINDA-GEOTAS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kantor Pertanahan Kota Samarinda / ATR-BPN; GEOTAS; Komputerisasi Kegiatan Pertanahan (downloaded 13 August 2025).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        managua: {
+            id: 'managua', wupCityCode: '345',
+            label: translateCityText('city.labels.managua', 'Managua, Nicaragua'),
+            currency: { locale: 'es-NI', code: 'NIO' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [12.1262758109836, -86.2552053666942], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [12.1262758109836, -86.2552053666942], fallbackDataset: [-86.2552053666942, 12.1262758109836] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ni-ineter-dgcf-nc-managua-wfs', idPrefix: 'NI-INETER-NC-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INETER · Dirección General de Catastro Físico. Public cadastral consultation; publisher conditions apply.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        toluca: {
+            id: 'toluca', wupCityCode: '5248',
+            label: translateCityText('city.labels.toluca', 'Toluca, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [19.2890968271045, -99.6265552780563], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [19.2890968271045, -99.6265552780563], fallbackDataset: [-99.6265552780563, 19.2890968271045] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit15-edomex-parcels-2020', idPrefix: 'MX-RAN-PIT15-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU SITU, PIT15 Parcelas México 2020, CC BY 4.0. Social-property parcels; historical and indicative coverage.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cordoba: {
+            id: 'cordoba', wupCityCode: '2381',
+            label: translateCityText('city.labels.cordoba', 'Cordoba, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-31.3991858994118, -64.2065456865464], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-31.3991858994118, -64.2065456865464], fallbackDataset: [-64.2065456865464, -31.3991858994118] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-cordoba-idecor-wfs-parcelas', idPrefix: 'AR-CORDOBA-IDECOR-PARCELA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'IDECOR / Dirección General de Catastro de la Provincia de Córdoba, Gobierno de la Provincia de Córdoba · parcelas · CC BY-SA / source terms' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        gwangju: {
+            id: 'gwangju', wupCityCode: '2656',
+            label: translateCityText('city.labels.gwangju', 'Gwangju, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.1642250703976, 126.868931753415], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.1642250703976, 126.868931753415], fallbackDataset: [126.868931753415, 35.1642250703976] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-jeonnam-gwangju-jijuk-lookup', idPrefix: 'KR-JG-JIJUK-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Jeonnam-Gwangju integrated spatial-information portal / 전남광주통합특별시 · 국토지리정보원' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bruxelles_brussels: {
+            id: 'bruxelles_brussels', wupCityCode: '1157',
+            label: translateCityText('city.labels.bruxelles_brussels', 'Bruxelles (Brussels), Belgium'),
+            currency: { locale: 'nl-BE', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [50.8478596081583, 4.36059490398924], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [50.8478596081583, 4.36059490398924], fallbackDataset: [4.36059490398924, 50.8478596081583] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'be-fps-finances-cadgis-cadastral-parcels', idPrefix: 'BE-FPS-CADGIS:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'FPS Finance — GAPD, CadGIS cadastral plan · CC BY 4.0 · WGS84 service output' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        portland: {
+            id: 'portland', wupCityCode: '5157',
+            label: translateCityText('city.labels.portland', 'Portland, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.5016258135209, -122.684292174309], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.5016258135209, -122.684292174309], fallbackDataset: [-122.684292174309, 45.5016258135209] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-or-multnomah-county-taxlot-parcels', idPrefix: 'US-OR-MULTNOMAH-DART-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Multnomah County DART · taxlot parcels · reference use only' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        leon: {
+            id: 'leon', wupCityCode: '4456',
+            label: translateCityText('city.labels.leon', 'León, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [21.1241552910899, -101.66695408078], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [21.1241552910899, -101.66695408078], fallbackDataset: [-101.66695408078, 21.1241552910899] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-leon-implan-predios-piloto-wfs', idPrefix: 'MX-LEON-IMPLAN-PREDIOS_PILOTO-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipio de León / IMPLAN León · Predios_Piloto · bounded northern cadastral pilot · municipal platform citation required' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        praha_prague: {
+            id: 'praha_prague', wupCityCode: '542',
+            label: translateCityText('city.labels.praha_prague', 'Praha (Prague), Czechia'),
+            currency: { locale: 'cs-CZ', code: 'CZK' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [50.0728145508303, 14.4460466671753], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [50.0728145508303, 14.4460466671753], fallbackDataset: [14.4460466671753, 50.0728145508303] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cz-praha-gspub-zakladni-mapa-parcely', idPrefix: 'CZ-PRAHA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Prague / Prague Geoportal · Základní mapa · Parcely' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cochabamba: {
+            id: 'cochabamba', wupCityCode: '648',
+            label: translateCityText('city.labels.cochabamba', 'Cochabamba, Bolivia'),
+            currency: { locale: 'es-BO', code: 'BOB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-17.4013891412774, -66.1739561318593], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-17.4013891412774, -66.1739561318593], fallbackDataset: [-66.1739561318593, -17.4013891412774] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bo-inra-geoserver-sinacar-tierras-clasificacion', idPrefix: 'bo-inra-sinacar-tierras_clasificacion:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INRA / SINACAR — agrarian cadastral properties' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bishkek: {
+            id: 'bishkek', wupCityCode: '987',
+            label: translateCityText('city.labels.bishkek', 'Bishkek, Kyrgyzstan'),
+            currency: { locale: 'ky-KG', code: 'KGS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [42.8699221128329, 74.5844330252254], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [42.8699221128329, 74.5844330252254], fallbackDataset: [74.5844330252254, 42.8699221128329] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kg-bishkek-gisar-eni', idPrefix: 'KG-GISAR-ENI-CODE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GISAR · State Cadastre of the Kyrgyz Republic' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        baltimore: {
+            id: 'baltimore', wupCityCode: '8172',
+            label: translateCityText('city.labels.baltimore', 'Baltimore, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [39.3242171668751, -76.6248975263197], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [39.3242171668751, -76.6248975263197], fallbackDataset: [-76.6248975263197, 39.3242171668751] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-md-baltimore-city-realproperty-ob', idPrefix: 'US-MD-BALTIMORE-OB-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Baltimore · Real Property Information · CC BY 3.0. Source geometry served in WGS84; indicative parcel cartography.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        al_quds_east_jerusalem: {
+            id: 'al_quds_east_jerusalem', wupCityCode: '1402',
+            label: translateCityText('city.labels.al_quds_east_jerusalem', 'Al-Quds (East Jerusalem), Palestine'),
+            currency: { locale: 'ar-PS', code: 'ILS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.8144863306494, 35.2239735997278], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.8144863306494, 35.2239735997278], fallbackDataset: [35.2239735997278, 31.8144863306494] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ps-molg-geomolg-parcelsregistered-withdomain', idPrefix: 'PS-GEOMOLG-WITHDOMAIN-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Palestinian Ministry of Local Government / GeoMOLG, registered cadastral parcels. Native OBJECTID references; bounded availability only. Wider coverage, currentness, survey alignment and reuse terms remain unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kharkiv: {
+            id: 'kharkiv', wupCityCode: '3991',
+            label: translateCityText('city.labels.kharkiv', 'Kharkiv, Ukraine'),
+            currency: { locale: 'uk-UA', code: 'UAH' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [49.9875116472834, 36.2663445587846], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [49.9875116472834, 36.2663445587846], fallbackDataset: [36.2663445587846, 49.9875116472834] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ua-khmr-address-plots', idPrefix: 'UA-KHMR-PLOT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kharkiv City Council / Kharkiv municipal geo-portal · municipal address-register land plots' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sao_luis: {
+            id: 'sao_luis', wupCityCode: '7420',
+            label: translateCityText('city.labels.sao_luis', 'São Luís, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-2.54724343400151, -44.2387814400156], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-2.54724343400151, -44.2387814400156], fallbackDataset: [-44.2387814400156, -2.54724343400151] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-incra-geonode-parcels', idPrefix: 'BR-INCRA-SIGEF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INCRA / SIGEF GEO · SERPRO GeoNode · rural cadastral parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        montevideo: {
+            id: 'montevideo', wupCityCode: '652',
+            label: translateCityText('city.labels.montevideo', 'Montevideo, Uruguay'),
+            currency: { locale: 'es-UY', code: 'UYU' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-34.8665939930456, -56.1700665584851], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-34.8665939930456, -56.1700665584851], fallbackDataset: [-56.1700665584851, -34.8665939930456] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'uy-dnc-pais-urbano-shp-2026', idPrefix: 'UY-DNC-SNIG:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Dirección Nacional de Catastro (MEF), Uruguay · SNIG (MGAP) cadastral map' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        torreon: {
+            id: 'torreon', wupCityCode: '4715',
+            label: translateCityText('city.labels.torreon', 'Torreón, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.5481572916593, -103.439943151329], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.5481572916593, -103.439943151329], fallbackDataset: [-103.439943151329, 25.5481572916593] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit05-coahuila-parcelas-2020', idPrefix: 'MX-SEDATU-RAN-PIT5-COAH-PAR_ID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN), SEDATU; PIT5 Parcelas Coahuila de Zaragoza 2020. Historical social-property parcels; indicative partial coverage.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        hiroshima: {
+            id: 'hiroshima', wupCityCode: '3037',
+            label: translateCityText('city.labels.hiroshima', 'Hiroshima, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [34.4082401125981, 132.45216492325], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [34.4082401125981, 132.45216492325], fallbackDataset: [132.45216492325, 34.4082401125981] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-hiroshima-asaminami-registered-map-2026', idPrefix: 'jp-moj-hiroshima-asaminami-registered-map-2026/geometry-sha256-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Japan Ministry of Justice registry-office map data; AIGID / Geospatial Information Center conversion and distribution. Hiroshima Asaminami Ward public-coordinate sheets; 2026 distribution (collection label 2025).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        shymkent: {
+            id: 'shymkent', wupCityCode: '2354',
+            label: translateCityText('city.labels.shymkent', 'Shymkent, Kazakhstan'),
+            currency: { locale: 'ru-KZ', code: 'KZT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [42.3369257073586, 69.5992009029268], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [42.3369257073586, 69.5992009029268], fallbackDataset: [69.5992009029268, 42.3369257073586] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kz-shymkent-rgis-aisgzk-merge1', idPrefix: 'KZ-SHYMKENT-AISGZK:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '<a href="https://geo-shym.kz/">Shymkent RGIS / AISGZK cadastral parcels</a> · bounded coverage verified; currentness unestablished' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        turin: {
+            id: 'turin', wupCityCode: '61',
+            label: translateCityText('city.labels.turin', 'Turin, Italy'),
+            currency: { locale: 'it-IT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.0659758665918, 7.64679680623837], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.0659758665918, 7.64679680623837], fallbackDataset: [7.64679680623837, 45.0659758665918] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'it-comune-torino-catasto-urbano', idPrefix: 'IT-COMUNE-TORINO-CATASTO-URBANO|CIT_PART|', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Comune di Torino Geoportale · CC BY 4.0' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tianjia_an: {
+            id: 'tianjia_an', wupCityCode: '10770',
+            label: translateCityText('city.labels.tianjia_an', 'Tianjia‘an, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.6391465373332, 116.983100814725], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.6391465373332, 116.983100814725], fallbackDataset: [116.983100814725, 32.6391465373332] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-huainan-mapshine-cadastral-parcels', idPrefix: 'CN-HUAINAN-ZD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '淮南市地籍图查询系统 / MapShine; 主办单位: 淮南市自然资源和规划局' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        brisbane: {
+            id: 'brisbane', wupCityCode: '2591',
+            label: translateCityText('city.labels.brisbane', 'Brisbane, Australia'),
+            currency: { locale: 'en-AU', code: 'AUD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-27.489229111187, 153.039200356207], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-27.489229111187, 153.039200356207], fallbackDataset: [153.039200356207, -27.489229111187] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'au-qld-lppf-base-parcels', idPrefix: 'au-qld-lppf-base-parcels:lotplan:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '© State of Queensland (Department of Resources) 2024 · Digital Cadastral Database / Land Parcel Property Framework, Base Parcels Only. Provider WGS84 output; indicative boundaries.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sofia: {
+            id: 'sofia', wupCityCode: '100',
+            label: translateCityText('city.labels.sofia', 'Sofia, Bulgaria'),
+            currency: { locale: 'bg-BG', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [42.6825011865908, 23.3243038707047], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [42.6825011865908, 23.3243038707047], fallbackDataset: [23.3243038707047, 42.6825011865908] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bg-sofia-isofmap-cad-immovable-wfs', idPrefix: 'BG-SOFIA-ISOFMAP-CAD-IMMOVABLE|cadnumber|', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GIS-Sofia EOOD / SOFCAR · Sofia Municipality' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        yerevan: {
+            id: 'yerevan', wupCityCode: '451',
+            label: translateCityText('city.labels.yerevan', 'Yerevan, Armenia'),
+            currency: { locale: 'hy-AM', code: 'AMD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [40.180088343519, 44.505655051258], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [40.180088343519, 44.505655051258], fallbackDataset: [44.505655051258, 40.180088343519] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'am-yerevan-municipal-cadastral-parcels', idPrefix: 'AM-YEREVAN-GIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Yerevan Municipality Geoportal / Yerevan City Management Technologies' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        perth: {
+            id: 'perth', wupCityCode: '330',
+            label: translateCityText('city.labels.perth', 'Perth, Australia'),
+            currency: { locale: 'en-AU', code: 'AUD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-31.9309765692238, 115.856116711566], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-31.9309765692238, 115.856116711566], fallbackDataset: [115.856116711566, -31.9309765692238] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'au-wa-slip-lgate-001-cadastre', idPrefix: 'au-wa-slip-lgate-001-cadastre:objectid:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Western Australian Land Information Authority (Landgate), SLIP LGATE-001. Simplified cadastral boundaries; Other (Non-Commercial), Landgate Personal Use Licence unless separately authorised.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        khulna: {
+            id: 'khulna', wupCityCode: '6006',
+            label: translateCityText('city.labels.khulna', 'Khulna, Bangladesh'),
+            currency: { locale: 'en-BD', code: 'BDT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [22.837154971161, 89.5463159905925], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [22.837154971161, 89.5463159905925], fallbackDataset: [89.5463159905925, 22.837154971161] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bd-kda-geospatialbangladesh-land-parcel', idPrefix: 'BD-KDA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '<a href="https://www.geospatialbangladesh.info/">Geospatial Bangladesh | Khulna Development Authority</a> · non-commercial use only · KDA-area parcel observations; citywide completeness unverified' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        gaza: {
+            id: 'gaza', wupCityCode: '438',
+            label: translateCityText('city.labels.gaza', 'Gaza, Palestine'),
+            currency: { locale: 'ar-PS', code: 'ILS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.5220002081115, 34.4696721940077], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.5220002081115, 34.4696721940077], fallbackDataset: [34.4696721940077, 31.5220002081115] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ps-geomolg-parcelsregistered-11', idPrefix: 'PS-GEOMOLG-PARCELSREGISTERED11-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GeoMOLG / Palestinian Ministry of Local Government, registered cadastral parcels. Native OBJECTID references; bounded Gaza availability only. Completeness, currentness, survey alignment and reuse terms remain unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mendoza: {
+            id: 'mendoza', wupCityCode: '198',
+            label: translateCityText('city.labels.mendoza', 'Mendoza, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-32.9044235903811, -68.8275288471433], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-32.9044235903811, -68.8275288471433], fallbackDataset: [-68.8275288471433, -32.9044235903811] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-mendoza-ciudad-webgis-catastro-publico', idPrefix: 'AR-MENDOZA-NC-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipalidad de la Ciudad de Mendoza, Catastro público, Parcelario catastral.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        santos: {
+            id: 'santos', wupCityCode: '7505',
+            label: translateCityText('city.labels.santos', 'Santos, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-23.960626979388, -46.3330720622846], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-23.960626979388, -46.3330720622846], fallbackDataset: [-46.3330720622846, -23.960626979388] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-santos-prefeitura-mapa-lotes-2026', idPrefix: 'BR-SANTOS-MAPA-LOTES-2026:LOTE:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Santos · Mapa de Lotes 2026 · SIRGAS 2000 / UTM 23S converted to WGS84' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        quetta: {
+            id: 'quetta', wupCityCode: '1101',
+            label: translateCityText('city.labels.quetta', 'Quetta, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [30.1781556040132, 66.9935299290239], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [30.1781556040132, 66.9935299290239], fallbackDataset: [66.9935299290239, 30.1781556040132] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-balochistan-glis-khasra-parcels', idPrefix: 'pk-balochistan-glis-quetta-khasra:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GLIS / LandInfo. Balochistan BLRMIS project scope corroborated by Board of Revenue; API operator affiliation unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        abu_zabi_abu_dhabi: {
+            id: 'abu_zabi_abu_dhabi', wupCityCode: '309',
+            label: translateCityText('city.labels.abu_zabi_abu_dhabi', 'Abū Ẓabī (Abu Dhabi), United Arab Emirates'),
+            currency: { locale: 'ar-AE', code: 'AED' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.4269862909144, 54.4266088603389], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.4269862909144, 54.4266088603389], fallbackDataset: [54.4266088603389, 24.4269862909144] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ae-abudhabi-dmt-onwani-smarthub-plot', idPrefix: 'AE-AD-DMT-GISID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Department of Municipalities and Transport (DMT), Abu Dhabi; MyLand/Onwani PLOT layer. Bounded Abu Dhabi availability verified; completeness, historical/current semantics and survey accuracy unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        helsinki_helsingfors: {
+            id: 'helsinki_helsingfors', wupCityCode: '555',
+            label: translateCityText('city.labels.helsinki_helsingfors', 'Helsinki (Helsingfors), Finland'),
+            currency: { locale: 'fi-FI', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [60.2151504892048, 24.9229563703619], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [60.2151504892048, 24.9229563703619], fallbackDataset: [24.9229563703619, 60.2151504892048] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'fi-helsinki-city-kiinteisto-alue-wfs', idPrefix: 'FI-HEL-KIINTEISTO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Data and maps (c) City of Helsinki, City Survey Services' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        san_luis_potosi: {
+            id: 'san_luis_potosi', wupCityCode: '5218',
+            label: translateCityText('city.labels.san_luis_potosi', 'San Luis Potosí, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [22.1533233429272, -100.959583790101], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [22.1533233429272, -100.959583790101], fallbackDataset: [-100.959583790101, 22.1533233429272] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit24-parcelas-2020-wfs', idPrefix: 'MX-SEDATU-RAN-PIT24-2020-PAR_ID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU SITU, PIT24 Parcelas San Luis Potosí 2020, CC BY 4.0. Historical partial agrarian parcel coverage.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        edmonton: {
+            id: 'edmonton', wupCityCode: '1546',
+            label: translateCityText('city.labels.edmonton', 'Edmonton, Canada'),
+            currency: { locale: 'en-CA', code: 'CAD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.5506251257388, -113.526505700218], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.5506251257388, -113.526505700218], fallbackDataset: [-113.526505700218, 53.5506251257388] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ca-ab-edmonton-title-parcels', idPrefix: 'ca-ab-edmonton-title-parcels:ID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Edmonton GIS — Title Parcels. Parcel mapping distribution context: Alberta Data Partnerships / AltaLIS. Reuse permission unresolved.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tainan: {
+            id: 'tainan', wupCityCode: '12132',
+            label: translateCityText('city.labels.tainan', 'Tainan, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.0029454841064, 120.225466132239], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.0029454841064, 120.225466132239], fallbackDataset: [120.225466132239, 23.0029454841064] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tw-tainan-ldmap-tn-measure-parcels', idPrefix: 'TW-TNLD-MEASURE-17:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tainan City Government Land Administration Bureau; cadastral reference only' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        omsk: {
+            id: 'omsk', wupCityCode: '7462',
+            label: translateCityText('city.labels.omsk', 'Omsk, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [54.9838341202561, 73.3598446301569], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [54.9838341202561, 73.3598446301569], fallbackDataset: [73.3598446301569, 54.9838341202561] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-omsk-gisogd55-egrn-city-active-parcels', idPrefix: 'ru-omsk-gisogd55-egrn-city-active-parcels:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GISOGD Omsk Oblast / Omsk GISOGD; active EGRN land parcels.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        san_miguel_de_tucuman: {
+            id: 'san_miguel_de_tucuman', wupCityCode: '1458',
+            label: translateCityText('city.labels.san_miguel_de_tucuman', 'San Miguel de Tucumán, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-26.8252181813735, -65.2162963375371], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-26.8252181813735, -65.2162963375371], fallbackDataset: [-65.2162963375371, -26.8252181813735] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-tucuman-dgc-wfs-parcelasrubep', idPrefix: 'AR-TUCUMAN-DGC-PARCELASRUBEP-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Dirección General de Catastro de Tucumán; Gobierno de la Provincia de Tucumán' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        aguascalientes: {
+            id: 'aguascalientes', wupCityCode: '4184',
+            label: translateCityText('city.labels.aguascalientes', 'Aguascalientes, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [21.8879380080795, -102.281544395184], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [21.8879380080795, -102.281544395184], fallbackDataset: [-102.281544395184, 21.8879380080795] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit01-parcelas-2020-wfs', idPrefix: 'MEX-RAN-PIT01-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU SITU, PIT1 Parcelas Aguascalientes 2020, CC BY 4.0. Historical partial agrarian parcel coverage. Canonical IDs adapted; source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        teresina: {
+            id: 'teresina', wupCityCode: '7775',
+            label: translateCityText('city.labels.teresina', 'Teresina, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-5.0961394658762, -42.7913465599766], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-5.0961394658762, -42.7913465599766], fallbackDataset: [-42.7913465599766, -5.0961394658762] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-pi-interpi-terras-sigef-privado', idPrefix: 'BR-PI-INTERPI-SIGEF-PRIVADO:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INTERPI / Terras.PI · SIGEF–INCRA · rural certification parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        xuchang: {
+            id: 'xuchang', wupCityCode: '9770',
+            label: translateCityText('city.labels.xuchang', 'Xuchang, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [34.0244453311886, 113.813220912291], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [34.0244453311886, 113.813220912291], fallbackDataset: [113.813220912291, 34.0244453311886] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-xuchang-xcbdc-yituchafang', idPrefix: 'CN-XUCHANG-ZD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '许昌市不动产登记交易中心 · xcbdc.org.cn · cadastral parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cucuta: {
+            id: 'cucuta', wupCityCode: '4895',
+            label: translateCityText('city.labels.cucuta', 'Cúcuta, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [7.88844403833033, -72.5046318038034], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [7.88844403833033, -72.5046318038034], fallbackDataset: [-72.5046318038034, 7.88844403833033] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-ns-sit-igac-urbano-u-terreno', idPrefix: 'CO-NS-SIT-URBAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Gobernación de Norte de Santander / SIT; Instituto Geográfico Agustín Codazzi (IGAC)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        adelaide: {
+            id: 'adelaide', wupCityCode: '1003',
+            label: translateCityText('city.labels.adelaide', 'Adelaide, Australia'),
+            currency: { locale: 'en-AU', code: 'AUD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-34.8915426977892, 138.599237166828], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-34.8915426977892, 138.599237166828], fallbackDataset: [138.599237166828, -34.8915426977892] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'au-sa-locationsa-parcel-cadastre', idPrefix: 'AU-SA-PARCEL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Government of South Australia / Location SA Parcel Cadastre; Land Services SA. Indicative boundaries; legal title and survey accuracy unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        oslo: {
+            id: 'oslo', wupCityCode: '931',
+            label: translateCityText('city.labels.oslo', 'Oslo, Norway'),
+            currency: { locale: 'nb-NO', code: 'NOK' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [59.9203877624395, 10.7778967030176], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [59.9203877624395, 10.7778967030176], fallbackDataset: [10.7778967030176, 59.9203877624395] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'no-kartverket-eiendom-api-omrader', idPrefix: 'NO-KARTVERKET-LOKALID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kartverket — Matrikkelen Eiendomskart Teig · CC BY 4.0' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        okayama: {
+            id: 'okayama', wupCityCode: '4011',
+            label: translateCityText('city.labels.okayama', 'Okayama, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [34.6169543575771, 133.865200080945], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [34.6169543575771, 133.865200080945], fallbackDataset: [133.865200080945, 34.6169543575771] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-okayama-city-2026', idPrefix: 'jp-moj-okayama-city-2026/native-shape-sha256-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Japan Ministry of Justice registry-office map data; AIGID / G-spatial Information Center conversion, Okayama City public-coordinate sheets, 2026 distribution.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        campo_grande: {
+            id: 'campo_grande', wupCityCode: '2532',
+            label: translateCityText('city.labels.campo_grande', 'Campo Grande, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-20.4756331624637, -54.6218303206542], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-20.4756331624637, -54.6218303206542], fallbackDataset: [-54.6218303206542, -20.4756331624637] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-cg-sisgran-infra-imoveis', idPrefix: 'BR-CG-SISGRAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Campo Grande / PLANURB, SISGRAN; sisgran.vw_infra_imoveis.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cuiaba: {
+            id: 'cuiaba', wupCityCode: '2152',
+            label: translateCityText('city.labels.cuiaba', 'Cuiabá, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-15.6146077910969, -56.0874091534311], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-15.6146077910969, -56.0874091534311], fallbackDataset: [-56.0874091534311, -15.6146077910969] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-cuiaba-smartgis-geocloud-lotes', idPrefix: 'BR-CUIABA-LOTES-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Cuiabá / SIG Cuiabá; SmartGIS/Tecnomapas, GeoCloud service hosting.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        dnipro: {
+            id: 'dnipro', wupCityCode: '3763',
+            label: translateCityText('city.labels.dnipro', 'Dnipro, Ukraine'),
+            currency: { locale: 'uk-UA', code: 'UAH' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [48.464650886876, 35.0208595888766], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [48.464650886876, 35.0208595888766], fallbackDataset: [35.0208595888766, 48.464650886876] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ua-kadastr-com-ua-landuse', idPrefix: 'UA-KADASTR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kadastr.com.ua · independent public cadastral map. Underlying registry provenance, currentness and survey alignment unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        al_ain: {
+            id: 'al_ain', wupCityCode: '1419',
+            label: translateCityText('city.labels.al_ain', 'Al Ain, United Arab Emirates'),
+            currency: { locale: 'ar-AE', code: 'AED' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.2035073465852, 55.7135597798112], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.2035073465852, 55.7135597798112], fallbackDataset: [55.7135597798112, 24.2035073465852] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ae-abudhabi-dmt-onwani-smarthub-plot', idPrefix: 'AE-AD-DMT-GISID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Department of Municipalities and Transport (DMT), Abu Dhabi; MyLand/Onwani PLOT layer. Bounded Abu Dhabi availability verified; completeness, historical/current semantics and survey accuracy unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        valparaiso: {
+            id: 'valparaiso', wupCityCode: '1020',
+            label: translateCityText('city.labels.valparaiso', 'Valparaíso, Chile'),
+            currency: { locale: 'es-CL', code: 'CLP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-33.0407839941597, -71.5026149529519], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-33.0407839941597, -71.5026149529519], fallbackDataset: [-71.5026149529519, -33.0407839941597] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cl-minvu-geoide-predios-valparaiso', idPrefix: 'CL-MINVU-PREDIOS-VALPARAISO-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Ministerio de Vivienda y Urbanismo (MINVU), GeoIDE · PREDIOS_VALPARAISO. Indicative parcel geometry; reuse licence and currentness unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cuernavaca: {
+            id: 'cuernavaca', wupCityCode: '5412',
+            label: translateCityText('city.labels.cuernavaca', 'Cuernavaca, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [18.9002326333403, -99.2070715878608], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [18.9002326333403, -99.2070715878608], fallbackDataset: [-99.2070715878608, 18.9002326333403] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-morelos-isryc-cuernavaca-predios-arcgis-28', idPrefix: 'MX-MORELOS-CUERNAVACA-PREDIOS-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ISRYCEM / Geoportal Catastral y Registral del Estado de Morelos · Cuernavaca Predios' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        chihuahua: {
+            id: 'chihuahua', wupCityCode: '4142',
+            label: translateCityText('city.labels.chihuahua', 'Chihuahua, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [28.6631281127536, -106.091986728701], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [28.6631281127536, -106.091986728701], fallbackDataset: [-106.091986728701, 28.6631281127536] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-chihuahua-implan-geo-predio-urbano', idPrefix: 'MX-CHIHUAHUA-IMPLAN-PREDIO-URBANO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'IMPLAN Municipio de Chihuahua / Geo IMPLAN · Predio Urbano' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        eskisehir: {
+            id: 'eskisehir', wupCityCode: '4160',
+            label: translateCityText('city.labels.eskisehir', 'Eskisehir, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [39.7626964176253, 30.5498458711481], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [39.7626964176253, 30.5498458711481], fallbackDataset: [30.5498458711481, 39.7626964176253] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-eskisehir-tepebasi-kentrehberi-parcels', idPrefix: 'TR-TEPEBASI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tepebaşı Belediyesi Kent Rehberi · smpns:MISMAP_NUM_KADASTRO_PARSEL' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        diyarbakir: {
+            id: 'diyarbakir', wupCityCode: '6625',
+            label: translateCityText('city.labels.diyarbakir', 'Diyarbakir, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.9332568756786, 40.1944403844313], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.9332568756786, 40.1944403844313], fallbackDataset: [40.1944403844313, 37.9332568756786] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-diyarbakir-dbb-eimar-imarsvc-parcels', idPrefix: 'TR-DBB-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Diyarbakır Büyükşehir Belediyesi DBB E-İmar · kentrehberi_parsel' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mersin: {
+            id: 'mersin', wupCityCode: '5529',
+            label: translateCityText('city.labels.mersin', 'Mersin, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.8107872459797, 34.6176386115012], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.8107872459797, 34.6176386115012], fallbackDataset: [34.6176386115012, 36.8107872459797] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-mersin-yenisehir-keos-imar-parcels', idPrefix: 'tr-mersin-yenisehir-keos-imar-parcels:OBJECTID=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Mersin Yenişehir Belediyesi · Netcad e-İmar · kentrehberi_parsel' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        la_plata: {
+            id: 'la_plata', wupCityCode: '4681',
+            label: translateCityText('city.labels.la_plata', 'La Plata, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-34.9134421724573, -57.9630284401582], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-34.9134421724573, -57.9630284401582], fallbackDataset: [-57.9630284401582, -34.9134421724573] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-pba-arba-idera-wfs-parcela', idPrefix: 'AR-PBA-ARBA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ARBA · Departamento Cartográfico / Subgerencia de Tecnología Geoespacial' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sorocaba: {
+            id: 'sorocaba', wupCityCode: '7094',
+            label: translateCityText('city.labels.sorocaba', 'Sorocaba, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-23.4928629003271, -47.4713792795384], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-23.4928629003271, -47.4713792795384], fallbackDataset: [-47.4713792795384, -23.4928629003271] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-sp-sorocaba-addressforall-pk0031-parcel', idPrefix: 'br-sp-sorocaba-addressforall-pk0031-parcel/native-shape-sha256-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Sorocaba (donor, 2020-04-20); AddressForAll / Digital Guard (preservation and distribution).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        zurich: {
+            id: 'zurich', wupCityCode: '1668',
+            label: translateCityText('city.labels.zurich', 'Zurich, Switzerland'),
+            currency: { locale: 'de-CH', code: 'CHF' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [47.3819463819352, 8.53646620813248], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [47.3819463819352, 8.53646620813248], fallbackDataset: [8.53646620813248, 47.3819463819352] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ch-zh-geoinformation-avwfs-liegenschaften', idPrefix: 'CH-ZH-AV-EGRID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Geoinformation Kanton Zürich / GIS-ZH — Amtliche Vermessung, Liegenschaften — https://geolion.zh.ch/geodatensatz/3137' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        veracruz: {
+            id: 'veracruz', wupCityCode: '6604',
+            label: translateCityText('city.labels.veracruz', 'Veracruz, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [19.1758191140684, -96.1624128317656], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [19.1758191140684, -96.1624128317656], fallbackDataset: [-96.1624128317656, 19.1758191140684] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-veracruz-procede-tierras-parceladas-sigsa', idPrefix: 'MX-VERACRUZ-PROCEDE-TIERRAS-PARCELADAS-OBJECTID_1-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INEGI / PROCEDE cadastral cartography for social property, as described by the SIGSA Tierras Parceladas_Veracruz service. Publisher: SIGSA. Currentness and reuse terms unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cheongju_si: {
+            id: 'cheongju_si', wupCityCode: '2057',
+            label: translateCityText('city.labels.cheongju_si', 'Cheongju-si, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.6339269115511, 127.46905055706], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.6339269115511, 127.46905055706], fallbackDataset: [127.46905055706, 36.6339269115511] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-cheongju-mapmoa-cadastral-wfs', idPrefix: 'KR-CHEONGJU-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Cheongju City · MapMoa / 청주시 지도모아 · reference only, no surveying or legal effect' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        santiago_de_los_caballeros: {
+            id: 'santiago_de_los_caballeros', wupCityCode: '779',
+            label: translateCityText('city.labels.santiago_de_los_caballeros', 'Santiago de los Caballeros, Dominican Republic'),
+            currency: { locale: 'es-DO', code: 'DOP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [19.4585492131198, -70.6940314853587], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [19.4585492131198, -70.6940314853587], fallbackDataset: [-70.6940314853587, 19.4585492131198] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'do-dgcn-santiago-mapa-webmap-poligono', idPrefix: 'DO-DGCN-SANTIAGO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Dirección General del Catastro Nacional / DivisionCartografia; Mapa de Santiago, ArcGIS item a8d91258763842f28da45a10e55ca062' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        morelia: {
+            id: 'morelia', wupCityCode: '4343',
+            label: translateCityText('city.labels.morelia', 'Morelia, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [19.7059510700371, -101.199806215388], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [19.7059510700371, -101.199806215388], fallbackDataset: [-101.199806215388, 19.7059510700371] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-morelia-geoportal-cadastral-wfs', idPrefix: 'MX-MORELIA-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'H. Ayuntamiento de Morelia / IMPLAN Morelia · Geoportal Morelia, Predios Catastro' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        chiclayo: {
+            id: 'chiclayo', wupCityCode: '897',
+            label: translateCityText('city.labels.chiclayo', 'Chiclayo, Peru'),
+            currency: { locale: 'es-PE', code: 'PEN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-6.7699903534786, -79.8447236775502], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-6.7699903534786, -79.8447236775502], fallbackDataset: [-79.8447236775502, -6.7699903534786] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pe-cofopri-serfor-ide-lotes', idPrefix: 'PE-COFOPRI-IDE-LOTES-OBJECTID_1-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'COFOPRI / Organismo de Formalización de la Propiedad Informal; SERFOR Geoservicios, Int_IDE_COFOPRI / LOTES.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        samsun: {
+            id: 'samsun', wupCityCode: '5604',
+            label: translateCityText('city.labels.samsun', 'Samsun, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [41.2942278241548, 36.3162698732391], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [41.2942278241548, 36.3162698732391], fallbackDataset: [36.3162698732391, 41.2942278241548] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-ilkadim-belediyesi-netgis-kentrehberi-parsel', idPrefix: 'TR-ILKADIM-KENTREHBERI-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'İlkadım Belediyesi Kent Rehberi · NetGIS REHBER7' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        jeonju: {
+            id: 'jeonju', wupCityCode: '2517',
+            label: translateCityText('city.labels.jeonju', 'Jeonju, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.826577907427, 127.123662148617], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.826577907427, 127.123662148617], fallbackDataset: [127.123662148617, 35.826577907427] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-jeonju-lifemap-lp-pa-cbnd-wfs', idPrefix: 'KR-JEONJU-LP_PA_CBND-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Jeonju City 생활지리정보 · LP_PA_CBND continuous cadastral map' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        reynosa: {
+            id: 'reynosa', wupCityCode: '6724',
+            label: translateCityText('city.labels.reynosa', 'Reynosa, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [26.0440943085345, -98.3025378234559], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [26.0440943085345, -98.3025378234559], fallbackDataset: [-98.3025378234559, 26.0440943085345] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit28-parcelas-2020', idPrefix: 'MX-SEDATU-RAN-PIT28-CLAVE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE, PIT28 Parcelas Tamaulipas 2020. Historical partial social/agrarian parcel coverage; source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ribeirao_preto: {
+            id: 'ribeirao_preto', wupCityCode: '6636',
+            label: translateCityText('city.labels.ribeirao_preto', 'Ribeirao Preto, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-21.1646832046268, -47.8092772516774], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-21.1646832046268, -47.8092772516774], fallbackDataset: [-47.8092772516774, -21.1646832046268] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-ribeirao-preto-geoportal-cadastro-coderp-lote', idPrefix: 'BR-RIBEIRAO-PRETO-LOTE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Ribeirão Preto / CODERP · Geoportal Cadastro Urbano · Lote' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mar_del_plata: {
+            id: 'mar_del_plata', wupCityCode: '4896',
+            label: translateCityText('city.labels.mar_del_plata', 'Mar del Plata, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-38.0059865658341, -57.5728242594257], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-38.0059865658341, -57.5728242594257], fallbackDataset: [-57.5728242594257, -38.0059865658341] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-pba-arba-idera-wfs-parcela', idPrefix: 'AR-PBA-ARBA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ARBA · Departamento Cartográfico / Subgerencia de Tecnología Geoespacial' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        salta: {
+            id: 'salta', wupCityCode: '507',
+            label: translateCityText('city.labels.salta', 'Salta, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-24.7999287325476, -65.4167676647554], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-24.7999287325476, -65.4167676647554], fallbackDataset: [-65.4167676647554, -24.7999287325476] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-salta-muni-idemsa-wfs', idPrefix: 'AR-SALTA-IDEMSA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'IDEMSA / Municipalidad de Salta; underlying fc_parcelas_v20 parcel lineage: Dirección General de Inmuebles, Provincia de Salta (lineage attribution pending confirmation).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ottawa: {
+            id: 'ottawa', wupCityCode: '3488',
+            label: translateCityText('city.labels.ottawa', 'Ottawa, Canada'),
+            currency: { locale: 'en-CA', code: 'CAD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.394698033191, -75.7069132350533], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.394698033191, -75.7069132350533], fallbackDataset: [-75.7069132350533, 45.394698033191] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ca-on-ottawa-geoottawa-property-parcels', idPrefix: 'CA-ON-OTTAWA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Ottawa GeoOttawa; parcel geometry supplied by Teranet Enterprises Inc.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        adana: {
+            id: 'adana', wupCityCode: '5750',
+            label: translateCityText('city.labels.adana', 'Adana, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.0133674018056, 35.27607428462], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.0133674018056, 35.27607428462], fallbackDataset: [35.27607428462, 37.0133674018056] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-seyhan-gispya-kentrehberi-parsel', idPrefix: 'TR-SEYHAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Seyhan Belediyesi Kent Rehberi · PARSEL' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        van: {
+            id: 'van', wupCityCode: '6925',
+            label: translateCityText('city.labels.van', 'Van, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [38.5071088507022, 43.3803052768634], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [38.5071088507022, 43.3803052768634], fallbackDataset: [43.3803052768634, 38.5071088507022] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-ipekyolu-belediyesi-eimar-kentrehberi-parsel', idPrefix: 'tr-ipekyolu-belediyesi-eimar-kentrehberi-parsel:OBJECTID=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'İpekyolu Belediyesi E-İmar / Kent Rehberi · kentrehberi_parsel' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pereira: {
+            id: 'pereira', wupCityCode: '2066',
+            label: translateCityText('city.labels.pereira', 'Pereira, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [4.81360908585759, -75.7010941066248], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [4.81360908585759, -75.7010941066248], fallbackDataset: [-75.7010941066248, 4.81360908585759] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-pereira-amco-terreno-catastro-2025', idPrefix: 'CO-PEREIRA-AMCO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipio de Pereira / SIGPER; Área Metropolitana Centro Occidente (AMCO), cadastral terrain supplied 2025-05-09. Indicative geometry; coverage and currentness unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        khan_yunis: {
+            id: 'khan_yunis', wupCityCode: '117',
+            label: translateCityText('city.labels.khan_yunis', 'Khan Yunis, Palestine'),
+            currency: { locale: 'ar-PS', code: 'ILS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.3236029378949, 34.2957923854112], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.3236029378949, 34.2957923854112], fallbackDataset: [34.2957923854112, 31.3236029378949] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ps-geomolg-parcelsregistered-11', idPrefix: 'PS-GEOMOLG-PARCELSREGISTERED11-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GeoMOLG / Palestinian Ministry of Local Government, registered cadastral parcels. Native OBJECTID references; bounded Gaza availability only. Completeness, currentness, survey alignment and reuse terms remain unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tirane_tirana: {
+            id: 'tirane_tirana', wupCityCode: '695',
+            label: translateCityText('city.labels.tirane_tirana', 'Tiranë (Tirana), Albania'),
+            currency: { locale: 'sq-AL', code: 'ALL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [41.3407148790726, 19.8059366500631], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [41.3407148790726, 19.8059366500631], fallbackDataset: [19.8059366500631, 41.3407148790726] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'al-asig-zrpp-albscad-parcels-072026', idPrefix: 'AL-ASIG-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ASIG / State Cadastre Agency (ASHK), National Geoportal, ALBSCAD Cadastral Parcels.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ipoh: {
+            id: 'ipoh', wupCityCode: '1329',
+            label: translateCityText('city.labels.ipoh', 'Ipoh, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [4.60296445909964, 101.095970212901], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [4.60296445909964, 101.095970212901], fallbackDataset: [101.095970212901, 4.60296445909964] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-perak-forestry-cadastral-lots', idPrefix: 'MY-PERAK-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Perak Forestry GIS / JUPEM · Lot Kadaster' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tuxtla_gutierrez: {
+            id: 'tuxtla_gutierrez', wupCityCode: '6859',
+            label: translateCityText('city.labels.tuxtla_gutierrez', 'Tuxtla Gutiérrez, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [16.7585527528798, -93.1112643976691], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [16.7585527528798, -93.1112643976691], fallbackDataset: [-93.1112643976691, 16.7585527528798] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit07-chiapas-parcels-2020', idPrefix: 'MX-RAN-PIT07-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE/PNIRC, PIT7 Parcelas Chiapas 2020, CC BY 4.0. Historical partial social-property coverage. Canonical IDs adapted; source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kahramanmaras: {
+            id: 'kahramanmaras', wupCityCode: '6189',
+            label: translateCityText('city.labels.kahramanmaras', 'Kahramanmaraş, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.5814279721906, 36.9113462378488], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.5814279721906, 36.9113462378488], fallbackDataset: [36.9113462378488, 37.5814279721906] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-kahramanmaras-bb-megsis-parsel', idPrefix: 'tr-kahramanmaras-bb-megsis-parsel:globalid=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Kahramanmaraş Büyükşehir Belediyesi Kent Rehberi / Coğrafi Bilgi Sistemleri' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pingdingshan: {
+            id: 'pingdingshan', wupCityCode: '9702',
+            label: translateCityText('city.labels.pingdingshan', 'Pingdingshan, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [33.7401758366548, 113.310270476191], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [33.7401758366548, 113.310270476191], fallbackDataset: [113.310270476191, 33.7401758366548] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-pingdingshan-pdsbdcdj-gyjsyd-parcels', idPrefix: 'CN-PINGDINGSHAN-ZD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '平顶山市不动产登记以图查房系统 · 地表宗地 · pdsbdcdj.cn' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sanl_urfa: {
+            id: 'sanl_urfa', wupCityCode: '6515',
+            label: translateCityText('city.labels.sanl_urfa', 'Şanlıurfa, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.1665385817413, 38.7995601396527], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.1665385817413, 38.7995601396527], fallbackDataset: [38.7995601396527, 37.1665385817413] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-sanliurfa-buyuksehir-netgis-parcels', idPrefix: 'TR-SANLIURFA-KENTREHBERI-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Şanlıurfa Büyükşehir Belediyesi Kent Rehberi · NetGIS REHBER6 · kentrehberi_parsel' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        saltillo: {
+            id: 'saltillo', wupCityCode: '5955',
+            label: translateCityText('city.labels.saltillo', 'Saltillo, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.4195427495544, -100.985381620302], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.4195427495544, -100.985381620302], fallbackDataset: [-100.985381620302, 25.4195427495544] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-saltillo-visor-urban-predios', idPrefix: 'MX-SALTILLO-VISOR|idCarto|', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipio de Saltillo · Visor Saltillo · municipal predios' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        valparaiso_de_goias: {
+            id: 'valparaiso_de_goias', wupCityCode: '5937',
+            label: translateCityText('city.labels.valparaiso_de_goias', 'Valparaíso de Goiás, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-16.0424686659184, -48.0274526320773], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-16.0424686659184, -48.0274526320773], fallbackDataset: [-48.0274526320773, -16.0424686659184] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-valparaiso-goias-sicar-car-wfs', idPrefix: 'BR-VALPARAISO-CAR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Serviço Florestal Brasileiro / SICAR — Cadastro Ambiental Rural' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        otsu: {
+            id: 'otsu', wupCityCode: '4961',
+            label: translateCityText('city.labels.otsu', 'Otsu, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.0275788911215, 135.934138565062], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.0275788911215, 135.934138565062], fallbackDataset: [135.934138565062, 35.0275788911215] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-otsu-registered-map-2026', idPrefix: 'JP-MOJ-2026-OTSUSI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '登記所備付地図データ 大津市（法務省）, 2026 edition; G-spatial Information Center. Used 2026-10-26; adapted from Map XML to WGS84. https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2026-1-1204' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        valledupar: {
+            id: 'valledupar', wupCityCode: '4824',
+            label: translateCityText('city.labels.valledupar', 'Valledupar, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [10.4651505401655, -73.2597933292061], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [10.4651505401655, -73.2597933292061], fallbackDataset: [-73.2597933292061, 10.4651505401655] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-valledupar-catastroenlinea-u-terreno', idPrefix: 'CO-VALLEDUPAR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipality of Valledupar / Tuterritorio S.A.S. — Catastro en Línea / CatastroPro, urban cadastral TERRENO (13 October 2026 snapshot).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        denizli: {
+            id: 'denizli', wupCityCode: '3663',
+            label: translateCityText('city.labels.denizli', 'Denizli, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.7769297462601, 29.0816895081799], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.7769297462601, 29.0816895081799], fallbackDataset: [29.0816895081799, 37.7769297462601] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-denizli-adres-parsel', idPrefix: 'TR-DENIZLI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Denizli Büyükşehir Belediyesi · adres PARSEL' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        yaroslavl: {
+            id: 'yaroslavl', wupCityCode: '3615',
+            label: translateCityText('city.labels.yaroslavl', 'Yaroslavl, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [57.6293321926899, 39.8624610725571], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [57.6293321926899, 39.8624610725571], fallbackDataset: [39.8624610725571, 57.6293321926899] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-yaroslavl-kadastrovaya-karta-com-report', idPrefix: 'RU-YAROSLAVL-REPORT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровая-карта.com; one historic public cadastral report; projection unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        malacca_city: {
+            id: 'malacca_city', wupCityCode: '2289',
+            label: translateCityText('city.labels.malacca_city', 'Malacca City, Malaysia'),
+            currency: { locale: 'ms-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [2.23405701325659, 102.24199595037], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [2.23405701325659, 102.24199595037], fallbackDataset: [102.24199595037, 2.23405701325659] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-melaka-jupem-lot-kadaster-2021', idPrefix: 'MY-MELAKA-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Melaka state geospatial portal / AGENSI/JUPEM; Jabatan Ukur dan Pemetaan Malaysia (JUPEM).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        matamoros: {
+            id: 'matamoros', wupCityCode: '6814',
+            label: translateCityText('city.labels.matamoros', 'Matamoros, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.8469787250848, -97.5065825409057], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.8469787250848, -97.5065825409057], fallbackDataset: [-97.5065825409057, 25.8469787250848] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit28-parcelas-2020', idPrefix: 'MX-SEDATU-RAN-PIT28-CLAVE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE, PIT28 Parcelas Tamaulipas 2020. Historical partial social/agrarian parcel coverage; source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        hatay: {
+            id: 'hatay', wupCityCode: '6095',
+            label: translateCityText('city.labels.hatay', 'Hatay, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.2147772245554, 36.157969070235], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.2147772245554, 36.157969070235], fallbackDataset: [36.157969070235, 36.2147772245554] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-antakya-keos-kentrehberi-parsel', idPrefix: 'TR-ANTAKYA-KEOS-KENTREHBERI-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Antakya Belediyesi Kent Rehberi · NetGIS REHBER6 · kentrehberi_parsel' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        durango: {
+            id: 'durango', wupCityCode: '3270',
+            label: translateCityText('city.labels.durango', 'Durango, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.0275652358912, -104.648631083189], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.0275652358912, -104.648631083189], fallbackDataset: [-104.648631083189, 24.0275652358912] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit10-parcelas-2020-wfs', idPrefix: 'MEX-RAN-PIT10-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE, PIT10 Parcelas Durango 2020. Historical partial ejido/community parcel coverage; source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        oaxaca_de_juarez: {
+            id: 'oaxaca_de_juarez', wupCityCode: '6272',
+            label: translateCityText('city.labels.oaxaca_de_juarez', 'Oaxaca de Juárez, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [17.0651706559646, -96.7296334686787], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [17.0651706559646, -96.7296334686787], fallbackDataset: [-96.7296334686787, 17.0651706559646] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-pit20-parcelas-2020-wfs', idPrefix: 'MEX-RAN-PIT20-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE, PIT20 Parcelas Oaxaca 2020 · CC BY 4.0 · https://ide.sedatu.gob.mx/showmetadata/xsl/1661 · partial agrarian coverage; geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        al_ahsa: {
+            id: 'al_ahsa', wupCityCode: '3414',
+            label: translateCityText('city.labels.al_ahsa', 'Al Ahsa, Saudi Arabia'),
+            currency: { locale: 'ar-SA', code: 'SAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.3827109762729, 49.5978211795765], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.3827109762729, 49.5978211795765], fallbackDataset: [49.5978211795765, 25.3827109762729] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'sa-al-ahsa-municipality-geographical-explorer-parcels', idPrefix: 'SA-ALAHSA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Al-Ahsa Municipality · General Directorate of Geographic Information Systems and Urban Observatory' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        culiacan: {
+            id: 'culiacan', wupCityCode: '2372',
+            label: translateCityText('city.labels.culiacan', 'Culiacán, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.7928752109654, -107.402476360497], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.7928752109654, -107.402476360497], fallbackDataset: [-107.402476360497, 24.7928752109654] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sinaloa-ices-vte-predio-culiacan', idPrefix: 'MX-SINALOA-ICES-CULIACAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Instituto Catastral del Estado de Sinaloa (ICES) · Visor Territorial · PredioCuliacan' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        barnaul: {
+            id: 'barnaul', wupCityCode: '7556',
+            label: translateCityText('city.labels.barnaul', 'Barnaul, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.3421465888379, 83.7146605640255], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.3421465888379, 83.7146605640255], fallbackDataset: [83.7146605640255, 53.3421465888379] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-altai-reestr54-barnaul-cadastral', idPrefix: 'RU-REESTR54-BARNAUL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; three observed EGRN parcels only; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        naberezhnye_chelny: {
+            id: 'naberezhnye_chelny', wupCityCode: '6500',
+            label: translateCityText('city.labels.naberezhnye_chelny', 'Naberezhnye Chelny, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [55.7219960248535, 52.3842170017091], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [55.7219960248535, 52.3842170017091], fallbackDataset: [52.3842170017091, 55.7219960248535] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-tatarstan-karta-cadastre', idPrefix: 'RU-TATARSTAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Geoportal of the Republic of Tatarstan / karta.tatar.ru — historic March 2011 layer; two observed parcels only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        khamis_mushayt: {
+            id: 'khamis_mushayt', wupCityCode: '2271',
+            label: translateCityText('city.labels.khamis_mushayt', 'Khamis Mushayt, Saudi Arabia'),
+            currency: { locale: 'ar-SA', code: 'SAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [18.3008221884283, 42.7365518514848], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [18.3008221884283, 42.7365518514848], fallbackDataset: [42.7365518514848, 18.3008221884283] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'sa-geosa-ndm-landparcel', idPrefix: 'SAU-GEOSA-NDM-LANDPARCEL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GEOSA · National Geospatial Platform NDM Land Parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        osh: {
+            id: 'osh', wupCityCode: '870',
+            label: translateCityText('city.labels.osh', 'Osh, Kyrgyzstan'),
+            currency: { locale: 'ky-KG', code: 'KGS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [40.5260441990085, 72.807912074273], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [40.5260441990085, 72.807912074273], fallbackDataset: [72.807912074273, 40.5260441990085] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kg-bishkek-gisar-eni', idPrefix: 'KG-GISAR-ENI-CODE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GISAR · State Cadastre of the Kyrgyz Republic' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        himeji: {
+            id: 'himeji', wupCityCode: '4378',
+            label: translateCityText('city.labels.himeji', 'Himeji, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [34.8196799473297, 134.658654075614], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [34.8196799473297, 134.658654075614], fallbackDataset: [134.658654075614, 34.8196799473297] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-aigid-himeji-2026-public-coordinate-parcels', idPrefix: 'jp-moj-aigid-himeji-2026-public-coordinate-parcels/native-shape-sha256-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Japan Ministry of Justice 登記所備付地図 data; AIGID / Geospatial Information Center conversion and distribution; Himeji City (28201) public-coordinate package, 2026 resource. Display conversion from JGD2011 Japan Plane Rectangular CS V.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cusco: {
+            id: 'cusco', wupCityCode: '3216',
+            label: translateCityText('city.labels.cusco', 'Cusco, Peru'),
+            currency: { locale: 'es-PE', code: 'PEN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-13.5289629692674, -71.9549113931789], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-13.5289629692674, -71.9549113931789], fallbackDataset: [-71.9549113931789, -13.5289629692674] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pe-serfor-ocapas-midagri-predios-rurales-cusco', idPrefix: 'serfor:ocapas_midagri:predios_rurales_cusco:OBJECTID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'SERFOR / MIDAGRI — OCAPAS_MIDAGRI, Predios Rurales - Cusco (layer 8).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ibague: {
+            id: 'ibague', wupCityCode: '3041',
+            label: translateCityText('city.labels.ibague', 'Ibagué, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [4.440260219627, -75.2066767463464], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [4.440260219627, -75.2066767463464], fallbackDataset: [-75.2066767463464, 4.440260219627] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-ibague-alcaldia-mivuc-area-terrenos-2026', idPrefix: 'CO-IBAGUE-MIVUC-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Alcaldía de Ibagué · Observatorio Catastral MIVUC · Area_Terrenos' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        provo: {
+            id: 'provo', wupCityCode: '5621',
+            label: translateCityText('city.labels.provo', 'Provo, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [40.3078525920474, -111.714794014436], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [40.3078525920474, -111.714794014436], fallbackDataset: [-111.714794014436, 40.3078525920474] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-ut-provo-county-parcels-provo-portal', idPrefix: 'US-UT-PROVO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Provo City; Utah County Recorders, Assessor and Information System Departments. Real-property parcels; source geometry preserved.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        port_of_spain: {
+            id: 'port_of_spain', wupCityCode: '26',
+            label: translateCityText('city.labels.port_of_spain', 'Port of Spain, Trinidad & Tobago'),
+            currency: { locale: 'en-TT', code: 'TTD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [10.6579002575209, -61.441428041308], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [10.6579002575209, -61.441428041308], fallbackDataset: [-61.441428041308, 10.6579002575209] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tt-cmis-surmap-public-cadastral-parcels', idPrefix: 'TT-CMIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Trinidad and Tobago Surveys and Mapping Division · CMIS public parcel map' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tomsk: {
+            id: 'tomsk', wupCityCode: '7498',
+            label: translateCityText('city.labels.tomsk', 'Tomsk, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [56.4935874403217, 84.9837662139804], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [56.4935874403217, 84.9837662139804], fallbackDataset: [84.9837662139804, 56.4935874403217] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-tomsk-reestr54-cadastral', idPrefix: 'RU-REESTR54-TOMSK-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; Rosreestr/EGRN context; three observed Tomsk parcels only; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        jhelum: {
+            id: 'jhelum', wupCityCode: '7715',
+            label: translateCityText('city.labels.jhelum', 'Jhelum, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.9467303931881, 73.7184666343392], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.9467303931881, 73.7184666343392], fallbackDataset: [73.7184666343392, 32.9467303931881] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-jhelum-cadastral', idPrefix: 'pk-pulse-jhelum-objectid:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority; indicative cadastral reference polygons' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cheboksary: {
+            id: 'cheboksary', wupCityCode: '5555',
+            label: translateCityText('city.labels.cheboksary', 'Cheboksary, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [56.1183130669807, 47.2546672928967], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [56.1183130669807, 47.2546672928967], fallbackDataset: [47.2546672928967, 56.1183130669807] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-chuvashia-reestr54-cheboksary-cadastral', idPrefix: 'RU-REESTR54-CHEBOKSARY-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; three observed Cheboksary EGRN parcels only; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        maringa: {
+            id: 'maringa', wupCityCode: '3976',
+            label: translateCityText('city.labels.maringa', 'Maringá, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-23.4200314948645, -51.9182787611961], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-23.4200314948645, -51.9182787611961], fallbackDataset: [-51.9182787611961, -23.4200314948645] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-pr-paranacidade-lote-cadastral', idPrefix: 'BR-PR-PARANACIDADE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Paranacidade / Paraná Interativo / Governo do Estado do Paraná' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        macapa: {
+            id: 'macapa', wupCityCode: '2928',
+            label: translateCityText('city.labels.macapa', 'Macapá, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [0.0431561083287672, -51.0688251135422], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [0.0431561083287672, -51.0688251135422], fallbackDataset: [-51.0688251135422, 0.0431561083287672] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-sicar-ap-macapa-rural-imoveis', idPrefix: 'BR-MACAPA-CAR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Serviço Florestal Brasileiro / SICAR — Cadastro Ambiental Rural' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        beihai: {
+            id: 'beihai', wupCityCode: '10580',
+            label: translateCityText('city.labels.beihai', 'Beihai, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [21.4818101454114, 109.151254850922], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [21.4818101454114, 109.151254850922], fallbackDataset: [109.151254850922, 21.4818101454114] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-gx-tianditu-zongdi-natural-building', idPrefix: 'cn-gx-tianditu-zongdi-natural-building:ZDID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'TianDiTu Guangxi / Guangxi Natural Resources Department · 宗地 (parcel polygons)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kanazawa: {
+            id: 'kanazawa', wupCityCode: '4416',
+            label: translateCityText('city.labels.kanazawa', 'Kanazawa, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.5670173027101, 136.632880385073], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.5670173027101, 136.632880385073], fallbackDataset: [136.632880385073, 36.5670173027101] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-moj-kanazawa-registered-map-2026', idPrefix: 'JP-MOJ-2026-KANAZAWA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '「登記所備付地図データ 金沢市」（法務省） https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2026-1-855 (used 2026-10-26); adapted from Map XML to WGS84, selected sheet 436 only.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        irapuato: {
+            id: 'irapuato', wupCityCode: '4530',
+            label: translateCityText('city.labels.irapuato', 'Irapuato, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [20.6729572371031, -101.356085008183], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [20.6729572371031, -101.356085008183], fallbackDataset: [-101.356085008183, 20.6729572371031] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-pit11-parcelas-ran-2020-wfs', idPrefix: 'MX-RAN-PIT11-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE, PIT11 Parcelas Guanajuato 2020, CC BY 4.0 per catalog metadata. Historical partial social-property parcels; canonical IDs adapted, source geometry unchanged.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kaliningrad: {
+            id: 'kaliningrad', wupCityCode: '86',
+            label: translateCityText('city.labels.kaliningrad', 'Kaliningrad, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [54.7148268101403, 20.5072107472647], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [54.7148268101403, 20.5072107472647], fallbackDataset: [20.5072107472647, 54.7148268101403] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-reestr54-kaliningrad-cadastral', idPrefix: 'RU-REESTR54-KALININGRAD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; Rosreestr/EGRN context; three observed Kaliningrad parcels only; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        zhanghua_city: {
+            id: 'zhanghua_city', wupCityCode: '12121',
+            label: translateCityText('city.labels.zhanghua_city', 'Zhanghua City, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.0755359501311, 120.515005910844], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.0755359501311, 120.515005910844], fallbackDataset: [120.515005910844, 24.0755359501311] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tw-changhua-urbangis-cadastral-selhandler', idPrefix: 'TW-CHANGHUA-URBANGIS-SECT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Changhua County Government urban-GIS cadastral lookup' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        manizales: {
+            id: 'manizales', wupCityCode: '2731',
+            label: translateCityText('city.labels.manizales', 'Manizales, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [5.05763763232812, -75.4975616323303], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [5.05763763232812, -75.4975616323303], fallbackDataset: [-75.4975616323303, 5.05763763232812] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-manizales-alcaldia-predios-plusvalia', idPrefix: 'CO-MANIZALES-PLUSVALIA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Alcaldía de Manizales · Predios con Efecto de Plusvalía · partial cadastral coverage' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        buenaventura: {
+            id: 'buenaventura', wupCityCode: '499',
+            label: translateCityText('city.labels.buenaventura', 'Buenaventura, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [3.87751185998404, -77.019907696878], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [3.87751185998404, -77.019907696878], fallbackDataset: [-77.019907696878, 3.87751185998404] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-igac-public-cadastre-08-2026-wfs', idPrefix: 'CO-IGAC-CATASTRO_PUBLICO_31082026-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'IGAC · Base Catastral Pública del Gestor IGAC 08 2026 · CC BY-SA 4.0' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        chiayi: {
+            id: 'chiayi', wupCityCode: '12131',
+            label: translateCityText('city.labels.chiayi', 'Chiayi, Taiwan'),
+            currency: { locale: 'zh-TW', code: 'TWD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.4788024733936, 120.452751544633], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.4788024733936, 120.452751544633], fallbackDataset: [120.452751544633, 23.4788024733936] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tw-chiayi-limi-cadastral-112', idPrefix: 'TW-CHIAYI-LIMI-103-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'LIMI · 嘉義市地籍112_from嘉市府_97 (title credits Chiayi City Government)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        niigata: {
+            id: 'niigata', wupCityCode: '4995',
+            label: translateCityText('city.labels.niigata', 'Niigata, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.9036901987003, 139.048139919901], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.9036901987003, 139.048139919901], fallbackDataset: [139.048139919901, 37.9036901987003] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-niigata-emap-fixed-tax-parcels-2025', idPrefix: 'JP-NIIGATA-EMAP-9000000010-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Niigata City · にいがたeマップ · fixed-asset-tax reference parcels, 2025-01-01' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        colorado_springs: {
+            id: 'colorado_springs', wupCityCode: '6013',
+            label: translateCityText('city.labels.colorado_springs', 'Colorado Springs, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [38.8771089520909, -104.758837050009], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [38.8771089520909, -104.758837050009], fallbackDataset: [-104.758837050009, 38.8771089520909] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-co-elpaso-spatialest-geoserver-parcels1foot-wfs', idPrefix: 'US-CO-EPC-PARCEL:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'El Paso County Assessor / El Paso County, Colorado; Spatialest public property-search service.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        jiyuan: {
+            id: 'jiyuan', wupCityCode: '9278',
+            label: translateCityText('city.labels.jiyuan', 'Jiyuan, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.0800381150825, 112.576355303532], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.0800381150825, 112.576355303532], fallbackDataset: [112.576355303532, 35.0800381150825] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-jiyuan-yituchafang-zd', idPrefix: 'CN-JIYUAN-YTCF-ZDTYBM-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '济源示范区自然资源和规划局 / 济源市不动产登记中心; 不动产登记以图查房系统' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        corrientes: {
+            id: 'corrientes', wupCityCode: '3436',
+            label: translateCityText('city.labels.corrientes', 'Corrientes, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-27.4831823745684, -58.8116752711116], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-27.4831823745684, -58.8116752711116], fallbackDataset: [-58.8116752711116, -27.4831823745684] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'AR-CORRIENTES-MUNI-IDEMCC-WMS-PARCELS', idPrefix: 'AR-CORRIENTES-MUNI-GID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipalidad de la Ciudad de Corrientes / Dirección General de Sistemas de Información Geográfica / IDEMCC — Parcelario Catastral' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ulyanovsk: {
+            id: 'ulyanovsk', wupCityCode: '6058',
+            label: translateCityText('city.labels.ulyanovsk', 'Ulyanovsk, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [54.3000327102264, 48.3371699285129], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [54.3000327102264, 48.3371699285129], fallbackDataset: [48.3371699285129, 54.3000327102264] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-ulyanovsk-reestr54-cadastral', idPrefix: 'RU-REESTR54-ULYANOVSK-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'reestr54.ru independent cadastral viewer; EGRN context; one observed Ulyanovsk parcel; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sterling_heights: {
+            id: 'sterling_heights', wupCityCode: '8039',
+            label: translateCityText('city.labels.sterling_heights', 'Sterling Heights, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [42.4672562666258, -82.953282452946], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [42.4672562666258, -82.953282452946], fallbackDataset: [-82.953282452946, 42.4672562666258] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-mi-macomb-county-parcel-fabric', idPrefix: 'US-MI-MACOMB-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Macomb County Planning and Economic Development, Mapping and Data Services; Macomb County Parcels Web.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        seremban: {
+            id: 'seremban', wupCityCode: '2134',
+            label: translateCityText('city.labels.seremban', 'Seremban, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [2.70605282873579, 101.958045373885], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [2.70605282873579, 101.958045373885], fallbackDataset: [101.958045373885, 2.70605282873579] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-planmalaysia-iplan-lot-negeri-sembilan', idPrefix: 'MY-IPLAN-NS-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'PLANMalaysia iPLAN; Lot Negeri Sembilan' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        florence: {
+            id: 'florence', wupCityCode: '3287',
+            label: translateCityText('city.labels.florence', 'Florence, Italy'),
+            currency: { locale: 'it-IT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [43.7814801703684, 11.2283419834417], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [43.7814801703684, 11.2283419834417], fallbackDataset: [11.2283419834417, 43.7814801703684] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'it-regione-toscana-geoscopio-catasto-particelle-wms', idPrefix: 'IT-TOSCANA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Regione Toscana · Geoscopio / SIPT · Agenzia delle Entrate Catasto Terreni' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tucson: {
+            id: 'tucson', wupCityCode: '5063',
+            label: translateCityText('city.labels.tucson', 'Tucson, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.2341331710701, -110.899238325088], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.2341331710701, -110.899238325088], fallbackDataset: [-110.899238325088, 32.2341331710701] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-az-adwr-pima-parcels', idPrefix: 'US-AZ-PIMA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Arizona Department of Water Resources; Pima County Assessor / Pima County GIS' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        acapulco: {
+            id: 'acapulco', wupCityCode: '4567',
+            label: translateCityText('city.labels.acapulco', 'Acapulco, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [16.8781918527816, -99.8616372043014], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [16.8781918527816, -99.8616372043014], fallbackDataset: [-99.8616372043014, 16.8781918527816] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-sedatu-ran-guerrero-parcels-2020', idPrefix: 'MX-RAN-GRO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Registro Agrario Nacional (RAN) / SEDATU IDE · PIT12 Parcelas Guerrero 2020. Historical social-property parcel coverage.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        rahim_yar_khan: {
+            id: 'rahim_yar_khan', wupCityCode: '6899',
+            label: translateCityText('city.labels.rahim_yar_khan', 'Rahim Yar Khan, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [28.4203157275567, 70.3064340473504], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [28.4203157275567, 70.3064340473504], fallbackDataset: [70.3064340473504, 28.4203157275567] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-rahim-yar-khan-cadastral', idPrefix: 'pk-pulse-rahim-yar-khan-objectid:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority; indicative cadastral reference polygons' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        huaibei: {
+            id: 'huaibei', wupCityCode: '10468',
+            label: translateCityText('city.labels.huaibei', 'Huaibei, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [33.9761314390129, 116.788811462295], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [33.9761314390129, 116.788811462295], fallbackDataset: [116.788811462295, 33.9761314390129] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-huaibei-natural-resources-cadastral-viewer', idPrefix: 'CN-HUAIBEI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Huaibei Municipal Natural Resources and Planning Bureau · public cadastral-map query service' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        cheonan_si: {
+            id: 'cheonan_si', wupCityCode: '1721',
+            label: translateCityText('city.labels.cheonan_si', 'Cheonan-si, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.815486546904, 127.135999932899], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.815486546904, 127.135999932899], fallbackDataset: [127.135999932899, 36.815486546904] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-mafra-farmland-portal-cadastral', idPrefix: 'KR-MAFRA-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'MAFRA · Korea Rural Community Corporation · continuous cadastral map (2026-05)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kamoke: {
+            id: 'kamoke', wupCityCode: '8154',
+            label: translateCityText('city.labels.kamoke', 'Kamoke, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.976363675421, 74.2232766931292], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.976363675421, 74.2232766931292], fallbackDataset: [74.2232766931292, 31.976363675421] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-gujranwala-kamoke-cadastral', idPrefix: 'pk-pulse-gujranwala-kamoke-objectid:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority; indicative cadastral reference polygons' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        americana: {
+            id: 'americana', wupCityCode: '7066',
+            label: translateCityText('city.labels.americana', 'Americana, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-22.7403656033961, -47.3575438232552], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-22.7403656033961, -47.3575438232552], fallbackDataset: [-47.3575438232552, -22.7403656033961] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-sp-cati-sigef-brasil-sp3', idPrefix: 'BR-SP-CATI-SIGEF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'CATI / Governo do Estado de São Paulo · INCRA SIGEF · rural georeferenced parcels; indicative boundaries.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        albuquerque: {
+            id: 'albuquerque', wupCityCode: '5743',
+            label: translateCityText('city.labels.albuquerque', 'Albuquerque, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.1087162408547, -106.564811229385], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.1087162408547, -106.564811229385], fallbackDataset: [-106.564811229385, 35.1087162408547] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-nm-nmtrd-bernalillo-parcels-2025', idPrefix: 'us-nm-nmtrd-bernalillo-parcels-2025:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'NMTRD, Bernalillo County; Bernalillo County Parcels 2025.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        hebron: {
+            id: 'hebron', wupCityCode: '962',
+            label: translateCityText('city.labels.hebron', 'Hebron, Palestine'),
+            currency: { locale: 'ar-PS', code: 'ILS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [31.5314285857518, 35.0895746163314], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [31.5314285857518, 35.0895746163314], fallbackDataset: [35.0895746163314, 31.5314285857518] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ps-geomolg-parcelsregistered-11', idPrefix: 'PS-GEOMOLG-PARCELSREGISTERED11-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GeoMOLG / Palestinian Ministry of Local Government, registered cadastral parcels. Native OBJECTID references; bounded Gaza availability only. Completeness, currentness, survey alignment and reuse terms remain unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        orenburg: {
+            id: 'orenburg', wupCityCode: '7113',
+            label: translateCityText('city.labels.orenburg', 'Orenburg, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [51.795436024663, 55.1172994900619], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [51.795436024663, 55.1172994900619], fallbackDataset: [55.1172994900619, 51.795436024663] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-orenburg-reestr54-public-cadastre', idPrefix: 'RU-REESTR54-ORENBURG-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры г. Оренбург / reestr54.ru; independent public cadastral viewer; three observed land parcels only; citywide coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bremen: {
+            id: 'bremen', wupCityCode: '3231',
+            label: translateCityText('city.labels.bremen', 'Bremen, Germany'),
+            currency: { locale: 'de-DE', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.0806090875204, 8.83227373169138], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.0806090875204, 8.83227373169138], fallbackDataset: [8.83227373169138, 53.0806090875204] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'de-hb-alkis-flurstuecke-wfs', idPrefix: 'DE-HB-ALKIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Landesamt GeoInformation Bremen · CC BY 4.0' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        petrolina: {
+            id: 'petrolina', wupCityCode: '8103',
+            label: translateCityText('city.labels.petrolina', 'Petrolina, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-9.39892391278909, -40.5095220912627], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-9.39892391278909, -40.5095220912627], fallbackDataset: [-40.5095220912627, -9.39892391278909] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-incra-geonode-parcels', idPrefix: 'BR-INCRA-SIGEF-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INCRA / SIGEF GEO · SERPRO GeoNode · rural cadastral parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        aktobe: {
+            id: 'aktobe', wupCityCode: '735',
+            label: translateCityText('city.labels.aktobe', 'Aktobe, Kazakhstan'),
+            currency: { locale: 'ru-KZ', code: 'KZT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [50.2941407239697, 57.1878832784277], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [50.2941407239697, 57.1878832784277], fallbackDataset: [57.1878832784277, 50.2941407239697] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kz-aktobe-eaqtobe-gzk-features', idPrefix: 'kz-aktobe-eaqtobe-gzk-features:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'RGIS Aktobe / Aqtobe regional services portal · GZK cadastral parcels · bounded coverage; currentness and reuse terms unverified · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mazatlan: {
+            id: 'mazatlan', wupCityCode: '2447',
+            label: translateCityText('city.labels.mazatlan', 'Mazatlán, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.2431324447942, -106.405496504792], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.2431324447942, -106.405496504792], fallbackDataset: [-106.405496504792, 23.2431324447942] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-ices-sinaloa-predio-mazatlan-vte', idPrefix: 'MX-ICES-PREDIOMAZATLAN|Clave=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Instituto Catastral del Estado de Sinaloa (ICES) · Visor Territorial · PredioMazatlan' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        north_richland_hills: {
+            id: 'north_richland_hills', wupCityCode: '6363',
+            label: translateCityText('city.labels.north_richland_hills', 'North Richland Hills, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.8621940092415, -97.1985157079356], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.8621940092415, -97.1985157079356], fallbackDataset: [-97.1985157079356, 32.8621940092415] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-tx-tarrant-tad-parcels', idPrefix: 'US-TX-TARRANT-TAD-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Tarrant County GIS; Tarrant Appraisal District. Public reference parcel mapping; not a legal survey or title determination.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        joharabad: {
+            id: 'joharabad', wupCityCode: '7087',
+            label: translateCityText('city.labels.joharabad', 'Joharabad, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.2918972963112, 72.3079529336539], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.2918972963112, 72.3079529336539], fallbackDataset: [72.3079529336539, 32.2918972963112] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-khushab-parcels', idPrefix: 'pk-pulse-khushab-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority; indicative cadastral reference polygons' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        wuzhou: {
+            id: 'wuzhou', wupCityCode: '10882',
+            label: translateCityText('city.labels.wuzhou', 'Wuzhou, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.4893972770269, 111.267039426206], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.4893972770269, 111.267039426206], fallbackDataset: [111.267039426206, 23.4893972770269] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-gx-tianditu-zongdi-natural-building', idPrefix: 'cn-gx-tianditu-zongdi-natural-building:ZDID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'TianDiTu Guangxi / Guangxi Natural Resources Department · 宗地 (parcel polygons)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bergamo: {
+            id: 'bergamo', wupCityCode: '2169',
+            label: translateCityText('city.labels.bergamo', 'Bergamo, Italy'),
+            currency: { locale: 'it-IT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.6966084159545, 9.65348424783914], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.6966084159545, 9.65348424783914], fallbackDataset: [9.65348424783914, 45.6966084159545] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'it-bergamo-comune-atlantebg-catasto-particelle', idPrefix: 'IT-BERGAMO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Comune di Bergamo — AtlanteBG Catasto' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        resistencia: {
+            id: 'resistencia', wupCityCode: '3330',
+            label: translateCityText('city.labels.resistencia', 'Resistencia, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-27.4604610198904, -58.9870161189504], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-27.4604610198904, -58.9870161189504], fallbackDataset: [-58.9870161189504, -27.4604610198904] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-chaco-sit-parcelario-urbano-2021', idPrefix: 'AR-CHACO-SIT-ID_NOMENCL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'SIT Chaco · Gobierno de la Provincia del Chaco · Parcelario Urbano 2021' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sandakan: {
+            id: 'sandakan', wupCityCode: '3427',
+            label: translateCityText('city.labels.sandakan', 'Sandakan, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [5.85411312679987, 118.067448321289], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [5.85411312679987, 118.067448321289], fallbackDataset: [118.067448321289, 5.85411312679987] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-sabah-myland-lot-ml12', idPrefix: 'my-sabah-myland-lot-ml12-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'MyLand / Jabatan Ukur dan Pemetaan Malaysia (JUPEM) / Jabatan Tanah dan Ukur Sabah (JTU)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        podolsk: {
+            id: 'podolsk', wupCityCode: '2889',
+            label: translateCityText('city.labels.podolsk', 'Podolsk, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [55.4359280576275, 37.5500930826687], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [55.4359280576275, 37.5500930826687], fallbackDataset: [37.5500930826687, 55.4359280576275] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-mosobl-reestr54-cadastral', idPrefix: 'RU-REESTR54-PODOLSK-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Москвы / reestr54.ru; Rosreestr/EGRN context; three observed parcel records only; wider Podolsk coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        villavicencio: {
+            id: 'villavicencio', wupCityCode: '4306',
+            label: translateCityText('city.labels.villavicencio', 'Villavicencio, Colombia'),
+            currency: { locale: 'es-CO', code: 'COP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [4.13521945098606, -73.6256559223982], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [4.13521945098606, -73.6256559223982], fallbackDataset: [-73.6256559223982, 4.13521945098606] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'co-villavicencio-municipal-u-terreno-arcgis', idPrefix: 'CO-VILLAVICENCIO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Alcaldía de Villavicencio / Secretaría de Catastro y Espacio Público · U_TERRENO' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pohang_si: {
+            id: 'pohang_si', wupCityCode: '3265',
+            label: translateCityText('city.labels.pohang_si', 'Pohang-si, South Korea'),
+            currency: { locale: 'ko-KR', code: 'KRW' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.0230093811178, 129.376100854545], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.0230093811178, 129.376100854545], fallbackDataset: [129.376100854545, 36.0230093811178] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'kr-pohang-phgis-wfs-lp-pa-cbnd', idPrefix: 'KR-POHANG-PNU-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Pohang-si Spatial Information Portal · 연속지적도 (LP_PA_CBND)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mahiliou: {
+            id: 'mahiliou', wupCityCode: '1590',
+            label: translateCityText('city.labels.mahiliou', 'Mahilioŭ, Belarus'),
+            currency: { locale: 'ru-BY', code: 'BYN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.8969538474431, 30.3423548100176], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.8969538474431, 30.3423548100176], fallbackDataset: [30.3423548100176, 53.8969538474431] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'by-nca-public-cadastral-map', idPrefix: 'BY-NCA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'National Cadastral Agency of Belarus / State Property Committee' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        lop_buri: {
+            id: 'lop_buri', wupCityCode: '2362',
+            label: translateCityText('city.labels.lop_buri', 'Lop Buri, Thailand'),
+            currency: { locale: 'th-TH', code: 'THB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [14.8115111082598, 100.644267089142], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [14.8115111082598, 100.644267089142], fallbackDataset: [100.644267089142, 14.8115111082598] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'th-alro-parcel-wgs-mapserver', idPrefix: 'TH-ALRO-OBJECTID=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'สำนักงานการปฏิรูปที่ดินเพื่อเกษตรกรรม (ALRO) / Agricultural Land Reform Office, Ministry of Agriculture and Cooperatives' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tripoli: {
+            id: 'tripoli', wupCityCode: '847',
+            label: translateCityText('city.labels.tripoli', 'Tripoli, Lebanon'),
+            currency: { locale: 'ar-LB', code: 'LBP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [34.4394204360595, 35.8416069020689], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [34.4394204360595, 35.8416069020689], fallbackDataset: [35.8416069020689, 34.4394204360595] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'lb-aub-icilgis-tripoli-fair-parcels', idPrefix: 'LB-AUB-TRIPOLI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'American University of Beirut, Inclusive Cloud Innovation Lab; Tripoli Fair spatial archive (Rice Spatial Studies Lab / UNESCO cooperation). Historical parcels; not a current LRC registry.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        stavropol: {
+            id: 'stavropol', wupCityCode: '5796',
+            label: translateCityText('city.labels.stavropol', 'Stavropol, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.0347992411262, 41.9574361606745], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.0347992411262, 41.9574361606745], fallbackDataset: [41.9574361606745, 45.0347992411262] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-stavropol-reestr54-cadastral-map', idPrefix: 'RU-REESTR54-STAVROPOL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; independent public cadastral viewer; three observed Stavropol land parcels only; wider coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        liege: {
+            id: 'liege', wupCityCode: '1755',
+            label: translateCityText('city.labels.liege', 'Liège, Belgium'),
+            currency: { locale: 'nl-BE', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [50.6390289102718, 5.56841796604162], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [50.6390289102718, 5.56841796604162], fallbackDataset: [5.56841796604162, 50.6390289102718] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'be-wallonie-cadmap-parcelles-latest', idPrefix: 'BE-WAL-CADMAP-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Service public de Wallonie / Géoportail de la Wallonie · FPS Finance AGDP (CADGIS) · cadastral parcels; public-domain omissions.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        oita: {
+            id: 'oita', wupCityCode: '3322',
+            label: translateCityText('city.labels.oita', 'Oita, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [33.2290393280175, 131.638400049328], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [33.2290393280175, 131.638400049328], fallbackDataset: [131.638400049328, 33.2290393280175] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-naro-moj-2022-oita', idPrefix: 'jp-naro-moj-2022-oita/geometry-sha256-offset-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '出典：「登記所備付地図（2022年度公開）」（法務省）; NARO FlatGeobuf mirror.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tawau: {
+            id: 'tawau', wupCityCode: '3480',
+            label: translateCityText('city.labels.tawau', 'Tawau, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [4.26727594258297, 117.896166304321], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [4.26727594258297, 117.896166304321], fallbackDataset: [117.896166304321, 4.26727594258297] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-sabah-myland-lot-ml12', idPrefix: 'my-sabah-myland-lot-ml12-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'MyLand / Jabatan Ukur dan Pemetaan Malaysia (JUPEM) / Jabatan Tanah dan Ukur Sabah (JTU)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        hrodna: {
+            id: 'hrodna', wupCityCode: '96',
+            label: translateCityText('city.labels.hrodna', 'Hrodna, Belarus'),
+            currency: { locale: 'ru-BY', code: 'BYN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [53.6796751398206, 23.8287909682828], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [53.6796751398206, 23.8287909682828], fallbackDataset: [23.8287909682828, 53.6796751398206] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'by-nca-public-cadastral-map', idPrefix: 'BY-NCA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'National Cadastral Agency of Belarus / State Property Committee' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        pakpattan: {
+            id: 'pakpattan', wupCityCode: '8119',
+            label: translateCityText('city.labels.pakpattan', 'Pakpattan, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [30.350024562134, 73.3863839725262], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [30.350024562134, 73.3863839725262], fallbackDataset: [73.3863839725262, 30.350024562134] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-pakpattan-cadastral', idPrefix: 'PK-PULSE-PAKPATTAN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority; indicative cadastral reference polygons' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        valletta: {
+            id: 'valletta', wupCityCode: '78',
+            label: translateCityText('city.labels.valletta', 'Valletta, Malta'),
+            currency: { locale: 'en-MT', code: 'EUR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.8884178953846, 14.4872715961767], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.8884178953846, 14.4872715961767], fallbackDataset: [14.4872715961767, 35.8884178953846] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mt-pa-lra-registered-land-parcels-wfs', idPrefix: 'MT-LRA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Planning Authority Malta / Land Registry Malta; Malta Data Portal (CC BY 4.0)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        brest_by: {
+            id: 'brest_by', wupCityCode: '264',
+            label: translateCityText('city.labels.brest_by', 'Brest, Belarus'),
+            currency: { locale: 'ru-BY', code: 'BYN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [52.1048113105078, 23.7148717432269], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [52.1048113105078, 23.7148717432269], fallbackDataset: [23.7148717432269, 52.1048113105078] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'by-nca-public-cadastral-map', idPrefix: 'BY-NCA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'National Cadastral Agency of Belarus / State Property Committee' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        campina_grande: {
+            id: 'campina_grande', wupCityCode: '8488',
+            label: translateCityText('city.labels.campina_grande', 'Campina Grande, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-7.23215231967948, -35.8983934975757], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-7.23215231967948, -35.8983934975757], fallbackDataset: [-35.8983934975757, -7.23215231967948] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-sfb-consulta-car-public-wfs', idPrefix: 'BR-CAR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Serviço Florestal Brasileiro / SICAR, Consulta Pública — declared rural-property environmental cadastral polygons.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sivas: {
+            id: 'sivas', wupCityCode: '5962',
+            label: translateCityText('city.labels.sivas', 'Sivas, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [39.7472798753576, 37.0120436902672], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [39.7472798753576, 37.0120436902672], fallbackDataset: [37.0120436902672, 39.7472798753576] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-sivas-belediyesi-eimar-parsel', idPrefix: 'tr-sivas-belediyesi-eimar-parsel:OBJECTID=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Sivas Belediyesi E-İmar · PARSEL' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        plano: {
+            id: 'plano', wupCityCode: '6650',
+            label: translateCityText('city.labels.plano', 'Plano, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [33.0655348058545, -96.746764017442], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [33.0655348058545, -96.746764017442], fallbackDataset: [-96.746764017442, 33.0655348058545] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-tx-collin-ccad-parcels', idPrefix: 'US-TX-CCAD-GLOBALID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Collin Central Appraisal District / https://collincad.org. Informational appraisal parcel mapping; not a legal survey.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kuantan: {
+            id: 'kuantan', wupCityCode: '2654',
+            label: translateCityText('city.labels.kuantan', 'Kuantan, Malaysia'),
+            currency: { locale: 'en-MY', code: 'MYR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [3.8120664604539, 103.305658093593], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [3.8120664604539, 103.305658093593], fallbackDataset: [103.305658093593, 3.8120664604539] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'my-planmalaysia-iplan-lot-pahang', idPrefix: 'MY-IPLAN-PH-UPI-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'PLANMalaysia iPLAN; JUPEM cadastral lots' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        la_paz: {
+            id: 'la_paz', wupCityCode: '1122',
+            label: translateCityText('city.labels.la_paz', 'La Paz, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [24.1214845987258, -110.31000709561], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [24.1214845987258, -110.31000709561], fallbackDataset: [-110.31000709561, 24.1214845987258] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-lapaz-bcs-visorurbano-predios2', idPrefix: 'MX-LAPAZ-PREDIOS2-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'H. Ayuntamiento de La Paz, Baja California Sur · Visor Urbano · Dirección General de Gobierno Digital' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        shihezi: {
+            id: 'shihezi', wupCityCode: '2358',
+            label: translateCityText('city.labels.shihezi', 'Shihezi, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [44.3214660405686, 86.0293797189704], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [44.3214660405686, 86.0293797189704], fallbackDataset: [86.0293797189704, 44.3214660405686] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-xj-tianditu-jsydzd-shihezi', idPrefix: 'CN-XJ-JSYDZD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: '新疆维吾尔自治区自然资源厅 / 新疆维吾尔自治区地理信息公共服务平台 · 建设用地宗地' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        piracicaba: {
+            id: 'piracicaba', wupCityCode: '6861',
+            label: translateCityText('city.labels.piracicaba', 'Piracicaba, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-22.7253874086848, -47.653078712206], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-22.7253874086848, -47.653078712206], fallbackDataset: [-47.653078712206, -22.7253874086848] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-piracicaba-addressforall-pk0041-parcel', idPrefix: 'br-piracicaba-addressforall-pk0041-parcel/gid/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Piracicaba; AddressForAll / Digital Guard, package pk0041; June 2023 snapshot' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tver: {
+            id: 'tver', wupCityCode: '1684',
+            label: translateCityText('city.labels.tver', 'Tver, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [56.8526121935049, 35.8935971762724], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [56.8526121935049, 35.8935971762724], fallbackDataset: [35.8935971762724, 56.8526121935049] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-tver-reestr54-tver-cadastral', idPrefix: 'RU-REESTR54-TVER-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; independent cadastral viewer; three observed Tver land parcels only; wider coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        vitsebsk: {
+            id: 'vitsebsk', wupCityCode: '1392',
+            label: translateCityText('city.labels.vitsebsk', 'Vitsebsk, Belarus'),
+            currency: { locale: 'ru-BY', code: 'BYN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [55.1870694543092, 30.208463632636], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [55.1870694543092, 30.208463632636], fallbackDataset: [30.208463632636, 55.1870694543092] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'by-nca-public-cadastral-map', idPrefix: 'BY-NCA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'National Cadastral Agency of Belarus / State Property Committee' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        boa_vista: {
+            id: 'boa_vista', wupCityCode: '1023',
+            label: translateCityText('city.labels.boa_vista', 'Boa Vista, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [2.81557899522809, -60.7186704603058], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [2.81557899522809, -60.7186704603058], fallbackDataset: [-60.7186704603058, 2.81557899522809] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-boa-vista-pmbv-urbigis-lotes-pmbv01', idPrefix: 'BR-BOAVISTA-PMBV01-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura de Boa Vista (Roraima - Brasil) · urbiGIS · Lotes PMBV_01 · CCL-BY 4.0 (publisher share label).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        memphis: {
+            id: 'memphis', wupCityCode: '6980',
+            label: translateCityText('city.labels.memphis', 'Memphis, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [35.1005667557473, -89.9360317696787], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [35.1005667557473, -89.9360317696787], fallbackDataset: [-89.9360317696787, 35.1005667557473] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-tn-memphis-shelby-cert-tax-parcels', idPrefix: 'US-TN-MEMPHIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Memphis GIS · CERT TAX PARCELS (Shelby County). WGS84 output supplied by provider.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tula: {
+            id: 'tula', wupCityCode: '3563',
+            label: translateCityText('city.labels.tula', 'Tula, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [54.1954315651313, 37.6188269247801], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [54.1954315651313, 37.6188269247801], fallbackDataset: [37.6188269247801, 54.1954315651313] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-tula-reestr54-cadastral', idPrefix: 'RU-REESTR54-TULA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; independent public cadastral viewer; three observed Tula EGRN parcels only; wider coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        colina_de_laranjeiras: {
+            id: 'colina_de_laranjeiras', wupCityCode: '8257',
+            label: translateCityText('city.labels.colina_de_laranjeiras', 'Colina de Laranjeiras, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-20.2029906373717, -40.2605205020785], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-20.2029906373717, -40.2605205020785], fallbackDataset: [-40.2605205020785, -20.2029906373717] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-serra-geoserra-ctm-parcelamento-solo', idPrefix: 'BR-SERRA-GEOSERRA-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal da Serra/ES · GCTM/SEFA · GeoSerra' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        belgorod: {
+            id: 'belgorod', wupCityCode: '3903',
+            label: translateCityText('city.labels.belgorod', 'Belgorod, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [50.5919318148311, 36.5862404865279], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [50.5919318148311, 36.5862404865279], fallbackDataset: [36.5862404865279, 50.5919318148311] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-belgorod-reestr54-cadastral', idPrefix: 'RU-REESTR54-BELGOROD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru independent public cadastral viewer; EGRN context; one observed Belgorod parcel only; wider city coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        aizawl: {
+            id: 'aizawl', wupCityCode: '12033',
+            label: translateCityText('city.labels.aizawl', 'Aizawl, India'),
+            currency: { locale: 'en-IN', code: 'INR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [23.7330359417012, 92.7199494866714], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [23.7330359417012, 92.7199494866714], fallbackDataset: [92.7199494866714, 23.7330359417012] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-mz-naksha-aizawl-urban-parcels', idPrefix: 'IN-MZ-NAKSHA:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Government of India Department of Land Resources · NAKSHA · Mizoram urban survey parcels (draft pilot)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        london_ca: {
+            id: 'london_ca', wupCityCode: '2303',
+            label: translateCityText('city.labels.london_ca', 'London, Canada'),
+            currency: { locale: 'en-CA', code: 'CAD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [42.9854320723653, -81.246421845116], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [42.9854320723653, -81.246421845116], fallbackDataset: [-81.246421845116, 42.9854320723653] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ca-on-london-city-open-data-parcels', idPrefix: 'CA-ON-LONDON-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Corporation of the City of London, Development Services and Geomatics. General parcel representations, not a legal survey. <a href="https://london.maps.arcgis.com/sharing/rest/content/items/e31458fd0c7e41dd9f93144a9550781d/data">City Open Data Terms of Use</a>.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mcallen: {
+            id: 'mcallen', wupCityCode: '5854',
+            label: translateCityText('city.labels.mcallen', 'McAllen, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [26.2212316871423, -98.2340869585896], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [26.2212316871423, -98.2340869585896], fallbackDataset: [-98.2340869585896, 26.2212316871423] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-tx-mcallen-parcelediting-hcad', idPrefix: 'US-TX-MCALLEN-HCAD-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of McAllen GIS Division / HCAD Parcels. Source-returned WGS84 parcel reference geometry.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        temuco: {
+            id: 'temuco', wupCityCode: '2926',
+            label: translateCityText('city.labels.temuco', 'Temuco, Chile'),
+            currency: { locale: 'es-CL', code: 'CLP' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-38.7378808982456, -72.6061192362359], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-38.7378808982456, -72.6061192362359], fallbackDataset: [-72.6061192362359, -38.7378808982456] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cl-temuco-municipality-predios', idPrefix: 'CL-TEMUCO-MUNICIPAL-PREDIOS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Municipalidad de Temuco · Departamento de Estudios e Información Territorial · Predios. Municipal reuse restrictions apply.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        bauru: {
+            id: 'bauru', wupCityCode: '6033',
+            label: translateCityText('city.labels.bauru', 'Bauru, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-22.3181273663533, -49.074484645653], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-22.3181273663533, -49.074484645653], fallbackDataset: [-49.074484645653, -22.3181273663533] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-bauru-geopixel-base-lotes-2024', idPrefix: 'BR-BAURU-GPX-GID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura Municipal de Bauru / GeoPixel — Lotes' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        burewala: {
+            id: 'burewala', wupCityCode: '7868',
+            label: translateCityText('city.labels.burewala', 'Burewala, Pakistan'),
+            currency: { locale: 'en-PK', code: 'PKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [30.1593515650401, 72.6808197136685], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [30.1593515650401, 72.6808197136685], fallbackDataset: [72.6808197136685, 30.1593515650401] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'pk-pulse-vehari-burewala-parcels', idPrefix: 'PK-PULSE-VEHARI-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Punjab PULSE / Punjab Land Records Authority · cadastral-reference polygons · adapted' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        utsunomiya: {
+            id: 'utsunomiya', wupCityCode: '5992',
+            label: translateCityText('city.labels.utsunomiya', 'Utsunomiya, Japan'),
+            currency: { locale: 'ja-JP', code: 'JPY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [36.5514923896268, 139.885051050438], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [36.5514923896268, 139.885051050438], fallbackDataset: [139.885051050438, 36.5514923896268] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'jp-utsunomiya-city-chibanzu-2026-01-01', idPrefix: 'jp-utsunomiya-city-chibanzu-2026-01-01/native-shp-parts-sha256-v1/', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Utsunomiya City / Asset Tax Division, 地籍図 (2026-01-01), CC BY; municipal tax-map reference, not certified boundaries or title.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        praia_grande: {
+            id: 'praia_grande', wupCityCode: '7457',
+            label: translateCityText('city.labels.praia_grande', 'Praia Grande, Brazil'),
+            currency: { locale: 'pt-BR', code: 'BRL' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-24.0112734460701, -46.4707057551489], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-24.0112734460701, -46.4707057551489], fallbackDataset: [-46.4707057551489, -24.0112734460701] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'br-praia-grande-geopg-lotes', idPrefix: 'BR-PRAIA-GRANDE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Prefeitura de Praia Grande / SEPLAN — Planta Cadastral / GEOPG. Consultative use; no legal or building-alignment precision.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        sakarya: {
+            id: 'sakarya', wupCityCode: '4032',
+            label: translateCityText('city.labels.sakarya', 'Sakarya, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [40.7632117164762, 30.4078913508982], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [40.7632117164762, 30.4078913508982], fallbackDataset: [30.4078913508982, 40.7632117164762] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-sakarya-sbbpublicapi-kentrehberi-parcels', idPrefix: 'TR-SBB-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Sakarya Büyükşehir Belediyesi · SBB Public API / Kent Rehberi' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        oruro: {
+            id: 'oruro', wupCityCode: '505',
+            label: translateCityText('city.labels.oruro', 'Oruro, Bolivia'),
+            currency: { locale: 'es-BO', code: 'BOB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-17.9662930323501, -67.1057597089078], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-17.9662930323501, -67.1057597089078], fallbackDataset: [-67.1057597089078, -17.9662930323501] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'bo-inra-geoserver-sinacar-tierras-clasificacion', idPrefix: 'bo-inra-sinacar-tierras_clasificacion:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'INRA / SINACAR — agrarian cadastral properties' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kitchener: {
+            id: 'kitchener', wupCityCode: '2379',
+            label: translateCityText('city.labels.kitchener', 'Kitchener, Canada'),
+            currency: { locale: 'en-CA', code: 'CAD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [43.4498480027648, -80.5049962470366], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [43.4498480027648, -80.5049962470366], fallbackDataset: [-80.5049962470366, 43.4498480027648] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ca-on-kitchener-geoexplorer-property-boundaries', idPrefix: 'CA-ON-KITCHENER-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Kitchener; Teranet Inc. and its suppliers. Not a plan of survey.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ras_al_khaimah: {
+            id: 'ras_al_khaimah', wupCityCode: '1208',
+            label: translateCityText('city.labels.ras_al_khaimah', 'Ras Al Khaimah, United Arab Emirates'),
+            currency: { locale: 'ar-AE', code: 'AED' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [25.7741398774474, 55.9604795103617], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [25.7741398774474, 55.9604795103617], fallbackDataset: [55.9604795103617, 25.7741398774474] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ae-rak-raklocator-parcels', idPrefix: 'AE-RAK-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Ras Al Khaimah Municipality GIS Center / RAK Addressing. Indicative parcel boundaries; coverage and currentness unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kansas_city: {
+            id: 'kansas_city', wupCityCode: '6935',
+            label: translateCityText('city.labels.kansas_city', 'Kansas City, United States'),
+            currency: { locale: 'en-US', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [39.0251330397331, -94.614592171342], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [39.0251330397331, -94.614592171342], fallbackDataset: [-94.614592171342, 39.0251330397331] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'us-mo-kcmo-socrata-parcels-6g4y-sh3m', idPrefix: 'KCMO-KIVAPIN-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Kansas City, Missouri / Open Data KC / GIS Office; CRS84 parcel geometry.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        galle: {
+            id: 'galle', wupCityCode: '874',
+            label: translateCityText('city.labels.galle', 'Galle, Sri Lanka'),
+            currency: { locale: 'si-LK', code: 'LKR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [6.06146732901066, 80.2126280668052], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [6.06146732901066, 80.2126280668052], fallbackDataset: [80.2126280668052, 6.06146732901066] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'lk-sd-luse-cadastre-2026', idPrefix: 'LK-SD-LUSE-2026:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Sri Lanka Survey Department; Registrar General’s Department' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        khammam: {
+            id: 'khammam', wupCityCode: '10449',
+            label: translateCityText('city.labels.khammam', 'Khammam, India'),
+            currency: { locale: 'en-IN', code: 'INR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [17.2489124071603, 80.165271980989], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [17.2489124071603, 80.165271980989], fallbackDataset: [80.165271980989, 17.2489124071603] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-nrsc-bhuvan-telangana-tg-cad-gfi', idPrefix: 'IN-NRSC-TG-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'ISRO/NRSC Bhuvan · Telangana cadastral boundaries TG_Cad · planning/development use' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        san_salvador: {
+            id: 'san_salvador', wupCityCode: '893',
+            label: translateCityText('city.labels.san_salvador', 'San Salvador, El Salvador'),
+            currency: { locale: 'es-SV', code: 'USD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [13.7182927900234, -89.1755135685697], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [13.7182927900234, -89.1755135685697], fallbackDataset: [-89.1755135685697, 13.7182927900234] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'SV-OPAMSS-SAN-SALVADOR-PLANIMETRIA-31', idPrefix: 'SV-OPAMSS-SAN-SALVADOR-cod_parcel:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'OPAMSS · Geo_OPAMSS_Planimetria · San Salvador layer 31; native parcel geometry and cod_parcel retained.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        gaziantep: {
+            id: 'gaziantep', wupCityCode: '6315',
+            label: translateCityText('city.labels.gaziantep', 'Gaziantep, Turkey'),
+            currency: { locale: 'tr-TR', code: 'TRY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [37.0505785072048, 37.3758827160868], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [37.0505785072048, 37.3758827160868], fallbackDataset: [37.3758827160868, 37.0505785072048] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'tr-sehitkamil-keos-imar-parcels', idPrefix: 'tr-sehitkamil-keos-imar-parcels:OBJECTID=', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Şehitkamil Belediyesi / Plan ve Proje Müdürlüğü · Netcad e-İmar' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        mecca: {
+            id: 'mecca', wupCityCode: '1513',
+            label: translateCityText('city.labels.mecca', 'Mecca, Saudi Arabia'),
+            currency: { locale: 'ar-SA', code: 'SAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [21.4142734047428, 39.8243338685429], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [21.4142734047428, 39.8243338685429], fallbackDataset: [39.8243338685429, 21.4142734047428] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'sa-makkah-municipality-mmsdi-regulatory-parcels', idPrefix: 'SA-MAKKAH-PARCEL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Holy Makkah Municipality / مستكشف مكة الجغرافي · regulatory land parcels; legal-title equivalence unverified' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        ulaanbaatar: {
+            id: 'ulaanbaatar', wupCityCode: '320',
+            label: translateCityText('city.labels.ulaanbaatar', 'Ulaanbaatar, Mongolia'),
+            currency: { locale: 'mn-MN', code: 'MNT' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [47.9264085180838, 106.873731314057], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [47.9264085180838, 106.873731314057], fallbackDataset: [106.873731314057, 47.9264085180838] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mn-egazar-geoware-parcels', idPrefix: 'MN-EGAZAR-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Agency for Land Administration and Management, Geodesy and Cartography / e-gazar.gov.mn' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tijuana: {
+            id: 'tijuana', wupCityCode: '488',
+            label: translateCityText('city.labels.tijuana', 'Tijuana, Mexico'),
+            currency: { locale: 'es-MX', code: 'MXN' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [32.4947895827471, -116.955328873562], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [32.4947895827471, -116.955328873562], fallbackDataset: [-116.955328873562, 32.4947895827471] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mx-tijuana-implan-catastro-wms', idPrefix: 'MX-TIJUANA-CVE-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'IMPLAN Tijuana / Sistema de Información Geográfica de Tijuana / Dirección de Catastro Municipal; Predios (2021 layer name).' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        yulin: {
+            id: 'yulin', wupCityCode: '10684',
+            label: translateCityText('city.labels.yulin', 'Yulin, China'),
+            currency: { locale: 'zh-CN', code: 'CNY' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [22.6306726253459, 110.150072930059], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [22.6306726253459, 110.150072930059], fallbackDataset: [110.150072930059, 22.6306726253459] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'cn-gx-tianditu-zongdi-natural-building', idPrefix: 'cn-gx-tianditu-zongdi-natural-building:ZDID:', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'TianDiTu Guangxi / Guangxi Natural Resources Department · 宗地 (parcel polygons)' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        tabuk: {
+            id: 'tabuk', wupCityCode: '123',
+            label: translateCityText('city.labels.tabuk', 'Tabuk, Saudi Arabia'),
+            currency: { locale: 'ar-SA', code: 'SAR' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [28.4014558947043, 36.5567947186101], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [28.4014558947043, 36.5567947186101], fallbackDataset: [36.5567947186101, 28.4014558947043] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'sa-geosa-ndm-landparcel', idPrefix: 'SAU-GEOSA-NDM-LANDPARCEL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'GEOSA · National Geospatial Platform NDM Land Parcels' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        kemerovo: {
+            id: 'kemerovo', wupCityCode: '7534',
+            label: translateCityText('city.labels.kemerovo', 'Kemerovo, Russia'),
+            currency: { locale: 'ru-RU', code: 'RUB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [55.3523295052853, 86.0912292541964], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [55.3523295052853, 86.0912292541964], fallbackDataset: [86.0912292541964, 55.3523295052853] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ru-kemerovo-reestr54-cadastral', idPrefix: 'RU-REESTR54-KEMEROVO-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Кадастровые инженеры Новосибирска / reestr54.ru; independent cadastral viewer; three observed Kemerovo land parcels only; wider coverage unverified.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        san_juan: {
+            id: 'san_juan', wupCityCode: '25',
+            label: translateCityText('city.labels.san_juan', 'San Juan, Argentina'),
+            currency: { locale: 'es-AR', code: 'ARS' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [-31.5395129374039, -68.5413653624017], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [-31.5395129374039, -68.5413653624017], fallbackDataset: [-68.5413653624017, -31.5395129374039] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'ar-sanjuan-dgc-public-parcel-vector', idPrefix: 'AR-SJ-DGC-PARCEL-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Dirección de Geodesia y Catastro, Gobierno de la Provincia de San Juan · DGC Consultas Web · Parcela' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        novi_sad: {
+            id: 'novi_sad', wupCityCode: '255',
+            label: translateCityText('city.labels.novi_sad', 'Novi Sad, Serbia'),
+            currency: { locale: 'sr-RS', code: 'RSD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [45.2553804142272, 19.8244509114482], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [45.2553804142272, 19.8244509114482], fallbackDataset: [19.8244509114482, 45.2553804142272] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'rs-novi-sad-mapanovisad-katastar', idPrefix: 'RS-NS-FID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Grad Novi Sad GIS / NSMaps · Katastarske parcele · informative cadastral data' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        skopje: {
+            id: 'skopje', wupCityCode: '266',
+            label: translateCityText('city.labels.skopje', 'Skopje, North Macedonia'),
+            currency: { locale: 'mk-MK', code: 'MKD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [41.9986248004842, 21.4316245746407], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [41.9986248004842, 21.4316245746407], fallbackDataset: [21.4316245746407, 41.9986248004842] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'mk-skopje-old-bazaar-parcels', idPrefix: 'MK-SK-OUT-StaraCarsijaWGS-OBJECTID-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'City of Skopje GIS · Stara Carsija cadastral parcels · partial coverage' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
+        nis: {
+            id: 'nis', wupCityCode: '1489',
+            label: translateCityText('city.labels.nis', 'Niš, Serbia'),
+            currency: { locale: 'sr-RS', code: 'RSD' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [43.3188198916352, 21.9103223663759], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [43.3188198916352, 21.9103223663759], fallbackDataset: [21.9103223663759, 43.3188198916352] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'rs-nis-gis-smartportal-public-parcels', idPrefix: 'RS-NIS-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Grad Niš GIS · Парцеле у јавној својини · public-ownership cadastral parcels only; provider WGS84 output.' },
+            buildings: { source: 'overture-tiles' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
     };
 
     function ensureProjectionDefinitions() {

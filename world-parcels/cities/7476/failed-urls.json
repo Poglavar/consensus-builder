@@ -1,17 +1,25 @@
 [
   {
-    "url": "https://chandigarhdistrict.nic.in/revenue-department/"
+    "url": "https://chandigarhdistrict.nic.in/revenue-department/",
+    "reason": "Prior unsuccessful parcel-source URL supplied for this retry; exact failure detail is not retained in the available artifacts."
   },
   {
-    "url": "http://164.100.147.11/onlinenakal/"
+    "url": "http://164.100.147.11/onlinenakal/",
+    "reason": "Prior unsuccessful parcel-source URL supplied for this retry; exact failure detail is not retained in the available artifacts."
   },
   {
-    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ch_04_43/FeatureServer/0"
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_ch_04_43/FeatureServer/0",
+    "reason": "Prior unsuccessful parcel-source URL supplied for this retry; no usable polygon response is retained."
   },
   {
-    "url": "https://chandigarh.gov.in/zoning-plans"
+    "url": "https://chandigarh.gov.in/zoning-plans",
+    "reason": "Prior unsuccessful URL supplied for this retry; no cadastral parcel polygon evidence is retained, and a zoning page would not qualify by itself."
   },
   {
-    "url": "https://chandigarhdistrict.nic.in/hi/राजस्व-विभाग/"
+    "url": "https://chandigarhdistrict.nic.in/hi/राजस्व-विभाग/",
+    "reason": "Prior unsuccessful local-language parcel-source URL supplied for this retry; exact failure detail is not retained in the available artifacts."
+  },
+  {
+    "url": "https://bhunaksha.chd.gov.in/"
   }
 ]

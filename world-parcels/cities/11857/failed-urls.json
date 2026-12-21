@@ -4,7 +4,8 @@
     "reason": "500"
   },
   {
-    "url": "https://dhubri.assam.gov.in/about-us/district-profile"
+    "url": "https://dhubri.assam.gov.in/about-us/district-profile",
+    "reason": "Carried-forward queue evidence marked the URL unsuccessful; no reason was supplied. The current Dhubri district homepage was used instead."
   },
   {
     "url": "https://dlrs.assam.gov.in/"
@@ -16,6 +17,19 @@
     "url": "https://www.dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/301"
   },
   {
-    "url": "https://astec.assam.gov.in/portlet-sub-innerpage/cadastral-mapping"
+    "url": "https://astec.assam.gov.in/portlet-sub-innerpage/cadastral-mapping",
+    "reason": "Carried-forward queue evidence marked the URL unsuccessful; not retried because the official Assam ILRMS/Bhunaksha route was working."
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/api/authKey",
+    "reason": "HTTP 401 on two bounded anonymous POST attempts; no login or bypass used."
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/click_info",
+    "reason": "HTTP 500 {\"error\":\"Failed to fetch districts\"} on two bounded Dhubri-town point-click attempts; stopped repeated 5xx probing."
+  },
+  {
+    "url": "https://bhunaksha.assam.gov.in/bhunakshaBackEnd/proxy/parcel_info",
+    "reason": "The tested first-party village map route advertises GetCapabilities and raster GetMap only. A bounded native GetMap succeeds (HTTP 200 image/png), while bounded GetFeature and GetFeatureInfo trials fail (HTTP 400 directly; HTTP 502 through the public viewer proxy). No working bounded vector-window route is established for the required real-app viewport check. This is a limitation of the tested public map operations, not absent cadastre: parcel_info exact-ID reads pass initial qualification and t"
   }
 ]

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Initial no-cookie request returned a same-path redirect instead of the page/download; ordinary public session/bootstrap retry succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Chelmsford_City_Council.zip",
+    "reason": "Initial no-cookie direct request returned a same-path redirect rather than the archive; ordinary public session/bootstrap retry succeeded through the signed publisher redirect."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "A direct current-page retrieval encountered a redirect loop; the official download page with back=true was available and supplied the same authority listing."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception reported ServiceUnavailable: Service WFS is disabled. This was recorded as a service limitation, not absence of cadastre."
+  },
+  {
+    "url": "https://www.chelmsford.gov.uk/planning-and-building-control/local-land-charges/",
+    "reason": "Accessible but exposes local-land-charge/planning search procedures, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://chelmsford-gov.maps.arcgis.com/apps/instant/nearby/index.html?appid=fb481044b4024a8b90328864114716a7",
+    "reason": "Accessible council asset/property map UI; no anonymous general cadastral parcel layer was evidenced."
+  },
+  {
+    "url": "https://www.essex.gov.uk/about-council/publication-scheme-and-transparency/lists-and-registers",
+    "reason": "Accessible county council property/asset registry; not the general cadastral parcel fabric."
+  },
+  {
+    "url": "https://www.arcgis.com/apps/webappviewer/index.html?id=c07c3b5ac4e44a2fabf23d685ad2a927",
+    "reason": "Essex Land and Property Map opened as a UI for council/public property assets; no anonymous general cadastral parcel vector was evidenced."
+  }
+]

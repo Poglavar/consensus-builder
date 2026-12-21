@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Prior route and a fresh no-cookie route exhibit a same-path HTTP 302/session behavior; the current ?back=true catalogue route and ordinary session bootstrap succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Fresh no-cookie GET returned HTTP 302 to the same path; the current ?back=true catalogue route was used successfully."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Thanet_District_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path with no archive bytes; the same official endpoint succeeded after ordinary anonymous session/bootstrap."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled. This is an unavailable alternative protocol, not evidence that the download source lacks parcels."
+  },
+  {
+    "url": "https://www.thanet.gov.uk/services/planning/",
+    "reason": "HTTP 200 first-party Thanet planning/application page; wrong purpose for general cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.thanet.gov.uk/info-pages/local-land-charges/?question=587-3",
+    "reason": "First-party Thanet local-land-charge search procedure; no general parcel-vector download and not a cadastral fabric."
+  },
+  {
+    "url": "https://thanet.opus3.co.uk/ldf/maps",
+    "reason": "HTTP 200 legacy Local Development Framework proposals-map interface; planning policy maps, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://www.kent.gov.uk/about-the-council/information-and-data/data-about-the-council",
+    "reason": "Fresh request returned HTTP 403 Cloudflare challenge; no parcel layer was inferred or bypassed."
+  },
+  {
+    "url": "https://webapps.kent.gov.uk/server/rest/services/Test/KentViewPortalTest/MapServer?f=pjson",
+    "reason": "Fresh request returned HTTP 200 JSON error code 500: service not found/stopped; no cadastral layer was inferred."
+  }
+]

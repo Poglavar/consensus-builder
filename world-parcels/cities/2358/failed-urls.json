@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://www.shz.gov.cn/mlsc/topic.html",
+    "reason": "Municipal historical map-node route timed out after 30 seconds; no response body."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/14/12107/2078.pbf",
+    "reason": "HTTP 200 with empty PBF tile; no features."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/14/12107/4157.pbf",
+    "reason": "HTTP 200 with empty PBF tile; wrong tile-matrix interpretation was also tested."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/10/756/259.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/6/47/15.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/6/47/16.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/6/48/15.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/6/48/16.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3020/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3021/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3022/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3023/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3024/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3025/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3026/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3027/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3026/1035.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3027/1035.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3028/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3029/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3030/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3031/1034.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3026/518.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3027/518.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3027/519.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3027/520.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3028/519.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3029/519.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3030/520.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/12/3031/520.pbf",
+    "reason": "HTTP 200 with empty PBF tile."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/16/48429/8315.pbf",
+    "reason": "HTTP 200 with empty PBF tile at the exact-point high-zoom formula tested."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/18/193717/33261.pbf",
+    "reason": "HTTP 200 with empty PBF tile; exploratory high-zoom tile formula."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/20/774870/133047.pbf",
+    "reason": "HTTP 200 with empty PBF tile; exploratory high-zoom tile formula."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/jsydzd/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=jsydzd&TILEMATRIXSET=EPSG:4326&FORMAT=application/x-protobuf%3Btype=mapbox-vector&TILECOL=3021&TILEROW=1034&TILEMATRIX=12",
+    "reason": "HTTP 200 with empty PBF response for the direct WMTS-form request."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapboxstyleweb/zrzy_zjd/style.json",
+    "reason": "HTTP 404; corrected catalog style route is /v/adf-web-mapboxstyleweb/zjd/style.json."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/zrzy_zjd/12/3026/519.pbf",
+    "reason": "HTTP 200 with empty PBF tile; 宅基地 style bounds end at longitude 85.9513426934627, west of the Shihezi WUP point."
+  }
+]

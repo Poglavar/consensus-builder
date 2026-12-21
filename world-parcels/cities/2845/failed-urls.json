@@ -1,5 +1,49 @@
 [
   {
-    "url": "https://zrzyt.xinjiang.gov.cn/"
+    "url": "https://zrzyt.xinjiang.gov.cn/",
+    "reason": "Prior queue failure retained as evidence; not retried because it was already recorded as unsuccessful."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/api/Dataservice/104?similarCount=0",
+    "reason": "HTTP 404; old viewer detail route is no longer deployed at this path."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/xinjiangsj/dataservice/104?similarCount=0",
+    "reason": "HTTP 404; catalog list API has no matching detail route."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/datacenter/home/details?id=104",
+    "reason": "HTTP 404; old viewer detail page is no longer deployed at this path."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/zrzysj/fdb7b315808c48080876b62ef391548d?f=pjson",
+    "reason": "HTTP 403; response was 服务不存在或没有权限, before ArcGIS metadata."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/自然资源确权数据/fdb7b315808c48080876b62ef391548d?f=pjson",
+    "reason": "HTTP 403; service alias is not public under the catalog display name."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/zrzysj/104?f=pjson",
+    "reason": "HTTP 403; catalog numeric ID is not a public service alias."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/proxy?http://192.168.1.149:6080/arcgis/rest/services/自然资源确权数据/MapServer?f=pjson",
+    "reason": "HTTP 404/fallback portal HTML; configured root proxy did not expose the private backend."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/proxy?http://192.168.1.149:6080/arcgis/rest/services/自然资源确权数据/MapServer?f=pjson",
+    "reason": "HTTP 404; no proxy route under the legacy map application."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/zyml/rsResource/listByNodeId",
+    "reason": "POSTs for the current server-tag category IDs returned HTTP 200 with code 500 服务器异常; no current parcel resource details were exposed."
+  },
+  {
+    "url": "https://zjgis.wxy.gov.cn:8142/arcgis/rest/services/自然资源确权数据/MapServer?f=pjson",
+    "reason": "DNS resolution failed before an HTTP response; this hostname appeared only in viewer configuration and was not usable as a public service."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/zrzysj/fdb7b315808c48080876b62ef391548d"
   }
 ]

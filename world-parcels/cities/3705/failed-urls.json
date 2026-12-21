@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/BO_2021_S1_BIS.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/mission-documentaire/index_public_35.html",
+    "reason": "Verified HTTPS request timed out; no public cadastral page, service configuration, or parcel geometry was returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Official public land-document route timed out; no anonymous parcel-vector response was returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/geo_services/",
+    "reason": "Official survey-engineer route timed out; no public parcel endpoint was exposed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche2",
+    "reason": "Public CC11 cadastral-extract route was identified but was not reachable for anonymous geometry inspection."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche.php",
+    "reason": "Public CC12 section-status route was identified but was not reachable for anonymous geometry inspection."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche4",
+    "reason": "Public CC15 cadastral-matrix route was identified but was not reachable for anonymous geometry inspection."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?f=json&num=100&q=cadastre",
+    "reason": "Official ASAL catalog returned zero results for cadastre; no parcel source was found there."
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?f=json&num=100&q=Hassi%20Bahbah",
+    "reason": "Official ASAL catalog returned zero results for Hassi Bahbah; no parcel source was found there."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Official general cartography viewer timed out; no cadastral parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.interieur.gov.dz/images/pdf/COMMUNES_CLD_20000hbts.pdf"
+  }
+]

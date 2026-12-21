@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "The web fetcher encountered a redirect loop. The same official dataset page was successfully read through the current ?back=true route."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The web fetcher encountered a redirect loop. Source CRS and GML details were instead confirmed from the official page, current downloaded GML header and HMLR technical guidance search result."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Plymouth_City_Council.zip",
+    "reason": "The first direct request without the service session cookie returned HTTP 302 back to the same path and a 464-byte HTML body. Retrying the same public endpoint after an ordinary session-page GET followed the signed S3 redirect and returned the 16,027,510-byte archive successfully."
+  }
+]

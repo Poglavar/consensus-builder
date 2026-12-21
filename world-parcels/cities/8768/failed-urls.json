@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://gogis.org/",
+    "reason": "TLS connection failed with a server internal-error alert; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://www.gombegis.org/terms-of-reference-for-digital-archieve",
+    "reason": "Current direct request failed DNS resolution; this older official-looking route was not usable."
+  },
+  {
+    "url": "https://mof.gm.gov.ng/property-registration/",
+    "reason": "Direct web retrieval timed out during the request; indexed official content was later available, but it exposed no parcel geometry."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/061c4439750f4b0cab2f6c9f0242a17e/data?f=pjson",
+    "reason": "ArcGIS returned 403 Subscription is disabled / item not accessible. No credentials or bypass attempted."
+  },
+  {
+    "url": "https://services7.arcgis.com/35ZGHqz99uyazmJH/arcgis/rest/services/Gombe_SFTAS_WFL1/FeatureServer/1?f=pjson",
+    "reason": "ArcGIS layer metadata returned 499 Token Required; no public schema, extent or geometry."
+  },
+  {
+    "url": "https://services7.arcgis.com/35ZGHqz99uyazmJH/arcgis/rest/services/Gombe_SFTAS_WFL1/FeatureServer/1/query?f=pjson&where=1%3D1&geometry=11.3021990200191%2C9.81065568582682%2C11.3201990200191%2C9.82865568582682&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "WUP-centre 1 km bounded query returned 499 Token Required; this is not a zero-hit result."
+  },
+  {
+    "url": "https://gombegis.ng/download/",
+    "reason": "HTTP 200 page contained no parcel file or service configuration."
+  },
+  {
+    "url": "https://gombestate.gov.ng/pages/services.php",
+    "reason": "HTTP 200 state service page described Land & Property but exposed only a placeholder link and no parcel service."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "HTTP 200 national cadastral mandate page; no anonymous Gombe/Kaltungo parcel endpoint or polygon download."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%28Kaltungo%20OR%20Gombe%29%20%28parcel%20OR%20cadastral%20OR%20cadastre%29"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/061c4439750f4b0cab2f6c9f0242a17e/resources/config/config.json?f=pjson"
+  },
+  {
+    "url": "https://gombegis.ng/home/"
+  },
+  {
+    "url": "https://mof.gm.gov.ng/wp-content/uploads/2022/12/GOMBE-STAE-GUIDE-FOR-SURVEY.pdf"
+  },
+  {
+    "url": "https://services7.arcgis.com/35ZGHqz99uyazmJH/arcgis/rest/services/Gombe_SFTAS_WFL1/FeatureServer/1"
+  }
+]

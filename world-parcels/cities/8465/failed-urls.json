@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://portal.kadgis.kd.gov.ng/",
+    "reason": "DNS resolution failed; no current e-Portal response."
+  },
+  {
+    "url": "https://portal.kadgis.kd.gov.ng/api/",
+    "reason": "DNS resolution failed; no API response."
+  },
+  {
+    "url": "https://portal.kadgis.kd.gov.ng/map",
+    "reason": "DNS resolution failed; no map response."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "Anonymous HTTPS GET timed out after 20 seconds; no service configuration was obtained."
+  },
+  {
+    "url": "https://kadgis.kdsg.gov.ng/resources/"
+  }
+]

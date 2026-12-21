@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://maps-server.oysglands.com/",
+    "reason": "HTTP 200 empty response with Refresh redirect to OyoGISS landing page; no public parcel viewer/configuration or geometry."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/api",
+    "reason": "HTTP 403 JSON response says Invalid API key; no key was requested, guessed, or bypassed."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/index.php",
+    "reason": "HTTP 200 empty response; no parcel UI, layer, or geometry."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/login",
+    "reason": "HTTP 404; no public route."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/map",
+    "reason": "HTTP 404; no public map route."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/pgp",
+    "reason": "HTTP 404; no public PGP route."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/property",
+    "reason": "HTTP 404; no public property route."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/property-search",
+    "reason": "HTTP 404; no public property-search route."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/robots.txt",
+    "reason": "HTTP 404; no route metadata."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/sitemap.xml",
+    "reason": "HTTP 404; no route metadata."
+  },
+  {
+    "url": "https://dspr.oysglands.com/",
+    "reason": "HTTP 307 redirects to /auth/login; public survey-registry access is login-gated and exposed no polygon geometry."
+  },
+  {
+    "url": "https://las.oysglands.com/",
+    "reason": "HTTP 403 Cloudflare Processing response; no public property databank content."
+  },
+  {
+    "url": "https://las.oysglands.com/search/property-search",
+    "reason": "HTTP 403 Cloudflare Processing response; no anonymous property/parcel geometry."
+  },
+  {
+    "url": "https://las.oysglands.com/search/survey-search",
+    "reason": "HTTP 403 Cloudflare Processing response; no anonymous survey/parcel geometry."
+  },
+  {
+    "url": "https://surveyorgeneral.oyostate.gov.ng/",
+    "reason": "Official route redirected to an account-suspended page; no public parcel service."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Current direct open timed out; search evidence described cadastral survey/map request services but no public parcel-vector service."
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping",
+    "reason": "Official cadastral-mapping service prose only; no Oyo/Igboho layer, download, API, or polygon response."
+  },
+  {
+    "url": "https://ngsa.gov.ng/mgcp-topographic-maps-of-nigeria/",
+    "reason": "Official topographic-map product, not a cadastral parcel dataset; excluded."
+  }
+]

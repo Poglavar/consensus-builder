@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11782/6829.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11783/6829.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11783/6830.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11784/6829.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11784/6830.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11783/6831.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/{z}/{x}/{y}.pbf"
+  },
+  {
+    "url": "https://upbhunaksha.gov.in/bhunakshaserver/MapInfo/getPlotByPlotNo"
+  }
+]

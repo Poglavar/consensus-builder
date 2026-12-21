@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "5995",
+  "name": "Porto Alegre, Brazil",
+  "point": [
+    -30.0547897995897,
+    -51.1513513865416
+  ],
+  "bindings": [
+    {
+      "appCityId": "porto_alegre",
+      "runtimeConfig": {
+        "id": "porto_alegre",
+        "wupCityCode": "5995",
+        "label": "Porto Alegre, Brazil",
+        "currency": {
+          "locale": "pt-BR",
+          "code": "BRL"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            -30.0547897995897,
+            -51.1513513865416
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            -30.0547897995897,
+            -51.1513513865416
+          ],
+          "fallbackDataset": [
+            -51.1513513865416,
+            -30.0547897995897
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "br-poa-smamus-phc-lotes",
+          "idPrefix": "BR-POA-SMAMUS-PHC-",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "Prefeitura de Porto Alegre / SMAMUS · Lotes - Patrimônio Histórico · partial heritage-lot reference"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "br-poa-smamus-phc-lotes",
+      "name": "Porto Alegre SMAMUS Lotes - Patrimônio Histórico",
+      "adapter": "arcgis",
+      "countryCode": "BR",
+      "cityIds": [
+        "porto_alegre"
+      ],
+      "endpoint": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0",
+      "operator": "Prefeitura de Porto Alegre / SMAMUS",
+      "catalogueUrl": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/01_PUBLICACOES/phc_lotes/MapServer/0",
+      "idField": "id",
+      "idType": "integer",
+      "objectIdField": "objectid",
+      "idPrefix": "BR-POA-SMAMUS-PHC-",
+      "outFields": [
+        "objectid",
+        "id"
+      ],
+      "queryFormat": "geojson",
+      "boundsQueryMode": "offset",
+      "idsQueryMode": "offset",
+      "pageSize": 200,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 1,
+      "timeoutMs": 30000,
+      "metricSrid": 32722,
+      "scope": "Individual municipal heritage-inventory lots in Porto Alegre; partial thematic coverage.",
+      "coverageNote": "Thematic heritage-lot subset. Positive discovery coverage is in northern Porto Alegre; the unchanged WUP locator is outside observed positive coverage.",
+      "attribution": "Prefeitura de Porto Alegre / SMAMUS · Lotes - Patrimônio Histórico · partial heritage-lot reference",
+      "licenceNote": "Public municipal service; item-specific reuse terms are unverified (empty item licenseInfo).",
+      "caveats": [
+        "This heritage-lot publication is not the complete fiscal cadastre and does not establish legal title.",
+        "Native EPSG:4674; upstream GeoJSON requested as EPSG:4326 longitude/latitude. Datum operation and survey alignment remain unverified.",
+        "Geometry is preserved exactly as returned; validity, overlaps, wider native-ID uniqueness and currentness are second-pass follow-ups."
+      ],
+      "discovery": {
+        "jurisdiction": {
+          "basis": "Official Porto Alegre SMAMUS heritage-inventory lot layer; bounded municipal lot-reference coverage only.",
+          "evidence": [
+            "evidence/source-metadata.json",
+            "evidence/source-purpose-review.json"
+          ]
+        }
+      },
+      "defaultForCity": true
+    }
+  ]
+}

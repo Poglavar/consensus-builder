@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://www.dgi.gouv.ne/",
+    "reason": "TLS certificate hostname mismatch; request stopped without disabling verification."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/",
+    "reason": "TLS certificate expired; request stopped without disabling verification."
+  },
+  {
+    "url": "https://dgi.gouv.ne/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://nipu.ne/",
+    "reason": "DNS resolution failed; no public NIPU host was found at this guessed route."
+  },
+  {
+    "url": "https://cadastre.ne/",
+    "reason": "DNS resolution failed; no public land-cadastre host was found at this guessed route."
+  },
+  {
+    "url": "https://ecadastre.gouv.ne/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://cadastre.gouv.ne/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://ecadastre.ne/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 422 JSON error: Requête WMS invalide; the custom public route did not expose standard GetCapabilities."
+  },
+  {
+    "url": "https://ecadastre.ne/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no public WFS route at the viewer's geoserver path."
+  },
+  {
+    "url": "https://ecadastre.ne/cadastre/feature-info",
+    "reason": "HTTP 422 when called without the viewer's required map parameters; the same proxy route later returned valid empty FeatureCollections for the bounded Dogondoutchi probes."
+  },
+  {
+    "url": "https://ecadastre.ne/parcels/NPU-NIA-2026-OSM-0001/popup",
+    "reason": "HTTP 404 for the popup URL template tested with the observed demo NPU."
+  },
+  {
+    "url": "https://ecadastre.ne/geoserver/wms"
+  },
+  {
+    "url": "https://ecadastre.ne/demo-parcels-hover.geojson"
+  }
+]

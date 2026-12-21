@@ -10,5 +10,25 @@
   },
   {
     "url": "https://nomenclaturas.municipiosanjuan.gob.ar/"
+  },
+  {
+    "url": "https://unide.sanjuan.gob.ar/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "500"
+  },
+  {
+    "url": "https://servicioscatastro.sanjuan.gob.ar/DgcConsultasWeb/MapApp/DgcPublico?=",
+    "reason": "The generic web reader reported the HTTPS viewer as inaccessible and the normal OpenSSL client rejected the host's legacy renegotiation. The same official URL was then rechecked with source-specific legacy compatibility and CA verification enabled, returned HTTP 200, and exposed the usable vector route."
+  },
+  {
+    "url": "https://unide.sanjuan.gob.ar/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Initial standard curl failed at the TLS legacy-renegotiation handshake. A source-specific compatibility retry with CA verification succeeded with HTTP 200; this is recorded as a transport retry, not a source absence."
+  },
+  {
+    "url": "https://unide.sanjuan.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=unide_catastro%3AParcelas_Catastro_Geoportal&srsName=EPSG%3A4326&bbox=-68.545%2C-31.543%2C-68.537%2C-31.535%2CEPSG%3A4326&maxFeatures=3&outputFormat=application%2Fjson",
+    "reason": "HTTP 500 from GeoServer: Cannot access WFS.GetFeature as anonymous / InsufficientAuthenticationException. No login or access-control bypass was attempted."
+  },
+  {
+    "url": "https://sigsa.inmuebles.gov.ar/server/rest/services/Servicio_GIS/Mapa_CatastralUrbanoRural/MapServer/5/query",
+    "reason": "The query route was inaccessible through the generic web reader and normal curl hit the host's legacy-renegotiation TLS failure. Separately readable official layer metadata showed its EPSG:22173 extent is geographically east of San Juan, so no San Juan query was retried."
   }
 ]

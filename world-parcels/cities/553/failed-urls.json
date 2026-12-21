@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://www.katastar.ba/servisi",
+    "reason": "HTTP 403 Cloudflare challenge from the live worker; no direct catalog response. Indexed/official page evidence was recorded separately."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/web/",
+    "reason": "HTTP 403 Cloudflare challenge; no live GeoServer layer list or viewer configuration."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 403 Cloudflare challenge before WFS capabilities."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/Katastar/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 403 Cloudflare challenge before WMS capabilities."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows?acceptversions=2.0.0&request=GetCapabilities&service=WFS",
+    "reason": "HTTP 401 Unauthorized in the web fetch of the current public WFS link."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/Katastar/wms?request=GetCapabilities&service=WMS&version=1.3.0",
+    "reason": "HTTP 401 Unauthorized in the web fetch of the monitoring-listed WMS link."
+  },
+  {
+    "url": "https://www.katastar.ba/geoportal",
+    "reason": "Redirected to /onemoguceno.php, which requires a registered user account; no anonymous viewer/API response."
+  },
+  {
+    "url": "https://isvportal.jadran.ba/server/rest/services/Vodno_dobro_preglednik/MapServer/1/query?f=geojson&where=1%3D1&geometry=18.6164603223%2C44.4735153574%2C18.7364603223%2C44.5935153574&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CKC_JBR_NS%2CKC_P_ID&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID%20ASC",
+    "reason": "HTTP 200 but zero features in a bounded Tuzla window; this is an extent/scope miss for the Jadran layer, not evidence that Tuzla lacks cadastre."
+  },
+  {
+    "url": "https://isvportal.jadran.ba/server/rest/services/Vodno_dobro_preglednik/MapServer/1/query?f=geojson&where=1%3D1&geometry=18.70%2C44.49%2C18.78%2C44.56&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CKC_JBR_NS%2CKC_P_ID&returnGeometry=true&outSR=4326&resultRecordCount=3&orderByFields=OBJECTID%20ASC",
+    "reason": "HTTP 200 but zero features in a second bounded Tuzla window; this is an extent/scope miss for the Jadran layer."
+  },
+  {
+    "url": "https://isvportal.jadran.ba/server/rest/services/Vodno_dobro_preglednik/MapServer/1/query",
+    "reason": "HTTP 200 with zero features for both bounded Tuzla requests; non-applicable layer scope, not a claim of absent cadastre"
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows"
+  },
+  {
+    "url": "https://monitoring.fgu.ba/resource/33/json"
+  }
+]

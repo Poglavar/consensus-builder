@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Doncaster_Metropolitan_Borough_Council.zip",
+    "reason": "Direct anonymous GET self-redirected 50 times; the same official archive succeeded through the configured anonymous relay."
+  },
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "One request without the configured Origin returned HTTP 403 and one malformed envelope returned HTTP 400; the corrected Origin-assisted request returned the archive successfully."
+  },
+  {
+    "url": "https://maps.doncaster.gov.uk/server/rest/services?f=pjson",
+    "reason": "HTTP 403; local service catalogue inaccessible anonymously."
+  },
+  {
+    "url": "https://maps.doncaster.gov.uk/portal/sharing/rest/search?f=pjson&num=100&start=1&q=parcel%20OR%20cadastral%20OR%20land%20registry",
+    "reason": "HTTP 403; no access-control bypass attempted."
+  },
+  {
+    "url": "https://planning.doncaster.gov.uk/online-applications/spatialDisplay.do?action=display&searchType=Application",
+    "reason": "HTTP 403 by direct curl; search evidence still identifies the route as planning/application data, not general cadastral polygons."
+  }
+]

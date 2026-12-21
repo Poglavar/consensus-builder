@@ -10,5 +10,34 @@
   {
     "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/mapDigitization/tehsil-level/593",
     "reason": "TLS verification failed: unable to get local issuer certificate"
+  },
+  {
+    "url": "https://lris.kslub.kerala.gov.in/app/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "http://lris.kslub.kerala.gov.in/app/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.gis.townplanning.kerala.gov.in/tcp/"
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/State/32"
+  },
+  {
+    "url": "https://maptile.ksmart.lsgkerala.gov.in/"
+  },
+  {
+    "url": "https://kmap.lsgkerala.gov.in/server/rest/services/Organization/Plot_Licensee/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://dslr.kerala.gov.in/en/sub-offices-2/"
+  },
+  {
+    "url": "https://revenue.entebhoomi.kerala.gov.in/"
+  },
+  {
+    "url": "https://gis.duk.ac.in/wlris/wfs"
   }
 ]

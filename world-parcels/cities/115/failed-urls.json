@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404; configured GIS host did not expose this WFS capabilities route."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 404; configured GIS host did not expose this WMS capabilities route."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "First request timed out with zero bytes; one retry returned HTTP 500 Internal server error."
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "Portal-proxied anonymous request timed out with zero bytes."
+  },
+  {
+    "url": "https://mlhud.go.ug/lands-managment/department-of-surveys-and-mapping/",
+    "reason": "The official procedure page timed out on a direct recheck; search/open evidence still records its cadastral survey-service content, but it exposed no parcel polygon route."
+  },
+  {
+    "url": "https://www.kasese.go.ug/admin-units/"
+  },
+  {
+    "url": "https://www.kasese.go.ug/job-advert-march-2021/"
+  },
+  {
+    "url": "https://mlhud.go.ug/ugnlis/"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/main.8123d6213976b174.js"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/ and https://api.mlhud.go.ug/ugnlis-api/v1/ (root/documentation probes)"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/runtime.feef167cd20bfc0f.js plus current route chunks"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-commune"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/localites"
+  }
+]

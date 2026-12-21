@@ -7,5 +7,13 @@
   },
   {
     "url": "https://ydtb.njghzy.com.cn/ydtb_pc/index.html"
+  },
+  {
+    "url": "https://ebz.njghzy.com.cn/api",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://ebz.njghzy.com.cn:10050/api/",
+    "reason": "Redirect target of the current official API base; anonymous connection timed out. No login, credential or access-control bypass was attempted."
   }
 ]

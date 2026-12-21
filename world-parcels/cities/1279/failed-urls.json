@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://amenagement.gouv.td/index.php/research/",
+    "reason": "HTTP 200 official cadastral page, but it is explicitly under construction and exposes no parcel service or geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&filter%7Bresource_type%7D=dataset&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 with zero dataset resources."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=Kelo&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 with zero catalogue matches."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=K%C3%A9lo&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 with zero catalogue matches."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=parcelle&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 with zero catalogue matches."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=cadastre&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 with zero catalogue matches."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities with an empty FeatureTypeList; no parcel layer/type name to probe."
+  },
+  {
+    "url": "https://e-tchad.com/",
+    "reason": "Indexed land-title procedure was not a polygon source; direct request failed DNS resolution and the public fetch returned 502."
+  },
+  {
+    "url": "https://connect.gouv.td/",
+    "reason": "HTTP 200 government landing page with no cadastral parcel viewer, download, or geometry API."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&limit=100"
+  }
+]

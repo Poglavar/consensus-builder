@@ -3,7 +3,8 @@
     "url": "https://www.norwich.gov.uk/planning/personal-searches"
   },
   {
-    "url": "https://www.norwich.gov.uk/planning/land-searches"
+    "url": "https://www.norwich.gov.uk/planning/land-searches",
+    "reason": "Saved prior Norwich route was unsuccessful; the current official personal-search page at /planning/personal-searches was used instead."
   },
   {
     "url": "https://www.gov.uk/guidance/inspire-index-polygons-spatial-data"
@@ -12,6 +13,19 @@
     "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download?back=true"
   },
   {
-    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Norwich_City_Council.zip"
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Norwich_City_Council.zip",
+    "reason": "Direct anonymous GET with redirect following returned a self-redirect loop (curl stopped after 50 redirects). The same official endpoint succeeded through the current configured public relay with the pinned ETag."
+  },
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "A direct no-redirect GET returned HTTP 302 to the same path; the current dataset page, official GOV.UK guidance and actual GML response supplied the needed format evidence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Saved prior route was recorded as a redirect-loop failure; the refreshed ?back=true official dataset page returned HTTP 200."
   }
 ]

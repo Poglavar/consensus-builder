@@ -1,23 +1,62 @@
 [
   {
-    "url": "https://www.gob.pe/63173-acceder-al-visor-de-la-base-gr-fica-registral"
+    "url": "https://www.gob.pe/63173-acceder-al-visor-de-la-base-gr-fica-registral",
+    "reason": "Prior queue route failure; SUNARP procedure/viewer evidence did not provide an anonymous parcel-vector response. Not retried."
   },
   {
-    "url": "https://visor-bgr.sunarp.gob.pe/"
+    "url": "https://visor-bgr.sunarp.gob.pe/",
+    "reason": "Prior queue route failure/login or viewer blocker; no anonymous parcel-vector response was established. Not retried."
   },
   {
-    "url": "https://cdn.www.gob.pe/uploads/document/file/3112586/Convenio%20N%C2%BA%202022000005%20-%20Municipalidad%20Provincial%20del%20Santa.pdf.pdf"
+    "url": "https://cdn.www.gob.pe/uploads/document/file/3112586/Convenio%20N%C2%BA%202022000005%20-%20Municipalidad%20Provincial%20del%20Santa.pdf.pdf",
+    "reason": "Prior route failure; the agreement is institutional context and restricted Catastro Virtual access, not a public anonymous polygon endpoint."
   },
   {
-    "url": "https://www.munisanta.gob.pe/documentos/2024/ADICIONAL/RESUMEN_EJECUTIVO_1ra_AUDI_PUBL.pdf"
+    "url": "https://www.munisanta.gob.pe/documentos/2024/ADICIONAL/RESUMEN_EJECUTIVO_1ra_AUDI_PUBL.pdf",
+    "reason": "Prior route failure; current search evidence describes municipal cadastral field work but no public parcel-polygon service."
   },
   {
-    "url": "https://munisanta.gob.pe/download/audiencia_publica_2022/2/4.pdf"
+    "url": "https://munisanta.gob.pe/download/audiencia_publica_2022/2/4.pdf",
+    "reason": "Prior route failure; no public parcel-polygon endpoint was established."
   },
   {
-    "url": "https://www.mef.gob.pe/es/por-instrumento/resolucion-ministerial/31981-resolucion-ministerial-n-369-2023-ef-15/file"
+    "url": "https://www.mef.gob.pe/es/por-instrumento/resolucion-ministerial/31981-resolucion-ministerial-n-369-2023-ef-15/file",
+    "reason": "The official document is a 2024 urban land-value reference map, not an accessible parcel polygon dataset; it was not treated as a candidate."
   },
   {
-    "url": "https://georural.midagri.gob.pe/sicar/"
+    "url": "https://georural.midagri.gob.pe/sicar/",
+    "reason": "Official viewer/procedure route; public UI describes rural-cadastre access but does not expose an anonymous Chimbote parcel-vector response in this run."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?where=1%3D1&geometry=-78.5620620979407%2C-9.09305568649011&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 with zero features at the exact WUP point; centre-point miss only, not evidence of absence."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?where=ID_DIST%3D%27021801%27&geometry=-78.66%2C-9.22%2C-78.48%2C-8.98&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 with zero features for Chimbote district code 021801 in the broad tested envelope; not evidence of citywide absence."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?where=1%3D1&geometry=-78.61%2C-9.14%2C-78.52%2C-9.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 with zero features in the bounded central-Chimbote window; source scope remains partial/unresolved."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?where=1%3D1&geometry=-78.64%2C-9.22%2C-78.53%2C-9.13&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200 with zero features in the tested southwestern Nuevo Chimbote window; not evidence of citywide absence."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/servicios_ogc/Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "Official national rural-cadastre layer request timed out after 30 seconds; no metadata or polygon response. Do not repeat until service availability changes."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?f=pjson&where=1%3D1&geometry=-78.5620620979407%2C-9.09305568649011&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200, zero feature count; centre-point miss only."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?f=pjson&where=1%3D1&geometry=-78.61%2C-9.14%2C-78.52%2C-9.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200, zero feature count in bounded central window; not absence evidence."
+  },
+  {
+    "url": "https://geo.serfor.gob.pe/geoservicios/rest/services/Integracion/Int_IDE_COFOPRI/MapServer/2/query?f=pjson&where=1%3D1&geometry=-78.64%2C-9.22%2C-78.53%2C-9.13&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnCountOnly=true",
+    "reason": "HTTP 200, zero feature count in bounded southwestern window; not absence evidence."
   }
 ]

@@ -1,14 +1,96 @@
 [
   {
-    "url": "https://kandahar-m.gov.af/ps/node/433"
+    "url": "https://kandahar-m.gov.af/ps/node/433",
+    "reason": "Retained prior route; municipal master-plan/planning page, not an accessible cadastral parcel service. It was not retried as a parcel endpoint."
   },
   {
-    "url": "https://mudh.gov.af/sites/default/files/2019-11/ARAZI%20Magazine%20Volume%20%2310.pdf"
+    "url": "https://mudh.gov.af/sites/default/files/2019-11/ARAZI%20Magazine%20Volume%20%2310.pdf",
+    "reason": "Retained prior route; documentary cadastral article/PDF, not a polygon dataset or service."
   },
   {
-    "url": "https://www.mudh.gov.af/index.php/en/dm-land-management-affairs"
+    "url": "https://www.mudh.gov.af/index.php/en/dm-land-management-affairs",
+    "reason": "Retained prior route; official institutional prose, with no public parcel API/download exposed."
   },
   {
-    "url": "https://ndc.gov.af/archives/2965"
+    "url": "https://ndc.gov.af/archives/2965",
+    "reason": "Retained prior unsuccessful route; not retried because the retained evidence did not identify a concrete parcel service to fix or probe."
+  },
+  {
+    "url": "https://promis.km.gov.af/login",
+    "reason": "Anonymous login wall; Kabul municipal property system, not Kandahar coverage. No credentials or private access used."
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_CDC/FeatureServer/0",
+    "reason": "HTTP 200 and positive polygons, but layer is Community Development Council boundaries with CDC/GA/household fields, not cadastral ownership parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_District/FeatureServer/0",
+    "reason": "HTTP 200 polygon layer with nahia/district/city fields; administrative district boundaries, not cadastral ownership parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_IDGLGA/FeatureServer/0",
+    "reason": "HTTP 200 polygon layer with GA/community and household fields; geographic-area boundaries, not cadastral ownership parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_UNGA/FeatureServer/0",
+    "reason": "HTTP 200 polygon layer with gozar/GA/district fields; neighborhood/administrative boundaries, not cadastral ownership parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/Afghanistan_Map/FeatureServer/8",
+    "reason": "HTTP 200 and positive polygons, but layer purpose/fields identify land use (park, farm, recreation_ground), not cadastral parcels."
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_CDC/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_District/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_IDGLGA/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_UNGA/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_CDC/FeatureServer/0/query?where=1%3D1&geometry=65.70%2C31.60%2C65.74%2C31.64&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CCDC_ID%2CGA_ID%2CCity_Name&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson"
+  },
+  {
+    "url": "https://services7.arcgis.com/EatAamwsHn8Z2rBE/ArcGIS/rest/services/Kandahar_CDC/FeatureServer/0/query?where=1%3D1&geometry=65.74%2C31.60%2C65.78%2C31.64&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2CCDC_ID%2CGA_ID%2CCity_Name&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson"
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/Afghanistan_Map/FeatureServer/8?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/ArcGIS/rest/services/Afghanistan_Map/FeatureServer/8/query?where=1%3D1&geometry=65.70%2C31.60%2C65.74%2C31.64&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID%2Cfclass%2Cname&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=url%3A%22https%3A%2F%2Fservices7.arcgis.com%2FEatAamwsHn8Z2rBE%2FArcGIS%2Frest%2Fservices%2FKandahar_CDC%2FFeatureServer%22&f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=url%3A%22https%3A%2F%2Fservices7.arcgis.com%2FyiuFazTjHE8F5gzQ%2FArcGIS%2Frest%2Fservices%2FAfghanistan_Map%2FFeatureServer%22&f=pjson"
+  },
+  {
+    "url": "https://kandahar-m.gov.af/index.php/ps/node/417"
+  },
+  {
+    "url": "https://kandahar-m.gov.af/sites/default/files/2021-03/%D9%86%D8%A7%D8%AD%DB%8C%D9%87%20%DB%B3.pdf"
+  },
+  {
+    "url": "https://www.mail.gov.af/en/node/21377"
+  },
+  {
+    "url": "https://www.mail.gov.af/en/node/9255"
+  },
+  {
+    "url": "https://mcit.gov.af/sites/default/files/2021-06/Afghanistan%20Geospatial%20Data%20Standardisation%20policy.PDF"
+  },
+  {
+    "url": "https://gltn.net/sites/default/files/2025-08/Managing%20Urban%20Land%20Information_English_2012.pdf"
+  },
+  {
+    "url": "https://documents1.worldbank.org/curated/en/872091504860897296/pdf/119581-WP-P095390-PUBLIC-AFGHANISTAN.pdf"
   }
 ]

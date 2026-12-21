@@ -1,14 +1,57 @@
 [
   {
-    "url": "https://settlement.gov.bd/Home/"
+    "url": "https://settlement.gov.bd/Home/",
+    "reason": "Prior unsuccessful route supplied in queue evidence; not retried because the host/source is known and excluded by policy."
   },
   {
-    "url": "https://settlement.gov.bd/map/mapsearch"
+    "url": "https://settlement.gov.bd/map/mapsearch",
+    "reason": "Prior unsuccessful route supplied in queue evidence; not retried because the host/source is known and excluded by policy."
   },
   {
-    "url": "https://dlrs.gov.bd/pages/static-pages/6922e094933eb65569e27ad1"
+    "url": "https://dlrs.gov.bd/pages/static-pages/6922e094933eb65569e27ad1",
+    "reason": "Prior unsuccessful route supplied in queue evidence; not retried."
   },
   {
-    "url": "https://dlrs.gov.bd/"
+    "url": "https://dlrs.gov.bd/",
+    "reason": "Prior unsuccessful route supplied in queue evidence; not retried."
+  },
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/map-mouzas/jl-numbers",
+    "reason": "400"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://dlrms-stg.land.gov.bd/mouza-map-application",
+    "reason": "HTTP 404; the advertised staging route is not currently published at that path."
+  },
+  {
+    "url": "https://map.land.gov.bd/GetCascadeGeom",
+    "reason": "HTTP 200 empty array for the exact WUP point; zero exact-point hit is not evidence of citywide absence."
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 503 on the HTTP route configured by the current viewer; HTTP/HTTPS were treated as the same normalized host/path for novelty."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wfs",
+    "reason": "503"
+  },
+  {
+    "url": "http://gis.land.gov.bd/geoserver/wfs",
+    "reason": "503"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wms",
+    "reason": "503"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
   }
 ]

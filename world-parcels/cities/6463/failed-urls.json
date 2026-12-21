@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Ashford_Borough_Council.zip",
+    "reason": "Initial ordinary no-cookie GET returned HTTP 302 to the same path and no archive; the ordinary anonymous session/bootstrap retry succeeded with HTTP 200 ZIP."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception reported ServiceUnavailable: Service WFS is disabled. This is an access/service limitation, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://www.ashford.gov.uk/planning-and-development/planning-datarecords/planning-interactive-maps/",
+    "reason": "HTTP 200 planning-process map; no general cadastral parcel-vector layer was evidenced."
+  },
+  {
+    "url": "https://www.ashford.gov.uk/googlemaps/mapping.html",
+    "reason": "HTTP 200 council offices, wards, parishes and planning/local-plan map; wrong-purpose for cadastral parcels."
+  },
+  {
+    "url": "https://ashfordgovukstage.ashford.gov.uk/transparency/local-government-transparency-code/land-and-building-assets/",
+    "reason": "HTTP 200 council-owned land/building asset list; not the general cadastral fabric."
+  },
+  {
+    "url": "https://www.kent.gov.uk/business/property/property-or-land-we-own/check-if-we-own-a-property-or-land",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted. Search evidence indicates council-owned property/assets, not general cadastral parcels."
+  },
+  {
+    "url": "https://www.kent.gov.uk/about-the-council/information-and-data/access-to-information/publication-scheme/lists-and-registers",
+    "reason": "HTTP 403 Cloudflare challenge; no bypass attempted. Search evidence indicates public registers and assets, not a general cadastral parcel-vector route."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://luims.dlpp.gov.pg/geoserver/ows",
+    "reason": "Genuinely new official DLPP service, but rejected because its live capabilities have no cadastral parcel layer and a city-bounded parcel typeName request returned an unknown-layer service exception."
+  },
+  {
+    "url": "https://nla.gov.au/nla.obj-648045183",
+    "reason": "403"
+  },
+  {
+    "url": "https://luims.dlpp.gov.pg/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Aparcels&outputFormat=json&srsName=EPSG%3A4326&bbox=147.13%2C-9.51%2C147.24%2C-9.40",
+    "reason": "HTTP 200 XML ServiceException: Feature type geonode:parcels unknown. The WFS capabilities list contains no parcel layer."
+  },
+  {
+    "url": "https://dlpp.gov.pg/corporate-services",
+    "reason": "Official DLPP web route returned HTTP 403/no access. The current public LUIMS route was used instead; no access control was bypassed."
+  },
+  {
+    "url": "https://ncdc.gov.pg/admin/uploads/file/regulatory-services/strategic-planning/development-plans/ncdudp_maps.pdf",
+    "reason": "HTTP 200 but unsuccessful as a parcel-vector source: the 11-page response is a raster/cartographic land-use plan PDF with no machine-readable parcel features or stable parcel IDs."
+  },
+  {
+    "url": "https://digitalpasifik.org/items/71578",
+    "reason": "Metadata identifies a Port Moresby cadastral map book as cartographic material and all-rights-reserved; no vector download or parcel service is exposed."
+  },
+  {
+    "url": "https://digitalpasifik.org/items/71498",
+    "reason": "Related Port Moresby cadastral map book (Map 11) is cartographic material with no parcel-vector response and all-rights-reserved/no-modification conditions."
+  },
+  {
+    "url": "https://digitalpasifik.org/items/71503",
+    "reason": "Related Port Moresby cadastral map book (Map 28) is cartographic material with no parcel-vector response and all-rights-reserved/no-modification conditions."
+  },
+  {
+    "url": "https://digitalpasifik.org/items/71505",
+    "reason": "Related Port Moresby cadastral map book (Map 71) is cartographic material with no parcel-vector response and all-rights-reserved/no-modification conditions."
+  },
+  {
+    "url": "https://png-geoportal.org/api/v2/resources?page=1&page_size=200&search=cadastral",
+    "reason": "The anonymous catalogue request timed out after 30 seconds while transferring a large non-selective response; a smaller bounded request returned 200 but no parcel resource. This is a route-transfer failure, not evidence that PNG lacks cadastre."
+  },
+  {
+    "url": "https://luims.dlpp.gov.pg/api/v2/resources"
+  },
+  {
+    "url": "https://png-geoportal.org/geoserver/ows"
+  },
+  {
+    "url": "https://luims.dlpp.gov.pg/"
+  },
+  {
+    "url": "https://www.landcommission.gov.pg/"
+  },
+  {
+    "url": "https://png-geoportal.org/"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://oromialand.org/",
+    "reason": "Regional land-bureau landing page had no exposed Mendi parcel vector endpoint or safe polygon IDs."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Cadastral platform lists Bishoftu, Adama, and Shagar deployments but no Mendi public polygon service."
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/om/node/114",
+    "reason": "Base-map/planning documentation only; no cadastral parcel vectors or safe IDs."
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa",
+    "reason": "Regional GIS responsibility prose only; no anonymous Mendi parcel endpoint."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Real WFS parcel sample, but its published bbox is Bishoftu and does not cover Mendi."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Normal TLS verification failed on the current self-signed certificate; no safe bypass was authorized."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP redirected to HTTPS and the HTTPS request failed normal TLS verification; no capabilities or Mendi layer response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Official catalog API failed normal TLS verification; the browser-indexed catalog exposed no Mendi parcel dataset."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=35.0946523325519,9.78655738431719,35.1146523325519,9.80655738431719,EPSG:4326",
+    "reason": "HTTP 200 empty response; source capabilities and positive control show this is an Addis-only extent miss, not evidence of Mendi absence."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=35.0746523325519,9.76655738431719,35.1346523325519,9.82655738431719,EPSG:4326",
+    "reason": "HTTP 200 empty response; source capabilities and positive control show this is an Addis-only extent miss, not evidence of Mendi absence."
+  }
+]

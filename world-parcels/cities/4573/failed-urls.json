@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Saved prior evidence recorded the direct anonymous route as a same-path redirect/hold; the current official catalogue/session bootstrap succeeded and was used instead."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reports ServiceUnavailable because WFS is disabled; the official GML ZIP is usable."
+  },
+  {
+    "url": "https://www.staffordshire.gov.uk/environment/map",
+    "reason": "HTTP 403 from the official county map host; no bypass attempted. Search evidence identifies only land-charge/planning/boundary map services, not a general cadastral parcel vector source."
+  },
+  {
+    "url": "https://www.eaststaffsbc.gov.uk/planning/planning-contact-us",
+    "reason": "Anonymous request timed out after bounded retries; the page is a planning/contact route and no cadastral parcel-vector endpoint was evidenced."
+  },
+  {
+    "url": "https://www.eaststaffsbc.gov.uk/planning",
+    "reason": "Official planning service page; wrong-purpose for general cadastral parcel geometry."
+  },
+  {
+    "url": "https://www.eaststaffsbc.gov.uk/council-and-democracy/gdpr-and-privacy-notice",
+    "reason": "Official privacy/service page confirms Local Land Charges as a council service but publishes no parcel-vector endpoint."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=26.5941978926275%2C-26.8920238480992%2C26.5951978926275%2C-26.8910238480992&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE%2CLSTATUS%2CWSTATUS&returnGeometry=true&outSR=4326&orderByFields=OBJECTID%20ASC&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 transport with ArcGIS JSON error 400 Failed to execute query; this parameter combination did not produce a GeoJSON response. The same bounded query succeeded as ESRI JSON with resultRecordCount=3, so no access failure was inferred."
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson",
+    "reason": "Official alternate Chief Surveyor-General hostname did not resolve. No access-control bypass or alternate certificate handling was used; the DFFE-hosted current service remained usable."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Official CSG catalogue page failed local TLS verification with an issuer-certificate error. The page was nevertheless identified by first-party search metadata; the live DFFE ArcGIS service and its source description were queried directly. TLS verification was not disabled."
+  }
+]

@@ -1,8 +1,53 @@
 [
   {
-    "url": "https://uadaa.gkp.pk/map.php"
+    "url": "https://uadaa.gkp.pk/map.php",
+    "reason": "Current page responds 200 but the route is an SVG township master-plan viewer, not a cadastral parcel service; no anonymous parcel polygon response was obtained."
   },
   {
-    "url": "https://uadaa.gkp.pk/"
+    "url": "https://uadaa.gkp.pk/",
+    "reason": "Prior queue attempt failed; current first-party index.php succeeds, but the site exposes planning/portal content rather than a public cadastral polygon service."
+  },
+  {
+    "url": "https://uadaa.gkp.pk/assets/maps/township-map.svg",
+    "reason": "HTTP 200 planning SVG; no CRS, cadastral purpose, stable parcel IDs, or public feature-query protocol."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "Public SDLR route is for merged-district settlement and exposes no Abbottabad parcel geometry; not applicable to this settled Phase-I district."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Official Abbottabad land-record digitization page, but project/status prose contains no public parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.kpexcise.gov.pk/app/adp-272/",
+    "reason": "Official Abbottabad UIPT project page confirms tax/property survey work but provides no public parcel geometry service."
+  },
+  {
+    "url": "https://www.urbanunit.gov.pk/projects/Index/12",
+    "reason": "Project description for GIS-integrated UIPT property units; no public polygon endpoint and purpose is fiscal property taxation rather than cadastral registry."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Public home only offers login/account-based ownership and e-Fard workflows; no anonymous geometry and no login or unsafe identity query attempted."
+  },
+  {
+    "url": "https://pdaapp.kp.gov.pk/find-plot",
+    "reason": "Public plot finder is limited to Hayatabad and Regi Model Town in Peshawar, outside Abbottabad coverage."
+  },
+  {
+    "url": "https://kpboit.gov.pk/abbottabad-district/",
+    "reason": "Official Abbottabad district profile has administrative/economic content and a Google map, not cadastral parcel geometry."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "National mapping/cadastral mission and products are described, but no anonymous Abbottabad parcel layer or download is exposed."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Official census-area GIS only; not a cadastral parcel source."
+  },
+  {
+    "url": "https://uadaa.gkp.pk/index.php"
   }
 ]

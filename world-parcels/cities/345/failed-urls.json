@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://mapserveride.ineter.gob.ni/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=wsINETER-DGCF:nc-managua&resultType=results&count=3&srsName=EPSG:4326&bbox=12.11,-86.27,12.14,-86.24,urn:ogc:def:crs:EPSG::4326&propertyName=the_geom,id,nc,mparcela,municipio",
+    "reason": "HTTP success returned GML because outputFormat was omitted; the response was not treated as GeoJSON. The same bounded request was repeated with explicit outputFormat=application/json and returned three polygons."
+  },
+  {
+    "url": "https://mapserveride.ineter.gob.ni/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=wsINETER-DGCF:nc-managua&resultType=hits&srsName=EPSG:4326&bbox=-86.27,12.11,-86.24,12.14,urn:ogc:def:crs:EPSG::4326",
+    "reason": "HTTP success but zero features because the EPSG:4326 WFS 2.0.0 BBOX was supplied in longitude,latitude order; the same center window returned 20,875 after using the service's successful latitude,longitude request order."
+  },
+  {
+    "url": "https://mapserveride.ineter.gob.ni/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=wsINETER-DGCF:nc-managua&resultType=hits&srsName=EPSG:4326&bbox=-86.40,12.00,-86.10,12.25,urn:ogc:def:crs:EPSG::4326",
+    "reason": "HTTP success but zero features for the same axis-order error; not interpreted as a coverage miss."
+  },
+  {
+    "url": "https://www.managua.gob.ni/",
+    "reason": "Web check returned HTTP 403; no anonymous municipal parcel service was exposed. This is a local-site access failure, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://idec.ineter.gob.ni/",
+    "reason": "Web open returned HTTP 502 Bad Gateway; the official Catastro Físico page and public GeoServer remained available."
+  },
+  {
+    "url": "https://consultacf.ineter.gob.ni/Account/Autenticar",
+    "reason": "Parcel consultation route presents an authentication/identity form; no anonymous polygon response was requested or bypassed."
+  },
+  {
+    "url": "https://www.ineter.gob.ni/ide-ineter/geoservicios/",
+    "reason": "One normal-TLS Python request failed local certificate verification; the same official page was independently observed through web search/open, and the listed public GeoServer was probed with TLS verification enabled."
+  }
+]

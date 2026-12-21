@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://fzbdcj.cn/fzbdcdj-map/",
+    "reason": "404"
+  },
+  {
+    "url": "https://fzbdcj.cn/bdcjy/fzbdcdj-map/",
+    "reason": "404"
+  },
+  {
+    "url": "https://fzbdcj.cn/gtserver/",
+    "reason": "404"
+  },
+  {
+    "url": "http://120.40.102.234:9210/fzbdcdj-map/",
+    "reason": "Configured official map endpoint refused the TCP connection; no response body."
+  },
+  {
+    "url": "http://120.40.102.234/fzbdcdj-map/",
+    "reason": "Alternate HTTP port timed out after 15 seconds; no response body."
+  },
+  {
+    "url": "https://120.40.102.234:9210/fzbdcdj-map/",
+    "reason": "Configured host/port over HTTPS refused the TCP connection; no TLS bypass used."
+  },
+  {
+    "url": "https://120.40.102.234/fzbdcdj-map/",
+    "reason": "HTTPS default port timed out; no TLS bypass used."
+  },
+  {
+    "url": "https://zrzy.fuzhou.gov.cn/",
+    "reason": "Prior retained probe had no HTTP response through the client proxy."
+  },
+  {
+    "url": "https://data.fuzhou.gov.cn/",
+    "reason": "Prior retained probe had no HTTP response through the client proxy."
+  },
+  {
+    "url": "https://fj.tianditu.gov.cn/home/",
+    "reason": "Prior retained probe had no HTTP response through the client proxy."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "Prior retained probe did not expose a Fuzhou cadastral parcel layer; current provincial evidence treats it as a general map platform/basemap."
+  }
+]

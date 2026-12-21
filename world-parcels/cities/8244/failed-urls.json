@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://arochukwu.abiastate.gov.ng/",
+    "reason": "DNS resolution failed; no city portal endpoint. This is an access/host failure, not evidence that the LGA lacks a cadastre."
+  },
+  {
+    "url": "https://arochukwu.abiastate.gov.ng/gis",
+    "reason": "DNS resolution failed; no city GIS endpoint."
+  },
+  {
+    "url": "https://landsandhousing.abiastate.gov.ng/services/",
+    "reason": "HTTP 403 Cloudflare managed challenge; ordinary anonymous GET could not inspect the ministry page. The same service description was available through the official search result and was not treated as parcel geometry."
+  },
+  {
+    "url": "https://www.abiastate.gov.ng/land",
+    "reason": "HTTP 403 Cloudflare managed challenge; no parcel service could be inspected at this route."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=parcel&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=cadastral&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no cadastral resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=land&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no land resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=Abia&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no Abia resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=Arochukwu&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no Arochukwu resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?page=1&search=Nigeria&search_fields=title&search_fields=abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "HTTP 200 JSON with total=0; no Nigeria resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities; 26 current feature types, none cadastral/parcel."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities; 26 current feature types, none cadastral/parcel."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Aparcels&outputFormat=application%2Fjson&bbox=7.8902263366%2C5.3908573666%2C7.8922263366%2C5.3928573666%2CEPSG%3A4326&count=10",
+    "reason": "HTTP 200 FeatureCollection with totalFeatures=0. The layer's advertised extent excludes Arochukwu; zero is not treated as citywide absence."
+  },
+  {
+    "url": "https://abiastate.gov.ng/local-governments-3/"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/services/property"
+  },
+  {
+    "url": "https://osgof.gov.ng/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/developer/"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/search"
+  },
+  {
+    "url": "https://services.abiastate.gov.ng/land/survey"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+]

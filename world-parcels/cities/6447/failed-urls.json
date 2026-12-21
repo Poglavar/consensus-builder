@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Colchester_Borough_Council.zip",
+    "reason": "Initial anonymous request returned an HTTP 302 to the same path rather than archive bytes; ordinary public session/bootstrap retry later succeeded through the signed publisher redirect."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled; the official downloadable GML archive is the usable vector route."
+  },
+  {
+    "url": "https://www.new.colchester.gov.uk/planning/search-and-comment/planning-map",
+    "reason": "Accessible official planning/building-control map, but no general cadastral parcel layer was evidenced."
+  },
+  {
+    "url": "https://colchester.statmap.co.uk/",
+    "reason": "Council interactive map route is for planning/building-control and base-map information; no safe cadastral parcel vector response was evidenced."
+  },
+  {
+    "url": "https://www.planvu.co.uk/cbc/",
+    "reason": "Accessible Local Plan/proposals map; planning policy geometry, not cadastral parcels."
+  },
+  {
+    "url": "https://www.new.colchester.gov.uk/local-land-charges",
+    "reason": "Accessible local land-charge search/procedure page, not a general cadastral parcel geometry service."
+  },
+  {
+    "url": "https://www.essexhighways.org/highway-schemes-and-developments/adoptions-and-land/land-charges",
+    "reason": "Accessible regional highway/land-charge procedure page, not a general cadastral parcel geometry service."
+  }
+]

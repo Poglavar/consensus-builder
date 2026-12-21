@@ -1,14 +1,78 @@
 [
   {
-    "url": "https://bnrp.weihai.gov.cn/art/2024/3/12/art_79189_2711410.html"
+    "url": "https://bnrp.weihai.gov.cn/art/2024/3/12/art_79189_2711410.html",
+    "reason": "Supplied historical failure; current retry returned HTTP 200 and was used as purpose evidence."
   },
   {
-    "url": "https://bnrp.weihai.gov.cn/"
+    "url": "https://bnrp.weihai.gov.cn/",
+    "reason": "Supplied historical failure; current retry returned HTTP 200."
   },
   {
-    "url": "https://www.weihai.gov.cn/art/2016/9/27/art_59749_3322.html"
+    "url": "https://www.weihai.gov.cn/art/2016/9/27/art_59749_3322.html",
+    "reason": "Supplied historical failed route; not retried because it is not a current parcel endpoint."
   },
   {
-    "url": "http://www.sdmap.gov.cn/index.html"
+    "url": "http://www.sdmap.gov.cn/index.html",
+    "reason": "Supplied historical HTTP route; normalized HTTPS route returned HTTP 200, so no current failure was inferred."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=15&x=27645&y=12690&shape=shape",
+    "reason": "HTTP 400 code=308010; direct tile-style request did not produce a feature response."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "HTTP 400 code=308010; anonymous WFS capabilities unavailable."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&REQUEST=GetCapabilities",
+    "reason": "HTTP 400 code=308010; case variant failed."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&request=GetCapabilities&service=WFS",
+    "reason": "HTTP 400 code=308010; parameter variant failed."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wfs&request=GetCapabilities&service=wfs&version=1.0.0&tk=9cc3e9deb3cf643b6f133717c333d16d",
+    "reason": "HTTP 403; response says the embedded key is disabled. No access-control bypass was attempted."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=table&tablename=djq063022",
+    "reason": "HTTP 400 code=308010 on direct POST; the official no-login proxy returned only the non-parcel diagnostic layer."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "HTTP 500 JSON service failure; no repeated retry."
+  },
+  {
+    "url": "https://data.weihai.gov.cn/weihai/catalog/index?filterParam=org_code&filterParamCode=113710000043590455&page=1&from=index",
+    "reason": "DNS resolution failure in this environment; no dataset metadata was obtained."
+  },
+  {
+    "url": "https://zwfw.sd.gov.cn/",
+    "reason": "Bounded 25-second timeout with no response; no login or bypass attempted."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/map.html"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceCataList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/layer/noLogin/getInfo"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getColumnList"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getTbListPage"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/getResourceOver"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022"
   }
 ]

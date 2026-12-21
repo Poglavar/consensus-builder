@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS certificate is self-signed; no certificate exception authorized."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP 302 redirected to the same TLS-failing HTTPS host."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS certificate is self-signed; no bypass attempted."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Empty reply from host; no capabilities or parcel response."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "TLS issuer verification failed; no certificate exception authorized."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Web fetch timed out; no public Chiro parcel route was exposed in available indexed material."
+  },
+  {
+    "url": "https://chirocity.gov.et/online-services/"
+  },
+  {
+    "url": "https://chirocity.gov.et/documents/"
+  },
+  {
+    "url": "https://chirocity.gov.et/departments/"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromialand.et/"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/om/node/114"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsname=EPSG:4326&bbox=40.864,9.077,40.868,9.081"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsname=EPSG:4326&maxFeatures=3"
+  },
+  {
+    "url": "https://pdfcoffee.com/cadastral-project-gr-2-pdf-free.html"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/oromia-regional-state-administrative-boundary"
+  },
+  {
+    "url": "https://www.scribd.com/document/832860587/1tcoda-Bultum-University-1"
+  },
+  {
+    "url": "https://gisgp.com/boundaries/ethiopia/oromia"
+  }
+]

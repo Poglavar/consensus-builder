@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://georisk.gouv.bj/",
+    "reason": "Direct GET timed out after 30 seconds; no response body."
+  },
+  {
+    "url": "https://georisk.gouv.bj/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Direct WFS GetCapabilities timed out after 20 seconds; no response body."
+  },
+  {
+    "url": "https://www.cadastre.bj/",
+    "reason": "TLS certificate verification failed (curl error 60); no certificate exception was authorized or used."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "admission preflight did not approve exactly this city: [2026-10-20T11:43:01.809Z] plan: 0 cities to admit, 0 to switch source, 1 refused\n[2026-10-20T11:43:01.811Z] by source: {}\n[2026-10-20T11:43:01.811Z] refused 670 Aplahoué: candidate coordinate contract differs from the production catalog\n[2026-10-20T11:43:01.811Z] dry run: nothing written (pass --apply)"
+  },
+  {
+    "url": "https://public.centresurveillancesanitaire.gouv.bj/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Alternate official-domain retry timed out after 20 seconds; no response body."
+  }
+]

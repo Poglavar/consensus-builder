@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://las.oysglands.com/search/property-search",
+    "reason": "403"
+  },
+  {
+    "url": "https://las.oysglands.com/search/survey-search",
+    "reason": "403"
+  },
+  {
+    "url": "https://maps-server.oysglands.com/",
+    "reason": "HTTP 200 empty redirect-only response to OYOGSIS; no anonymous parcel viewer/API."
+  },
+  {
+    "url": "https://maps-server.oysglands.com/index.php",
+    "reason": "Same redirect-only response; no parcel layer or configuration."
+  },
+  {
+    "url": "https://dspr.oysglands.com/",
+    "reason": "HTTP 307 login redirect."
+  },
+  {
+    "url": "https://dspr.oysglands.com/auth/login",
+    "reason": "HTTP 200 login wall; no anonymous parcel geometry route."
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/oyo-giss.html",
+    "reason": "Official land/GIS prose and building/property-point description, but no public cadastral parcel polygons or endpoint."
+  },
+  {
+    "url": "https://oyogsis.oysglands.com/",
+    "reason": "Official service landing page only; no anonymous map/API configuration."
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/survey-search.html",
+    "reason": "Official survey-registry procedure points to the login-gated DSPR; no public parcel polygons."
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/property-search.html",
+    "reason": "Official property-search procedure points to the 403-blocked LAS application; no public parcel polygons."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Federal cadastral-service prose only; no public layer, download, or Igbo Ora geometry."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?filter%7Bresource_type.in%7D=dataset&page=1&page_size=100",
+    "reason": "Public GeoNode API contained 27 non-cadastral resources; no Oyo/Igbo Ora parcel dataset."
+  },
+  {
+    "url": "https://smartlease.ng/",
+    "reason": "Private marketed estate plots outside Igbo Ora; excluded by parcel-source policy."
+  },
+  {
+    "url": "https://oyostate.gov.ng/local-governments/"
+  }
+]

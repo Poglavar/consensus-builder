@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services/Hosted/PREDIOS_TITULADOS_MIGRADOS/FeatureServer",
+    "reason": "403"
+  },
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services/Hosted/Fincas_tituladas_v1/FeatureServer",
+    "reason": "403"
+  },
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services/Hosted/FINCAS_MADRES/FeatureServer",
+    "reason": "403"
+  },
+  {
+    "url": "https://datos-geomupa.opendata.arcgis.com/",
+    "reason": "404"
+  },
+  {
+    "url": "https://datos-geomupa.opendata.arcgis.com/api/search/v1?q=catastro",
+    "reason": "401"
+  },
+  {
+    "url": "https://geo-01.innovacion.gob.pa/",
+    "reason": "502"
+  },
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services?f=pjson",
+    "reason": "HTTP 403 Cloudflare managed challenge on the direct anonymous service-directory request."
+  },
+  {
+    "url": "https://datos-geomupa.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",
+    "reason": "HTTP 404; no catalog feed."
+  },
+  {
+    "url": "https://gis.dep.pa.gov/depgisprd/rest/services?f=pjson",
+    "reason": "Direct service-directory request timed out after 20 seconds; no parcel result was obtained."
+  },
+  {
+    "url": "https://gis.dep.pa.gov/depgisprd/rest/services/Parcels/PA_Parcels/MapServer?f=pjson",
+    "reason": "HTTP 200 but wrong geography: Pennsylvania parcel service, not Panama."
+  },
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services/Hosted/PREDIOS_TITULADOS_MIGRADOS/FeatureServer/0"
+  },
+  {
+    "url": "https://mupa.gob.pa/la-alcaldia-de-panama-lanza-geomupa-el-nuevo-portal-de-datos-abiertos-con-informacion-geoespacial-del-distrito/"
+  },
+  {
+    "url": "https://sigigntg.anati.gob.pa/arcgisserver/rest/services/Hosted"
+  }
+]

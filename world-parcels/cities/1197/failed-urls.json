@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS verification failed on self-signed certificate; no exception used."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed on self-signed certificate; no exception used."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/",
+    "reason": "Empty HTTP reply."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "HTTP redirect to HTTPS; the target was blocked by certificate verification."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS verification failed on self-signed certificate; no WFS capabilities or layer schema observed."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Empty HTTP reply; no capabilities response."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP redirect to HTTPS; no capabilities response."
+  },
+  {
+    "url": "https://data.moa.gov.et/",
+    "reason": "TLS verification failed; official mirror catalog could not be queried directly."
+  },
+  {
+    "url": "http://data.moa.gov.et/api/3/action/package_search?q=Tepi",
+    "reason": "Redirected to HTTPS, then failed certificate verification; no Tepi parcel search response."
+  },
+  {
+    "url": "https://south-west-ethiopia.mui.gov.et/",
+    "reason": "Official regional land/cadastre branch is a coming-soon maintenance page with no parcel service."
+  },
+  {
+    "url": "https://southwestcommunications.gov.et/",
+    "reason": "Regional official site timed out during fetch; no parcel endpoint observed."
+  },
+  {
+    "url": "https://www.southwestregion.gov.et/",
+    "reason": "Regional official site timed out during fetch; no parcel endpoint observed."
+  },
+  {
+    "url": "https://data.gov.et/dataset/spacescienceandgeospatial/resource/2bfaaca3-a86b-4ad6-87f5-19a77af5d517"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://mui.gov.et/geospatial-information/"
+  },
+  {
+    "url": "https://www.southwestregiontib.gov.et/"
+  },
+  {
+    "url": "https://pubs.sciepub.com/jgg/7/4/3/index.html"
+  },
+  {
+    "url": "https://pubs.sciepub.com/jgg/7/4/3/image/fig7.png"
+  }
+]

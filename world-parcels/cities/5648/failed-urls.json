@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Buckinghamshire_Council.zip",
+    "reason": "Initial direct anonymous GET returned an HTTP 302 self-redirect loop. The same official URL succeeded after an ordinary page GET established the anonymous publisher cookie; this is a transport behavior, not evidence of missing data."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Broxtowe_Borough_Council.zip",
+    "reason": "Erroneous page-link probe returned the same-path HTTP 302 self-redirect; it was not used for Aylesbury research."
+  }
+]

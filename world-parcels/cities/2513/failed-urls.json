@@ -8,12 +8,76 @@
     "reason": "404"
   },
   {
-    "url": "https://bhumi.atrbpn.go.id/"
+    "url": "https://bhumi.atrbpn.go.id/",
+    "reason": "Prior city evidence records unsuccessful access; known provider and not retried."
   },
   {
-    "url": "https://www.atrbpn.go.id/berita/tepat-di-momen-hantaru-2026-implementasi-perintis-10-hari-diperluas-hingga-ke-95-kantah"
+    "url": "https://www.atrbpn.go.id/berita/tepat-di-momen-hantaru-2026-implementasi-perintis-10-hari-diperluas-hingga-ke-95-kantah",
+    "reason": "Prior city evidence records unsuccessful access; national agency news, not a parcel vector endpoint."
   },
   {
-    "url": "https://pematangsiantar.go.id/artikel/wesly-diwakili-herlina-terima-audiensi-kepala-kantor-pertanahan-pematangsiantar"
+    "url": "https://pematangsiantar.go.id/artikel/wesly-diwakili-herlina-terima-audiensi-kepala-kantor-pertanahan-pematangsiantar",
+    "reason": "Prior city evidence records unsuccessful access; article provides registry context but no parcel geometry."
+  },
+  {
+    "url": "https://bpkd.pematangsiantar.go.id/",
+    "reason": "HTTP 403 Cloudflare challenge; no public parcel service could be inspected."
+  },
+  {
+    "url": "https://layananpbb.pematangsiantar.go.id/",
+    "reason": "HTTP 200 old Bitnami default page; no municipal tax or parcel service was available."
+  },
+  {
+    "url": "https://layananbphtb.pematangsiantar.go.id/",
+    "reason": "Connection failure; no public service response."
+  },
+  {
+    "url": "https://pustaha.pematangsiantar.go.id/",
+    "reason": "HTTP 403 Cloudflare challenge on direct request; indexed content did not expose cadastral polygons."
+  },
+  {
+    "url": "https://kot-pematangsiantar.atrbpn.go.id/",
+    "reason": "HTTP 200 React shell only; no public parcel vector endpoint exposed."
+  },
+  {
+    "url": "https://kot-pematangsiantar.atrbpn.go.id/infografis/fitur-sentuh-tanahku",
+    "reason": "HTTP 200 same React shell; procedure information did not expose parcel geometry."
+  },
+  {
+    "url": "https://kot-pematangsiantar.atrbpn.go.id/berita",
+    "reason": "HTTP 200 same React shell; no public parcel vector endpoint exposed."
+  },
+  {
+    "url": "https://geoportal.sumutprov.go.id/index.html",
+    "reason": "HTTP 404; old provincial geoportal route unavailable."
+  },
+  {
+    "url": "https://sadaina.sumutprov.go.id/",
+    "reason": "DNS resolution failed during bounded probe."
+  },
+  {
+    "url": "https://onemap.big.go.id/",
+    "reason": "Connection failure during bounded probe; no parcel response obtained."
+  },
+  {
+    "url": "https://sipintar.sumutprov.go.id/peta"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/mprx/service"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigs/umum/wms"
+  },
+  {
+    "url": "https://simpatig.big.go.id/index.php/peta/detail/654"
+  },
+  {
+    "url": "https://ruangsatu.id/map"
+  },
+  {
+    "url": "https://bpkd.pematangsiantar.go.id/download"
+  },
+  {
+    "url": "https://www.djkn.kemenkeu.go.id/kpknl-pematangsiantar/baca-berita/41578/KPKNL-Pematangsiantar-Gelar-Kegiatan-Pemutakhiran-Data-BMN-Tanah-untuk-Penyusunan-Informasi-Geopasial-Tematik.html"
   }
 ]

@@ -4,43 +4,90 @@
     "reason": "404"
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://mide.monterrey.gob.mx/api/v2/resources?page=N&page_size=10",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/api/v2/resources?page=N&page_size=10"
+    "url": "https://mide.monterrey.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.36%2C25.66%2C-100.35%2C25.67%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.36%2C25.66%2C-100.35%2C25.67%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.32%2C25.68%2C-100.31%2C25.69%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.32%2C25.68%2C-100.31%2C25.69%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.58%2C-100.29%2C25.59%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.58%2C-100.29%2C25.59%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.285%2C25.712%2C-100.279%2C25.717%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.285%2C25.712%2C-100.279%2C25.717%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.25%2C25.7%2C-100.24%2C25.71%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.25%2C25.7%2C-100.24%2C25.71%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.75%2C-100.29%2C25.76%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.75%2C-100.29%2C25.76%2CEPSG%3A4326&maxFeatures=3"
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Cgeom&featureid=predios_2023.372221",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Cgeom&featureid=predios_2023.372221"
+    "url": "https://mide.monterrey.gob.mx/geoserver/rest/layers/geonode:predios_2023.json",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/geoserver/rest/layers/geonode:predios_2023.json"
+    "url": "https://mide.monterrey.gob.mx/",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://mide.monterrey.gob.mx/"
+    "url": "https://mapas.implancmty.org/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 401 Basic authentication challenge; no retries."
+  },
+  {
+    "url": "https://mapas.implancmty.org/geoserver/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 401 Basic authentication challenge; no retries."
+  },
+  {
+    "url": "https://mapas.implancmty.org/geoserver/wms?service=WMS&request=GetCapabilities&version=1.1.1",
+    "reason": "HTTP 401 Basic authentication challenge; no retries."
+  },
+  {
+    "url": "https://visor.implancmty.org/map_details/by_coordinates",
+    "reason": "Viewer proxy returned HTTP 422 without CSRF and HTTP 500 with the page CSRF cookie/token; no geometry."
+  },
+  {
+    "url": "https://catastro.ircnl.gob.mx/sgcnl/",
+    "reason": "Official route is a username/password login; direct curl also failed TLS certificate-chain verification, and TLS verification was not disabled."
+  },
+  {
+    "url": "https://catalogodatos.nl.gob.mx/api/3/action/package_search?q=catastro%20predios&rows=100",
+    "reason": "HTTP 403 catalog API response; no parcel resource."
+  },
+  {
+    "url": "https://visor.implancmty.org/"
+  },
+  {
+    "url": "https://visor.implancmty.org/assets/controllers/maps_controller-4235405c03acc67db4d333ae40b45bf6bca516c0368c18ce5450d53b81f2e073.js"
+  },
+  {
+    "url": "https://visor.ircnl.gob.mx/"
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/api/v2/resources?filter%7Bresource_type%7D=dataset&filter%7Bgroup.name%7D=dgpdi&filter%7Bcategory.identifier%7D=catastro&page=1&page_size=100&search_fields=title"
+  },
+  {
+    "url": "https://mapas.implancmty.org/geoserver/wfs"
   }
 ]

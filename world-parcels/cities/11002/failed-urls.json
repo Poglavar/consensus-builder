@@ -1,0 +1,65 @@
+[
+  {
+    "url": "http://zygh.czs.gov.cn/",
+    "reason": "HTTP 503 anti-bot/core shell; no municipal viewer configuration or parcel geometry."
+  },
+  {
+    "url": "https://zygh.czs.gov.cn/",
+    "reason": "HTTP 503 anti-bot/core shell; no municipal viewer configuration or parcel geometry."
+  },
+  {
+    "url": "https://zygh.czs.gov.cn/17840/17844/17900/content_3780675.html",
+    "reason": "Official map-publication URL was inaccessible to the web fetcher; it is a map-publication page, not evidence of a parcel-vector endpoint."
+  },
+  {
+    "url": "http://www.hunanbdc.com.cn:7388/",
+    "reason": "Anonymous connection timed out after 20 seconds."
+  },
+  {
+    "url": "https://www.hunanbdc.com.cn:7388/",
+    "reason": "Anonymous connection timed out after 20 seconds."
+  },
+  {
+    "url": "http://www.hunanbdc.com.cn:7388/login2",
+    "reason": "Anonymous connection timed out after 15 seconds; no login or credentials used."
+  },
+  {
+    "url": "https://www.hunanbdc.com.cn:7388/login2",
+    "reason": "Anonymous connection timed out after 15 seconds; no login or credentials used."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/CHENZHOU/CHENZHOU/portal/map/index.html",
+    "reason": "Direct request timed out after 20 seconds; the indexed official page reported no city-level service and no parcel layer was observed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Direct request timed out after 20 seconds; no viewer configuration was obtained."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "DNS resolution failed from this environment; no national parcel route was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 502 CloudWAF/router response; no catalogue record or parcel endpoint was obtained."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF access denial; no national parcel endpoint was obtained and no bypass was attempted."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/v3/zndb.jsp?areacode=430621999000&themeId=43TC15012000"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/subApp/resources/index.html"
+  },
+  {
+    "url": "https://hn.rednet.cn/content/646740/58/12758726.html"
+  },
+  {
+    "url": "https://cz.rednet.cn/content/646848/59/13731458.html"
+  },
+  {
+    "url": "https://www.hunan.gov.cn/topic/yjsycb/xdls/202308/t20230812_29458137.html"
+  }
+]

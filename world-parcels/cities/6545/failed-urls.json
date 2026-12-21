@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://haut-katanga.gouv.cd/wp-json/wp/v2/search?search=cadastre&per_page=100",
+    "reason": "HTTP 200, zero results; no cadastral source."
+  },
+  {
+    "url": "https://haut-katanga.gouv.cd/wp-json/wp/v2/search?search=parcelle&per_page=100",
+    "reason": "HTTP 200, zero results; no parcel source."
+  },
+  {
+    "url": "https://haut-katanga.gouv.cd/cadastre",
+    "reason": "HTTP 404; no provincial cadastral viewer at this route."
+  },
+  {
+    "url": "https://haut-katanga.gouv.cd/services/pression-fonciere/",
+    "reason": "HTTP 200 land-conflict/concession service; no parcel geometry or download."
+  },
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "Anonymous route is authentication-gated and current public coverage excludes Haut-Katanga; no geometry."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "HTTP 200 but no concrete public GIS endpoint; configured action is only an archive page anchor."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/docs/resources",
+    "reason": "HTTP 200 but cartographic archive link exposes no vector download or map service."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/api/documents?view=catalog",
+    "reason": "HTTP 200 document metadata only; no parcel feature source."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf",
+    "reason": "Official scanned 28-page programme publication; no polygons, schema, CRS, IDs, or feature service."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes",
+    "reason": "Formal identity/document-based land search; no anonymous parcel polygons."
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671",
+    "reason": "Procedure description for paid register consultation; no public parcel polygon service."
+  }
+]

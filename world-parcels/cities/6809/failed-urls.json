@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.sindhzameen.gos.pk/Default.aspx",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://map.sindhzameen.gos.pk/Sindh_Map.aspx",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/maps.aspx",
+    "reason": "One bounded GET attempt timed out after 25 seconds; a retry succeeded with HTTP 200."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Sindh_Map.aspx",
+    "reason": "The web fetch route timed out, although a direct bounded GET later succeeded with HTTP 200; the successful direct response was retained as the current evidence."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Images/taluka_maps/meerpurkhas.png",
+    "reason": "One bounded image GET timed out after 20 seconds; a retry succeeded with HTTP 200 and returned a raster taluka overview, not parcel polygons."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx?district=Mirpur+Khas",
+    "reason": "The attempted deh-244 POST returned HTTP 302 to /map/error.aspx?aspxerrorpath=/map/Taluka.aspx; no geometry or vector response was returned."
+  },
+  {
+    "url": "https://rsusindh.gov.pk/programs/onlineGIS.php?district=Mirpurkhas",
+    "reason": "The web fetch route returned a verification loader; direct GET succeeded but exposed only a school/education Google My Maps iframe, not parcels."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/Default.aspx"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx?district=Mirpur%20Khas"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx/bindTaluka"
+  },
+  {
+    "url": "https://bor.sindh.gov.pk/geodatabase"
+  }
+]

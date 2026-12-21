@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.liuyang.gov.cn/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "http://www.liuyang.gov.cn/zwgk/sjkf/index.html",
+    "reason": "404"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/index.html",
+    "reason": "timeout/direct fetch; indexed web route redirected to the platform root"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "http://hunan.tianditu.gov.cn/TDTHN/portal/index.html",
+    "reason": "timeout after 15 seconds"
+  },
+  {
+    "url": "http://222.240.131.84/natureweb3/surveyinspectweb.html",
+    "reason": "timeout after 15 seconds"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "502"
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/",
+    "reason": "timeout after 15 seconds"
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/serviceguideck.jsp?approve_id=D11E78C9D11ACE99E053671515AC7764&areacode=430181999000",
+    "reason": "HTTP 200 procedure-only page; no anonymous parcel geometry, layer, or download endpoint."
+  },
+  {
+    "url": "http://www.cehuifuwu.cn/",
+    "reason": "Survey-service homepage was reachable after redirect but exposed only a generic JavaScript service shell, not a first-party parcel dataset or polygon service."
+  },
+  {
+    "url": "http://www.webmap.cn/tempStore.do?method=siteView&storeId=21&sss=3",
+    "reason": "Hunan catalog link redirected to HTTPS and returned HTTP 418 WAF; no bypass attempted."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/CHANGSHA/LIUYANG/portal/map/index.html",
+    "reason": "Current-looking Liuyang node route was not accessible in the indexed web route; no service was established."
+  }
+]

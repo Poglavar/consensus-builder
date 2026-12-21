@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/061c4439750f4b0cab2f6c9f0242a17e/data?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/2acda9c2a2734e99ac53832e5b94d07d/data?f=json",
+    "reason": "403"
+  },
+  {
+    "url": "https://gogis.org/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.gogis.org/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "http://gogis.org/",
+    "reason": "403"
+  },
+  {
+    "url": "http://www.gogis.org/",
+    "reason": "403"
+  },
+  {
+    "url": "https://gogis.ng/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://gis.gombestate.gov.ng/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://abdulbellotongo.wixsite.com/gombe-geographic-i-2",
+    "reason": "GOGIS information page was reachable but exposed only agency/procedure prose and no public parcel API, viewer service or polygon download."
+  },
+  {
+    "url": "https://gombegis.ng/home/",
+    "reason": "HTTP 200 static GOGIS page exposed no public parcel API, viewer service or polygon download."
+  },
+  {
+    "url": "https://gombegis.ng/download/",
+    "reason": "HTTP 200 page contained no parcel file or public service link."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities contained no cadastral, parcel, plot or property layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "National cadastral-service catalogue was reachable but exposed no public Gombe/Bajoga parcel layer or download."
+  },
+  {
+    "url": "https://nigeria.africageoportal.com/search?categories=final%2520version",
+    "reason": "HTTP 200 catalog/group search exposed no cadastral parcel service."
+  },
+  {
+    "url": "https://services7.arcgis.com/35ZGHqz99uyazmJH/arcgis/rest/services/Gombe_SFTAS_WFL1/FeatureServer/1"
+  }
+]

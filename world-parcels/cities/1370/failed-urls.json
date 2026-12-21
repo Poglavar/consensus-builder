@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=2.050000%2C6.300000%2C2.120000%2C6.420000%2CEPSG%3A4326&count=3&startIndex=0&propertyName=nup%2Cboundary",
+    "reason": "HTTP 400: service rejected natural-order paging because the layer has no primary key; corrected request added sortBy=nup and succeeded."
+  },
+  {
+    "url": "https://georisk.gouv.bj/geoserver/geonode/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTPS request timed out after 30 seconds; no parcel response obtained."
+  },
+  {
+    "url": "https://www.geobenin.bj/",
+    "reason": "DNS resolution failed; no portal response obtained."
+  },
+  {
+    "url": "https://geobenin.bj/",
+    "reason": "DNS resolution failed; no portal response obtained."
+  },
+  {
+    "url": "https://andf.bj/",
+    "reason": "Web open timed out; dedicated official /cadastre/ page remained available and was used."
+  },
+  {
+    "url": "https://georisk.gouv.bj/datasets",
+    "reason": "Web open timed out; search result was catalog context only and no GeoRisk geometry was relied on."
+  },
+  {
+    "url": "https://www.jgeomatiques.esigtbenin.com/presentation/session1_Foncier/IGN_Sciences_technologie_geomatiques-Cadastre.pdf",
+    "reason": "Web open returned 502; no geometry or service configuration was obtained."
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "Reused the production WFS adapter; five focused tests passed. The qualifier exited 0: cadastral classification passed, three native NUPs returned usable polygons with stable geometry across independent reads, and candidate/cache hashes verified. Citywide completeness, alignment, currentness and reuse terms remain follow-ups."
+  }
+]

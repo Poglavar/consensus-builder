@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.isofmap.bg/",
+    "reason": "TLS certificate subject-name mismatch for www.isofmap.bg; HTTPS was not bypassed. The official viewer was reachable over its published HTTP route."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 200 exception response: WFS request not enabled in the public MapServer configuration."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?service=WFS&version=1.1.0&request=DescribeFeatureType&typename=cad_immovable&outputformat=SFE_XMLSCHEMA",
+    "reason": "HTTP 200 exception response: WFS request not enabled for DescribeFeatureType."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cad_immovable&QUERY_LAYERS=cad_immovable&CRS=EPSG:4326&BBOX=42.682001,23.323803,42.683001,23.324803&WIDTH=101&HEIGHT=101&I=50&J=50&INFO_FORMAT=application/json",
+    "reason": "WMS exception: missing required STYLES parameter."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cad_immovable&QUERY_LAYERS=cad_immovable&STYLES=&CRS=EPSG:4326&BBOX=42.682001,23.323803,42.683001,23.324803&WIDTH=101&HEIGHT=101&I=50&J=50&INFO_FORMAT=application/json",
+    "reason": "WMS exception: application/json is not an advertised GetFeatureInfo format."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cad_immovable&QUERY_LAYERS=cad_immovable&STYLES=&CRS=EPSG:4326&BBOX=42.682001,23.323803,42.683001,23.324803&WIDTH=101&HEIGHT=101&I=50&J=50&INFO_FORMAT=application/vnd.ogc.gml",
+    "reason": "Valid GML GetFeatureInfo response with zero features at the exact point window; not treated as citywide absence."
+  },
+  {
+    "url": "http://www.isofmap.bg/owsmap?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=cad_immovable&OUTPUTFORMAT=GML3&SRSNAME=EPSG:7801&BBOX=321650,4729680,321780,4729810,EPSG:7801&MAXFEATURES=10",
+    "reason": "Valid empty FeatureCollection caused by using the opposite EPSG:7801 axis order; corrected northing,easting BBOX requests returned positive polygons."
+  }
+]

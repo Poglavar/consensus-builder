@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.minia.gov.eg/",
+    "reason": "Official Minya Governorate homepage timed out after a bounded 20-second anonymous request; no retry storm or bypass was attempted."
+  },
+  {
+    "url": "https://magic.minya.gov.eg/Surveying/Account/Login",
+    "reason": "The formerly indexed surveying-login route currently returns the MAGIC marketing SPA shell, not a usable anonymous map/login service or parcel API."
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official ESA geoportal page returned agency/certified-company information, not a parcel-vector service or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Official ESA map page returned a raster image map with a Minya JPEG link; no parcel polygons or vector service were exposed."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "The official route is a survey-statement procedure rather than a polygon source; direct TLS-verified request failed because the host certificate was expired, and TLS verification was not disabled."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Exact direct request URL attempted; TLS verification failed because the host certificate was expired."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "HTTPS request timed out after 15 seconds without an HTTP response."
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "HTTP request also timed out after 15 seconds without an HTTP response."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  }
+]

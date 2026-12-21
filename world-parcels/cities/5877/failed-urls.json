@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Canonical dataset-page GET hit the service's redirect loop from this environment; the same official page succeeded with ?back=true."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Elmbridge_Borough_Council.zip",
+    "reason": "The first direct anonymous GET self-redirected to the same path because the catalogue session was absent; a public catalogue session then produced the signed download and HTTP 200 ZIP."
+  },
+  {
+    "url": "https://www.elmbridge.gov.uk/explore-elmbridge-1",
+    "reason": "Direct anonymous GET returned HTTP 403 from this environment; the official page was still discoverable and the separate Elmbridge e-maps/property-explorer route was fetched successfully."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Official Elmbridge INSPIRE parcels are accessible, but the tested publisher routes cannot provide the complete bounded spatial reads required by the app within this task byte policy. Live ETag-pinned ZIP metadata declares one DEFLATE GML member with 8,999,348 compressed and 63,310,856 extracted bytes: 72,310,204 combined, above the 67,108,864-byte active-city cap even before metadata or repeat reads. The archive has no spatial index member. HTTP ranges permit early exact-ID prefix reads, not com"
+  }
+]

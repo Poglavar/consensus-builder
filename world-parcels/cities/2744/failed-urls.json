@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://www.dgi.impots.gov.bf/",
+    "reason": "TLS certificate hostname mismatch; verification was not bypassed."
+  },
+  {
+    "url": "https://sif.bf/api/public/parcelles/autocomplete?search=FADA",
+    "reason": "HTTP 400 BAD_REQUEST; broad public parcel autocomplete did not return geometry."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/recuperer_features?workspace=cadastrebf&nomCouche=plan_cadastre_parcelles&srsName=EPSG:4326&filtre=BBOX%28geom%2C0.355356804438271%2C12.0494982749947%2C0.375356804438271%2C12.0694982749947%29",
+    "reason": "HTTP 200 but zero features for the diagnostic BBOX filter; the full commune response was positive, so this is an endpoint/filter limitation rather than evidence of absence."
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities response contained zero FeatureType entries; no actionable Fada WFS layer."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=12.0594982749947&minY=0.365356804438271&maxX=12.0594982749947&maxY=0.365356804438271",
+    "reason": "Diagnostic reversed latitude/longitude order returned zero features; queue point was preserved and not shifted."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.355356804438271&minY=12.0494982749947&maxX=0.375356804438271&maxY=12.0694982749947&paging=false",
+    "reason": "Old eCadastre conventional-order central bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.365356804438271&minY=12.0594982749947&maxX=0.365356804438271&maxY=12.0594982749947",
+    "reason": "Old eCadastre exact-point request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.375356804438271&minY=12.0694982749947&maxX=0.355356804438271&maxY=12.0494982749947&paging=false",
+    "reason": "Old eCadastre central bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=0.415356804438271&minY=12.1094982749947&maxX=0.315356804438271&maxY=12.0094982749947&paging=false",
+    "reason": "Old eCadastre wider bounded request returned zero features; this is not evidence of citywide absence."
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/recuperer_features",
+    "reason": "inputs changed during qualification"
+  },
+  {
+    "url": "https://sif.bf/api/geoserver/recuperer_features?workspace=cadastrebf&nomCouche=plan_cadastre_parcelles&srsName=EPSG:4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sif.bf/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.sif.bf/",
+    "reason": "Current direct HTTPS fetch timed out after a bounded request."
+  },
+  {
+    "url": "http://sif.bf/",
+    "reason": "Current direct HTTP fetch timed out; no access-control or TLS bypass was attempted."
+  },
+  {
+    "url": "http://www.sif.bf/",
+    "reason": "Current direct HTTP fetch timed out; no access-control or TLS bypass was attempted."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson?minX=-999999&minY=-999999&maxX=999999&maxY=999999&paging=false",
+    "reason": "HTTP 200 returned 1,000 capped MultiPolygon features from a Bobo-area extent, with no feature intersecting Fada; this diagnostic is not a Fada source response."
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson"
+  },
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/ows"
+  },
+  {
+    "url": "https://www.finances.gov.bf/fileadmin/user_upload/Rapport_NIES_travaux_d_assainissement_de_la_ville_de_Fada_VF.pdf"
+  },
+  {
+    "url": "https://gouvernement.gov.bf/?p=2218"
+  },
+  {
+    "url": "https://dgi.bf/faq-impots-et-taxes-sur-le-foncier/"
+  },
+  {
+    "url": "https://sif.bf/geoserver/cadastrebf/wfs"
+  }
+]

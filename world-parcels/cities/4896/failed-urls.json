@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://datos.mardelplata.gob.ar/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.mardelplata.gob.ar/opendata",
+    "reason": "HTTP 403 Cloudflare challenge; no public parcel-vector route exposed."
+  },
+  {
+    "url": "https://www.mardelplata.gob.ar/documentos/opendata/web%20service%20gis.pdf",
+    "reason": "Official search result exists, but direct web retrieval returned 403 and direct curl returned 400 at the municipal Cloudflare edge. The indexed manual describes a token-gated thematic GIS API, not a usable anonymous cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.mardelplata.gob.ar/documentos/opendata/web%20service%20gis.pdf?download=1",
+    "reason": "HTTP 400 at the municipal Cloudflare edge; query variation did not expose a parcel polygon response."
+  },
+  {
+    "url": "https://www.mardelplata.gob.ar/documentos/opendata/web%20service%20gis.pdf%3F",
+    "reason": "HTTP 403 at the municipal Cloudflare edge; malformed-path variation was not pursued."
+  },
+  {
+    "url": "https://gis.mardelplata.gob.ar/app_mapa_interactivo/planodigital.php",
+    "reason": "DNS resolution failure; no municipal interactive GIS response was obtained."
+  },
+  {
+    "url": "http://gis.mardelplata.gob.ar/app_mapa_interactivo/planodigital.php",
+    "reason": "DNS resolution failure; HTTP fallback did not expose a municipal map service."
+  },
+  {
+    "url": "https://gis.mardelplata.gob.ar/opendata/ws.php",
+    "reason": "DNS resolution failure; the indexed municipal GIS API endpoint was not reachable."
+  },
+  {
+    "url": "http://gis.mardelplata.gob.ar/opendata/ws.php",
+    "reason": "DNS resolution failure; HTTP fallback did not expose the indexed GIS API."
+  },
+  {
+    "url": "https://autogestion.mardelplata.gob.ar/ords/mgp/r/mgpws/sigemiweb/inicio",
+    "reason": "HTTP 403 Cloudflare challenge; no anonymous map or parcel geometry was obtained and no bypass was attempted."
+  },
+  {
+    "url": "https://wms.ign.gob.ar/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200, but the official national WFS capabilities did not contain a cadastral parcel layer; administrative layers such as ign:departamento and ign:municipio are not parcel data."
+  }
+]

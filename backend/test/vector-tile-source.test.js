@@ -1,7 +1,11 @@
 // Parcels rebuilt from a vector-tile snapshot: tile-cut rows are followed into neighbouring tiles,
 // joined, given outline references, and village-seam overlaps resolved like any other source.
-import { describe, expect, it, vi } from 'vitest';
-import { PbfWriter } from 'pbf';
+import assert from 'node:assert/strict';
+import { mock } from 'node:test';
+// Qualification uses node --test; the backend suite uses Vitest. Keep the same assertions in both.
+const { describe, it } = await import(process.env.VITEST ? 'vitest' : 'node:test');
+import { PbfReader, PbfWriter } from 'pbf';
+import { VectorTile } from '@mapbox/vector-tile';
 import { area, bbox as geometryBbox, intersect } from '@turf/turf';
 import { createParcelSource } from '../parcels/sources.js';
 import { OVERLAP_GROUND_POLICY } from '../parcels/overlap-ground.js';
@@ -29,27 +33,35 @@ const rows = {
     F: { props: { ulpin: 'F', parcel_no: '40', village: 'East' }, ring: rect(...at(3900, 3200), ...at(4300, 3500)),
         ringByTile: { [X + 1]: rect(...at(3900, 3200), ...at(4300, 3460)) } },
     G: { props: { ulpin: 'G', parcel_no: '41', village: 'East' }, ring: rect(...at(3900, 3600), ...at(4300, 3900)),
-        ringByTile: { [X + 1]: rect(...at(3900, 3600), ...at(4300, 3700)) } }
+        ringByTile: { [X + 1]: rect(...at(3900, 3600), ...at(4300, 3700)) } },
+    // A shared slanted tile-grid edge with a midpoint present only on I's side.
+    H: { props: { ulpin: 'H', parcel_no: '50', village: 'West' },
+        ring: [[500, 2200], [1000, 2200], [1300, 2800], [500, 2800], [500, 2200]].map(([x, y]) => at(x, y)) },
+    I: { props: { ulpin: 'I', parcel_no: '51', village: 'West' },
+        ring: [[1000, 2200], [1400, 2200], [1400, 2800], [1300, 2800], [1150, 2500], [1000, 2200]].map(([x, y]) => at(x, y)) }
 };
 
 function clipToTile(ring, x, y) {
     const [w, n, e, s] = [x * E - 64, y * E - 64, (x + 1) * E + 64, (y + 1) * E + 64];
+    if (ring.every(([px, py]) => px > w && px < e && py > n && py < s)) {
+        return ring.map(([px, py]) => [px - x * E, py - y * E]);
+    }
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
     const box = [Math.max(Math.min(...xs), w), Math.max(Math.min(...ys), n), Math.min(Math.max(...xs), e), Math.min(Math.max(...ys), s)];
     if (box[0] >= box[2] || box[1] >= box[3]) return null;
     return rect(...box).map(([px, py]) => [px - x * E, py - y * E]);
 }
 
-function encodeTile(x, y, skip = new Set()) {
+function encodeTile(x, y, skip = new Set(), layerName = 'parcels', numberField = 'parcel_no') {
     const features = Object.entries(rows).filter(([key]) => !skip.has(`${key}@${x}`))
         .map(([, row]) => ({ props: row.props, ring: clipToTile(row.ringByTile?.[x] ?? row.ring, x, y) })).filter(row => row.ring);
     const pbf = new PbfWriter();
     if (!features.length) return pbf.finish();
-    const keys = ['ulpin', 'parcel_no', 'village'], values = [];
+    const keys = ['ulpin', numberField, 'village'], values = [];
     const valueIndex = value => { if (!values.includes(value)) values.push(value); return values.indexOf(value); };
-    const encoded = features.map(feature => ({ tags: keys.flatMap((key, index) => [index, valueIndex(feature.props[key])]), ring: feature.ring }));
+    const encoded = features.map(feature => ({ tags: keys.flatMap((key, index) => [index, valueIndex(feature.props[index === 1 ? 'parcel_no' : key])]), ring: feature.ring }));
     pbf.writeMessage(3, (_, layer) => {
-        layer.writeStringField(1, 'parcels');
+        layer.writeStringField(1, layerName);
         layer.writeVarintField(15, 2);
         layer.writeVarintField(5, E);
         for (const key of keys) layer.writeStringField(3, key);
@@ -71,7 +83,7 @@ function encodeTile(x, y, skip = new Set()) {
 
 function provider({ skip } = {}) {
     const urls = [];
-    const fetchImpl = vi.fn(async url => {
+    const fetchImpl = mock.fn(async url => {
         urls.push(String(url));
         const [, x, y] = String(url).match(/\/14\/(\d+)\/(\d+)\.pbf$/).map(Number);
         return new Response(encodeTile(x, y, skip));
@@ -81,80 +93,175 @@ function provider({ skip } = {}) {
 const view = (w, n, e, s) => { const [west, north] = wgs(at(w, n)), [east, south] = wgs(at(e, s)); return [west, south, east, north]; };
 
 describe('vector-tile snapshot parcels', () => {
+    for (const [id, layer] of [['in-up-ncog-tiles', 'NCOG_UttarPradesh_Cadastrals'],
+        ['in-ap-apsac-tiles', 'APSAC_AP_Cadastrals'],
+        ['in-tn-tngis-tiles', 'TNGIS_TN_Cadastrals'],
+        ['in-gj-ncog-tiles', 'NCOG_Gujarat_Cadastrals']]) it(`preserves ${id} decoded geometry while independently repeating the canonical reference`, async () => {
+        const production = { ...descriptor, id, layer };
+        // A bounded synthetic tile exercises the production source rule without retaining provider data.
+        const sourceLayer = new VectorTile(new PbfReader(encodeTile(X, Y))).layers.parcels;
+        const native = Array.from({ length: sourceLayer.length }, (_, index) => sourceLayer.feature(index))
+            .find(row => row.properties.ulpin === 'B').toGeoJSON(X, Y, Z).geometry;
+        const fetchImpl = async url => {
+            const [, x, y] = String(url).match(/\/14\/(\d+)\/(\d+)\.pbf$/).map(Number);
+            return new Response(encodeTile(x, y, new Set(), production.layer));
+        };
+        const first = await createParcelSource(production, { fetchImpl }).queryBounds(view(990, 990, 1310, 1310));
+        const parcel = first.features.find(row => row.properties.sourceProperties.ulpin === 'B');
+        assert.deepEqual(parcel.geometry, native);
+        assert.ok(native.coordinates.flat(2).some(value => value !== Math.round(value * 1e7) / 1e7));
+        const repeated = await createParcelSource(production, { fetchImpl }).queryIds([parcel.id]);
+        assert.deepEqual(repeated.features.map(row => row.id), [parcel.id]);
+        assert.deepEqual(repeated.features[0].geometry, native);
+    });
+
+    for (const [id, layer] of [['in-up-ncog-tiles', 'NCOG_UttarPradesh_Cadastrals'],
+        ['in-ap-apsac-tiles', 'APSAC_AP_Cadastrals'],
+        ['in-tn-tngis-tiles', 'TNGIS_TN_Cadastrals'],
+        ['in-gj-ncog-tiles', 'NCOG_Gujarat_Cadastrals']]) it(`resolves ${id} overlaps in the original tile grid and preserves midpoint-sharing source edges`, async () => {
+        const production = { ...descriptor, id, layer,
+            overlapResolution: OVERLAP_GROUND_POLICY };
+        const fetchImpl = async url => {
+            const [, x, y] = String(url).match(/\/14\/(\d+)\/(\d+)\.pbf$/).map(Number);
+            return new Response(encodeTile(x, y, new Set(), production.layer));
+        };
+        const nativeLayer = new VectorTile(new PbfReader(encodeTile(X, Y))).layers.parcels;
+        const native = Array.from({ length: nativeLayer.length }, (_, i) => nativeLayer.feature(i))
+            .map(row => row.toGeoJSON(X, Y, Z));
+        const result = await createParcelSource(production, { fetchImpl }).queryBounds(view(490, 2190, 1410, 2810));
+        assert.deepEqual(result.features.map(row => row.properties.sourceProperties.ulpin).sort(), ['H', 'I']);
+        for (const feature of result.features) {
+            assert.equal(feature.properties.geometryKind, undefined);
+            assert.deepEqual(feature.geometry, native.find(row => row.properties.ulpin === feature.properties.sourceProperties.ulpin).geometry);
+        }
+        // The projection-aware path must still subtract genuine overlaps rather than bypassing the policy.
+        const overlapping = await createParcelSource(production, { fetchImpl }).queryBounds(view(900, 900, 1400, 1400));
+        const small = overlapping.features.find(row => row.properties.sourceProperties.ulpin === 'B');
+        assert.equal(small.properties.geometryKind, 'derived-ground');
+        assert.ok(area(small) < area(native.find(row => row.properties.ulpin === 'B')));
+        const exact = await createParcelSource(production, { fetchImpl }).queryIds([small.id]);
+        assert.deepEqual(exact.features[0].geometry, small.geometry);
+    });
+
+    it('retains the configured number and uses a safe fallback when it is missing', async () => {
+        const { fetchImpl } = provider();
+        const fallback = { ...descriptor, parcelNumberField: 'kid', parcelNumberFallbackFields: ['parcel_no'],
+            outFields: [...descriptor.outFields, 'kid'] };
+        const result = await createParcelSource(fallback, { fetchImpl }).queryBounds(view(990, 990, 1310, 1310));
+        assert.equal(result.features.find(row => row.properties.sourceProperties.ulpin === 'B').properties.parcelNumber, '11');
+        const primary = { ...descriptor, parcelNumberFallbackFields: ['village'] };
+        const preferred = await createParcelSource(primary, { fetchImpl }).queryBounds(view(990, 990, 1310, 1310));
+        assert.equal(preferred.features.find(row => row.properties.sourceProperties.ulpin === 'B').properties.parcelNumber, '11');
+        assert.throws(() => createParcelSource({ ...fallback, parcelNumberFallbackFields: ['owner'] }), /Invalid/);
+    });
+
+    it('shows Gujarat sno labels through an unchanged existing kid descriptor', async () => {
+        const production = { ...descriptor, id: 'in-gj-ncog-tiles', layer: 'NCOG_Gujarat_Cadastrals',
+            parcelNumberField: 'kid', outFields: ['ulpin', 'kid', 'village'] };
+        const fetchImpl = async url => {
+            const [, x, y] = String(url).match(/\/14\/(\d+)\/(\d+)\.pbf$/).map(Number);
+            return new Response(encodeTile(x, y, new Set(), production.layer, 'sno'));
+        };
+        const result = await createParcelSource(production, { fetchImpl }).queryBounds(view(990, 990, 1310, 1310));
+        const parcel = result.features.find(row => row.properties.sourceProperties.ulpin === 'B');
+        assert.equal(parcel.properties.sourceProperties.kid, null);
+        assert.equal(parcel.properties.sourceProperties.sno, '11');
+        assert.equal(parcel.properties.parcelNumber, '11');
+        const exact = await createParcelSource(production, { fetchImpl }).queryIds([parcel.id]);
+        assert.deepEqual(exact.features[0], parcel);
+    });
+
     it('follows a row cut at a tile edge into the next tile and rereads the joined outline by reference', async () => {
         const { fetchImpl, urls } = provider();
         const source = createParcelSource(descriptor, { fetchImpl });
         const result = await source.queryBounds(view(3700, 50, 3900, 700));
-        expect(urls.some(url => url.endsWith(`/14/${X + 1}/${Y}.pbf`))).toBe(true);
+        assert.ok(urls.some(url => url.endsWith(`/14/${X + 1}/${Y}.pbf`)));
         const a = result.features.find(feature => feature.properties.sourceProperties.ulpin === 'A');
-        expect(a.id).toMatch(/^IN-MP-TEST-g1~/);
-        expect(a.properties.parcelNumber).toBe('10');
+        assert.match(a.id, /^IN-MP-TEST-g1~/);
+        assert.equal(a.properties.parcelNumber, '10');
         const [west, , east] = geometryBbox(a);
-        expect(west).toBeCloseTo(wgs(at(3800, 0))[0], 7);
-        expect(east).toBeCloseTo(wgs(at(4400, 0))[0], 7);
+        assert.ok(Math.abs(west - wgs(at(3800, 0))[0]) < 0.5e-7);
+        assert.ok(Math.abs(east - wgs(at(4400, 0))[0]) < 0.5e-7);
         const exact = await source.queryIds([a.id]);
-        expect(exact.features.map(feature => feature.id)).toEqual([a.id]);
-        expect(exact.features[0].geometry).toEqual(a.geometry);
-        expect((await source.queryIds([a.id.replace(/~[0-9a-f]{64}$/, `~${'0'.repeat(64)}`)])).absentIds).toHaveLength(1);
+        assert.deepEqual(exact.features.map(feature => feature.id), [a.id]);
+        assert.deepEqual(exact.features[0].geometry, a.geometry);
+        assert.equal((await source.queryIds([a.id.replace(/~[0-9a-f]{64}$/, `~${'0'.repeat(64)}`)])).absentIds.length, 1);
     });
 
     it('reuses decoded tiles for a repeated view', async () => {
         const { fetchImpl } = provider();
         const source = createParcelSource(descriptor, { fetchImpl });
         await source.queryBounds(view(900, 900, 1400, 1400));
-        const calls = fetchImpl.mock.calls.length;
+        const calls = fetchImpl.mock.callCount();
         await source.queryBounds(view(900, 900, 1400, 1400));
-        expect(fetchImpl.mock.calls.length).toBe(calls);
+        assert.equal(fetchImpl.mock.callCount(), calls);
+    });
+
+    it('cancels an oversized stream before reading its tail, regardless of Content-Length', async () => {
+        let reads = 0;
+        const cancel = mock.fn();
+        const fetchImpl = async () => new Response(new ReadableStream({
+            pull(controller) {
+                reads++;
+                controller.enqueue(new Uint8Array(1024 * 1024));
+                if (reads === 20) controller.close();
+            },
+            cancel
+        }, { highWaterMark: 0 }), { headers: { 'Content-Length': '1' } });
+        await assert.rejects(createParcelSource(descriptor, { fetchImpl }).queryBounds(view(900, 900, 1400, 1400)),
+            /Parcel tile exceeds the byte limit\./);
+        assert.equal(reads, 17);
+        assert.equal(cancel.mock.callCount(), 1);
     });
 
     it('refuses a row whose cut has no matching fragment in the neighbouring tile', async () => {
         const { fetchImpl } = provider({ skip: new Set([`A@${X + 1}`]) });
         const source = createParcelSource(descriptor, { fetchImpl });
-        await expect(source.queryBounds(view(3700, 50, 3900, 700))).rejects.toThrow(/do not close/);
+        await assert.rejects(source.queryBounds(view(3700, 50, 3900, 700)), /do not close/);
     });
 
     it('accepts a sliver the neighbouring tile dropped, but only up to about ten metres of cut', async () => {
         const { fetchImpl } = provider({ skip: new Set([`D@${X + 1}`]) });
         const result = await createParcelSource(descriptor, { fetchImpl }).queryBounds(view(3950, 1990, 4050, 2020));
-        expect(result.features.map(feature => feature.properties.sourceProperties.ulpin)).toEqual(['D']);
-        expect(result.droppedSliverCuts).toBe(1);
+        assert.deepEqual(result.features.map(feature => feature.properties.sourceProperties.ulpin), ['D']);
+        assert.equal(result.droppedSliverCuts, 1);
     });
 
     it('accepts a cut the neighbour matches up to a simplification gap, and refuses a longer one', async () => {
         const source = createParcelSource(descriptor, { fetchImpl: provider().fetchImpl });
         const f = await source.queryBounds(view(3950, 3250, 4050, 3300));
-        expect(f.features.map(feature => feature.properties.sourceProperties.ulpin)).toEqual(['F']);
-        expect(f.droppedSliverCuts).toBeGreaterThan(0);
-        await expect(source.queryBounds(view(3950, 3650, 4050, 3700))).rejects.toThrow(/do not close/);
+        assert.deepEqual(f.features.map(feature => feature.properties.sourceProperties.ulpin), ['F']);
+        assert.ok(f.droppedSliverCuts > 0);
+        await assert.rejects(source.queryBounds(view(3950, 3650, 4050, 3700)), /do not close/);
     });
 
     it('keeps two separate plots that share a key apart, with the same outline in every view', async () => {
         const source = createParcelSource(descriptor, { fetchImpl: provider().fetchImpl });
         const alone = await source.queryBounds(view(150, 2950, 350, 3150));
         const both = await source.queryBounds(view(150, 2950, 2150, 3150));
-        expect(alone.features).toHaveLength(1);
-        expect(both.features).toHaveLength(2);
-        expect(both.features.find(feature => feature.id === alone.features[0].id).geometry).toEqual(alone.features[0].geometry);
+        assert.equal(alone.features.length, 1);
+        assert.equal(both.features.length, 2);
+        assert.deepEqual(both.features.find(feature => feature.id === alone.features[0].id).geometry, alone.features[0].geometry);
     });
 
     it('cuts a village-seam overlap to the larger plot when overlap resolution is on', async () => {
         const { fetchImpl } = provider();
         const plain = await createParcelSource(descriptor, { fetchImpl }).queryBounds(view(900, 900, 1400, 1400));
         const raw = Object.fromEntries(plain.features.map(feature => [feature.properties.sourceProperties.ulpin, feature]));
-        expect(area(intersect(raw.B, raw.C))).toBeGreaterThan(100);
+        assert.ok(area(intersect(raw.B, raw.C)) > 100);
         const resolved = await createParcelSource({ ...descriptor, id: 'in-mp-test-tiles-ground', overlapResolution: OVERLAP_GROUND_POLICY },
             { fetchImpl: provider().fetchImpl }).queryBounds(view(900, 900, 1400, 1400));
         const byUlpin = Object.fromEntries(resolved.features.map(feature => [feature.properties.sourceProperties.ulpin, feature]));
-        expect(byUlpin.B.properties.geometryKind).toBe('derived-ground');
-        expect(byUlpin.C.properties.geometryKind).toBeUndefined();
+        assert.equal(byUlpin.B.properties.geometryKind, 'derived-ground');
+        assert.equal(byUlpin.C.properties.geometryKind, undefined);
         const shared = intersect(byUlpin.B, byUlpin.C);
-        expect(shared ? area(shared) : 0).toBeLessThan(0.01);
+        assert.ok((shared ? area(shared) : 0) < 0.01);
     });
 
     it('rejects a descriptor without a grouping key or outline identity', () => {
         const fetchImpl = async () => new Response(new Uint8Array());
-        expect(() => createParcelSource({ ...descriptor, groupFields: [] }, { fetchImpl })).toThrow(/Invalid vector-tile/);
-        expect(() => createParcelSource({ ...descriptor, identityKind: undefined }, { fetchImpl })).toThrow(/Invalid vector-tile/);
-        expect(() => createParcelSource({ ...descriptor, endpoint: 'http://tiles.example.test/{z}/{x}/{y}.pbf' }, { fetchImpl })).toThrow(/Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, groupFields: [] }, { fetchImpl }), /Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, identityKind: undefined }, { fetchImpl }), /Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, endpoint: 'http://tiles.example.test/{z}/{x}/{y}.pbf' }, { fetchImpl }), /Invalid vector-tile/);
     });
 });

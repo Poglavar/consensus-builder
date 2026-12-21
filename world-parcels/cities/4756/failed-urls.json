@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "HTTP 302 Cloudflare route entered a same-path redirect loop under direct curl; the current official download index with back=true succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "HTTP 302 Cloudflare route entered a same-path redirect loop under direct curl; no access control was bypassed and the official archive/metadata supplied equivalent evidence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport says Service WFS is disabled. This blocks live WFS access only; it does not negate the usable official static GML archive."
+  },
+  {
+    "url": "https://services7.arcgis.com/blduutbadUr0h2Um/arcgis/rest/services/DBC_Council_owned_land/FeatureServer/0",
+    "reason": "Reachable HTTP 200 but wrong purpose: Darlington council-owned land/property interests asset inventory, not general cadastral parcels."
+  },
+  {
+    "url": "https://darlington.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=b72cb1df6ef949b19562243b3641462a",
+    "reason": "Reachable HTTP 200 but wrong purpose: local-plan policy layers, not cadastral parcels."
+  }
+]

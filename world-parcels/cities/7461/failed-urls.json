@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsname=EPSG:4326&bbox=40.0037426417057,7.1185335807693,40.0067426417057,7.1205335807693,EPSG:4326&maxFeatures=10&propertyName=id,parcelid,uniqueparcelid,spatialunitid,citycode,geometry",
+    "reason": "First bounded Robe request timed out after 30 seconds with no response; a bounded retry with maxFeatures=1 succeeded with HTTP 200 and zero features."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Web page open timed out; the official static API configuration URL succeeded and was used instead."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed because the host presented a self-signed certificate. TLS verification was not disabled."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/about/",
+    "reason": "Official about page timed out in the web fetcher; the root host was also independently blocked by TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Robe&rows=100",
+    "reason": "Official datahub CKAN API failed local TLS verification with an issuer-certificate error."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=Robe",
+    "reason": "Official datahub search URL was not accessible through the web fetcher, and the direct host/API path failed TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=parcel",
+    "reason": "Official datahub search URL was not accessible through the web fetcher, and the direct host/API path failed TLS verification."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows"
+  }
+]

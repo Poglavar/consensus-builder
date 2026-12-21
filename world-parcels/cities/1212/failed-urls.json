@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://geoportal.tj/",
+    "reason": "Web fetch timed out in the research channel; the official ArcGIS REST service was reached separately with a narrow source-specific certificate exception."
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/?f=json",
+    "reason": "Default TLS verification failed because geoportal.tj presented an expired certificate. No global TLS bypass was used; the same request succeeded only with the previously authorized host-specific exception."
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/CADASTR/CADASTR_NEW/FeatureServer/1?f=json",
+    "reason": "Current anonymous request timed out after 20 seconds with zero response bytes. The current web map references this route, but no metadata or geometry was observed."
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/OLD_DATA/OLD_DATA/FeatureServer/6/query?f=geojson&geometry=480099.04%2C4267564.98&geometryType=esriGeometryPoint&inSR=32642&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CCadastral_code&returnGeometry=true&resultRecordCount=5",
+    "reason": "HTTP 200 with zero exact-point features. This is an exact-point miss, not a source failure or citywide absence claim; bounded windows returned polygons."
+  },
+  {
+    "url": "https://www.zamin.tj/",
+    "reason": "Official State Committee link failed default TLS verification because its certificate is expired; no certificate bypass was used and no content was inspected."
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/OLD_DATA/OLD_DATA/FeatureServer/6"
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/CADASTR/CADASTR_NEW/FeatureServer/1"
+  },
+  {
+    "url": "https://narodnaya.tj/2026/01/29/jelektronnaja-karta-goroda-dushanbe/"
+  },
+  {
+    "url": "https://geoportal.tj/server/rest/services/OLD_DATA/OLD_DATA/FeatureServer/6/query"
+  },
+  {
+    "url": "https://geoportal.tj/portal/sharing/rest/content/items/f3f68196359c49a48b07c745ae33d24b/data?f=json"
+  }
+]

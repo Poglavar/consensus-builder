@@ -1,14 +1,54 @@
 [
   {
-    "url": "https://goteborg.se/wps/portal/start/bygga-bo-och-leva-hallbart/lantmateri-kartor-och-matning/kartor-och-geodata/kartprodukter/fastighetskarta"
+    "url": "https://goteborg.se/wps/portal/start/bygga-bo-och-leva-hallbart/lantmateri-kartor-och-matning/kartor-och-geodata/kartprodukter/fastighetskarta",
+    "reason": "Prior city research recorded this URL as unsuccessful; the current canonical page was later reachable and documented an order-only municipal product, not an anonymous parcel endpoint."
   },
   {
-    "url": "https://geotorget.lantmateriet.se/dokument/projects/fastighetsindelning-direkt/released/1.0/"
+    "url": "https://geotorget.lantmateriet.se/dokument/projects/fastighetsindelning-direkt/released/1.0/",
+    "reason": "Prior city research recorded this documentation URL as unsuccessful; current product pages were found through official search, but no anonymous polygon endpoint was exposed."
   },
   {
-    "url": "https://www2.lantmateriet.se/sv/geotorget-produktstod/om-tillhandahallandet/"
+    "url": "https://www2.lantmateriet.se/sv/geotorget-produktstod/om-tillhandahallandet/",
+    "reason": "Prior city research recorded this URL as unsuccessful; current official pages were reachable through canonical Lantmäteriet routes, but the parcel services remain access-controlled."
   },
   {
-    "url": "https://data.goteborg.se/"
+    "url": "https://data.goteborg.se/",
+    "reason": "Prior city research recorded this legacy data portal as unsuccessful; current Göteborg catalog/open-geodata routes were checked instead and contained no standalone cadastral parcel dataset."
+  },
+  {
+    "url": "https://api.lantmateriet.se/fastighetsomrade/atom/v1/inspire/cp/1480/dataset?srs=3006&format=application/zip",
+    "reason": "401"
+  },
+  {
+    "url": "https://api-ver.lantmateriet.se/fastighetsomrade/atom/v1/inspire/cp/1480/dataset?srs=3006&format=application/zip",
+    "reason": "401"
+  },
+  {
+    "url": "https://maps.lantmateriet.se/fastighet/wms/v1.1?request=GetCapabilities&version=1.1.1",
+    "reason": "401"
+  },
+  {
+    "url": "https://maps.lantmateriet.se/vt/fastighetsindelning/v1/wmts?request=GetCapabilities&version=1.0.0&service=wmts",
+    "reason": "401"
+  },
+  {
+    "url": "https://maps.lantmateriet.se/capabilities/inspire/fastighet/wms/v1.1?service=WMS&request=GetCapabilities&version=1.1.1",
+    "reason": "404"
+  },
+  {
+    "url": "https://opengeodata.goteborg.se/services/fastigheter/wfs/v1",
+    "reason": "HTTP 404; guessed municipal parcel WFS route did not exist."
+  },
+  {
+    "url": "https://opengeodata.goteborg.se/services/fastighetsindelning/wfs/v1",
+    "reason": "HTTP 404; guessed municipal parcel WFS route did not exist."
+  },
+  {
+    "url": "https://opengeodata.goteborg.se/services/fastighetsgranser/wfs/v1",
+    "reason": "HTTP 404; guessed municipal parcel-boundary WFS route did not exist."
+  },
+  {
+    "url": "https://opengeodata.goteborg.se/services/fastighetskarta/wfs/v1",
+    "reason": "HTTP 404; guessed municipal cadastral-map WFS route did not exist."
   }
 ]

@@ -1,5 +1,80 @@
 [
   {
-    "url": "https://atrbpncilacap.or.id/"
+    "url": "https://atrbpncilacap.or.id/",
+    "reason": "Supplied prior failed URL; not retried in this attempt because the current official ATR Cilacap office route was checked separately."
+  },
+  {
+    "url": "https://geoportal.jatengprov.go.id/geoserver",
+    "reason": "Official-looking historical Central Java Geoportal route; DNS resolution failed, so no service response or parcel layer could be inspected."
+  },
+  {
+    "url": "https://geoportal.purbalinggakab.go.id/main/",
+    "reason": "HTTP 403; also a Purbalingga county portal, not an applicable Cilacap custodian."
+  },
+  {
+    "url": "https://kab-cilacap.atrbpn.go.id/",
+    "reason": "HTTP 200 official local office SPA, but its current JavaScript/configuration exposed no public parcel API, WFS, or ArcGIS parcel layer."
+  },
+  {
+    "url": "https://atrbpncilacap.or.id/qgis2/index.html",
+    "reason": "Prior official GIS shell evidence showed unrelated mining-permit thematic content and no verified safe anonymous cadastral polygon response."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/record/publik/katalog",
+    "reason": "HTTP 200 public catalog, but its 86 records contained no cadastral parcel/persil/bidang layer."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities, but all 86 advertised feature types were thematic/non-cadastral; no parcel type was available to query."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/metadata",
+    "reason": "HTTP 404; no public metadata route at this path."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/publikasi-csw",
+    "reason": "HTTP 404; no public CSW publication route at this path."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/data/publikasi-csw",
+    "reason": "HTTP 404; no public CSW publication route at this path."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/data/publikasi",
+    "reason": "HTTP 404; no public publication route at this path."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/kategori-tematik",
+    "reason": "HTTP 200 WAF rejection page rather than catalog JSON; no parcel layer response."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/tematik",
+    "reason": "HTTP 200 WAF rejection page rather than catalog JSON; no parcel layer response."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/",
+    "reason": "Known national ATR/BPN viewer route; no new city-specific public parcel vector source was established and it was excluded by the new-source policy."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/",
+    "reason": "Known national ATR/BPN viewer route; not a new source under the frozen-source policy and no new city-specific public parcel vector source was established."
+  },
+  {
+    "url": "https://webgis.dpubinmarcipka.jatengprov.go.id/bpjcilacap",
+    "reason": "HTTP 200 official viewer, but it is a road/bridge inventory and not a cadastral parcel service."
+  },
+  {
+    "url": "https://lokageocilacap.com/katalog-data.html",
+    "reason": "HTTP 200 non-government static catalog; lists administrative, hazard, roads, RDTR, and facilities data but no first-party cadastral parcel service."
+  },
+  {
+    "url": "https://lokageocilacap.com/webgis.html",
+    "reason": "HTTP 200 non-government web-GIS landing page; no first-party parcel endpoint or observed parcel polygon."
+  },
+  {
+    "url": "https://satupeta.jatengprov.go.id/api/site-settings/public"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/api/proksi"
   }
 ]

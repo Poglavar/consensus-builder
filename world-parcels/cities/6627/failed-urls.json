@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://oromialand.org/assets/files/Oromo-GIS.gim",
+    "reason": "Advertised by current official site JavaScript, but returned HTTP 404; no GIS/parcel file was available."
+  },
+  {
+    "url": "https://oromialand.org/api/resources?blogs=false&name=*",
+    "reason": "Official API returned HTTP 200 with an empty array; no parcel resource or Meki layer was exposed."
+  },
+  {
+    "url": "https://oromialand.et/",
+    "reason": "Official legacy portal loaded but exposed no public cadastral parcel map, polygon endpoint, or Meki service."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Meki",
+    "reason": "Official catalog API could not be read because TLS certificate validation failed with a local-issuer error; no TLS bypass was used. Web catalog searches found no Meki parcel entry."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Official portal HTTPS request failed certificate validation with a self-signed-certificate error before current viewer/configuration inspection. No TLS bypass was used."
+  },
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2031%20Lakk.%2039.pdf",
+    "reason": "Search result mentioning regional legal-cadastre work returned HTTP 404 when fetched; it did not identify a Meki parcel service."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&maxFeatures=1&bbox=38.80%2C8.77%2C38.85%2C8.86%2CEPSG%3A4326",
+    "reason": "HTTP 200 with zero features. This was an initial wrong-extent control request against the Adama service and is not a Meki absence claim."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&maxFeatures=1&bbox=38.80%2C8.12%2C38.85%2C8.18%2CEPSG%3A4326",
+    "reason": "HTTP 200 with zero features because the official service capabilities are Adama-scoped; it is not a Meki service and does not establish citywide absence."
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/om/content/juuriin-pilaanii-misooma-caasawaa-magaalaa-maqii"
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/om/content/kaartaa-bu%E2%80%99uraa"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/oromia-regional-state-administrative-boundary"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows"
+  }
+]

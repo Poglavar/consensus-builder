@@ -1,11 +1,34 @@
 [
   {
-    "url": "https://www.votkinsk.ru/city/employment_service/rosreestr/"
+    "url": "https://www.votkinsk.ru/city/employment_service/rosreestr/",
+    "reason": "Supplied prior failed URL; not retried in this run."
   },
   {
-    "url": "https://rosreestr.gov.ru/"
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "Supplied prior failed URL; not retried in this run."
   },
   {
-    "url": "https://izh.ru/"
+    "url": "https://izh.ru/",
+    "reason": "Supplied prior failed URL; not retried in this run."
+  },
+  {
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Anonymous GET timed out after bounded connection/read timeout; no viewer HTML obtained."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=18%3A26%3A010170%3A28",
+    "reason": "Anonymous GET to the documented parcel-search API timed out; no response body obtained."
+  },
+  {
+    "url": "https://portalisogd.udmr.ru/",
+    "reason": "Official regional GISOGD public portal timed out; its regulation is retained as purpose evidence only."
+  },
+  {
+    "url": "https://map.igis.ru/",
+    "reason": "Generic Izhevsk map search result timed out and did not expose a cadastral parcel service."
+  },
+  {
+    "url": "https://kk.reestr54.ru/udmurtskaya-respublika/",
+    "reason": "First POST attempt returned HTTP 403 because the cookie CSRF value was used instead of the hidden form token; a corrected fresh-token POST succeeded, so this is an observed request failure rather than a source-wide block."
   }
 ]

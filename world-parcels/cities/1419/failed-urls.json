@@ -1,17 +1,26 @@
 [
   {
-    "url": "https://dmt.gov.ae/drm"
+    "url": "https://dmt.gov.ae/drm",
+    "reason": "Previously recorded unsuccessful route; no usable anonymous cadastral parcel response was retained."
   },
   {
-    "url": "https://dmt.gov.ae/ar-AE/aam/Media-Centre/News/T-Qusimati-system-to-monitor-the-status-of-citizens-lands"
+    "url": "https://dmt.gov.ae/ar-AE/aam/Media-Centre/News/T-Qusimati-system-to-monitor-the-status-of-citizens-lands",
+    "reason": "Previously recorded unsuccessful route; agency prose did not yield an accessible parcel-polygon service in the retained attempt."
   },
   {
-    "url": "https://myland.dmt.gov.ae/index.html?x=53.700672&y=23.674154"
+    "url": "https://myland.dmt.gov.ae/index.html?x=53.700672&y=23.674154",
+    "reason": "Previously recorded unsuccessful viewer route/coordinate; it did not provide a usable Al Ain parcel response. The separate official onwani ArcGIS PLOT endpoint did return bounded polygons."
   },
   {
-    "url": "https://am.abudhabi.ae/mServices/home/ServicesPerUserType?l=ar"
+    "url": "https://am.abudhabi.ae/mServices/home/ServicesPerUserType?l=ar",
+    "reason": "Previously recorded unsuccessful service route; no usable anonymous cadastral parcel response was retained."
   },
   {
-    "url": "https://am.abudhabi.ae/mServices/home/ServicesPerUserType?l=en"
+    "url": "https://am.abudhabi.ae/mServices/home/ServicesPerUserType?l=en",
+    "reason": "Previously recorded unsuccessful service route; no usable anonymous cadastral parcel response was retained."
+  },
+  {
+    "url": "https://geosmart.dmt.gov.ae/geoserver",
+    "reason": "Retained headers show HTTP 403 Forbidden for the alternate DMT GeoServer/WFS route; no anonymous parcel response was available there."
   }
 ]

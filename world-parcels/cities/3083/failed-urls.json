@@ -1,8 +1,44 @@
 [
   {
-    "url": "https://mudh.gov.af/index.php/dr/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D8%AB%D8%A8%D8%AA-%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%BA%DB%8C%D8%B1-%D8%B1%D8%B3%D9%85%DB%8C-%D8%B4%D9%87%D8%B1%DB%8C"
+    "url": "https://mudh.gov.af/index.php/dr/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D8%AB%D8%A8%D8%AA-%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%BA%DB%8C%D8%B1-%D8%B1%D8%B3%D9%85%DB%8C-%D8%B4%D9%87%D8%B1%DB%8C",
+    "reason": "Supplied prior failed route; not retried because it was already recorded as unsuccessful and did not identify a public parcel endpoint."
   },
   {
     "url": "https://mudh.gov.af/index.php/dr/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%AB%D8%A8%D8%AA-%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%BA%DB%8C%D8%B1-%D8%B1%D8%B3%D9%85%DB%8C-%D8%B4%D9%87%D8%B1%DB%8C"
+  },
+  {
+    "url": "https://mudh.gov.af/index.php/dr/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%AB%D8%A8%D8%AA-%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%B4%D9%87%D8%B1%DB%8C",
+    "reason": "Supplied prior failed route; not retried because it was already recorded as unsuccessful and did not identify a public parcel endpoint."
+  },
+  {
+    "url": "https://pms.moj.gov.af/",
+    "reason": "Official PRMIS application returned an access-denied page for this network; no public parcel geometry was visible."
+  },
+  {
+    "url": "https://pms.moj.gov.af/api/Geolocation/check-afghanistan",
+    "reason": "HTTP 200 JSON explicitly returned isAllowed=false and access denied for the research IP; no spatial query was attempted."
+  },
+  {
+    "url": "https://agcho.gov.af/",
+    "reason": "DNS resolution failure; no current official map/API endpoint could be reached."
+  },
+  {
+    "url": "https://asdc.immap.org/",
+    "reason": "DNS resolution failure; legacy humanitarian portal could not be checked and is not evidenced as a cadastral source."
+  },
+  {
+    "url": "https://mazar-m.gov.af/ps",
+    "reason": "Municipal page was reachable but exposed no parcel geometry service, download, or cadastral layer."
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/en/dm-land-management-affairs",
+    "reason": "Custodian page was reachable and confirms cadaster responsibilities, but is institutional prose without a public parcel endpoint."
+  },
+  {
+    "url": "https://www.mudh.gov.af/index.php/en/institutional-development-programme-land-administration-idpl",
+    "reason": "Programme page was reachable and describes planned land-information infrastructure, but exposes no parcel download or query service."
+  },
+  {
+    "url": "https://pms.moj.gov.af/api"
   }
 ]

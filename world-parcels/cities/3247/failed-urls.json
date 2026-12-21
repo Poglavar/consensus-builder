@@ -18,5 +18,25 @@
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
     "reason": "ValueError: excluded result lacks positive first-party non-parcel evidence"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=0&sortBy=id&propertyName=id%2Cuid%2Cgeom&bbox=37.333905%2C-3.362514%2C37.353905%2C-3.342514%2CEPSG%3A4326",
+    "reason": "The bounded request did not complete within the 30-second execution window after the preceding hits response; no geometry was used. The repaired east-window request completed successfully."
+  },
+  {
+    "url": "https://www.moshimc.go.tz/",
+    "reason": "Current direct request failed DNS resolution; the apex Moshi Municipal Council urban-planning page returned HTTP 200."
+  },
+  {
+    "url": "https://kilimanjaro.go.tz/",
+    "reason": "Current direct request timed out during DNS resolution; official Ministry search result and e-Ardhi rollout page supplied regional deployment evidence."
+  },
+  {
+    "url": "https://lands.go.tz/pages/survey-and-mapping-division",
+    "reason": "Current direct request failed TLS hostname verification; the official page was independently returned by web search and the www Ministry PDF was fetched over verified TLS."
+  },
+  {
+    "url": "https://lands.go.tz/news/kilimanjaro-waanza-kutumia-mfumo-wa-e-ardhi",
+    "reason": "Current direct request failed TLS hostname verification; the official announcement was independently returned by web search."
   }
 ]

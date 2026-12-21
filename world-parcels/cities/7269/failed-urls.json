@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=74%3A36",
+    "reason": "Connection timeout after bounded 8-second connection timeout; no response body."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=74%3A36%3A0507002%3A64",
+    "reason": "Two bounded connection attempts timed out; no response body."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS certificate is self-signed; request was stopped without disabling verification."
+  },
+  {
+    "url": "https://maps.rosreestr.ru/ArcGIS/rest/services/CadastreNew/Cadastre/MapServer?f=pjson",
+    "reason": "Connection timeout; no service metadata or polygon response."
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/gis/spatialObject/searchByGeom",
+    "reason": "HTTP 500 for the exact WUP point with project NTO: relation NTO.d_gis_layer does not exist; no geometry returned."
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/gis/core/mapping/freezone/map/NTO/NTO",
+    "reason": "HTTP 400 resource-access validation failure; no map/layer metadata returned."
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/gis/core/mapping/freezone/map/NTO/1",
+    "reason": "HTTP 400 resource-access validation failure; no map/layer metadata returned."
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/gis/core/mapping/freezone/map/NTO/0",
+    "reason": "HTTP 400 resource-access validation failure; no map/layer metadata returned."
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/gis/core/mapping/freezone/map/NTO/map",
+    "reason": "HTTP 400 resource-access validation failure; no map/layer metadata returned."
+  },
+  {
+    "url": "https://gisogd74.gov74.ru/",
+    "reason": "Regional GISOGD host did not resolve/connect from this environment; no endpoint or polygon was observed."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2"
+  },
+  {
+    "url": "https://maps.rosreestr.ru/ArcGIS/rest/services/CadastreNew/Cadastre/MapServer"
+  },
+  {
+    "url": "https://kgismap.cheladmin.ru/api/portal/gis/switchGroups?mapId=NTO"
+  }
+]

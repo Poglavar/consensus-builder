@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Direct request returned HTTP 302; the current dataset page was reached by following the ordinary redirect."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct request returned HTTP 302 rather than the catalogue; the current ?back=true route succeeded."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: ServiceUnavailable, Service WFS is disabled."
+  },
+  {
+    "url": "https://www.bradford.gov.uk/open-data/maps/maps/",
+    "reason": "HTTP 200 official municipal catalogue, but the listed routes are planning, highways, paths, boundaries, assets and other thematic maps rather than a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://gis.bradford.gov.uk/server/rest/services/Open_Data/One_Public_Estate/MapServer/0?f=pjson",
+    "reason": "HTTP 200 polygon layer is explicitly Bradford Council Assets / Freehold and Leasehold Asset Register data; it is wrong-purpose asset geometry, not cadastral parcel coverage."
+  },
+  {
+    "url": "https://www.westyorks-ca.gov.uk/data/",
+    "reason": "HTTP 200 regional catalogue did not expose an evidenced cadastral parcel layer for Keighley; a separate regional cadastre is inapplicable to the national HM Land Registry publisher route."
+  }
+]

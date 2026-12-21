@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "promising_official_lead_access_blocked_before_public_layer_probe"
+  },
+  {
+    "url": "https://shusha.minya.gov.eg:93/api/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26305562c456f8cab04076b9eb100/data?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://www.minya.gov.eg/",
+    "reason": "HTTPS route returned 404; the working official HTTP portal loaded but exposed no parcel route."
+  },
+  {
+    "url": "https://magic.minya.gov.eg/Surveying/Account/Login",
+    "reason": "Current route serves the MAGIC SPA rather than the indexed login/parcel service; no anonymous cadastral layer or geometry response."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0",
+    "reason": "Usable public service, but unsuccessful as a parcel source: metadata proves point geometry, not cadastral polygons."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0/query",
+    "reason": "Bounded Matai window returned zero point features; this is not evidence of citywide parcel absence."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/33a26305562c456f8cab04076b9eb100?f=pjson"
+  }
+]

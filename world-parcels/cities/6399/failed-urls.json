@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 XML exception reports ServiceUnavailable: Service WFS is disabled; use the successful static authority GML ZIP for qualification."
+  },
+  {
+    "url": "https://essex.astuntechnology.com/getows.ashx?mapsource=Essex%2FInspire_Braintree&service=WMS&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities exposed planning, environmental and council-asset layers, not a general cadastral parcel layer."
+  },
+  {
+    "url": "https://essex.astuntechnology.com/getows.ashx?mapsource=Essex%2FInspire_Braintree&service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS 1.1 capabilities exposed planning, environmental and council-asset feature types, not a cadastral parcel feature type."
+  },
+  {
+    "url": "https://www.braintree.gov.uk/planning-building-control/apply-local-land-charge-search",
+    "reason": "HTTP 200 local land-charge register/search procedure; no public general cadastral polygon dataset."
+  },
+  {
+    "url": "https://www.braintree.gov.uk/planning-building-control/guidance-viewing-commenting-planning-applications/2",
+    "reason": "HTTP 200 planning map/search guidance; planning application geometry is not cadastral parcel geometry."
+  },
+  {
+    "url": "https://www.essex.gov.uk/about-council/publication-scheme-and-transparency/lists-and-registers",
+    "reason": "Regional council-property/register material, not an Essex-wide cadastral parcel source; England's cadastral/index custodian is HM Land Registry."
+  }
+]
