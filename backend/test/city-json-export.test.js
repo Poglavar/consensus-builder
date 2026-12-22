@@ -90,4 +90,30 @@ describe('CityJSON export of a plan file', async () => {
         expect(Export.readBack(PlanFile.stringify(file), { proj4 })).toBeNull();
         expect(Export.readBack('<CityModel/>', { proj4 })).toBeNull();
     });
+
+    it('exports in an explicit national CRS (such as EPSG:3765 HTRS96/TM) and reads back cleanly as unedited', () => {
+        const htrs = Export.fromPlanFile(file, { proj4, crs: 3765 });
+        expect(htrs.metadata.referenceSystem).toBe('https://www.opengis.net/def/crs/EPSG/0/3765');
+        expect(htrs.vertices.every(v => v.every(Number.isInteger))).toBe(true);
+        const model = Reader.readCityModel(JSON.stringify(htrs));
+        expect(model.crs.code).toBe(3765);
+        const transform = proj4(model.crs.definition, 'EPSG:4326');
+        const [feature] = Reader.footprintFeatures(model, { toLngLat: (x, y) => transform.forward([x, y]), turf }).features;
+        expect(feature.properties.height).toBe(12);
+        expect(turf.area(feature) / turf.area(courtyard)).toBeCloseTo(1, 3);
+        // Unmodified projected export reads back with edited: false; modified vertices report edited: true.
+        expect(Export.readBack(JSON.stringify(htrs), { proj4 })).toEqual({ file, edited: false });
+        const shifted = structuredClone(htrs); shifted.vertices[0][0] += 500;
+        expect(Export.readBack(JSON.stringify(shifted), { proj4 })).toEqual({ file, edited: true });
+    });
+
+    it('converts building heights into the target CRS vertical unit for non-metre systems (EPSG:2263 ftUS)', () => {
+        const nyc = Export.fromPlanFile(file, { proj4, crs: 'EPSG:2263' });
+        expect(nyc.metadata.referenceSystem).toBe('https://www.opengis.net/def/crs/EPSG/0/2263');
+        const model = Reader.readCityModel(JSON.stringify(nyc));
+        expect(model.crs.code).toBe(2263);
+        const entry = Reader.buildingRecord(model.buildings[0], (x, y) => proj4(model.crs.definition, 'EPSG:4326').forward([x, y]), { zToMetres: model.crs.zToMetres });
+        expect(entry.record.z_max - entry.record.z_min).toBeCloseTo(12, 2);
+        expect(Export.readBack(JSON.stringify(nyc), { proj4 })).toEqual({ file, edited: false });
+    });
 });

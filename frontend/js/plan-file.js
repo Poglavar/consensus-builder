@@ -12,7 +12,7 @@
     const MAX_NODES = 1000000;
     const MAX_DEPTH = 40;
     const api = name => root[name] || (typeof require === 'function' ? require({
-        Cid: './cid.js', DesignRecord: './design-record.js', PlanRecord: './plan-record.js'
+        Cid: './cid.js', DesignRecord: './design-record.js', PlanRecord: './plan-record.js', ExportCrs: './export-crs.js'
     }[name]) : null);
     const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
     const clone = value => JSON.parse(JSON.stringify(value));
@@ -241,13 +241,41 @@
         centerline: 'A road or track centre line.'
     });
 
-    function geographicCollection(file) {
+    function projectGeometry(geometry, forward, zScale) {
+        const round = v => Math.round(v * 1000) / 1000;
+        const mapPoint = p => {
+            const [x, y] = forward([p[0], p[1]]);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) fail('Could not project coordinate into the selected coordinate system.');
+            return p.length > 2 && Number.isFinite(p[2])
+                ? [round(x), round(y), round(p[2] / zScale)] : [round(x), round(y)];
+        };
+        const mapCoords = node => Array.isArray(node) && typeof node[0] === 'number' ? mapPoint(node) : node.map(mapCoords);
+        if (geometry.type === 'GeometryCollection') {
+            return { type: 'GeometryCollection', geometries: geometry.geometries.map(g => projectGeometry(g, forward, zScale)) };
+        }
+        return { type: geometry.type, coordinates: mapCoords(geometry.coordinates) };
+    }
+
+    function resolveExportCrs(crs, proj4) {
+        if (crs == null) return null;
+        const registry = api('ExportCrs');
+        const resolved = registry ? registry.resolve(crs) : (typeof crs === 'object' && crs.code && crs.definition ? crs : null);
+        if (!resolved) fail('Unsupported export coordinate system.');
+        if (resolved.code === 4326) return null;
+        if (typeof proj4 !== 'function') fail('A projection library is required for projected GeoJSON export.');
+        const projection = proj4('EPSG:4326', resolved.definition);
+        return { ...resolved, forward: point => projection.forward(point), zScale: resolved.zToMetres || 1 };
+    }
+
+    function geographicCollection(file, { crs = null, proj4 = null } = {}) {
+        const target = resolveExportCrs(crs, proj4);
         const features = [];
         for (const { cid, content } of file.designs) {
             geographicParts(content).forEach(({ role, geometry, properties }) => {
                 // Mesh data belongs in the editable file, never in a GIS attribute cell.
                 const attributes = Object.fromEntries(Object.entries(properties).filter(([key, value]) => key !== 'modelUrl' && (value === null || ['string', 'number', 'boolean'].includes(typeof value))));
-                features.push({ type: 'Feature', id: `${cid}/${role}`, geometry: clone(geometry),
+                const projected = target ? projectGeometry(geometry, target.forward, target.zScale) : clone(geometry);
+                features.push({ type: 'Feature', id: `${cid}/${role}`, geometry: projected,
                     properties: { ...attributes, ugt_design_cid: cid, ugt_role: role,
                         ugt_title: content.title, ugt_goal: content.goal, ugt_city: content.city } });
             });
@@ -258,16 +286,25 @@
             roleCounts[role] = (roleCounts[role] || 0) + 1;
         });
         const roles = Object.fromEntries(Object.keys(roleCounts).map(role => [role, ROLE_LEGEND[role] || null]));
-        return { type: 'FeatureCollection', name: file.plan.title,
-            ugt: { schema: 'ugt-geojson/v1', planCid: api('Cid').cidOfObject(file.plan),
-                coordinates: 'WGS84 longitude, latitude in degrees; any third ordinate retains its authored basis.',
-                scope: 'Authored sites and geographic drawings; overlapping layers are retained. No rendered meshes or source basemap.',
-                areas: 'Layers of one design overlap: filter by ugt_role (the part before "/") before adding areas.',
-                roles, roleCounts }, features };
+        const collection = { type: 'FeatureCollection', name: file.plan.title };
+        if (target) {
+            // Standard OGC URN recognized by GDAL/OGR, QGIS, ArcGIS Pro and FME for projected GeoJSON.
+            collection.crs = { type: 'name', properties: { name: `urn:ogc:def:crs:EPSG::${target.code}` } };
+        }
+        collection.ugt = { schema: 'ugt-geojson/v1', planCid: api('Cid').cidOfObject(file.plan),
+            ...(target ? { crs: `EPSG:${target.code}` } : {}),
+            coordinates: target
+                ? `Projected coordinates in EPSG:${target.code} (${target.name}); any third ordinate retains its authored basis.`
+                : 'WGS84 longitude, latitude in degrees; any third ordinate retains its authored basis.',
+            scope: 'Authored sites and geographic drawings; overlapping layers are retained. No rendered meshes or source basemap.',
+            areas: 'Layers of one design overlap: filter by ugt_role (the part before "/") before adding areas.',
+            roles, roleCounts };
+        collection.features = features;
+        return collection;
     }
 
-    function geojson(file) { validate(file); return geographicCollection(file); }
-    function geojsonRecords(records, { title, view }) {
+    function geojson(file, options = {}) { validate(file); return geographicCollection(file, options); }
+    function geojsonRecords(records, { title, view, crs = null, proj4 = null }) {
         const designs = records.map(record => {
             const content = api('DesignRecord').published(record);
             inspect(content);
@@ -277,7 +314,7 @@
         });
         const budget = { vertices: 0 };
         designs.forEach(row => geographicParts(row.content).forEach(p => geometryCheck(p.geometry, budget)));
-        return geographicCollection({ plan: api('PlanRecord').create(title || 'My plan', designs.map(r => r.cid), view), designs });
+        return geographicCollection({ plan: api('PlanRecord').create(title || 'My plan', designs.map(r => r.cid), view), designs }, { crs, proj4 });
     }
 
     // Local import is deliberately independent of publication and of the live map. Call within

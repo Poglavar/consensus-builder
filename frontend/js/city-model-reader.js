@@ -12,6 +12,8 @@
 
     // The six building uses (building-use.js), which a city model's function codes map onto.
     const buildingUse = () => (global && global.BuildingUse) || require('./building-use.js');
+    // Shared CRS registry (export-crs.js) used by both city-model imports and GIS file exports.
+    const exportCrs = () => (global && global.ExportCrs) || require('./export-crs.js');
 
     function finite(value) {
         const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
@@ -192,53 +194,10 @@
     }
 
     // ---- Coordinate systems ----
-    // The common city-model systems; UTM (WGS84 326zz/327zz, ETRS89 258zz) follow from their code.
-    // zToMetres converts heights stated in feet.
-    const CRS = {
-        31254: '+proj=tmerc +lat_0=0 +lon_0=10.33333333333333 +k=1 +x_0=0 +y_0=-5000000 +ellps=bessel +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232 +units=m +no_defs',
-        31255: '+proj=tmerc +lat_0=0 +lon_0=13.33333333333333 +k=1 +x_0=0 +y_0=-5000000 +ellps=bessel +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232 +units=m +no_defs',
-        31256: '+proj=tmerc +lat_0=0 +lon_0=16.33333333333333 +k=1 +x_0=0 +y_0=-5000000 +ellps=bessel +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232 +units=m +no_defs',
-        28992: '+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +towgs84=565.417,50.3319,465.552,-0.398957,0.343988,-1.8774,4.0725 +units=m +no_defs',
-        3765: '+proj=tmerc +lat_0=0 +lon_0=16.5 +k=0.9999 +x_0=500000 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
-        3879: '+proj=tmerc +lat_0=0 +lon_0=25 +k=1 +x_0=25500000 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
-        2056: '+proj=somerc +lat_0=46.95240555555556 +lon_0=7.43958333333333 +k_0=1 +x_0=2600000 +y_0=1200000 +ellps=bessel +towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs',
-        2154: '+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
-        31370: '+proj=lcc +lat_0=90 +lon_0=4.36748666666667 +lat_1=51.1666672333333 +lat_2=49.8333339 +x_0=150000.013 +y_0=5400088.438 +ellps=intl +towgs84=-106.8686,52.2978,-103.7239,0.3366,-0.457,1.8422,-1.2747 +units=m +no_defs',
-        2263: '+proj=lcc +lat_0=40.1666666666667 +lon_0=-74 +lat_1=41.0333333333333 +lat_2=40.6666666666667 +x_0=300000 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=us-ft +no_defs',
-        4326: '+proj=longlat +datum=WGS84 +no_defs'
-    };
-    const FEET = { 2263: 0.3048006096012192 };
-    // Compound systems name their horizontal part: 7415 is 28992 + NAP heights.
-    const COMPOUND = { 7415: 28992 };
-
-    function crsDefinition(code) {
-        const n = COMPOUND[code] || code;
-        if (CRS[n]) return { code: n, definition: CRS[n], zToMetres: FEET[n] || 1 };
-        const zone = n % 100;
-        if (zone >= 1 && zone <= 60) {
-            if (n - zone === 32600) return { code: n, definition: `+proj=utm +zone=${zone} +datum=WGS84 +units=m +no_defs`, zToMetres: 1 };
-            if (n - zone === 32700) return { code: n, definition: `+proj=utm +zone=${zone} +south +datum=WGS84 +units=m +no_defs`, zToMetres: 1 };
-            if (n - zone === 25800) return { code: n, definition: `+proj=utm +zone=${zone} +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs`, zToMetres: 1 };
-        }
-        return null;
-    }
-
-    // The EPSG codes a CRS name lists ("EPSG:25832", "urn:ogc:def:crs,crs:EPSG::31256,crs:EPSG::5778",
-    // "https://www.opengis.net/def/crs/EPSG/0/7415"), horizontal first as written.
-    function epsgCodes(name) {
-        return String(name || '').match(/EPSG(?::+|\/0\/|::?)(\d{4,5})/gi)?.map(part => Number(part.match(/(\d{4,5})$/)[1])) || [];
-    }
-
-    function crsOf(name) {
-        const codes = epsgCodes(name);
-        for (const code of codes) {
-            const known = crsDefinition(code);
-            if (known) return known;
-        }
-        throw Object.assign(new Error(codes.length
-            ? `The file's coordinate system (EPSG:${codes.join(' + EPSG:')}) is not one we can read yet.`
-            : 'The file does not say which coordinate system it uses.'), { code: 'unsupported-crs', codes });
-    }
+    // Delegated to export-crs.js so city-model imports and GIS exports share one CRS registry.
+    const crsDefinition = code => exportCrs().crsDefinition(code);
+    const epsgCodes = name => exportCrs().epsgCodes(name);
+    const crsOf = name => exportCrs().crsOf(name);
 
     // ---- Reading a file ----
     // text → { format, crs, buildings } or null when the text is neither CityJSON nor CityGML.

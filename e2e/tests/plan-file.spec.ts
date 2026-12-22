@@ -23,9 +23,9 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => { (window as any).MapHighlight = { color: '#469973' }; });
   // Scripts load from the app's server, not from disk, so the buttons they create carry their source identity
   // under the control-coverage server.
-  for (const file of ['js/app-diagnostics.js', 'vendor/noble-hashes-1.8.0/sha256.js', 'vendor/ipfs-file-cid/ipfs-file-cid.js', 'js/cid.js',
+  for (const file of ['vendor/proj4-2.22.0/proj4.js', 'js/app-diagnostics.js', 'vendor/noble-hashes-1.8.0/sha256.js', 'vendor/ipfs-file-cid/ipfs-file-cid.js', 'js/cid.js',
     'js/proposals/authored-record.js', 'js/proposals/formation-depth.js', 'js/design-record.js', 'js/plan-record.js', 'js/plan-composition.js',
-    'js/plan-file.js', 'js/optional-tools-loader.js', 'js/data-source.js', 'js/device-models.js', 'js/ui/busy-control.js', 'js/ui/file-download.js', 'js/ui/modal-escape.js', 'js/ui/dialogs.js', 'js/ui/record-label.js', 'js/proposals/dialog-share.js']) {
+    'js/export-crs.js', 'js/plan-file.js', 'js/optional-tools-loader.js', 'js/data-source.js', 'js/device-models.js', 'js/ui/busy-control.js', 'js/ui/file-download.js', 'js/ui/modal-escape.js', 'js/ui/dialogs.js', 'js/ui/record-label.js', 'js/proposals/dialog-share.js']) {
     await page.addScriptTag({ url: `/${file}` });
   }
   await page.evaluate(() => {
@@ -158,6 +158,55 @@ test('JSON and GIS downloads use the selected scope and downloads remain repeata
     else { expect(json.plan.title).toBe('Selected plan'); expect(json.designs).toHaveLength(1); }
     await expect(page.getByRole('button', { name: label, exact: true })).toBeEnabled();
   }
+});
+
+test('selecting a national GIS CRS exports projected GeoJSON and CityJSON and imports CityJSON back unedited', async ({ page }) => {
+  await page.evaluate(() => {
+    const w = window as any;
+    w.CityConfigManager = {
+      getCurrentCityId: () => 'zagreb',
+      getCityConfigAt: () => ({ id: 'zagreb', countryCode: 'HR', projection: { datasetCrs: 'EPSG:3765' } })
+    };
+    const zagrebSite = { type: 'Polygon', coordinates: [[[15.978, 45.804], [15.979, 45.804], [15.979, 45.805], [15.978, 45.805], [15.978, 45.804]]] };
+    w.zagrebPark = { proposalId: 'zg-park', goal: 'park', title: 'Stara Trešnjevka', city: 'zagreb', site: zagrebSite,
+      structureProposal: { kind: 'park', geometry: zagrebSite } };
+    document.getElementById('downloads')!.appendChild(w.PlanFileUI.controls({ getRecords: () => [w.zagrebPark], getTitle: () => 'Trešnjevka' }));
+  });
+  const select = page.locator('[data-plan-file-crs]');
+  await expect(select).toBeVisible();
+  await select.selectOption('3765');
+
+  const geoDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download GeoJSON', exact: true }).click();
+  const geoFile = await geoDownload;
+  expect(geoFile.suggestedFilename()).toBe('tresnjevka-epsg3765.geojson');
+  const geoChunks: Buffer[] = [];
+  for await (const chunk of (await geoFile.createReadStream())!) geoChunks.push(Buffer.from(chunk));
+  const geo = JSON.parse(Buffer.concat(geoChunks).toString());
+  expect(geo.crs).toEqual({ type: 'name', properties: { name: 'urn:ogc:def:crs:EPSG::3765' } });
+  expect(geo.ugt.crs).toBe('EPSG:3765');
+  expect(geo.features[0].geometry.coordinates[0][0][0]).toBeGreaterThan(450000);
+
+  const cjDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download CityJSON', exact: true }).click();
+  const cjFile = await cjDownload;
+  expect(cjFile.suggestedFilename()).toBe('tresnjevka-epsg3765.city.json');
+  const cjChunks: Buffer[] = [];
+  for await (const chunk of (await cjFile.createReadStream())!) cjChunks.push(Buffer.from(chunk));
+  const cjText = Buffer.concat(cjChunks).toString();
+  const cj = JSON.parse(cjText);
+  expect(cj.metadata.referenceSystem).toBe('https://www.opengis.net/def/crs/EPSG/0/3765');
+
+  // Re-importing the unmodified EPSG:3765 CityJSON reads back cleanly without an "edited elsewhere" warning.
+  await page.evaluate((text: string) => {
+    const w = window as any;
+    w.importing = w.PlanFileUI.importFile('plans', new File([text], 'tresnjevka-epsg3765.city.json', { type: 'application/city+json' }));
+  }, cjText);
+  const review = page.locator('.cb-dialog').filter({ hasText: 'Review plan file' });
+  await expect(review).toBeVisible();
+  await expect(review).not.toContainText('differ from the plan it carries');
+  await review.getByRole('button', { name: 'Cancel', exact: true }).click();
+  expect(await settled(page)).toBe(true);
 });
 
 for (const [label, reference, expectedUrl] of [

@@ -1,7 +1,7 @@
 // Portable-file fixtures supply their own DOM, while this server supplies the local app scripts.
 import { defineConfig } from '@playwright/test';
 
-const port = 4173;
+const port = Number(process.env.PLAN_FILE_PORT) || 4173;
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
   reporter: 'list',
   // Relative navigation and uploads resolve against the same secure loopback origin in every test.
   // The fixture intercepts navigation before it reaches a server.
-  use: { headless: true, baseURL },
+  use: { headless: true, baseURL, channel: process.env.CI ? undefined : 'chrome' },
   webServer: {
     command: `node scripts/control-server.mjs ${port}`,
     url: `${baseURL}/js/app-diagnostics.js`,

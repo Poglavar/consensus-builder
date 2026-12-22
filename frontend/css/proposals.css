@@ -1515,6 +1515,19 @@ body.map-pick-highlighting .leaflet-pick-highlight-pane {
 
 .plan-file-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; }
 .plan-file-controls a { font-size: 0.85rem; }
+.plan-file-crs { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-2); margin-bottom: var(--cb-space-1); }
+.plan-file-crs__label { font-size: var(--cb-text-sm); color: var(--cb-text-muted); }
+.plan-file-crs__select {
+    flex: 1 1 220px;
+    min-height: 36px;
+    padding: var(--cb-space-1) var(--cb-space-3);
+    border: 1px solid var(--cb-line-strong);
+    border-radius: var(--cb-radius-md);
+    background: var(--cb-bg);
+    color: var(--cb-text-strong);
+    font-size: var(--cb-text-sm);
+    box-sizing: border-box;
+}
 /* Planning application preview (plan-file-ui.js showApplication): the figures as a two-column list. */
 .plan-application-figures { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--cb-space-2) var(--cb-space-4); margin: var(--cb-space-3) 0; }
 .plan-application-figures dt { color: var(--cb-text-muted); }

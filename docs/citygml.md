@@ -81,8 +81,10 @@ editable download makes:
   its objects; designs without physical objects (rules, parcel layouts) are empty groups. The root
   group `ugt-plan` holds the whole plan file in its attributes (`ugtPlanFile`), so nothing is lost
   and no extension schema is needed; QGIS, FME, ninja and cjio read the city objects as they are.
-- Coordinates are the WGS84 UTM zone of the plan, integer millimetres with a `transform`; heights
-  are above the ground each design stands on (no vertical datum).
+- Coordinates default to the WGS84 UTM zone of the plan, integer millimetres with a `transform`,
+  or use any projected coordinate system selected in the download dialog (`export-crs.js`, such as
+  national grids like EPSG:3765 HTRS96/TM, EPSG:27700, EPSG:28992 or ETRS89 UTM); heights are above
+  the ground each design stands on (no vertical datum).
 - CityJSON's core has no versioning: the file holds the proposed state, and the before/after
   relationship stays in our records. Agreements stay in our own JSON.
 - Import: Lists → Import (Plans and Designs) reads a CityJSON file we wrote back as the plan file it

@@ -257,6 +257,50 @@
                 showApplication(model, getTitle(), { plan });
             }, 'planning-application', 'file-signature');
         }
+        let crsFieldCounter = 0;
+        function buildCrsControl({ getRecords, getView, getCity }) {
+            const registry = win.ExportCrs;
+            if (!registry || typeof registry.optionsFor !== 'function') return null;
+            let records = [], view = null;
+            try { records = getRecords() || []; } catch (_) { records = []; }
+            try { view = getView() || null; } catch (_) { view = null; }
+            const centroid = registry.centroidOfRecords(records, view);
+            const cityManager = win.CityConfigManager;
+            let cityConfig = null;
+            try {
+                if (centroid && typeof cityManager?.getCityConfigAt === 'function') cityConfig = cityManager.getCityConfigAt(centroid[1], centroid[0]);
+                if (!cityConfig && typeof cityManager?.getCityConfig === 'function') cityConfig = cityManager.getCityConfig(getCity());
+                if (!cityConfig && typeof cityManager?.getCurrentCityConfig === 'function') cityConfig = cityManager.getCurrentCityConfig();
+            } catch (_) { cityConfig = null; }
+            const options = registry.optionsFor({
+                lng: centroid ? centroid[0] : undefined,
+                lat: centroid ? centroid[1] : undefined,
+                countryCode: registry.countryCodeOf(cityConfig),
+                datasetCrs: cityConfig?.projection?.datasetCrs || null,
+                datasetDefinition: cityConfig?.projection?.definition || null
+            });
+            if (!options.length) return null;
+            const id = `plan-file-crs-${++crsFieldCounter}`;
+            const row = doc.createElement('div'); row.className = 'plan-file-crs';
+            const label = doc.createElement('label'); label.className = 'plan-file-crs__label'; label.htmlFor = id;
+            label.textContent = t('crsLabel', 'GIS coordinate system');
+            const select = doc.createElement('select'); select.id = id; select.className = 'plan-file-crs__select';
+            select.dataset.planFileCrs = '1';
+            const defaultOpt = doc.createElement('option'); defaultOpt.value = 'default';
+            defaultOpt.textContent = t('crsDefault', 'Default (WGS 84 / UTM)');
+            select.appendChild(defaultOpt);
+            const byCode = new Map();
+            options.forEach(entry => {
+                byCode.set(String(entry.code), entry);
+                const opt = doc.createElement('option');
+                opt.value = String(entry.code);
+                opt.textContent = entry.label;
+                select.appendChild(opt);
+            });
+            select.value = 'default';
+            row.append(label, select);
+            return { row, select, selected: () => byCode.get(String(select.value)) || null };
+        }
         // `extras`: further downloads, [{ label, hook, make: () => ({ text, name, type }) }].
         // `getCity` and `getLink` (the permanent address, or null) feed the planning application entry.
         function controls({ getRecords = null, getView = () => win.MapShare.capture(win), getTitle = () => 'My plan', getSources = () => ({}), getSchedule = () => null, extras = [],
@@ -264,29 +308,45 @@
             const group = doc.createElement('div'); group.className = 'plan-file-controls';
             let busy = false;
             const buttons = [];
+            const crsControl = getRecords ? buildCrsControl({ getRecords, getView, getCity }) : null;
+            if (crsControl) group.appendChild(crsControl.row);
+            const setBusy = active => {
+                busy = active;
+                buttons.forEach(c => { c.disabled = active; });
+                if (crsControl) crsControl.select.disabled = active;
+            };
             const button = (label, action, hook, icon = 'download') => {
                 const b = doc.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = label;
                 b.dataset.planFileAction = hook;
                 actionIcon(b, icon);
                 b.addEventListener('click', async () => {
                     if (busy) return;
-                    busy = true; buttons.forEach(c => { c.disabled = true; });
+                    setBusy(true);
                     try { await win.BusyControl.track(b, async () => {
                         await new Promise(win.requestAnimationFrame);
                         return observe('export', { entity: 'file', code: 'plan-export-failed', context: { format: hook } }, action);
                     }); } catch (e) { error(e, 'plan-export-failed'); }
-                    finally { busy = false; buttons.forEach(c => { c.disabled = false; }); }
+                    finally { setBusy(false); }
                 });
                 buttons.push(b); group.appendChild(b); return b;
             };
             if (getRecords) {
                 const make = () => win.PlanFile.create(structuredClone(getRecords()), { title: getTitle(), view: structuredClone(getView()), schedule: getSchedule(), designSources: getSources(), fetchModel });
+                const suffixFor = crs => crs ? `-epsg${crs.code}` : '';
                 button(t('json', 'Download editable plan'), async () => download(win.PlanFile.stringify(await make()), `${fileStem(getTitle())}.ugt.json`, 'application/json'), 'json');
-                button(t('geojson', 'Download GeoJSON'), () => download(JSON.stringify(win.PlanFile.geojsonRecords(structuredClone(getRecords()), { title: getTitle(), view: structuredClone(getView()) }), null, 2) + '\n', `${fileStem(getTitle())}.geojson`, 'application/geo+json'), 'geojson');
+                button(t('geojson', 'Download GeoJSON'), () => {
+                    const crs = crsControl ? crsControl.selected() : null;
+                    const geoOptions = crs
+                        ? { title: getTitle(), view: structuredClone(getView()), crs, proj4: win.proj4 }
+                        : { title: getTitle(), view: structuredClone(getView()) };
+                    return download(JSON.stringify(win.PlanFile.geojsonRecords(structuredClone(getRecords()), geoOptions), null, 2) + '\n', `${fileStem(getTitle())}${suffixFor(crs)}.geojson`, 'application/geo+json');
+                }, 'geojson');
                 // CityJSON beside our own files: buildings, roads and spaces as city objects, the plan file inside (city-json-export.js).
                 button(t('cityjson', 'Download CityJSON'), async () => {
                     await win.ensureOptionalTool('cityJson');
-                    download(JSON.stringify(win.CityJsonExport.fromPlanFile(await make(), { proj4: win.proj4 })) + '\n', `${fileStem(getTitle())}.city.json`, 'application/city+json');
+                    const crs = crsControl ? crsControl.selected() : null;
+                    const exportOptions = crs ? { proj4: win.proj4, crs } : { proj4: win.proj4 };
+                    download(JSON.stringify(win.CityJsonExport.fromPlanFile(await make(), exportOptions)) + '\n', `${fileStem(getTitle())}${suffixFor(crs)}.city.json`, 'application/city+json');
                 }, 'cityjson');
             }
             if (report) button(win.getProposalI18nHelper()('agreement.record.print', 'Print or save as PDF'), async () => {

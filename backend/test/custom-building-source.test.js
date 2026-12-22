@@ -40,6 +40,19 @@ describe('building source discovery', () => {
         expect(result.descriptor.outFields).toContain('CONNPISOS');
     });
 
+    it('reads Esri 3D Analyst Z_Delta building heights (such as ZG3D and other ArcGIS 3D models)', async () => {
+        const esri3dLayer = async () => response({ objectIdField: 'OBJECTID', fields: [
+            { name: 'OBJECTID', type: 'esriFieldTypeOID' },
+            { name: 'Z_Min', type: 'esriFieldTypeDouble' },
+            { name: 'Z_Max', type: 'esriFieldTypeDouble' },
+            { name: 'Z_Delta', type: 'esriFieldTypeDouble' }
+        ] });
+        const createSource = vi.fn(() => ({ queryBounds: async () => ({ complete: true, features: [{ id: 'B-1', geometry: polygon, properties: {} }] }) }));
+        const result = await discoverCustomBuildingSource({ url: arcgisUrl, city: 'zagreb', metricSrid: 32633, bbox }, { fetchImpl: esri3dLayer, createSource });
+        expect(result.descriptor).toMatchObject({ idField: 'OBJECTID', heightField: 'Z_Delta', heightUnit: 'm' });
+        expect(result.descriptor.outFields).toContain('Z_Delta');
+    });
+
     it('still refuses the same layer as a parcel source', async () => {
         const createSource = vi.fn(() => ({ queryBounds: async () => ({ complete: true, features: [] }) }));
         await expect(discoverCustomParcelSource({ url: arcgisUrl, city: 'zagreb', metricSrid: 32633, bbox }, { fetchImpl: buildingLayer, createSource }))

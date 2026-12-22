@@ -139,4 +139,37 @@ describe('PlanFileUI downloads from any surface', () => {
         await buttonOf(modals[0], 'geojson').click();
         expect(downloads[0].name).toBe('plan.geojson');
     });
+
+    it('offers local and national GIS CRS options and passes the selected CRS to GeoJSON and CityJSON exports', async () => {
+        const { win, modals, downloads } = browser();
+        const ExportCrs = require('../../frontend/js/export-crs.js');
+        win.ExportCrs = ExportCrs;
+        win.CityConfigManager = {
+            getCurrentCityId: () => 'zagreb',
+            getCityConfigAt: () => ({ id: 'zagreb', countryCode: 'HR', projection: { datasetCrs: 'EPSG:3765' } })
+        };
+        const geojsonSpy = vi.fn(() => ({ type: 'FeatureCollection', features: [] }));
+        win.PlanFile.geojsonRecords = geojsonSpy;
+        const zagrebSite = { type: 'Polygon', coordinates: [[[15.978, 45.804], [15.979, 45.804], [15.979, 45.805], [15.978, 45.805], [15.978, 45.804]]] };
+        FileUI.browser(win).design({ proposalId: 'p1', title: 'Trg', city: 'zagreb', site: zagrebSite });
+        const crsRow = modals[0].body.children.find(child => child.className === 'plan-file-crs');
+        expect(crsRow).toBeTruthy();
+        const select = crsRow.children.find(child => child.tagName === 'select');
+        expect(select.children.map(o => o.value)).toEqual(['default', '3765', '25833', '32633']);
+        expect(select.children[1].textContent).toBe('EPSG:3765 — HTRS96 / Croatia TM');
+
+        // Selecting EPSG:3765 routes both GeoJSON and CityJSON through that CRS and tags filenames.
+        select.value = '3765';
+        await buttonOf(modals[0], 'geojson').click();
+        expect(geojsonSpy).toHaveBeenCalledWith(expect.any(Array), expect.objectContaining({
+            crs: expect.objectContaining({ code: 3765 }), proj4: win.proj4
+        }));
+        expect(downloads[0].name).toBe('trg-epsg3765.geojson');
+
+        await buttonOf(modals[0], 'cityjson').click();
+        expect(win.CityJsonExport.fromPlanFile).toHaveBeenCalledWith(expect.any(Object), {
+            proj4: win.proj4, crs: expect.objectContaining({ code: 3765 })
+        });
+        expect(downloads[1].name).toBe('trg-epsg3765.city.json');
+    });
 });

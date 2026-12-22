@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
+import proj4 from 'proj4';
 const require = createRequire(import.meta.url);
 const File = require('../../frontend/js/plan-file.js');
+const ExportCrs = require('../../frontend/js/export-crs.js');
 const Design = require('../../frontend/js/design-record.js');
 const Cid = require('../../frontend/js/cid.js');
 const box = (x = 15) => ({ type: 'Polygon', coordinates: [[[x, 45], [x + .001, 45], [x + .001, 45.001], [x, 45.001], [x, 45]]] });
@@ -121,5 +123,22 @@ describe('portable editable plan files', () => {
         expect(geo.ugt.areas).toMatch(/ugt_role/);
         const external = park({ structureProposal: { geometry: box(), modelUrl: 'https://offline.example/model.glb' } });
         expect(File.geojsonRecords([external], options).features.length).toBeGreaterThan(0);
+    });
+    it('projects GeoJSON into an explicit national CRS with OGC CRS URN and round-trip accuracy', async () => {
+        const zagrebBox = { type: 'Polygon', coordinates: [[[15.978, 45.804], [15.979, 45.804], [15.979, 45.805], [15.978, 45.805], [15.978, 45.804]]] };
+        const p = park({ site: zagrebBox, structureProposal: { kind: 'park', geometry: zagrebBox } });
+        const f = await make([p]);
+        const projected = File.geojson(f, { crs: 3765, proj4 });
+        expect(projected.crs).toEqual({ type: 'name', properties: { name: 'urn:ogc:def:crs:EPSG::3765' } });
+        expect(projected.ugt.crs).toBe('EPSG:3765');
+        expect(projected.ugt.coordinates).toContain('EPSG:3765');
+        const ring = projected.features.find(x => x.properties.ugt_role === 'site').geometry.coordinates[0];
+        const inv = proj4(ExportCrs.crsDefinition(3765).definition, 'EPSG:4326');
+        const [lng, lat] = inv.forward(ring[0]);
+        expect(lng).toBeCloseTo(15.978, 5);
+        expect(lat).toBeCloseTo(45.804, 5);
+        // Default (no crs or 4326) keeps RFC 7946 WGS 84 without a crs member.
+        expect(File.geojson(f).crs).toBeUndefined();
+        expect(File.geojson(f, { crs: 4326 }).crs).toBeUndefined();
     });
 });

@@ -1,9 +1,9 @@
 // CityJSON export of a plan file (plan-file.js), offered beside our own files: buildings as LoD1
 // buildings with their height, storeys and use; roads, squares, parks, lakes and surroundings as flat
 // surfaces of their CityJSON types; each design a CityObjectGroup with its CID. The plan file itself
-// rides in the root group's attributes, so the file reads back without loss. Coordinates are the WGS84
-// UTM zone of the plan in metres; heights are above the ground the design stands on. readBack takes
-// such a file back to its plan file. Pure.
+// rides in the root group's attributes, so the file reads back without loss. Coordinates default to
+// the WGS84 UTM zone of the plan in metres, or use an explicit projected CRS (export-crs.js); heights
+// are above the ground the design stands on. readBack takes such a file back to its plan file. Pure.
 (function (root, factory) {
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -12,6 +12,7 @@
     'use strict';
 
     const reader = () => (root && root.CityModelReader) || require('./city-model-reader.js');
+    const exportCrs = () => (root && root.ExportCrs) || require('./export-crs.js');
     const planFile = () => (root && root.PlanFile) || require('./plan-file.js');
     const buildingUse = () => (root && root.BuildingUse) || require('./building-use.js');
     const PLAN_GROUP = 'ugt-plan';
@@ -23,12 +24,12 @@
 
     // The WGS84 UTM zone (EPSG 326zz north, 327zz south) of a longitude/latitude.
     function utmCode(lng, lat) {
-        const zone = Math.min(60, Math.floor((lng + 180) / 6) + 1);
-        return (lat >= 0 ? 32600 : 32700) + zone;
+        return exportCrs().utmCode(lng, lat);
     }
 
-    // file: a plan file ({ plan, designs: [{ cid, content }] }); proj4: the projection library.
-    function fromPlanFile(file, { proj4 }) {
+    // file: a plan file ({ plan, designs: [{ cid, content }] }); proj4: the projection library;
+    // crs: optional target CRS (EPSG code, "EPSG:<code>", or { code, definition?, zToMetres? }).
+    function fromPlanFile(file, { proj4, crs = null } = {}) {
         if (!file || !file.plan || !Array.isArray(file.designs)) throw new Error('A plan file is required.');
         const pieces = [];
         for (const { cid, content } of file.designs) {
@@ -44,12 +45,16 @@
         }
         let lngSum = 0, latSum = 0, n = 0;
         for (const piece of pieces) for (const rings of piece.polygons) for (const [lng, lat] of rings[0]) { lngSum += lng; latSum += lat; n++; }
-        const code = n ? utmCode(lngSum / n, latSum / n) : 32633;
-        const projection = proj4('EPSG:4326', reader().crsDefinition(code).definition);
+        const defaultCode = n ? utmCode(lngSum / n, latSum / n) : 32633;
+        const resolved = crs != null ? exportCrs().resolve(crs) : reader().crsDefinition(defaultCode);
+        if (!resolved || resolved.code === 4326) throw new Error('CityJSON export requires a projected coordinate system.');
+        const code = resolved.code;
+        const zScale = resolved.zToMetres || 1;
+        const projection = proj4('EPSG:4326', resolved.definition);
         const vertices = [], index = new Map();
         const vertex = (lng, lat, z) => {
             const [x, y] = projection.forward([lng, lat]);
-            const key = [Math.round(x * 1000), Math.round(y * 1000), Math.round(z * 1000)];
+            const key = [Math.round(x * 1000), Math.round(y * 1000), Math.round((z / zScale) * 1000)];
             const k = key.join(',');
             if (!index.has(k)) { index.set(k, vertices.length); vertices.push(key); }
             return index.get(k);
@@ -139,7 +144,11 @@
         const carried = group && group.attributes && group.attributes.ugtPlanFile;
         if (!carried) return null;
         const file = planFile().validate(carried);
-        return { file, edited: JSON.stringify(fromPlanFile(file, { proj4 })) !== JSON.stringify(doc) };
+        const refCodes = exportCrs().epsgCodes(doc.metadata && doc.metadata.referenceSystem);
+        const docCrs = refCodes.find(code => code !== 4326 && exportCrs().crsDefinition(code)) || null;
+        let expected = null;
+        try { expected = JSON.stringify(fromPlanFile(file, { proj4, crs: docCrs })); } catch (_) { expected = null; }
+        return { file, edited: expected !== JSON.stringify(doc) };
     }
 
     return Object.freeze({ fromPlanFile, readBack, utmCode, PLAN_GROUP });
