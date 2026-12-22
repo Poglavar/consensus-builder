@@ -60,14 +60,26 @@
         return stationsLoading.then(stations => stations.find(({ coverage: { bbox: [w, s, e, n] = [] } = {} }) =>
             lng >= w && lng <= e && lat >= s && lat <= n) || null);
     }
-    // The year's sun weighted by a station's records, kept per station and place (to 0.01°).
+    // The year's sun, kept per station/mode and place (to 0.01°).
+    // A guide with basis 'clear-sky' uses pure astronomical sun positions (works everywhere on Earth,
+    // no weather station required). Otherwise uses the covering station's recorded sunshine hours
+    // for probable sunlight hours (BRE BR 209), returning null when no station covers the place.
     const years = new Map();
     async function sunlightYear(guide, lng, lat) {
+        const winter = root.NeighbourEffects.winterForLatitude
+            ? root.NeighbourEffects.winterForLatitude(guide.winter, lat)
+            : guide.winter;
+        const winterKey = winter ? `${winter.from}-${winter.to}` : '';
+        if (guide.basis === 'clear-sky') {
+            const key = `clear-sky|${lng.toFixed(2)},${lat.toFixed(2)}|${winterKey}`;
+            if (!years.has(key)) years.set(key, root.NeighbourEffects.sunYear(await sunCalc(), new Date().getUTCFullYear(), lat, lng, null, winter));
+            return { station: null, basis: 'clear-sky', year: years.get(key) };
+        }
         const station = await sunshineStation(lng, lat);
-        if (!station) return { station: null, year: null };
-        const key = `${station.id}|${lng.toFixed(2)},${lat.toFixed(2)}`;
-        if (!years.has(key)) years.set(key, root.NeighbourEffects.sunYear(await sunCalc(), new Date().getUTCFullYear(), lat, lng, station.monthHours, guide.winter));
-        return { station, year: years.get(key) };
+        if (!station) return { station: null, basis: null, year: null };
+        const key = `${station.id}|${lng.toFixed(2)},${lat.toFixed(2)}|${winterKey}`;
+        if (!years.has(key)) years.set(key, root.NeighbourEffects.sunYear(await sunCalc(), new Date().getUTCFullYear(), lat, lng, station.monthHours, winter));
+        return { station, basis: 'probable', year: years.get(key) };
     }
 
     const metresBox = (bbox, reachM) => {
@@ -87,14 +99,28 @@
         return { id, geometry: record.geometry, heightM: estimate.heightM, estimated: true };
     }
 
-    // The neighbour guides of a city: the first of its rule sets that states them, or null. Known
-    // ones are kept, so applies() answers at once after the first read.
+    // User-parametrized guide overrides (kept across runs until reset, like Plan stats assumptions).
+    let customOverrides = null;
+    function setCustomGuides(overrides) {
+        customOverrides = overrides && typeof overrides === 'object' && Object.keys(overrides).length ? overrides : null;
+    }
+    const getCustomGuides = () => (customOverrides ? { ...customOverrides } : null);
+    function resetCustomGuides() { customOverrides = null; }
+    const customGuidesKey = () => (customOverrides ? JSON.stringify(customOverrides) : '');
+
+    // The neighbour guides of a city: the first of its rule sets that states them, else the
+    // universal clear-sky advisory guides (NeighbourEffects.DEFAULT_GUIDES). Known ones are kept,
+    // so applies() answers at once and every city works out of the box.
     const known = new Map();
+    const fallbackGuides = () => root.NeighbourEffects?.DEFAULT_GUIDES || null;
     function guidesFor(city = root.CityConfigManager?.getCurrentCityId?.()) {
         if (!known.has(city)) {
             const reading = (root.PlanningRestrictionFeed?.ruleSets?.(city) || Promise.resolve([]))
-                .then(ruleSets => ruleSets.find(ruleSet => ruleSet.neighbourGuides)?.neighbourGuides || null)
-                .catch(error => { known.delete(city); throw error; });
+                .then(ruleSets => ruleSets.find(ruleSet => ruleSet.neighbourGuides)?.neighbourGuides || fallbackGuides())
+                .catch(error => {
+                    console.warn(`[${new Date().toISOString()}] [neighbour-effects] Rule-set guides for ${city} could not be read; using general guides`, error);
+                    return fallbackGuides();
+                });
             known.set(city, reading);
             reading.then(guides => {
                 if (known.get(city) !== reading) return;
@@ -111,25 +137,62 @@
         const entry = known.get(city);
         return entry instanceof Promise ? entry : Promise.resolve(entry.guides);
     }
-    // Whether the city has neighbour guides, as far as is known yet (false while they are read).
+    // Every place can run neighbour effects (its rule-set guides when configured, else general
+    // clear-sky advisory guides). Warm-loads rule-set guides on first call.
     function applies(city = root.CityConfigManager?.getCurrentCityId?.()) {
+        if (!known.has(city)) guidesFor(city);
         const entry = known.get(city);
-        if (!entry) {
-            guidesFor(city).catch(error => console.error(`[${new Date().toISOString()}] [neighbour-effects] Neighbour guides of ${city} could not be read; effects on neighbours stay hidden`, error));
-            return false;
-        }
-        return !(entry instanceof Promise) && !!entry.guides;
+        if (entry && !(entry instanceof Promise)) return !!entry.guides;
+        return !!fallbackGuides();
+    }
+
+    function resolveEffectiveGuides(own, extra = null) {
+        const effects = root.NeighbourEffects;
+        const base = own || extra ? (effects?.mergeGuides ? effects.mergeGuides(own || fallbackGuides(), extra) : { ...(own || {}), ...(extra || {}) }) : null;
+        if (!base) return null;
+        return customOverrides && effects?.mergeGuides
+            ? effects.mergeGuides(base, customOverrides, { markCustom: true })
+            : base;
+    }
+
+    // Runs the worker assessment over already-collected geometry inputs and a guide set.
+    async function runWorkerAssessment({ site, lots, existing, proposed, footprints, place, surveys, baseGuides }, guides) {
+        const effects = root.NeighbourEffects;
+        const sun = guides.garden ? effects.sunPath(await sunCalc(), `${new Date().getUTCFullYear()}-${guides.garden.date}`, place.lat, place.lng) : null;
+        const sunlight = guides.sunlight ? await sunlightYear(guides.sunlight, place.lng, place.lat) : { station: null, basis: null, year: null };
+        const started = performance.now();
+        const result = await inWorker({ site, lots, existing, proposed, sun, year: sunlight.year, guides });
+        log(`${result.lots.length} of ${lots.length} plots affected, ${existing.length} buildings, ${Math.round(performance.now() - started)} ms`);
+        const geometries = new Map(lots.map(lot => [lot.id, lot.geometry]));
+        const answer = { status: result.lots.length ? 'affected' : 'clear', ...result, guides, geometries,
+            surveys, sunshine: sunlight.station, sunlightBasis: sunlight.basis };
+        inputs.set(answer, { site, lots, existing, proposed, footprints, place, surveys, baseGuides });
+        return answer;
+    }
+
+    // Re-runs an assessment in memory with adjusted guide parameters (no parcel/building refetch).
+    async function reassess(result, overrides) {
+        const input = inputs.get(result);
+        setCustomGuides(overrides);
+        if (!input) return null;
+        const nextGuides = customOverrides && root.NeighbourEffects?.mergeGuides
+            ? root.NeighbourEffects.mergeGuides(input.baseGuides, customOverrides, { markCustom: true })
+            : (root.NeighbourEffects?.mergeGuides ? root.NeighbourEffects.mergeGuides(input.baseGuides) : input.baseGuides);
+        return runWorkerAssessment(input, nextGuides);
     }
 
     // `design`: { buildings: [{ id, footprint: Feature, heightM }] }. Answers the assessment with the
-    // lot geometries it names and the guides it used, { status: 'notApplicable' } where the city has
-    // no neighbour guides, or { status: 'unavailable', reason }.
+    // lot geometries it names and the guides it used, { status: 'notApplicable' } when explicitly
+    // disabled, or { status: 'unavailable', reason }.
     // `design.guides` adds readings a plan's street code states (planning/eligibility.js
     // `neighbourGuides`, Strong Suburbs' 30° boundary) to the place's own guides.
     async function assessDesign(design) {
         const turf = root.turf, fabric = root.LiveParcelFabric, effects = root.NeighbourEffects;
         const own = await guidesFor();
-        const guides = own || design.guides ? { ...(own || {}), ...(design.guides || {}) } : null;
+        const baseGuides = own || design.guides
+            ? (effects?.mergeGuides ? effects.mergeGuides(own || fallbackGuides(), design.guides) : { ...(own || {}), ...(design.guides || {}) })
+            : null;
+        const guides = resolveEffectiveGuides(own, design.guides);
         if (!guides) return { status: 'notApplicable', lots: [] };
         const proposed = (design.buildings || []).filter(building => building.footprint?.geometry && building.heightM > 0)
             .map(building => ({ id: building.id, geometry: building.footprint.geometry, heightM: building.heightM }));
@@ -158,21 +221,11 @@
         // Every building needs an id of its own: readings name the wall's building, and the no-sky line
         // leaves a room's own building out of what obstructs it.
         const existing = measured.map((record, i) => standing(record, String(idOf(record) ?? `building-${i}`)));
-        // The garden guide's day this year (MM-DD); the sun's path barely moves from year to year.
-        const sun = guides.garden ? effects.sunPath(await sunCalc(), `${new Date().getUTCFullYear()}-${guides.garden.date}`, (bbox[1] + bbox[3]) / 2, (bbox[0] + bbox[2]) / 2) : null;
-        // Sunlight to windows needs the place's sunshine records; without them it is not measured.
-        const sunlight = guides.sunlight ? await sunlightYear(guides.sunlight, (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2) : { station: null, year: null };
-        const started = performance.now();
-        const result = await inWorker({ site, lots, existing, proposed, sun, year: sunlight.year, guides });
-        log(`${result.lots.length} of ${lots.length} plots affected, ${existing.length} buildings, ${Math.round(performance.now() - started)} ms`);
-        const geometries = new Map(lots.map(lot => [lot.id, lot.geometry]));
-        const answer = { status: result.lots.length ? 'affected' : 'clear', ...result, guides, geometries,
-            surveys: [...new Set(existing.map(record => record.survey).filter(Boolean))], sunshine: sunlight.station };
-        // What was measured, kept for readings taken later on demand (the no-sky line), with each
-        // existing building's footprint by its id (the page's footprint pool), for its layout.
-        inputs.set(answer, { site, existing, proposed, footprints: new Map(pool.map((feature, i) => [String(idOf(feature) ?? `building-${i}`), feature])),
-            place: { lat: (bbox[1] + bbox[3]) / 2, lng: (bbox[0] + bbox[2]) / 2 } });
-        return answer;
+        const surveys = [...new Set(existing.map(record => record.survey).filter(Boolean))];
+        const place = { lat: (bbox[1] + bbox[3]) / 2, lng: (bbox[0] + bbox[2]) / 2 };
+        return runWorkerAssessment({ site, lots, existing, proposed,
+            footprints: new Map(pool.map((feature, i) => [String(idOf(feature) ?? `building-${i}`), feature])),
+            place, surveys, baseGuides }, guides);
     }
 
     // ---- The no-sky line, on demand ----
@@ -309,8 +362,11 @@
             // The storey in the reader's numbering (storey-numbering.js: Russian and Kazakh call street level floor 1).
             floor: root.StoreyNumbering.storeyLabel(value.level, (key, _fallback, params) => t(key, params)),
             before: share(value.before), after: share(value.after), ratio: ratio(value.ratio) });
-        if (kind === 'sunlight') return t('neighbourEffects.sunlight', { after: sky(value.after), winterAfter: sky(value.winterAfter),
-            before: sky(value.before), winterBefore: sky(value.winterBefore), percent: sky(guides.sunlight.percent), winterPercent: sky(guides.sunlight.winterPercent) });
+        if (kind === 'sunlight') {
+            const key = guides.sunlight?.basis === 'clear-sky' ? 'neighbourEffects.sunlightClearSky' : 'neighbourEffects.sunlight';
+            return t(key, { after: sky(value.after), winterAfter: sky(value.winterAfter),
+                before: sky(value.before), winterBefore: sky(value.winterBefore), percent: sky(guides.sunlight.percent), winterPercent: sky(guides.sunlight.winterPercent) });
+        }
         if (kind === 'sky') return t('neighbourEffects.sky', { before: sky(value.before), after: sky(value.after),
             percent: sky(guides.sky.percent), ratio: ratio(guides.sky.ratio) });
         return value.before === null ? t('neighbourEffects.distanceNew', { after: reading(value.after), metres: metres(guides.distance.metres) })
@@ -555,6 +611,128 @@
             element('p', '', t(guides.binding ? 'neighbourEffects.guidesBinding' : 'neighbourEffects.guidesAdvice')));
         return details;
     }
+    // Parametrized thresholds: lets any reader in any city adjust the active guide values (equinox
+    // or solstice date, garden sun hours, clear-sky vs. probable window sunlight, sky VSC %, facing
+    // distance, window/boundary elevation angles) and re-run immediately in memory.
+    function paramsControl(container, result) {
+        const guides = result?.guides;
+        if (!guides) return null;
+        const details = element('details', 'neighbour-effects__params');
+        details.dataset.neighbourParams = '';
+        details.append(element('summary', '', t('neighbourEffects.paramsTitle')));
+        const grid = element('div', 'neighbour-effects__params-grid');
+        const field = (labelText, control) => {
+            const wrap = element('label', 'neighbour-effects__param');
+            wrap.append(element('span', 'neighbour-effects__param-label', labelText), control);
+            return wrap;
+        };
+        const numInput = (name, value, { min = 0, max = 100, step = 1 } = {}) => {
+            const input = element('input', 'neighbour-effects__param-input');
+            input.type = 'number';
+            input.dataset.neighbourParam = name;
+            input.min = String(min);
+            input.max = String(max);
+            input.step = String(step);
+            input.value = value === null || value === undefined ? '0' : String(value);
+            return input;
+        };
+        const dateSelect = element('select', 'neighbour-effects__param-select');
+        dateSelect.dataset.neighbourParam = 'gardenDate';
+        const currentDate = guides.garden?.date || '03-21';
+        const dateChoices = [
+            ['03-21', t('neighbourEffects.paramDateEquinox')],
+            ['06-21', t('neighbourEffects.paramDateSummer')],
+            ['12-21', t('neighbourEffects.paramDateWinter')]
+        ];
+        if (!dateChoices.some(([val]) => val === currentDate)) dateChoices.unshift([currentDate, dayOf(currentDate)]);
+        for (const [value, label] of dateChoices) {
+            const opt = element('option', '', label);
+            opt.value = value;
+            if (value === currentDate) opt.selected = true;
+            dateSelect.append(opt);
+        }
+        const hoursInput = numInput('gardenHours', guides.garden?.hours ?? 0, { min: 0, max: 12, step: 0.5 });
+        const skyInput = numInput('skyPercent', guides.sky?.percent ?? 0, { min: 0, max: 39, step: 1 });
+        const basisSelect = element('select', 'neighbour-effects__param-select');
+        basisSelect.dataset.neighbourParam = 'sunlightBasis';
+        const currentBasis = !guides.sunlight ? 'off' : guides.sunlight.basis === 'clear-sky' ? 'clear-sky' : 'probable';
+        for (const [value, label] of [
+            ['clear-sky', t('neighbourEffects.paramSunlightClearSky')],
+            ['probable', t('neighbourEffects.paramSunlightProbable')],
+            ['off', t('neighbourEffects.paramOff')]
+        ]) {
+            const opt = element('option', '', label);
+            opt.value = value;
+            if (value === currentBasis) opt.selected = true;
+            basisSelect.append(opt);
+        }
+        const distanceInput = numInput('distanceMetres', guides.distance?.metres ?? 0, { min: 0, max: 100, step: 1 });
+        const angleInput = numInput('angleDegrees', guides.angle?.degrees ?? 0, { min: 0, max: 85, step: 1 });
+        const boundaryInput = numInput('boundaryDegrees', guides.boundary?.degrees ?? 0, { min: 0, max: 85, step: 1 });
+        grid.append(
+            field(t('neighbourEffects.paramGardenDate'), dateSelect),
+            field(t('neighbourEffects.paramGardenHours'), hoursInput),
+            field(t('neighbourEffects.paramSkyPercent'), skyInput),
+            field(t('neighbourEffects.paramSunlightMode'), basisSelect),
+            field(t('neighbourEffects.paramDistanceMetres'), distanceInput),
+            field(t('neighbourEffects.paramAngleDegrees'), angleInput),
+            field(t('neighbourEffects.paramBoundaryDegrees'), boundaryInput)
+        );
+        const actions = element('div', 'neighbour-effects__params-actions');
+        const applyBtn = element('button', 'btn btn-sm', t('neighbourEffects.paramsApply'));
+        applyBtn.type = 'button';
+        applyBtn.dataset.neighbourParamAction = 'apply';
+        const resetBtn = element('button', 'btn btn-sm', t('neighbourEffects.paramsReset'));
+        resetBtn.type = 'button';
+        resetBtn.dataset.neighbourParamAction = 'reset';
+        resetBtn.disabled = !customOverrides && !guides.custom;
+        const readPositive = input => {
+            const v = Number(input.value);
+            return Number.isFinite(v) && v > 0 ? v : 0;
+        };
+        const runUpdate = async overrides => {
+            const map = shownOn;
+            busy(container, true);
+            try {
+                const next = await reassess(result, overrides);
+                if (next) {
+                    render(container, next);
+                    if (map) show(map, next);
+                }
+            } catch (error) {
+                console.error(`[${new Date().toISOString()}] [neighbour-effects] Reassessment failed`, error);
+                root.showStyledAlert?.(error?.message || String(error));
+            } finally {
+                busy(container, false);
+            }
+        };
+        applyBtn.addEventListener('click', () => {
+            const defaults = fallbackGuides() || {};
+            const hours = readPositive(hoursInput);
+            const skyPct = readPositive(skyInput);
+            const distM = readPositive(distanceInput);
+            const angleDeg = readPositive(angleInput);
+            const boundaryDeg = readPositive(boundaryInput);
+            const basisMode = basisSelect.value;
+            const overrides = {
+                garden: hours > 0 ? { ...(defaults.garden || { share: 0.5, ratio: 0.8 }), ...(guides.garden || {}), date: dateSelect.value, hours } : null,
+                sky: skyPct > 0 ? { ...(defaults.sky || { ratio: 0.8 }), ...(guides.sky || {}), percent: skyPct } : null,
+                sunlight: basisMode === 'off' ? null : { ...(defaults.sunlight || { percent: 25, winterPercent: 5, winter: { from: '09-21', to: '03-21' }, ratio: 0.8, lossPercent: 4, facingDeg: 90 }), ...(guides.sunlight || {}), basis: basisMode },
+                distance: distM > 0 ? { metres: distM } : null,
+                angle: angleDeg > 0 ? { ...(guides.angle || (skyPct > 0 ? { then: 'sky' } : {})), degrees: angleDeg } : null,
+                boundary: boundaryDeg > 0 ? { ...(guides.boundary || {}), degrees: boundaryDeg } : null
+            };
+            const work = runUpdate(overrides);
+            root.BusyControl?.track?.(applyBtn, work);
+        });
+        resetBtn.addEventListener('click', () => {
+            const work = runUpdate(null);
+            root.BusyControl?.track?.(resetBtn, work);
+        });
+        actions.append(applyBtn, resetBtn);
+        details.append(grid, actions);
+        return details;
+    }
     // The heading's icon turns into a spinner while the section measures (BusyControl's .cb-busy);
     // the last result stays readable meanwhile.
     function busy(container, on) {
@@ -606,13 +784,21 @@
             }
             container.append(guidesNote(result.guides));
         }
+        const params = paramsControl(container, result);
+        if (params) container.append(params);
         const heights = result.surveys.length ? t('neighbourEffects.heightsSurvey', { source: result.surveys.join(', ') }) : t('neighbourEffects.heightsSource');
         container.append(element('p', 'neighbour-effects__basis', t('neighbourEffects.basis', { heights })));
         if (result.estimated) container.append(element('p', 'neighbour-effects__basis', t('neighbourEffects.estimated', { count: result.estimated })));
-        // Where the probable sunlight hours come from, or that no records cover the place.
-        if (result.guides?.sunlight) container.append(element('p', 'neighbour-effects__basis', result.sunshine
-            ? t('neighbourEffects.sunshine', { station: result.sunshine.name, period: result.sunshine.period, source: result.sunshine.source?.name || '' })
-            : t('neighbourEffects.noSunshine')));
+        // Where the annual sunlight hours come from: clear-sky sun geometry, weather-station
+        // probable hours, or that no weather records cover the place for a probable-sunlight guide.
+        if (result.guides?.sunlight) {
+            const clearSky = result.sunlightBasis === 'clear-sky' || (result.guides.sunlight.basis === 'clear-sky' && !result.sunshine);
+            container.append(element('p', 'neighbour-effects__basis', clearSky
+                ? t('neighbourEffects.sunshineClearSky')
+                : result.sunshine
+                    ? t('neighbourEffects.sunshine', { station: result.sunshine.name, period: result.sunshine.period, source: result.sunshine.source?.name || '' })
+                    : t('neighbourEffects.noSunshine')));
+        }
     }
 
     // ---- A garden's day, played ----
@@ -1141,5 +1327,5 @@
         if (pinned === id) focusCamera(id);
     }
 
-    root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf, gardenDayOf, day, stopDay };
+    root.NeighbourEffectsAdvisor = { assess, assessDesign, reassess, guidesFor, applies, setCustomGuides, getCustomGuides, resetCustomGuides, customGuidesKey, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf, gardenDayOf, day, stopDay };
 })(window);

@@ -153,6 +153,8 @@
         const idOf = feature => String(feature && feature.properties && (feature.properties.parcelId ?? feature.properties.id));
         const covered = new Set();
         let publicM2 = 0, privateM2 = 0, keptOpenM2 = 0;
+        const sealedExisting = [];
+        const squares = (spaces || []).filter(space => space && space.properties && space.properties.kind === 'square');
         corridors.forEach(piece => { anchorsOf(piece).forEach(id => covered.add(id)); publicM2 += ops.areaOf(piece); });
         pieces.forEach(piece => {
             const props = piece.properties || {};
@@ -173,8 +175,15 @@
             publicM2 += open;
             privateM2 += area - open;
             if (!road) keptOpenM2 += open;
+            if (road) sealedExisting.push(parcel);
+            else {
+                for (const sq of squares) {
+                    const piece = ops.intersect(parcel, sq);
+                    if (piece && ops.areaOf(piece) > 0) sealedExisting.push(piece);
+                }
+            }
         });
-        return { publicLandM2: publicM2, privateLandM2: privateM2, keptOpenSpaceM2: keptOpenM2 };
+        return { publicLandM2: publicM2, privateLandM2: privateM2, keptOpenSpaceM2: keptOpenM2, sealedExisting };
     }
 
     /**

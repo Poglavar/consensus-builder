@@ -52,7 +52,8 @@
             }).sort()
             : [];
         if (!id && !members.some(entry => entry !== ':')) return null;
-        return JSON.stringify({ city, id, members, updated: plan?.updatedAt || content.updatedAt || '', guides: mergedGuides });
+        const custom = win.NeighbourEffectsAdvisor?.customGuidesKey?.() || '';
+        return JSON.stringify({ city, id, members, updated: plan?.updatedAt || content.updatedAt || '', guides: mergedGuides, custom });
     }
     function rememberEffects(key, result) {
         if (!key || !result || !['affected', 'clear', 'none'].includes(result.status)) return;
@@ -192,8 +193,8 @@
         const control = button(win, doc, win.i18n.t('neighbourEffects.title'), () => (doc.body
             ? openEffectsPanel(win, doc, { title, getPlan, returnFocus: control })
             : runEffects(win, getPlan, section)));
-        // Only where the city's rule sets state neighbour guides.
-        wrapper.hidden = true;
+        // Shown wherever neighbour guides apply (rule-set guides or general clear-sky guides).
+        wrapper.hidden = !(win.NeighbourEffectsAdvisor?.applies?.());
         win.NeighbourEffectsAdvisor?.guidesFor?.().then(guides => { wrapper.hidden = !guides; }, () => {});
         const icon = doc.createElement('i');
         icon.className = 'fas fa-sun';

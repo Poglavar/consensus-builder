@@ -111,6 +111,9 @@
         // out (snapshot.units); until then, and for a building it cannot lay out, the per-m² rule.
         const units = snapshot.units || null;
         const result = api.planYield(records, { ...assumptions, openSpaceAreaOf, periodOf, unitsOf: units?.designs?.unitsOf });
+        // Cached pervious-ground and tree figures per snapshot (plan-decision.js), so re-deriving
+        // financial/apartment assumptions never recomputes Turf unions.
+        const surface = surfaceOf(snapshot);
         return { unavailable: false, planTitle: plan.content.title,
             proposalsTotal: records.length, proposalsCounted: records.length, yield: result,
             ...snapshot.parcelFigures,
@@ -120,6 +123,8 @@
             privateLandM2: snapshot.land ? snapshot.land.privateLandM2 : null,
             // The mapped parks and squares on the land the plan leaves untouched: open space it keeps.
             keptOpenSpaceM2: snapshot.land && finiteNumber(snapshot.land.keptOpenSpaceM2) ? snapshot.land.keptOpenSpaceM2 : null,
+            perviousGround: snapshot.groundError ? null : surface.perviousGround,
+            trees: surface.trees,
             remainingYield: Array.isArray(snapshot.remaining) ? api.planYield(snapshot.remaining, { ...assumptions, unitsOf: units?.standing?.unitsOf }) : null,
             unitsCounting: snapshot.unitsCounting === true, unitsError: units?.error || null,
             groundError: snapshot.groundError || null,
@@ -129,6 +134,35 @@
             // The existing buildings a source of heights did not answer for (plan-decision.js heightGaps);
             // null until the ground is read.
             existingHeights: Array.isArray(snapshot.cleared) ? decisionApi().heightGaps(snapshot) : null };
+    }
+
+    const surfaceByRecords = new WeakMap();
+    function surfaceOf(snapshot) {
+        const api = decisionApi();
+        if (!api || !snapshot?.records) return { perviousGround: null, trees: null };
+        const cached = surfaceByRecords.get(snapshot.records);
+        const remaining = Array.isArray(snapshot.remaining) ? snapshot.remaining : null;
+        const sealedExisting = snapshot.land?.sealedExisting || null;
+        if (cached && cached.remaining === remaining && cached.landFeature === snapshot.landFeature && cached.sealedExisting === sealedExisting) {
+            return cached.value;
+        }
+        let pervious = null, trees = null;
+        try {
+            if (typeof api.perviousGround === 'function' && snapshot.landFeature && window.turf) {
+                pervious = api.perviousGround({
+                    records: snapshot.records, standing: remaining || [], landFeature: snapshot.landFeature,
+                    sealedExisting: sealedExisting || [], turf: window.turf
+                });
+            }
+            if (typeof api.countTrees === 'function') {
+                trees = api.countTrees(snapshot.records, { turf: window.turf, land: snapshot.landFeature || null });
+            }
+        } catch (error) {
+            console.error(`[${new Date().toISOString()}] [PlanStats] pervious ground / trees could not be measured`, error);
+        }
+        const value = { perviousGround: pervious, trees };
+        surfaceByRecords.set(snapshot.records, { remaining, landFeature: snapshot.landFeature, sealedExisting, value });
+        return value;
     }
 
     // Looks live in css/modals.css (.plan-stats-*) and css/primitives.css, never inline.
@@ -155,6 +189,8 @@
         "far": "Gross floor area standing after the plan (existing buildings that remain included) divided by the plan area. Reads — when existing buildings could not be read. Present state: today's floor area on the same land.",
         "coverage": "Share of the plan area under the footprints of every building standing after the plan, new and existing, with overlaps counted once. Present state: today's buildings.",
         "open-space": "Parks, squares and lakes the designs create, as built (less any road through them), plus the parks and squares OpenStreetMap maps on land the plan leaves untouched. Existing water is not read. Present state: today's mapped parks and squares.",
+        "pervious-ground": "Part of the plan's land not covered by buildings, paved roads, squares or paved surroundings (parks, green surroundings, green road verges and unbuilt land), with overlaps counted once. Unmapped paving on untouched parcels (such as private driveways) is not subtracted.",
+        "trees": "Trees authored by the plan's designs: trees placed in parks, squares and building surroundings, plus street trees along designed road verges and parking bays. Existing trees on untouched land are not mapped, so Present state reads —.",
         "green-area": "Parks the designs draw on the plan's land, as drawn (a road through one is not subtracted). Squares, lakes and existing parks are not counted.",
         "road-area": "Road corridors the designs draw on the plan's land, with overlaps counted once. Existing roads the plan does not redraw are not counted.",
         "public-land": "Parcel land in public use after the plan: designed roads, parks, squares and lakes, plus untouched road parcels and parts of other untouched parcels that OpenStreetMap maps as parks or squares. Open ground on no parcel is not counted.",
@@ -208,6 +244,8 @@
         { key: 'buildings-extended', i18nKey: 'sidebar.proposals.planStats.buildingsExtended', label: 'of which existing, extended (floor area added m²)' },
         { key: 'floor-area', i18nKey: 'sidebar.proposals.planStats.floorArea', label: 'Gross floor area (m²)' },
         { key: 'open-space', i18nKey: 'sidebar.proposals.planStats.openSpace', label: 'Open space — parks, squares, designed lakes (m²)' },
+        { key: 'pervious-ground', i18nKey: 'sidebar.proposals.planStats.perviousGround', label: 'Pervious ground (m², %)' },
+        { key: 'trees', i18nKey: 'sidebar.proposals.planStats.trees', label: 'Trees planted' },
         { key: 'public-land', i18nKey: 'sidebar.proposals.planStats.publicLand', label: 'Public land — roads, parks, squares (m²)' },
         { key: 'private-land', i18nKey: 'sidebar.proposals.planStats.privateLand', label: 'Private land (m²)' },
         { key: 'apartments', i18nKey: 'sidebar.proposals.planStats.apartments', label: 'Apartments' },
@@ -236,7 +274,7 @@
         backing: { i18nKey: 'planCompare.rows.backing', label: 'Agreements backing the plan' }
     };
     const COMPARE_ORDER = ['plan-area', 'resulting-parcels', 'parcels-taken', 'buildings', 'buildings-remaining', 'buildings-new',
-        'buildings-extended', 'demolished', 'height', 'floor-area', 'far', 'coverage', 'open-space', 'green-area', 'road-area', 'public-land', 'private-land',
+        'buildings-extended', 'demolished', 'height', 'floor-area', 'far', 'coverage', 'open-space', 'green-area', 'pervious-ground', 'trees', 'road-area', 'public-land', 'private-land',
         'apartments', 'people', 'jobs', 'build-out', 'permitted', 'sales-value', 'total-cost', 'profit', 'profit-share', 'annual-rent', 'rent-yield', 'backing'];
     const COMPARE_ROWS = COMPARE_ORDER.map(key => ({ key, ...(DECISION_ROWS[key] || SUMMARY_ROWS.find(row => row.key === key)) }));
 
@@ -664,6 +702,10 @@
             // What the designs create, and the mapped parks and squares on the land they leave untouched
             // (the present state's are all of that kind).
             'open-space': formatNumber(total.openSpaceM2 + (finiteNumber(stats.keptOpenSpaceM2) ? stats.keptOpenSpaceM2 : 0)),
+            'pervious-ground': stats.perviousGround && finiteNumber(stats.perviousGround.perviousAreaM2) && finiteNumber(stats.perviousGround.perviousPercent)
+                ? `${formatSquareMetres(stats.perviousGround.perviousAreaM2)} (${CbFormat.formatPercent(stats.perviousGround.perviousPercent, { ofHundred: true, maxFractionDigits: 1, missing: '—' })})`
+                : '—',
+            trees: stats.trees && finiteNumber(stats.trees.total) ? formatNumber(stats.trees.total) : '—',
             'public-land': measured(stats.publicLandM2),
             'private-land': measured(stats.privateLandM2),
             apartments: stats.unitsCounting ? tPlanStats('sidebar.proposals.planStats.countingUnits', 'Counting…')
@@ -723,6 +765,8 @@
         set('buildings-extended', figures['buildings-extended']);
         set('floor-area', figures['floor-area']);
         set('open-space', figures['open-space']);
+        set('pervious-ground', figures['pervious-ground']);
+        set('trees', figures.trees);
         set('public-land', figures['public-land']);
         set('private-land', figures['private-land']);
         set('apartments', figures.apartments);
@@ -1173,12 +1217,19 @@
     }
 
     // The present state's built form: the coverage and floor-area ratio of what stands on the land now.
-    // Nothing is designed there, so it has no designed height, road or green area.
+    // Nothing is designed there, so it has no designed height, road, green area or authored trees.
     function presentDecision(stats) {
         const api = decisionApi();
         if (!api || !stats?.landFeature) return null;
         try {
             const form = api.builtForm({ records: [], standing: stats.remainingRecords || [], landFeature: stats.landFeature, turf: window.turf });
+            if (typeof api.perviousGround === 'function' && window.turf) {
+                stats.perviousGround = api.perviousGround({
+                    records: [], standing: stats.remainingRecords || [], landFeature: stats.landFeature,
+                    sealedExisting: stats.sealedExisting || [], turf: window.turf
+                });
+            }
+            stats.trees = null;
             const land = form.landAreaM2, gfa = standingTotal(stats).grossFloorAreaM2;
             return { ...form, roadAreaM2: null, greenAreaM2: null, periods: null,
                 floorAreaRatio: finiteNumber(land) && land > 0 && finiteNumber(gfa) ? gfa / land : null };

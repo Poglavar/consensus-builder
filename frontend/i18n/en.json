@@ -1534,7 +1534,9 @@
                 "scope": "{{title}} · Designs: {{counted}}",
                 "noteUnmeasured": "{{n}} of {{total}} buildings state no height — their floor area is not counted.",
                 "noteParcelArea": "The average parcel size is over the {{measured}} parcels whose shape is loaded; {{missing}} are counted but not measured.",
-                "unavailable": "Statistics are unavailable. Reload and try again."
+                "unavailable": "Statistics are unavailable. Reload and try again.",
+                "perviousGround": "Pervious ground (m², %)",
+                "trees": "Trees planted"
             },
             "grainScore": {
                 "buttonLabel": "Urban rooster",
@@ -9339,7 +9341,25 @@
         "estimateTitle": "Estimate compensation",
         "estimateLoss": "Assumed market-value loss ({{currency}})",
         "estimateOutput": "Estimated compensation ({{multiple}}): {{amount}}",
-        "estimateNote": "Estimate only — based on the loss you enter. Not part of any agreement."
+        "estimateNote": "Estimate only — based on the loss you enter. Not part of any agreement.",
+        "sunlightClearSky": "A window gets {{after}} of the year's clear-sky sunlight hours, {{winterAfter}} in winter (before: {{before}}, {{winterBefore}}; guide: {{percent}}, {{winterPercent}} in winter)",
+        "sunshineClearSky": "Clear-sky sunlight hours from astronomical sun positions (no cloud-cover adjustment).",
+        "paramsTitle": "Adjust guide parameters",
+        "paramGardenDate": "Garden sun date",
+        "paramDateEquinox": "21 March (equinox)",
+        "paramDateSummer": "21 June (summer solstice)",
+        "paramDateWinter": "21 December (winter solstice)",
+        "paramGardenHours": "Garden sun hours (0 = off)",
+        "paramSkyPercent": "Sky VSC % (0 = off)",
+        "paramSunlightMode": "Annual window sunlight",
+        "paramSunlightClearSky": "Clear sky (sun geometry)",
+        "paramSunlightProbable": "Weather station (probable)",
+        "paramOff": "Off (skip check)",
+        "paramDistanceMetres": "Facing distance m (0 = off)",
+        "paramAngleDegrees": "Window angle ° (0 = off)",
+        "paramBoundaryDegrees": "Boundary angle ° (0 = off)",
+        "paramsApply": "Apply guides",
+        "paramsReset": "Reset to defaults"
     },
     "permittedCheck": {
         "heightUnknown": "Height {{measured}}: the limit depends on the existing height, which is not recorded",
@@ -11098,7 +11118,9 @@
         "profit-share": "Profit ÷ the sales value of the new floor area alone, not ÷ the Sales value row, which includes existing floor area.",
         "annual-rent": "New floor area (new buildings plus what extensions add) × monthly rent per m² × 12, on gross floor area, with no allowance for common parts or vacancy. Existing floor area is not counted.",
         "rent-yield": "Annual rent ÷ (construction + development charge + acquisition), sale tax left out of the cost. A gross yield, before running costs.",
-        "backing": "Agreements published on this exact plan revision, plus this browser's drafts: title, decision rule and stage, and for crowdfunding the lead, lens rule, target and funding read from Solana."
+        "backing": "Agreements published on this exact plan revision, plus this browser's drafts: title, decision rule and stage, and for crowdfunding the lead, lens rule, target and funding read from Solana.",
+        "pervious-ground": "Part of the plan's land not covered by buildings, paved roads, squares or paved surroundings (parks, green surroundings, green road verges and unbuilt land), with overlaps counted once. Unmapped paving on untouched parcels (such as private driveways) is not subtracted.",
+        "trees": "Trees authored by the plan's designs: trees placed in parks, squares and building surroundings, plus street trees along designed road verges and parking bays. Existing trees on untouched land are not mapped, so Present state reads —."
     },
     "planCompare": {
         "title": "Compare plans",

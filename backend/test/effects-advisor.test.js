@@ -100,6 +100,58 @@ describe('Effects section', () => {
         text = textOf(section);
         expect(text).toContain('neighbourEffects.noSunshine');
         expect(text).not.toContain('neighbourEffects.sunshine(');
+        // A clear-sky guide uses pure astronomical sun positions and says so instead of noSunshine.
+        const clearGuide = { ...sunlightGuide, basis: 'clear-sky' };
+        section = element('section');
+        advisor.render(section, { ...result, guides: { ...GUIDES, sunlight: clearGuide }, sunshine: null, sunlightBasis: 'clear-sky' });
+        text = textOf(section);
+        expect(text).toContain('neighbourEffects.sunlightClearSky(20%|2%|60%|20%|25%|5%)');
+        expect(text).toContain('neighbourEffects.sunshineClearSky()');
+        expect(text).not.toContain('neighbourEffects.noSunshine');
+    });
+
+    it('falls back to general clear-sky guides for cities without rule-set guides and honours rule-set guides when present', async () => {
+        const advisor = load({
+            PlanningRestrictionFeed: {
+                ruleSets: async city => (city === 'london' ? [{ id: 'gb-eng', neighbourGuides: GUIDES }] : [])
+            }
+        });
+        expect(advisor.applies('zagreb')).toBe(true);
+        const zagrebGuides = await advisor.guidesFor('zagreb');
+        expect(zagrebGuides).toEqual(NeighbourEffects.DEFAULT_GUIDES);
+        expect(zagrebGuides.sunlight.basis).toBe('clear-sky');
+        const londonGuides = await advisor.guidesFor('london');
+        expect(londonGuides).toEqual(GUIDES);
+    });
+
+    it('lets any user parametrize guide thresholds and reset them to defaults', () => {
+        const advisor = load();
+        const section = element('section');
+        advisor.render(section, AFFECTED);
+        const inputs = new Map();
+        const buttons = new Map();
+        const walk = node => {
+            if (typeof node === 'string') return;
+            if (node.dataset?.neighbourParam) inputs.set(node.dataset.neighbourParam, node);
+            if (node.dataset?.neighbourParamAction) buttons.set(node.dataset.neighbourParamAction, node);
+            (node.children || []).forEach(walk);
+        };
+        walk(section);
+        expect([...inputs.keys()]).toEqual(expect.arrayContaining(['gardenDate', 'gardenHours', 'skyPercent', 'sunlightBasis', 'distanceMetres', 'angleDegrees', 'boundaryDegrees']));
+        inputs.get('gardenDate').value = '12-21';
+        inputs.get('gardenHours').value = '1.5';
+        inputs.get('distanceMetres').value = '12';
+        inputs.get('boundaryDegrees').value = '63';
+        inputs.get('sunlightBasis').value = 'clear-sky';
+        buttons.get('apply').onclick();
+        expect(advisor.getCustomGuides()).toMatchObject({
+            garden: expect.objectContaining({ date: '12-21', hours: 1.5 }),
+            distance: { metres: 12 },
+            boundary: { degrees: 63 },
+            sunlight: expect.objectContaining({ basis: 'clear-sky' })
+        });
+        buttons.get('reset').onclick();
+        expect(advisor.getCustomGuides()).toBeNull();
     });
 
     it('offers the no-sky line on demand, then states it with the room and floor, or that no room loses sky', () => {

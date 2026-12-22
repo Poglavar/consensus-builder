@@ -1522,7 +1522,9 @@
                 "scope": "{{title}} · Rešenja: {{counted}}",
                 "noteUnmeasured": "{{n}} od {{total}} zgrada nema navedenu visinu — njihova površina nije uračunata.",
                 "noteParcelArea": "Prosečna veličina parcele računa se na {{measured}} parcela čiji je oblik učitan; {{missing}} je izbrojano, ali nije izmereno.",
-                "unavailable": "Statistika nije dostupna. Ponovo učitaj stranicu i pokušaj opet."
+                "unavailable": "Statistika nije dostupna. Ponovo učitaj stranicu i pokušaj opet.",
+                "perviousGround": "Propusno / prirodno tlo (m², %)",
+                "trees": "Zasađena stabla"
             },
             "grainScore": {
                 "buttonLabel": "Urbani petao",
@@ -9390,7 +9392,25 @@
         "estimateTitle": "Procena naknade",
         "estimateLoss": "Pretpostavljeni gubitak tržišne vrednosti ({{currency}})",
         "estimateOutput": "Procenjena naknada ({{multiple}}): {{amount}}",
-        "estimateNote": "Samo procena na osnovu unetog gubitka. Nije deo sporazuma."
+        "estimateNote": "Samo procena na osnovu unetog gubitka. Nije deo sporazuma.",
+        "sunlightClearSky": "Prozor dobija {{after}} godišnjih vedrih sunčanih sati, zimi {{winterAfter}} (pre: {{before}}, {{winterBefore}}; smernica: {{percent}}, zimi {{winterPercent}})",
+        "sunshineClearSky": "Vedri sunčani sati iz astronomskog položaja sunca (bez korekcije za oblačnost).",
+        "paramsTitle": "Prilagodi parametre smernica",
+        "paramGardenDate": "Datum osunčanosti dvorišta",
+        "paramDateEquinox": "21. mart (ravnodnevica)",
+        "paramDateSummer": "21. jun (letnji solsticij)",
+        "paramDateWinter": "21. decembar (zimski solsticij)",
+        "paramGardenHours": "Sati sunca u dvorištu (0 = isključeno)",
+        "paramSkyPercent": "Vidljivost neba VSC % (0 = isključeno)",
+        "paramSunlightMode": "Godišnja osunčanost prozora",
+        "paramSunlightClearSky": "Vedro nebo (položaj sunca)",
+        "paramSunlightProbable": "Meteorološka stanica (verovatno)",
+        "paramOff": "Isključeno (preskoči)",
+        "paramDistanceMetres": "Razmak fasada m (0 = isključeno)",
+        "paramAngleDegrees": "Ugao iznad prozora ° (0 = isključeno)",
+        "paramBoundaryDegrees": "Ugao od međe ° (0 = isključeno)",
+        "paramsApply": "Primeni smernice",
+        "paramsReset": "Vrati na podrazumevano"
     },
     "permittedCheck": {
         "heightUnknown": "Visina {{measured}}: granica zavisi od postojeće visine, koja nije zabeležena",
@@ -11155,7 +11175,9 @@
         "profit-share": "Dobit ÷ prodajna vrednost samo nove površine, ne ÷ red Prodajna vrednost površine, koji uključuje postojeću površinu.",
         "annual-rent": "Nova površina (nove zgrade plus ono što dodaju proširenja) × mesečna zakupnina po m² × 12, na bruto površinu, bez umanjenja za zajedničke delove ili prazne prostore. Postojeća površina se ne broji.",
         "rent-yield": "Godišnja zakupnina ÷ (gradnja + doprinos za gradnju + otkup), bez poreza na prodaju u trošku. Bruto prinos, pre troškova održavanja.",
-        "backing": "Sporazumi objavljeni na upravo ovoj reviziji plana, plus nacrti u ovom pregledaču: naslov, pravilo odlučivanja i faza, a za grupno finansiranje nosilac, pravilo sočiva, cilj i prikupljena sredstva pročitani sa Solane."
+        "backing": "Sporazumi objavljeni na upravo ovoj reviziji plana, plus nacrti u ovom pregledaču: naslov, pravilo odlučivanja i faza, a za grupno finansiranje nosilac, pravilo sočiva, cilj i prikupljena sredstva pročitani sa Solane.",
+        "pervious-ground": "Deo zemljišta plana koji nije pokriven zgradama, asfaltiranim putevima, trgovima ili popločanim okruženjem (parkovi, zeleno okruženje, zeleni pojasevi ulica i neizgrađeno tlo), pri čemu se preklapanja broje jednom. Neevidentirano popločanje na netaknutim parcelama ne oduzima se.",
+        "trees": "Stabla uneta u dizajnima plana: stabla u parkovima, na trgovima i u okruženju zgrada, kao i ulični drvoredi u zelenim pojasevima i uz parking mesta. Postojeća stabla na netaknutom zemljištu nisu mapirana pa Postojeće stanje prikazuje —."
     },
     "planCompare": {
         "title": "Uporedi planove",

@@ -497,7 +497,9 @@
                 "scope": "{{title}} · Projetos: {{counted}}",
                 "noteUnmeasured": "{{n}} de {{total}} edifícios não têm altura indicada — a sua área de construção não é contabilizada.",
                 "noteParcelArea": "A dimensão média das parcelas é calculada sobre as {{measured}} parcelas cuja geometria está carregada; {{missing}} são contabilizadas, mas não medidas.",
-                "unavailable": "As estatísticas não estão disponíveis. Recarregue e tente novamente."
+                "unavailable": "As estatísticas não estão disponíveis. Recarregue e tente novamente.",
+                "perviousGround": "Solo permeável (m², %)",
+                "trees": "Árvores plantadas"
             },
             "grainScore": {
                 "buttonLabel": "Galo urbano",
@@ -9518,7 +9520,25 @@
         "estimateTitle": "Estimar compensação",
         "estimateLoss": "Perda de valor de mercado assumida ({{currency}})",
         "estimateOutput": "Compensação estimada ({{multiple}}): {{amount}}",
-        "estimateNote": "Apenas estimativa com base na perda informada. Não faz parte de nenhum acordo."
+        "estimateNote": "Apenas estimativa com base na perda informada. Não faz parte de nenhum acordo.",
+        "sunlightClearSky": "Uma janela recebe {{after}} das horas anuais de sol em céu limpo, {{winterAfter}} no inverno (antes: {{before}}, {{winterBefore}}; guia: {{percent}}, {{winterPercent}} no inverno)",
+        "sunshineClearSky": "Horas de sol em céu limpo a partir da posição astronómica do sol (sem ajuste de nebulosidade).",
+        "paramsTitle": "Ajustar parâmetros das guias",
+        "paramGardenDate": "Data de sol no jardim",
+        "paramDateEquinox": "21 de março (equinócio)",
+        "paramDateSummer": "21 de junho (solstício de verão)",
+        "paramDateWinter": "21 de dezembro (solstício de inverno)",
+        "paramGardenHours": "Horas de sol no jardim (0 = desligado)",
+        "paramSkyPercent": "Céu VSC % (0 = desligado)",
+        "paramSunlightMode": "Insolação anual nas janelas",
+        "paramSunlightClearSky": "Céu limpo (geometria solar)",
+        "paramSunlightProbable": "Estação meteorológica (provável)",
+        "paramOff": "Desligado (ignorar)",
+        "paramDistanceMetres": "Distância entre fachadas m (0 = desligado)",
+        "paramAngleDegrees": "Ângulo sobre janela ° (0 = desligado)",
+        "paramBoundaryDegrees": "Ângulo a partir do limite ° (0 = desligado)",
+        "paramsApply": "Aplicar guias",
+        "paramsReset": "Repor predefinições"
     },
     "permittedCheck": {
         "heightUnknown": "Altura {{measured}}: o limite depende da altura existente, que não está registada",
@@ -11105,7 +11125,9 @@
         "profit-share": "Lucro ÷ o valor de venda apenas da nova área, não ÷ a linha Valor de venda, que inclui a área existente.",
         "annual-rent": "Nova área (edifícios novos mais o que as ampliações acrescentam) × renda mensal por m² × 12, sobre a área bruta, sem desconto de partes comuns nem de desocupação. A área existente não é contada.",
         "rent-yield": "Renda anual ÷ (construção + taxa de construção + aquisição), sem o imposto sobre a venda no custo. Um rendimento bruto, antes dos custos de exploração.",
-        "backing": "Acordos publicados sobre esta revisão exata do plano, mais os rascunhos deste navegador: título, regra de decisão e fase, e para o financiamento coletivo o promotor, a regra da lente, a meta e o financiamento lidos do Solana."
+        "backing": "Acordos publicados sobre esta revisão exata do plano, mais os rascunhos deste navegador: título, regra de decisão e fase, e para o financiamento coletivo o promotor, a regra da lente, a meta e o financiamento lidos do Solana.",
+        "pervious-ground": "Parte do terreno do plano não coberta por edifícios, vias pavimentadas, praças ou entornos pavimentados (parques, entornos verdes, faixas verdes viárias e terreno não edificado), contando sobreposições uma única vez. Pavimentos não mapeados em lotes intactos não são subtraídos.",
+        "trees": "Árvores desenhadas no plano: árvores em parques, praças e entornos de edifícios, além das árvores de rua em canteiros viários e vagas de estacionamento. Árvores existentes em terrenos intactos não são mapeadas, por isso o Estado atual exibe —."
     },
     "planCompare": {
         "title": "Comparar planos",

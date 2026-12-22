@@ -314,6 +314,51 @@ describe('sunlight to windows over the year', () => {
         expect(grade({ annual: 50, winter: 15 }, { annual: 40, winter: 10 })).toBe('minor');
         expect(grade({ annual: 50, winter: 15 }, { annual: 49.5, winter: 14.8 })).toBe('same');
     });
+
+    it('computes pure clear-sky astronomical sunlight hours anywhere on Earth without weather records, flipping winter south of the equator', () => {
+        const zagrebYear = effects.sunYear(sunCalc, 2026, 45.815, 15.982, null, effects.winterForLatitude(effects.DEFAULT_GUIDES.sunlight.winter, 45.815));
+        expect(zagrebYear.basis).toBe('clear-sky');
+        expect(zagrebYear.equatorY).toBe(-1);
+        // Roughly half the year's 8760 hours are daylight at any latitude.
+        expect(zagrebYear.total).toBeGreaterThan(4200);
+        expect(zagrebYear.total).toBeLessThan(4650);
+        const winterShare = zagrebYear.positions.filter(p => p.winter).reduce((s, p) => s + p.weight, 0) / zagrebYear.total;
+        expect(winterShare).toBeGreaterThan(0.35);
+        expect(winterShare).toBeLessThan(0.5);
+
+        // Southern hemisphere (Auckland): noon sun is north (equatorY = +1) and winter flips to 03-21 → 09-21.
+        const southWinter = effects.winterForLatitude({ from: '09-21', to: '03-21' }, -36.85);
+        expect(southWinter).toEqual({ from: '03-21', to: '09-21' });
+        const aucklandYear = effects.sunYear(sunCalc, 2026, -36.85, 174.76, null, southWinter);
+        expect(aucklandYear.basis).toBe('clear-sky');
+        expect(aucklandYear.equatorY).toBe(1);
+        const southWinterShare = aucklandYear.positions.filter(p => p.winter).reduce((s, p) => s + p.weight, 0) / aucklandYear.total;
+        expect(southWinterShare).toBeGreaterThan(0.35);
+        expect(southWinterShare).toBeLessThan(0.5);
+
+        // Assess with clear-sky year and DEFAULT_GUIDES: a tall south slab fails sunlight without station records.
+        const clearYear = effects.sunYear(sunCalc, 2026, LAT, LNG, null, effects.DEFAULT_GUIDES.sunlight.winter);
+        const [north] = effects.assess({ site: [SITE], lots: [NORTH], existing: [NORTH_HOUSE, OLD_HOUSE],
+            proposed: [{ id: 'slab', geometry: rect(-100, 2, 110, 28), heightM: 60 }], sun: SUN, year: clearYear, guides: effects.DEFAULT_GUIDES }).lots;
+        expect(north.sunlight).toBeTruthy();
+        expect(north.sunlight.status).toBe('fail');
+    });
+});
+
+describe('parametrized default guides and merging', () => {
+    it('provides general clear-sky advisory guides and merges user/code overrides cleanly', () => {
+        expect(effects.DEFAULT_GUIDES.binding).toBe(false);
+        expect(effects.DEFAULT_GUIDES.sunlight.basis).toBe('clear-sky');
+        const merged = effects.mergeGuides(null, { distance: { metres: 12 }, boundary: { degrees: 63 }, splay: null }, { markCustom: true });
+        expect(merged.distance).toEqual({ metres: 12 });
+        expect(merged.boundary).toEqual({ degrees: 63 });
+        expect(merged.splay).toBeUndefined();
+        expect(merged.garden).toEqual(effects.DEFAULT_GUIDES.garden);
+        expect(merged.custom).toBe(true);
+        // Original DEFAULT_GUIDES is never mutated.
+        expect(effects.DEFAULT_GUIDES.distance.metres).toBe(21);
+        expect(effects.DEFAULT_GUIDES.splay.degrees).toBe(45);
+    });
 });
 
 describe('how far a plot is', () => {

@@ -68,6 +68,14 @@
 .neighbour-effects__guides { margin: var(--cb-space-2) 0 0; font-size: var(--cb-text-xs); }
 .neighbour-effects__guides summary { cursor: pointer; font-weight: 600; }
 .neighbour-effects__guides p { margin: var(--cb-space-1) 0 0; }
+.neighbour-effects__params { margin: var(--cb-space-2) 0 0; font-size: var(--cb-text-xs); }
+.neighbour-effects__params summary { cursor: pointer; font-weight: 600; }
+.neighbour-effects__params-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-2); margin-top: var(--cb-space-2); }
+.neighbour-effects__param { display: grid; gap: 2px; min-width: 0; }
+.neighbour-effects__param-label { color: var(--cb-text-muted); }
+.neighbour-effects__param-input,
+.neighbour-effects__param-select { width: 100%; min-width: 0; box-sizing: border-box; font-size: var(--cb-text-xs); }
+.neighbour-effects__params-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-1); margin-top: var(--cb-space-2); }
 .neighbour-effects__basis { margin: var(--cb-space-1) 0 0; opacity: 0.8; font-size: var(--cb-text-xs); }
 
 /* The affected plots on the map: red beyond a guide, orange below a guide's level, green minor. */

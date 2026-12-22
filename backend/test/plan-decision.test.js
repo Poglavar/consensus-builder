@@ -75,6 +75,60 @@ describe('road and green area', () => {
     });
 });
 
+describe('pervious ground and trees', () => {
+    it('subtracts buildings, squares, roads and paved surroundings once, while keeping green surroundings and parks pervious', () => {
+        const bldg = design('b1', [building(square(15.885, 43.735, 15.8855, 43.7365), { height: 12 })]);
+        // Paved surroundings overlapping the building: overlap is counted once.
+        bldg.geometry = { surroundings: { treatment: 'paved', polygon: square(15.885, 43.735, 15.886, 43.7365).geometry } };
+        const greenBldg = design('b2', []);
+        greenBldg.geometry = { surroundings: { treatment: 'green', polygon: square(15.886, 43.735, 15.887, 43.7365).geometry } };
+        const res = decision.perviousGround({ records: [bldg, greenBldg], landFeature: LAND, turf });
+        expect(res.landAreaM2).toBeCloseTo(turf.area(LAND), 1);
+        // West half (50%) is sealed (building + paved surroundings); east half (50%) stays pervious.
+        expect(res.perviousPercent).toBeCloseTo(50, 0);
+        expect(res.perviousAreaM2).toBeCloseTo(res.landAreaM2 / 2, 0);
+        // Without land, pervious ground is unknown (null), never 0.
+        expect(decision.perviousGround({ records: [bldg], turf }).perviousAreaM2).toBeNull();
+    });
+
+    it('subtracts sealed existing parcels (roads/squares) and standing buildings in Present state', () => {
+        const standing = design('built:1', [building(square(15.885, 43.735, 15.8855, 43.7365), { height: 9 })]);
+        const roadParcel = square(15.8855, 43.735, 15.886, 43.7365);
+        const res = decision.perviousGround({ records: [], standing: [standing], sealedExisting: [roadParcel], landFeature: LAND, turf });
+        expect(res.perviousPercent).toBeCloseTo(50, 0);
+    });
+
+    it('counts trees across parks, squares, building surroundings and street verges, clipping to land when given', () => {
+        const inPark = { structureProposal: { kind: 'park', geometry: LAND.geometry, decorationDesign: {
+            trees: [{ coordinate: [15.8855, 43.7355] }, { coordinate: [15.886, 43.7355] }, { coordinate: [15.89, 43.74] }] } } };
+        const inSquare = { structureProposal: { kind: 'square', geometry: LAND.geometry, decorationDesign: {
+            trees: [{ coordinate: [15.8856, 43.7356] }] } } };
+        const inSurroundings = { buildingProposal: { buildings: [] }, geometry: { surroundings: { treatment: 'green', polygon: LAND.geometry,
+            decorationDesign: { trees: [{ coordinate: [15.8858, 43.7358] }, { coordinate: [15.8859, 43.7358] }] } } } };
+        const streetWithTrees = { roadProposal: { definition: {
+            points: [{ lat: 43.7355, lng: 15.8851 }, { lat: 43.7355, lng: 15.8869 }],
+            profile: { strips: [
+                { type: 'sidewalk', width: 2 },
+                { type: 'verge', width: 2, landscape: 'trees' },
+                { type: 'driving', width: 6 },
+                { type: 'verge', width: 2, landscape: 'trees' },
+                { type: 'sidewalk', width: 2 }
+            ] }
+        } } };
+        const unclipped = decision.countTrees([inPark, inSquare, inSurroundings, streetWithTrees], { turf });
+        expect(unclipped.park).toBe(3);
+        expect(unclipped.square).toBe(1);
+        expect(unclipped.surroundings).toBe(2);
+        expect(unclipped.street).toBeGreaterThan(0);
+        expect(unclipped.total).toBe(unclipped.park + unclipped.square + unclipped.surroundings + unclipped.street);
+        // Clipped to LAND: the one out-of-bounds park tree drops out.
+        const clipped = decision.countTrees([inPark, inSquare, inSurroundings], { turf, land: LAND });
+        expect(clipped).toEqual({ total: 5, park: 2, square: 1, surroundings: 2, street: 0 });
+        // MCP authoredAreas reports the same tree count.
+        expect(authoredAreas([inPark, inSquare, inSurroundings]).trees).toEqual({ total: 6, park: 3, square: 1, surroundings: 2, street: 0 });
+    });
+});
+
 describe('demolition totals', () => {
     it('counts whole and cut buildings, and leaves the floor area unknown while one has no height', () => {
         expect(decision.demolitionTotals([{ whole: true, footprintM2: 100, floorAreaM2: 300 }, { whole: false, footprintM2: 20, floorAreaM2: 40 }]))

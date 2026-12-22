@@ -194,6 +194,31 @@ describe('opening the dialog', () => {
         expect(window.document.getElementById('plan-stats-modal').hidden).toBe(false);
     });
 
+    it('fills pervious ground and trees planted in Plan stats and Compare plans', async () => {
+        const land = turf.bboxPolygon([15.885, 43.735, 15.887, 43.7365]);
+        const halfBlock = {
+            ...block('d-green'),
+            buildingProposal: {
+                buildings: [{
+                    type: 'Feature',
+                    properties: { type: 'proposedBuilding', height: 12 },
+                    geometry: { type: 'Polygon', coordinates: rect(15.885, 43.735, 15.886, 43.7365) }
+                }]
+            },
+            geometry: {
+                surroundings: {
+                    treatment: 'green',
+                    polygon: land.geometry,
+                    decorationDesign: { trees: [{ coordinate: [15.8865, 43.7355] }, { coordinate: [15.8866, 43.7358] }] }
+                }
+            }
+        };
+        const window = openDialog([halfBlock], { city: { currency: { code: 'EUR' } } });
+        await window.showPlanStatsModal({ content: { title: 'Green block' }, landFeature: land, records: [halfBlock] });
+        expect(slot(window, 'pervious-ground')).toMatch(/50(\.0)?%/);
+        expect(slot(window, 'trees')).toBe('2');
+    });
+
     // Plan stats alone has nothing to read its figures against: one button puts the plan beside
     // what stands on its land today (Compare plans' Present state column).
     it('compares the plan with what stands today in one click', async () => {
@@ -486,7 +511,7 @@ describe('comparing plans', () => {
         const added = rows.find(row => row[0].startsWith('of which new'));
         expect([remaining[1], remaining[2]].map(digits)).toEqual([3, 1]);
         expect([added[1], added[2], added[3]].map(digits)).toEqual([0, 2, 1]);
-        expect(rows).toHaveLength(1 + 29);
+        expect(rows).toHaveLength(1 + 31);
         expect(rows.find(row => row[0].startsWith('Public land')).slice(1, 3)).toEqual(['300', '1,200']);
         expect(rows.find(row => row[0].startsWith('Private land')).slice(1, 3)).toEqual(['600', '3,400']);
         // A figure the measured columns do not all share is marked Differs; one they share is not.
@@ -506,7 +531,7 @@ describe('comparing plans', () => {
         expect(swap.getAttribute('aria-pressed')).toBe('true');
         rows = rowsOf(tableOf(window));
         expect(rows).toHaveLength(1 + 4);
-        expect(rows[0]).toHaveLength(1 + 29);
+        expect(rows[0]).toHaveLength(1 + 31);
         expect(rows[0][0]).toBe('Plan');
         expect(rows[1][0]).toBe('Present state');
         expect(rows[2][0]).toBe('Two blocks');

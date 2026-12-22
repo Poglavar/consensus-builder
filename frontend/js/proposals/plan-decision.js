@@ -14,16 +14,172 @@
     const finite = value => typeof value === 'number' && Number.isFinite(value);
     const yieldApi = () => (root && root.__planYield) || require('./plan-yield.js');
     const densityApi = () => (root && root.BuildingDensityStats) || require('../building-density-stats.js');
+    const corridorProfileApi = () => {
+        if (root && typeof root.buildCorridorDecorations === 'function' && typeof root.corridorSegmentEntries === 'function') return root;
+        if (typeof require === 'function') { try { return require('../corridor-profile.js'); } catch (_) { return null; } }
+        return null;
+    };
+    const corridorFootprintApi = () => {
+        if (root && root.__corridorFootprint) return root.__corridorFootprint;
+        if (typeof require === 'function') { try { return require('../corridor-footprint.js'); } catch (_) { return null; } }
+        return null;
+    };
 
     const asFeature = geometry => (geometry && geometry.type === 'Feature' ? geometry : geometry ? { type: 'Feature', properties: {}, geometry } : null);
     function unionOf(turf, features) {
-        return features.reduce((out, feature) => (out ? turf.union(out, feature) || out : feature), null);
+        return features.reduce((out, feature) => {
+            if (!feature) return out;
+            if (!out) return feature;
+            try { return turf.union(out, feature) || out; } catch (_) { return out; }
+        }, null);
     }
     function clippedArea(turf, feature, land) {
         if (!feature) return 0;
         if (!land) return turf.area(feature);
-        const part = turf.intersect(feature, land);
-        return part ? turf.area(part) : 0;
+        try {
+            const part = turf.intersect(feature, land);
+            return part ? turf.area(part) : 0;
+        } catch (_) { return 0; }
+    }
+    const latLngRingToFeature = ring => {
+        if (!Array.isArray(ring) || ring.length < 3) return null;
+        const coords = ring
+            .filter(p => p && finite(p.lng) && finite(p.lat))
+            .map(p => [p.lng, p.lat]);
+        if (coords.length < 3) return null;
+        const [first, last] = [coords[0], coords[coords.length - 1]];
+        if (first[0] !== last[0] || first[1] !== last[1]) coords.push([first[0], first[1]]);
+        return coords.length >= 4 ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [coords] } } : null;
+    };
+    function roadSealedFeature(definition, turf, profileApi, footprintApi) {
+        const polygon = definition?.polygon ? asFeature(definition.polygon) : null;
+        if (!polygon) return null;
+        if (!profileApi?.corridorSegmentEntries || !profileApi?.buildCorridorStrips || !footprintApi?.frameForDefinition) return polygon;
+        let entries;
+        try { entries = profileApi.corridorSegmentEntries(definition).filter(e => Array.isArray(e.points) && e.points.length >= 2 && e.profile); }
+        catch (_) { return polygon; }
+        const greenTypes = profileApi.CORRIDOR_GREEN_TYPES || new Set(['verge', 'median']);
+        if (!entries.some(e => (e.profile.strips || []).some(s => greenTypes.has(s?.type)))) return polygon;
+        let frame;
+        try { frame = footprintApi.frameForDefinition(definition); } catch (_) { return polygon; }
+        let sealed = polygon;
+        for (const entry of entries) {
+            let strips;
+            try { strips = profileApi.buildCorridorStrips([entry.points], entry.profile, frame); } catch (_) { continue; }
+            for (const strip of strips) {
+                if (!greenTypes.has(strip.type)) continue;
+                for (const ring of strip.polygons || []) {
+                    const greenFeat = latLngRingToFeature(ring);
+                    if (!greenFeat || !sealed) continue;
+                    try { sealed = turf.difference(sealed, greenFeat); } catch (_) { /* keep sealed */ }
+                }
+            }
+        }
+        return sealed;
+    }
+
+    /**
+     * Pervious (unsealed) ground vs. sealed surface over `landFeature`.
+     * Sealed surfaces are unioned once (no double counting across overlaps): standing building
+     * footprints (designed + remaining existing), designed squares, designed paved surroundings,
+     * designed paved road surfaces (subtracting green verges/medians when profile data exists),
+     * plus any `sealedExisting` features on untouched land (such as road parcels and OSM squares).
+     * Returns { landAreaM2, sealedAreaM2, perviousAreaM2, perviousPercent }, or nulls without land.
+     */
+    function perviousGround({ records = [], standing = [], landFeature = null, sealedExisting = [], turf, corridorProfile = null, corridorFootprint = null } = {}) {
+        const landAreaM2 = landFeature && turf ? turf.area(landFeature) : null;
+        if (!landFeature || !finite(landAreaM2) || landAreaM2 <= 0) {
+            return { landAreaM2: null, sealedAreaM2: null, perviousAreaM2: null, perviousPercent: null };
+        }
+        const plan = yieldApi();
+        const profileApi = corridorProfile || corridorProfileApi();
+        const footprintApi = corridorFootprint || corridorFootprintApi();
+        const sealed = [];
+        for (const record of [...records, ...standing]) {
+            for (const feature of plan.buildingFeaturesOf(record)) {
+                const feat = asFeature(feature);
+                if (feat) sealed.push(feat);
+            }
+        }
+        for (const record of records || []) {
+            const structure = record?.structureProposal;
+            if (structure?.kind === 'square' && structure.geometry) {
+                const feat = asFeature(structure.geometry);
+                if (feat) sealed.push(feat);
+            }
+            const around = record?.geometry?.surroundings;
+            if (around?.treatment === 'paved' && around.polygon) {
+                const feat = asFeature(around.polygon);
+                if (feat) sealed.push(feat);
+            }
+            const roadDef = record?.roadProposal?.definition;
+            if (roadDef?.polygon) {
+                const roadFeat = roadSealedFeature(roadDef, turf, profileApi, footprintApi);
+                if (roadFeat) sealed.push(roadFeat);
+            }
+        }
+        for (const feature of sealedExisting || []) {
+            const feat = asFeature(feature);
+            if (feat) sealed.push(feat);
+        }
+        const sealedAreaM2 = sealed.length ? Math.min(landAreaM2, Math.max(0, clippedArea(turf, unionOf(turf, sealed), landFeature))) : 0;
+        const perviousAreaM2 = Math.max(0, landAreaM2 - sealedAreaM2);
+        return { landAreaM2, sealedAreaM2, perviousAreaM2, perviousPercent: (perviousAreaM2 / landAreaM2) * 100 };
+    }
+
+    const treeCoordOf = entry => {
+        if (Array.isArray(entry) && finite(entry[0]) && finite(entry[1])) return [entry[0], entry[1]];
+        if (entry && Array.isArray(entry.coordinate) && finite(entry.coordinate[0]) && finite(entry.coordinate[1])) return [entry.coordinate[0], entry.coordinate[1]];
+        if (entry && finite(entry.lng) && finite(entry.lat)) return [entry.lng, entry.lat];
+        return null;
+    };
+
+    /**
+     * Authored trees across a plan's designs: park trees, square trees, building surroundings
+     * trees, and street trees planted along road verges/medians or parking bays. When `land` and
+     * `turf` are provided, only trees inside `land` are counted.
+     */
+    function countTrees(designs, { turf = null, land = null, corridorProfile = null, corridorFootprint = null } = {}) {
+        const profileApi = corridorProfile || corridorProfileApi();
+        const footprintApi = corridorFootprint || corridorFootprintApi();
+        const inside = coord => {
+            if (!coord) return false;
+            if (!land || !turf?.booleanPointInPolygon || !turf?.point) return true;
+            try { return turf.booleanPointInPolygon(turf.point(coord), land); } catch (_) { return false; }
+        };
+        let park = 0, square = 0, surroundings = 0, street = 0;
+        for (const design of designs || []) {
+            const structure = design?.structureProposal;
+            const kind = structure?.kind ? String(structure.kind).toLowerCase() : null;
+            if ((kind === 'park' || kind === 'square') && Array.isArray(structure?.decorationDesign?.trees)) {
+                for (const entry of structure.decorationDesign.trees) {
+                    if (!inside(treeCoordOf(entry))) continue;
+                    if (kind === 'park') park += 1; else square += 1;
+                }
+            }
+            const aroundTrees = design?.geometry?.surroundings?.decorationDesign?.trees;
+            if (Array.isArray(aroundTrees)) {
+                for (const entry of aroundTrees) {
+                    if (inside(treeCoordOf(entry))) surroundings += 1;
+                }
+            }
+            const roadDef = design?.roadProposal?.definition;
+            if (roadDef && profileApi?.corridorSegmentEntries && profileApi?.buildCorridorDecorations && footprintApi?.frameForDefinition) {
+                try {
+                    const entries = profileApi.corridorSegmentEntries(roadDef).filter(e => Array.isArray(e.points) && e.points.length >= 2 && e.profile);
+                    if (entries.length) {
+                        const frame = footprintApi.frameForDefinition(roadDef);
+                        for (const entry of entries) {
+                            const decs = profileApi.buildCorridorDecorations([entry.points], entry.profile, frame);
+                            for (const dec of decs) {
+                                if (dec?.kind === 'tree' && inside([dec.lng, dec.lat])) street += 1;
+                            }
+                        }
+                    }
+                } catch (_) { /* ignore malformed road geometry */ }
+            }
+        }
+        return { total: park + square + surroundings + street, park, square, surroundings, street };
     }
 
     /**
@@ -278,5 +434,5 @@
         return rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
     }
 
-    return { roadAndGreen, builtForm, demolitionTotals, clearedRows, heightGaps, acquisitionPlots, periodSummary, permittedBuildings, permittedSummary, backingOf, csvOf };
+    return { roadAndGreen, perviousGround, countTrees, builtForm, demolitionTotals, clearedRows, heightGaps, acquisitionPlots, periodSummary, permittedBuildings, permittedSummary, backingOf, csvOf };
 });

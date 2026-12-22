@@ -497,7 +497,9 @@
                 "scope": "{{title}} · Projets: {{counted}}",
                 "noteUnmeasured": "La hauteur de {{n}} bâtiments sur {{total}} n’est pas renseignée : leur surface de plancher n’est pas prise en compte.",
                 "noteParcelArea": "La superficie moyenne des parcelles est calculée sur les {{measured}} parcelles dont la géométrie est chargée ; {{missing}} sont comptées mais pas mesurées.",
-                "unavailable": "Les statistiques sont indisponibles. Rechargez la page et réessayez."
+                "unavailable": "Les statistiques sont indisponibles. Rechargez la page et réessayez.",
+                "perviousGround": "Sol perméable (m², %)",
+                "trees": "Arbres plantés"
             },
             "grainScore": {
                 "buttonLabel": "Coq urbain",
@@ -9518,7 +9520,25 @@
         "estimateTitle": "Estimer l’indemnisation",
         "estimateLoss": "Perte de valeur marchande supposée ({{currency}})",
         "estimateOutput": "Indemnisation estimée ({{multiple}}) : {{amount}}",
-        "estimateNote": "Estimation uniquement selon la perte saisie. Ne fait partie d’aucun accord."
+        "estimateNote": "Estimation uniquement selon la perte saisie. Ne fait partie d’aucun accord.",
+        "sunlightClearSky": "Une fenêtre reçoit {{after}} des heures d'ensoleillement par ciel clair sur l'année, {{winterAfter}} en hiver (avant : {{before}}, {{winterBefore}} ; repère : {{percent}}, {{winterPercent}} en hiver)",
+        "sunshineClearSky": "Heures d'ensoleillement par ciel clair calculées d'après la position astronomique du soleil (sans correction de nébulosité).",
+        "paramsTitle": "Ajuster les paramètres des repères",
+        "paramGardenDate": "Date du soleil au jardin",
+        "paramDateEquinox": "21 mars (équinoxe)",
+        "paramDateSummer": "21 juin (solstice d'été)",
+        "paramDateWinter": "21 décembre (solstice d'hiver)",
+        "paramGardenHours": "Heures de soleil au jardin (0 = désactivé)",
+        "paramSkyPercent": "Ciel VSC % (0 = désactivé)",
+        "paramSunlightMode": "Ensoleillement annuel des fenêtres",
+        "paramSunlightClearSky": "Ciel clair (géométrie solaire)",
+        "paramSunlightProbable": "Station météo (probable)",
+        "paramOff": "Désactivé (ignorer)",
+        "paramDistanceMetres": "Distance en vis-à-vis m (0 = désactivé)",
+        "paramAngleDegrees": "Angle depuis fenêtre ° (0 = désactivé)",
+        "paramBoundaryDegrees": "Angle depuis la limite ° (0 = désactivé)",
+        "paramsApply": "Appliquer les repères",
+        "paramsReset": "Réinitialiser par défaut"
     },
     "permittedCheck": {
         "heightUnknown": "Hauteur {{measured}} : la limite dépend de la hauteur existante, qui n’est pas connue",
@@ -11105,7 +11125,9 @@
         "profit-share": "Bénéfice ÷ la valeur de vente de la seule nouvelle surface, pas ÷ la ligne Valeur de vente, qui inclut la surface existante.",
         "annual-rent": "Nouvelle surface (nouveaux bâtiments plus ce qu’ajoutent les agrandissements) × loyer mensuel par m² × 12, sur la surface brute, sans déduction des parties communes ni de la vacance. La surface existante n’est pas comptée.",
         "rent-yield": "Loyer annuel ÷ (construction + taxe de construction + acquisition), sans la taxe de vente dans le coût. Un rendement brut, avant frais d’exploitation.",
-        "backing": "Accords publiés sur cette révision exacte du plan, plus les brouillons de ce navigateur : titre, règle de décision et étape, et pour le financement participatif le porteur, la règle du prisme, l’objectif et les fonds lus sur Solana."
+        "backing": "Accords publiés sur cette révision exacte du plan, plus les brouillons de ce navigateur : titre, règle de décision et étape, et pour le financement participatif le porteur, la règle du prisme, l’objectif et les fonds lus sur Solana.",
+        "pervious-ground": "Part du terrain du plan non couverte par des bâtiments, voiries revêtues, places ou abords pavés (parcs, abords verts, accotements verts et terrain non bâti), les chevauchements étant comptés une seule fois. Les revêtements non cartographiés sur les parcelles intactes ne sont pas retranchés.",
+        "trees": "Arbres prévus par les projets du plan : arbres dans les parcs, places et abords de bâtiments, ainsi que les arbres d'alignement des accotements et places de stationnement. Les arbres existants sur les terrains intacts ne sont pas cartographiés ; l'État actuel affiche —."
     },
     "planCompare": {
         "title": "Comparer les plans",

@@ -1740,7 +1740,9 @@
                 "scope": "{{title}} · Diseños: {{counted}}",
                 "noteUnmeasured": "{{n}} de {{total}} edificios no indican altura — su superficie no se contabiliza.",
                 "noteParcelArea": "El tamaño medio de parcela se calcula sobre las {{measured}} parcelas cuya forma está cargada; {{missing}} se cuentan pero no se miden.",
-                "unavailable": "Las estadísticas no están disponibles. Recarga la página e inténtalo de nuevo."
+                "unavailable": "Las estadísticas no están disponibles. Recarga la página e inténtalo de nuevo.",
+                "perviousGround": "Suelo permeable (m², %)",
+                "trees": "Árboles plantados"
             },
             "grainScore": {
                 "buttonLabel": "Gallo urbano",
@@ -9367,7 +9369,25 @@
         "estimateTitle": "Estimar compensación",
         "estimateLoss": "Pérdida de valor de mercado supuesta ({{currency}})",
         "estimateOutput": "Compensación estimada ({{multiple}}): {{amount}}",
-        "estimateNote": "Solo estimación según la pérdida introducida. No forma parte de ningún acuerdo."
+        "estimateNote": "Solo estimación según la pérdida introducida. No forma parte de ningún acuerdo.",
+        "sunlightClearSky": "Una ventana recibe {{after}} de las horas anuales de sol a cielo despejado, {{winterAfter}} en invierno (antes: {{before}}, {{winterBefore}}; guía: {{percent}}, {{winterPercent}} en invierno)",
+        "sunshineClearSky": "Horas de sol a cielo despejado calculadas a partir de la posición astronómica del sol (sin ajuste por nubosidad).",
+        "paramsTitle": "Ajustar parámetros de las guías",
+        "paramGardenDate": "Fecha de sol en jardín",
+        "paramDateEquinox": "21 de marzo (equinoccio)",
+        "paramDateSummer": "21 de junio (solsticio de verano)",
+        "paramDateWinter": "21 de diciembre (solsticio de invierno)",
+        "paramGardenHours": "Horas de sol en jardín (0 = desactivado)",
+        "paramSkyPercent": "Cielo VSC % (0 = desactivado)",
+        "paramSunlightMode": "Soleamiento anual de ventanas",
+        "paramSunlightClearSky": "Cielo despejado (geometría solar)",
+        "paramSunlightProbable": "Estación meteorológica (probable)",
+        "paramOff": "Desactivado (omitir)",
+        "paramDistanceMetres": "Distancia entre fachadas m (0 = desactivado)",
+        "paramAngleDegrees": "Ángulo sobre ventana ° (0 = desactivado)",
+        "paramBoundaryDegrees": "Ángulo desde el linde ° (0 = desactivado)",
+        "paramsApply": "Aplicar guías",
+        "paramsReset": "Restablecer valores"
     },
     "permittedCheck": {
         "heightUnknown": "Altura {{measured}}: el límite depende de la altura existente, que no consta",
@@ -11126,7 +11146,9 @@
         "profit-share": "Beneficio ÷ el valor de venta de la nueva superficie sola, no ÷ la fila Valor de venta, que incluye la superficie existente.",
         "annual-rent": "Nueva superficie (edificios nuevos más lo que añaden las ampliaciones) × alquiler mensual por m² × 12, sobre superficie bruta, sin descontar zonas comunes ni desocupación. La superficie existente no se cuenta.",
         "rent-yield": "Alquiler anual ÷ (construcción + cargo por edificación + adquisición), sin el impuesto de venta en el coste. Una rentabilidad bruta, antes de gastos de explotación.",
-        "backing": "Acuerdos publicados sobre esta misma revisión del plan, más los borradores de este navegador: título, regla de decisión y fase, y para la financiación colectiva el promotor, la regla de la lente, el objetivo y la financiación leídos de Solana."
+        "backing": "Acuerdos publicados sobre esta misma revisión del plan, más los borradores de este navegador: título, regla de decisión y fase, y para la financiación colectiva el promotor, la regla de la lente, el objetivo y la financiación leídos de Solana.",
+        "pervious-ground": "Parte del terreno del plan no cubierta por edificios, vías pavimentadas, plazas ni entornos pavimentados (parques, entornos verdes, franjas verdes viarias y suelo sin edificar), contando los solapamientos una sola vez. El pavimento no cartografiado en parcelas sin tocar no se resta.",
+        "trees": "Árboles diseñados en el plan: árboles en parques, plazas y entornos de edificios, más el arbolado viario en franjas verdes y plazas de aparcamiento. Los árboles existentes en suelo sin tocar no están cartografiados, por lo que el Estado actual muestra —."
     },
     "planCompare": {
         "title": "Comparar planes",

@@ -169,15 +169,72 @@
         }
         return { stepMin, positions };
     }
-    // The sun over a year at a place, for probable sunlight hours (BRE BR 209 3.2.4: the hours the
-    // sun is expected to shine on unobstructed ground, allowing for the place's average cloudiness):
-    // positions every `stepMin` minutes on every `dayStep`th day, each weighted by the hours it
-    // stands for times the chance the sun is out in its month, that month's recorded sunshine hours
-    // (`monthHours`, January first) over the hours the sun is up in it. `winter` { from, to } (MM-DD,
-    // from inclusive) marks the positions in the guide's winter months. Answers { positions: [{ dx,
-    // dy, tan, weight, winter }], total (probable sunlight hours), equatorY (the y of the direction
-    // of the noon sun: -1 south, 1 north) }.
-    function sunYear(sunCalc, year, lat, lng, monthHours, winter = null, { stepMin = 20, dayStep = 4 } = {}) {
+    // Universal advisory daylight, sunlight and separation guides (pure geometry + astronomical sun,
+    // no weather station required). A city's rule set (planning-sources.json `neighbourGuides`)
+    // overrides this when configured; any caller or user can parametrize individual thresholds.
+    const DEFAULT_GUIDES = Object.freeze({
+        id: 'standard',
+        label: 'General daylight and sunlight guides (clear-sky geometry)',
+        binding: false,
+        garden: Object.freeze({ date: '03-21', hours: 2, share: 0.5, ratio: 0.8 }),
+        sunlight: Object.freeze({ percent: 25, winterPercent: 5, winter: Object.freeze({ from: '09-21', to: '03-21' }), ratio: 0.8, lossPercent: 4, facingDeg: 90, basis: 'clear-sky' }),
+        sky: Object.freeze({ percent: 27, ratio: 0.8 }),
+        noSky: Object.freeze({ ratio: 0.8, workingPlaneM: 0.85, rooms: Object.freeze(['living', 'kitchen', 'bedroom']) }),
+        angle: Object.freeze({ degrees: 25, then: 'sky' }),
+        splay: Object.freeze({ degrees: 45, then: 'sky' }),
+        distance: Object.freeze({ metres: 21 })
+    });
+
+    // Flips a northern-winter window (e.g. 09-21 → 03-21) to southern winter (03-21 → 09-21) when
+    // south of the equator, so latitude-general clear-sky guides work in both hemispheres.
+    function winterForLatitude(winter, lat) {
+        if (!winter || !winter.from || !winter.to || !finite(lat) || lat >= 0) return winter || null;
+        return winter.from > winter.to ? { from: winter.to, to: winter.from } : winter;
+    }
+
+    // Combines a base guide set (falling back to DEFAULT_GUIDES) with optional overrides (such as a
+    // street code or user-adjusted parameters). Setting a reading kind to null/false disables it.
+    function mergeGuides(base, overrides = null, { markCustom = false } = {}) {
+        const source = base || DEFAULT_GUIDES;
+        const out = {};
+        for (const key of ['id', 'label', 'binding', 'note']) {
+            if (source[key] !== undefined) out[key] = source[key];
+        }
+        for (const kind of KINDS) {
+            if (source[kind] && typeof source[kind] === 'object') {
+                out[kind] = { ...source[kind] };
+                if (source[kind].winter) out[kind].winter = { ...source[kind].winter };
+                if (Array.isArray(source[kind].rooms)) out[kind].rooms = [...source[kind].rooms];
+            }
+        }
+        if (!overrides || typeof overrides !== 'object') return out;
+        let touched = false;
+        for (const key of ['id', 'label', 'binding', 'note']) {
+            if (overrides[key] !== undefined) { out[key] = overrides[key]; touched = true; }
+        }
+        for (const kind of KINDS) {
+            if (!Object.prototype.hasOwnProperty.call(overrides, kind)) continue;
+            touched = true;
+            const patch = overrides[kind];
+            if (patch === null || patch === false) { delete out[kind]; continue; }
+            if (patch && typeof patch === 'object') {
+                out[kind] = { ...(out[kind] || {}), ...patch };
+                if (patch.winter) out[kind].winter = { ...patch.winter };
+                if (Array.isArray(patch.rooms)) out[kind].rooms = [...patch.rooms];
+            }
+        }
+        if (markCustom && touched) out.custom = true;
+        return out;
+    }
+
+    // The sun over a year at a place: positions every `stepMin` minutes on every `dayStep`th day.
+    // With `monthHours` (12 monthly recorded sunshine hours, January first), weights each month by
+    // recorded / possible hours for probable sunlight hours (BRE BR 209 3.2.4). Without `monthHours`
+    // (null/omitted), uses pure astronomical clear-sky possible sunlight hours (weight = hours).
+    // `winter` { from, to } (MM-DD, from inclusive) marks the positions in the guide's winter months.
+    // Answers { positions: [{ dx, dy, tan, weight, winter }], total, equatorY (-1 south, 1 north),
+    // basis: 'probable' | 'clear-sky' }.
+    function sunYear(sunCalc, year, lat, lng, monthHours = null, winter = null, { stepMin = 20, dayStep = 4 } = {}) {
         const inWinter = !winter ? () => false : winter.from <= winter.to
             ? monthDay => monthDay >= winter.from && monthDay < winter.to
             : monthDay => monthDay >= winter.from || monthDay < winter.to;
@@ -195,9 +252,13 @@
                 positions.push({ month, dx: -Math.sin(azimuth), dy: -Math.cos(azimuth), tan: Math.tan(altitude), winter: cold });
             }
         }
-        const chance = upHours.map((up, month) => up > 0 && finite(monthHours[month]) ? Math.min(1, monthHours[month] / up) : 0);
-        const weighted = positions.map(({ month, ...position }) => ({ ...position, weight: chance[month] * hours }));
-        return { positions: weighted, total: weighted.reduce((sum, position) => sum + position.weight, 0), equatorY: lat >= 0 ? -1 : 1 };
+        const probable = Array.isArray(monthHours);
+        const chance = probable
+            ? upHours.map((up, month) => up > 0 && finite(monthHours[month]) ? Math.min(1, monthHours[month] / up) : 0)
+            : null;
+        const weighted = positions.map(({ month, ...position }) => ({ ...position, weight: (probable ? chance[month] : 1) * hours }));
+        return { positions: weighted, total: weighted.reduce((sum, position) => sum + position.weight, 0), equatorY: lat >= 0 ? -1 : 1,
+            basis: probable ? 'probable' : 'clear-sky' };
     }
     // The share of probable sunlight hours (percent of `year.total`) reaching a wall point facing
     // (nx, ny), over the year and in the winter months, from the obstruction elevations along
@@ -886,5 +947,5 @@
         return { parcelId: String(lot.id), rights, readings };
     }
 
-    return { MEASURE, KINDS, GRADES, sunPath, sunDay, gardenDay, sunYear, sunlightGrade, skyComponent, assess, noSky, statusOf: lot => worst(KINDS.map(kind => lot[kind]?.status)), projector, harm, changes, arrange, snapshot };
+    return { MEASURE, KINDS, GRADES, DEFAULT_GUIDES, mergeGuides, winterForLatitude, sunPath, sunDay, gardenDay, sunYear, sunlightGrade, skyComponent, assess, noSky, statusOf: lot => worst(KINDS.map(kind => lot[kind]?.status)), projector, harm, changes, arrange, snapshot };
 });

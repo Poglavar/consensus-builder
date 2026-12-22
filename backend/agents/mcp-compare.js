@@ -41,8 +41,8 @@ export function authoredAreas(designs) {
         if (measured.extendedUnmeasured > 0) keptFloorAreaM2 = null;
         else if (keptFloorAreaM2 !== null) keptFloorAreaM2 += measured.keptFloorAreaM2;
     }
-    // Parks and road corridors by Compare plans' rule (plan-decision.js roadAndGreen).
-    return { floorAreaM2, keptFloorAreaM2, buildingsExtended, ...planDecision.roadAndGreen(designs, { turf }) };
+    // Parks, road corridors and authored trees by Compare plans' rules (plan-decision.js).
+    return { floorAreaM2, keptFloorAreaM2, buildingsExtended, ...planDecision.roadAndGreen(designs, { turf }), trees: planDecision.countTrees(designs, { turf }) };
 }
 
 // The designs' new buildings against the Permitted limits where they stand, as Compare plans checks
