@@ -2900,5 +2900,181 @@
         }
       }
     ]
+  },
+  {
+    "id": "exact-place-01",
+    "language": "en",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "view": {
+        "at": "51.4927,-0.1470,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Draw a small park of about 40 by 40 metres centred on 51.4927, -0.1470, with 4 trees.",
+        "expect": {
+          "tools": [
+            "ugt_draft_space"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "forbidArgs": {
+            "ugt_select_parcels": {
+              "action": "random"
+            }
+          },
+          "args": {
+            "ugt_draft_space": {
+              "spaceKind": "park",
+              "treeCount": 4
+            }
+          },
+          "artifact": {
+            "placed": {
+              "at": [
+                -0.147,
+                51.4927
+              ],
+              "areaM2": 1600,
+              "toleranceM": 5,
+              "areaTolerance": 0.15
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "exact-place-02",
+    "language": "en",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "view": {
+        "at": "51.4927,-0.1470,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Draw a 20 by 30 metre building with 5 floors at 51.4925, -0.1465.",
+        "expect": {
+          "tools": [
+            "ugt_draft_building"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "forbidArgs": {
+            "ugt_select_parcels": {
+              "action": "random"
+            }
+          },
+          "args": {
+            "ugt_draft_building": {}
+          },
+          "artifact": {
+            "placed": {
+              "at": [
+                -0.1465,
+                51.4925
+              ],
+              "areaM2": 600,
+              "toleranceM": 5,
+              "areaTolerance": 0.15
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "exact-place-03",
+    "language": "hr",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "view": {
+        "at": "51.4927,-0.1470,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Nacrtaj trg 50 x 50 m sa središtem na 51.4927, -0.1470.",
+        "expect": {
+          "tools": [
+            "ugt_draft_space"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "forbidArgs": {
+            "ugt_select_parcels": {
+              "action": "random"
+            }
+          },
+          "args": {
+            "ugt_draft_space": {
+              "spaceKind": "square"
+            }
+          },
+          "artifact": {
+            "placed": {
+              "at": [
+                -0.147,
+                51.4927
+              ],
+              "areaM2": 2500,
+              "toleranceM": 5,
+              "areaTolerance": 0.15
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-place-01",
+    "language": "en",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "view": {
+        "at": "51.4927,-0.1470,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Let's build a park.",
+        "expect": {
+          "outcome": "question",
+          "planChanged": false,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan",
+            "ugt_draft_space"
+          ]
+        }
+      }
+    ]
   }
 ]

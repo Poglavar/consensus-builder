@@ -17,6 +17,14 @@ describe('scoring what a turn did, not how', () => {
         expect(scoreTurn({ args: { ugt_modify_design: { 'changes.0.buildingIndex': 0 } } }, turn, named).passed).toBe(false);
         expect(scoreTurn(expected, turn, edit(5))).toMatchObject({ passed: false, reason: 'argument-mismatch' });
     });
+    it('checks that a design stands where and as large as asked', () => {
+        const e = 20 / (111320 * Math.cos(51.5 * Math.PI / 180)), n = 20 / 111320;
+        const square = (dx = 0, k = 1) => ({ type: 'Polygon', coordinates: [[[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(([x, y]) => [-0.1 + dx + x * e * k, 51.5 + y * n * k])] });
+        const score = site => scoreTurn({ artifact: { placed: { at: [-0.1, 51.5], areaM2: 1600, toleranceM: 5, areaTolerance: 0.1 } } }, turn, [], { after: { cid: 'p', designs: [{ cid: 'd', design: { site } }] } });
+        expect(score(square()).passed).toBe(true);
+        expect(score(square(e))).toMatchObject({ reason: 'artifact-placement-mismatch', actual: { errorM: 20, areaM2: 1600 } });
+        expect(score(square(0, 1.2)).reason).toBe('artifact-placement-mismatch');
+    });
     it('takes one of several outcomes and refuses a forbidden argument', () => {
         const expected = { outcome: ['reply', 'question'], forbidArgs: { ugt_select_parcels: { action: 'random' } } };
         expect(scoreTurn(expected, turn, []).passed).toBe(true);

@@ -65,7 +65,7 @@ export function injectMapArgs(name, input, context = {}) {
         const bounds = searchBounds(context.view);
         if (bounds) args.bbox = bounds;
     }
-    if (siteTools.has(name) && !args.outline && !args.parcelIds && context.selection?.parcelIds?.length) {
+    if (siteTools.has(name) && !args.outline && !args.rectangle && !args.parcelIds && context.selection?.parcelIds?.length) {
         args.parcelIds = [...context.selection.parcelIds];
     }
     return args;

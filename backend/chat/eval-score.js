@@ -146,6 +146,16 @@ function scoreArtifact(expect, readback) {
         const actual = after.structureProposal?.decorationDesign?.[name]?.length;
         if (actual !== count) return { passed: false, reason: 'artifact-decoration-count-mismatch', name, expected: count, actual };
     }
+    if (expect.placed) {
+        const { path = 'site', at, areaM2, toleranceM, areaTolerance } = expect.placed;
+        if (!Array.isArray(at) || ![...at, areaM2, toleranceM, areaTolerance].every(Number.isFinite)) return { passed: false, reason: 'artifact-placement-expectation-invalid' };
+        const points = positionsOf(getPath(after, path)), area = polygonalArea(getPath(after, path));
+        if (!points.length || area == null) return { passed: false, reason: 'artifact-placement-geometry-missing', path };
+        const middle = axis => (Math.min(...points.map(point => point[axis])) + Math.max(...points.map(point => point[axis]))) / 2;
+        const errorM = Math.hypot((middle(0) - at[0]) * 111320 * Math.cos(at[1] * Math.PI / 180), (middle(1) - at[1]) * 111320), actualM2 = area * 111320 ** 2;
+        if (errorM > toleranceM || Math.abs(actualM2 / areaM2 - 1) > areaTolerance) return { passed: false, reason: 'artifact-placement-mismatch', path,
+            expected: expect.placed, actual: { errorM: Math.round(errorM * 10) / 10, areaM2: Math.round(actualM2) } };
+    }
     if (expect.moved) {
         const paths = expect.moved.paths || (Number.isInteger(expect.moved.buildingIndex) && expect.moved.buildingIndex >= 0 ? [`geometry.buildings.${expect.moved.buildingIndex}`] : []);
         const tolerance = Object.hasOwn(expect.moved, 'toleranceM') ? expect.moved.toleranceM : 1;

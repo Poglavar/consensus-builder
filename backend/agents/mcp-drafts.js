@@ -19,6 +19,13 @@ const { hasVerifiedCoverage } = require('../../frontend/js/proposals/site-bindin
 const PlanPlots = require('../../frontend/js/planning/plan-plots.js');
 const fail = (code, message, next) => Object.assign(new Error(message), { code, next });
 const geometry = value => value?.type === 'Feature' ? value.geometry : value;
+// The corners of a rectangle given by its centre and size, turned clockwise from north.
+function rectangleOutline({ center, widthM, lengthM, rotationDegrees = 0 }) {
+    const corner = ([x, y]) => turf.destination(center, Math.hypot(x * widthM, y * lengthM) / 2, Math.atan2(x * widthM, y * lengthM) * 180 / Math.PI + rotationDegrees, { units: 'meters' })
+        .geometry.coordinates.map(value => Math.round(value * 1e8) / 1e8);
+    const ring = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(corner);
+    return { type: 'Polygon', coordinates: [[...ring, ring[0]]] };
+}
 function union(features) {
     return features.reduce((a, b) => a ? turf.union(a, b) : b, null)?.geometry;
 }
@@ -124,7 +131,12 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
         const answer = await read.request('/planning/envelopes', {}, { city, source: planningSource, bbox: box, plots });
         return { items: answer.items, subject: containing[0]?.id, unavailable: answer.unavailable || [] };
     }
-    async function draft(kind, args) {
+    async function draft(kind, { rectangle, ...args }) {
+        if (rectangle) {
+            if (args.outline || args.parcelIds?.length || args.planningArea) throw fail('site-ambiguous', 'A rectangle is the whole site; choose it or another site input.', { action: 'Remove rectangle, or remove outline, parcelIds and planningArea.' });
+            args.outline = rectangleOutline(rectangle);
+            if (kind === 'building' && (args.typology ?? 'freeform') === 'freeform' && args.coverage == null) args.footprint ??= args.outline;
+        }
         // A new artifact needs its actual authoring time. A null time would be filled by browser
         // import, changing its CID as soon as the person opened the supposedly exact preview.
         let intent = { ...args, kind, authoredAt: args.authoredAt ?? new Date().toISOString() };
@@ -161,7 +173,7 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             intent.points = ways[0].geometry.coordinates;
         } else if (!['road', 'track'].includes(kind)) {
             if (args.planningArea && (args.parcelIds?.length || args.outline)) throw fail('site-ambiguous', 'Choose either a planning area, source parcels, or an outline.', { action: 'Remove planningArea or the other site input.' });
-            if (!args.parcelIds?.length && !args.outline && !args.planningArea) throw fail('site-required', 'Choose source parcels, a planning area, or supply a WGS84 outline.',
+            if (!args.parcelIds?.length && !args.outline && !args.planningArea) throw fail('site-required', 'Choose source parcels, a planning area, a rectangle by centre and size, or supply a WGS84 outline.',
                 { tool: 'ugt_help', arguments: { topic: kind === 'building' ? 'ugt_draft_building' : `ugt_draft_${kind.replaceAll('-', '_')}` }, action: 'Supply parcelIds with parcelSourceId, or outline.' });
             if (args.planningArea) {
                 const area = args.planningArea;

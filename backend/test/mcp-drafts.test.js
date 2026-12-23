@@ -137,6 +137,21 @@ describe('intent design artifacts', () => {
         await expect(sourceless.draftSpace({ city: 'zagreb', outline: site, spaceKind: 'park' })).rejects.toMatchObject({ code: 'invalid-parcel-source', field: 'parcelSourceId',
             next: { tool: 'ugt_list_sources', action: expect.stringContaining('ugt_list_sources') } });
     });
+    it('computes a site from a centre and a size, and a freeform building fills it', async () => {
+        const drafts = createUrbanGameTheoryTools({ mode: 'hosted', env: {}, fetchImpl: async url => Response.json(new URL(url).pathname === '/streets/near' ? { features: [] }
+            : { parcelSourceId: 'test-source', binding: { coverage: 'complete', parcels: [] } }) });
+        const center = [-0.1, 51.5], sides = geometry => { const ring = geometry.coordinates[0]; return [0, 1].map(i => Math.round(turf.distance(ring[i], ring[i + 1], { units: 'meters' }) * 10) / 10); };
+        const park = (await drafts.draftSpace({ city: 'london', spaceKind: 'park', rectangle: { center, widthM: 40, lengthM: 60 } })).design;
+        expect(sides(park.site)).toEqual([40, 60]);
+        expect(turf.distance(turf.centroid(turf.feature(park.site)), center, { units: 'meters' })).toBeLessThan(0.05);
+        expect(park).not.toHaveProperty('rectangle');
+        const turned = (await drafts.draftSpace({ city: 'london', spaceKind: 'park', rectangle: { center, widthM: 40, lengthM: 60, rotationDegrees: 30 } })).design.site;
+        expect(sides(turned)).toEqual([40, 60]);
+        expect(Math.round(turf.bearing(turned.coordinates[0][1], turned.coordinates[0][2]))).toBe(30);
+        const building = (await drafts.draftBuilding({ city: 'london', floors: 5, rectangle: { center, widthM: 20, lengthM: 30 } })).design;
+        expect(Math.round(turf.area(building.geometry.buildings[0]))).toBe(Math.round(turf.area(turf.feature(building.site))));
+        await expect(drafts.draftSpace({ city: 'london', spaceKind: 'park', outline: site, rectangle: { center, widthM: 40, lengthM: 60 } })).rejects.toMatchObject({ code: 'site-ambiguous' });
+    });
     it('regenerates an exact layout member in place and refuses stale or unrelated replacement conflicts', async () => {
         const neighbor = { type: 'Polygon', coordinates: [[[-0.099, 51.5], [-0.098, 51.5], [-0.098, 51.501], [-0.099, 51.501], [-0.099, 51.5]]] };
         const expanded = { type: 'Polygon', coordinates: [[[-0.1, 51.5], [-0.098, 51.5], [-0.098, 51.501], [-0.1, 51.501], [-0.1, 51.5]]] };

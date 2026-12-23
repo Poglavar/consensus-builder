@@ -160,7 +160,10 @@ export function registerMcpCompanion(server, { actions, handler, readOnly, disco
     // A draft may name as many parcels as the server binds for one design (source-binding.js).
     const site = { city, parcelSourceId: z.string().max(3507).optional(), parcelIds: z.array(z.string().min(1).max(250)).min(1).max(MAX_SOURCE_BINDING_PARCELS).optional(), outline: z.record(z.string(), z.unknown()).optional(),
         title: z.string().max(200).optional(), description: z.string().max(2000).optional(), author: z.string().max(100).optional(), authoredAt: z.iso.datetime().optional(), ...working, ...replacement };
-    const areaSite = { ...site, planningArea: z.object({
+    const areaSite = { ...site, rectangle: z.object({
+        center: point, widthM: z.number().min(1).max(5000), lengthM: z.number().min(1).max(5000), rotationDegrees: z.number().min(-360).max(360).optional()
+    }).strict().optional().describe('A rectangular site by its centre and size, in place of outline or parcelIds: the server computes the exact corners. widthM runs east-west and lengthM north-south before rotationDegrees turns it clockwise. A freeform building fills it unless footprint or coverage is given.'),
+        planningArea: z.object({
         source: z.string().min(1).max(100), recordId: z.string().min(1).max(250),
         scenario: z.string().min(1).max(100).optional()
     }).optional().describe('A source area from ugt_planning_areas. Its full boundary supplies the site in place of outline or parcelIds.') };

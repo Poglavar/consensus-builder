@@ -15,6 +15,7 @@ describe('chat map state', () => {
         expect(injectMapArgs('ugt_select_parcels', { selection: { parcelIds: ['fake'] }, action: 'add' }, context)).toMatchObject({ selection: context.selection });
         expect(injectMapArgs('ugt_draft_space', { parcelIds: ['b'] }, context).parcelIds).toEqual(['b']);
         expect(injectMapArgs('ugt_draft_space', { outline: {} }, context).parcelIds).toBeUndefined();
+        expect(injectMapArgs('ugt_draft_space', { rectangle: {} }, context).parcelIds).toBeUndefined();
         expect(injectMapArgs('ugt_find_place', { bbox: [1,2,3,4] }, context).bbox).toEqual([1,2,3,4]);
         expect(injectMapArgs('ugt_find_place', {}, context).bbox).toEqual(searchBounds(context.view));
         expect(searchBounds({ at: 'bad' })).toBeNull();
