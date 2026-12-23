@@ -333,14 +333,19 @@ export function createMcpAssetTools({ read, drafts, appOrigin, resolveDraftRefer
     }
     async function renderDefault(rows) {
         let rendered;
-        const tileSource = { async getTileBytes({ url, timeoutMs }) {
+        const load = async ({ url, timeoutMs }) => {
             const response = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
             if (!response.ok) fail('preview-basemap-unavailable', 'The preview basemap could not be loaded.');
             return Buffer.from(await response.arrayBuffer());
-        } };
+        };
+        // One missing tile refuses the whole picture, so a tile that failed is asked for once more.
+        const tileSource = { getTileBytes: tile => load(tile).catch(() => load(tile)) };
         const buffer = await renderMapPreview(rows, { render: async options => {
             rendered = await renderProposalThumbnailSet({ ...options, tileSource, ...(tileUrl ? { tileUrl } : {}) }); return rendered;
-        } });
+        } }).catch(error => {
+            if (error.status === 503) fail('preview-basemap-unavailable', 'The map under the preview did not load. The plan itself is unaffected; retry the preview later.');
+            throw error;
+        });
         return { buffer, width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT, tiles: rendered.tiles };
     }
     async function renderPreview({ design, plan, view = '2d' }) {

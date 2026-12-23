@@ -16,7 +16,7 @@ Decisions:
 - Scope: app and tool help, private design drafting and editing, private agreement preparation for review, registered source discovery, and explicitly requested feedback to the private maintainer inbox. No publishing, proposing, voting, bets or wallet actions.
 - Entry button: top-right header cluster, beside Settings.
 - Caps: global `$5/day`; per IP per day `100 turns` and a fifth of the global cap (`CHAT_IP_DAILY_CAP_USD`). Every turn that kept a charge counts toward the IP's quota, including aborted, refused and failed ones; set in `ecosystem.config.cjs`.
-- `CHAT_PROVIDER` selects `anthropic` or `openai`. Without configuration it defaults to Anthropic/`claude-haiku-5-5`; the checked-in operator configuration explicitly selects OpenAI/`gpt-6-luna`. The paid eval below measures suitability.
+- `CHAT_PROVIDER` selects `anthropic` or `openai`. Without configuration it defaults to Anthropic/`claude-haiku-5-5`; the checked-in operator configuration explicitly selects OpenAI/`gpt-6-luna`: in the paid eval below the two answer about equally well at the same token price, and Luna costs less per turn and checks its drafts with a preview more often.
 
 ## Architecture
 

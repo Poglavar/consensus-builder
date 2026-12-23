@@ -271,8 +271,13 @@ async function main(argv) {
                     return response;
                 };
                 const callTool = async (name, toolArgs, options) => {
-                    const result = await mcp.callTool(name, toolArgs, options);
-                    const row = { tool: name, args: toolArgs, isError: Boolean(result.isError), result: result.structuredContent };
+                    const started = Date.now();
+                    const result = await mcp.callTool(name, toolArgs, options).catch(error => {
+                        const row = { tool: name, args: toolArgs, isError: true, failure: error.message, ms: Date.now() - started };
+                        calls.push(row); turnCalls.push(row);
+                        throw error;
+                    });
+                    const row = { tool: name, args: toolArgs, isError: Boolean(result.isError), result: result.structuredContent, ms: Date.now() - started };
                     calls.push(row); turnCalls.push(row);
                     attempt.calls = calls; attempt.turnScores = turnScores;
                     checkpoint.cases[item.id] = { status: 'running', attempts, currentAttempt: { ...attempt }, calls, turnScores, plan: conversation.plan };
@@ -293,7 +298,7 @@ async function main(argv) {
                         catch (error) { artifactReadback.error ||= error.message; }
                     }
                 }
-                turnScores.push({ score: scoreTurn(turn.expect || {}, result, scoreCalls, artifactReadback), outcome: result.outcome, planChanged: result.planChanged, costUsd: result.costUsd,
+                turnScores.push({ score: scoreTurn(turn.expect || {}, result, scoreCalls, artifactReadback), outcome: result.outcome, steps: result.steps, planChanged: result.planChanged, costUsd: result.costUsd,
                     ...(artifactReadback ? { artifactReadback } : {}) });
                 attempt.calls = calls; attempt.turnScores = turnScores; attempt.plan = conversation.plan;
                 checkpoint.cases[item.id] = { status: 'running', attempts, currentAttempt: { ...attempt }, calls, turnScores, plan: conversation.plan };

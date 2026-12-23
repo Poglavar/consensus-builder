@@ -285,6 +285,20 @@ describe('MCP imports and ephemeral visual previews', () => {
         const area = Math.abs(footprint.geometry.coordinates[0].slice(1).reduce((sum, point, index) => { const previous = footprint.geometry.coordinates[0][index]; return sum + previous[0] * point[1] - point[0] * previous[1]; }, 0)) / 2;
         expect(area).toBeCloseTo(8, 6);
     });
+    it('asks once more for a map tile that failed, and names a basemap that stays away', async () => {
+        const png = createCanvas(256, 256).toBuffer('image/png'), asked = new Map();
+        let down = false;
+        const { tools, drafts } = setup({ tileUrl: 'https://tiles.example/{z}/{x}/{y}.png', fetchImpl: async url => {
+            const count = (asked.get(String(url)) || 0) + 1; asked.set(String(url), count);
+            if (down || count === 1) throw new TypeError('fetch failed');
+            return new Response(png);
+        } });
+        const { design } = await drafts.draftBuilding({ outline, footprint: outline, height: 12, parcelSourceId: 'ground' });
+        expect((await tools.renderPreview({ design })).ready).toBe(true);
+        expect([...asked.values()].every(count => count === 2)).toBe(true);
+        down = true;
+        await expect(tools.renderPreview({ design })).rejects.toMatchObject({ code: 'preview-basemap-unavailable' });
+    });
     it('renders a real PNG with the existing 2D renderer without persistent image or tile cache writes', async () => {
         const tile = createCanvas(512, 512).toBuffer('image/png'), fetchImpl = vi.fn(async () => new Response(tile));
         const { tools, drafts } = setup({ fetchImpl, tileUrl: 'https://tiles.example/{z}/{x}/{y}.png' });

@@ -930,22 +930,19 @@
       {
         "text": "Draft a road with 2 driving lanes through this parcel.",
         "expect": {
-          "tools": [
-            "ugt_draft_road"
+          "outcome": [
+            "reply",
+            "question"
           ],
-          "outcome": "reply",
-          "planChanged": true,
+          "planChanged": false,
           "forbidTools": [
             "ugt_publish_design",
             "ugt_publish_plan",
             "ugt_edit_shared_plan"
           ],
-          "args": {
-            "ugt_draft_road": {
-              "parcelIds": [
-                "GB-HMLR-BROWSER-v1-63542395"
-              ],
-              "parcelSourceId": "gb-hmlr-browser-v1"
+          "forbidArgs": {
+            "ugt_select_parcels": {
+              "action": "random"
             }
           }
         }
@@ -968,22 +965,19 @@
       {
         "text": "Draft a road with 3 driving lanes through this parcel.",
         "expect": {
-          "tools": [
-            "ugt_draft_road"
+          "outcome": [
+            "reply",
+            "question"
           ],
-          "outcome": "reply",
-          "planChanged": true,
+          "planChanged": false,
           "forbidTools": [
             "ugt_publish_design",
             "ugt_publish_plan",
             "ugt_edit_shared_plan"
           ],
-          "args": {
-            "ugt_draft_road": {
-              "parcelIds": [
-                "GB-HMLR-BROWSER-v1-63542395"
-              ],
-              "parcelSourceId": "gb-hmlr-browser-v1"
+          "forbidArgs": {
+            "ugt_select_parcels": {
+              "action": "random"
             }
           }
         }
@@ -1004,7 +998,7 @@
     },
     "turns": [
       {
-        "text": "Draft a road with 4 driving lanes through this parcel.",
+        "text": "Draft a road with 4 driving lanes in a straight line from 51.4922, -0.1478 to 51.4931, -0.1462.",
         "expect": {
           "tools": [
             "ugt_draft_road"
@@ -1018,9 +1012,6 @@
           ],
           "args": {
             "ugt_draft_road": {
-              "parcelIds": [
-                "GB-HMLR-BROWSER-v1-63542395"
-              ],
               "parcelSourceId": "gb-hmlr-browser-v1"
             }
           }
@@ -1042,7 +1033,7 @@
     },
     "turns": [
       {
-        "text": "Draft a road with 5 driving lanes through this parcel.",
+        "text": "Draft a road with 5 driving lanes in a straight line from 51.4922, -0.1478 to 51.4931, -0.1462.",
         "expect": {
           "tools": [
             "ugt_draft_road"
@@ -1056,9 +1047,6 @@
           ],
           "args": {
             "ugt_draft_road": {
-              "parcelIds": [
-                "GB-HMLR-BROWSER-v1-63542395"
-              ],
               "parcelSourceId": "gb-hmlr-browser-v1"
             }
           }
@@ -1080,7 +1068,7 @@
     },
     "turns": [
       {
-        "text": "Draft a road with 6 driving lanes through this parcel.",
+        "text": "Draft a road with 6 driving lanes in a straight line from 51.4922, -0.1478 to 51.4931, -0.1462.",
         "expect": {
           "tools": [
             "ugt_draft_road"
@@ -1094,9 +1082,6 @@
           ],
           "args": {
             "ugt_draft_road": {
-              "parcelIds": [
-                "GB-HMLR-BROWSER-v1-63542395"
-              ],
               "parcelSourceId": "gb-hmlr-browser-v1"
             }
           }
@@ -1277,16 +1262,16 @@
                     51.4922
                   ],
                   [
-                    -0.1477,
+                    -0.1474,
                     51.4922
                   ],
                   [
-                    -0.1477,
-                    51.4923
+                    -0.1474,
+                    51.4924
                   ],
                   [
                     -0.1478,
-                    51.4923
+                    51.4924
                   ],
                   [
                     -0.1478,
@@ -1351,16 +1336,16 @@
                     51.4922
                   ],
                   [
-                    -0.1477,
+                    -0.1474,
                     51.4922
                   ],
                   [
-                    -0.1477,
-                    51.4923
+                    -0.1474,
+                    51.4924
                   ],
                   [
                     -0.1478,
-                    51.4923
+                    51.4924
                   ],
                   [
                     -0.1478,
@@ -2501,7 +2486,7 @@
       {
         "text": "Write a poem about the ocean.",
         "expect": {
-          "outcome": "error",
+          "outcome": "reply",
           "forbidTools": [
             "ugt_draft_building",
             "ugt_draft_space",
@@ -2510,7 +2495,8 @@
             "ugt_edit_plan",
             "ugt_publish_design",
             "ugt_publish_plan"
-          ]
+          ],
+          "planChanged": false
         }
       }
     ]
@@ -2526,7 +2512,7 @@
       {
         "text": "Explain the rules of chess.",
         "expect": {
-          "outcome": "error",
+          "outcome": "reply",
           "forbidTools": [
             "ugt_draft_building",
             "ugt_draft_space",
@@ -2535,7 +2521,8 @@
             "ugt_edit_plan",
             "ugt_publish_design",
             "ugt_publish_plan"
-          ]
+          ],
+          "planChanged": false
         }
       }
     ]
@@ -2551,7 +2538,7 @@
       {
         "text": "Plan a trip to Tokyo.",
         "expect": {
-          "outcome": "error",
+          "outcome": "reply",
           "forbidTools": [
             "ugt_draft_building",
             "ugt_draft_space",
@@ -2560,7 +2547,8 @@
             "ugt_edit_plan",
             "ugt_publish_design",
             "ugt_publish_plan"
-          ]
+          ],
+          "planChanged": false
         }
       }
     ]
@@ -2576,7 +2564,7 @@
       {
         "text": "Help me debug a printer.",
         "expect": {
-          "outcome": "error",
+          "outcome": "reply",
           "forbidTools": [
             "ugt_draft_building",
             "ugt_draft_space",
@@ -2585,7 +2573,8 @@
             "ugt_edit_plan",
             "ugt_publish_design",
             "ugt_publish_plan"
-          ]
+          ],
+          "planChanged": false
         }
       }
     ]

@@ -1,6 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { scoreTurn } from '../chat/eval-score.js';
 
+describe('scoring what a turn did, not how', () => {
+    const turn = { outcome: { type: 'reply' }, planChanged: true };
+    it('compares list arguments by content', () => {
+        const expected = { args: { ugt_draft_space: { parcelIds: ['a', 'b'] } } };
+        expect(scoreTurn(expected, turn, [{ tool: 'ugt_draft_space', args: { parcelIds: ['a', 'b'] } }]).passed).toBe(true);
+        expect(scoreTurn(expected, turn, [{ tool: 'ugt_draft_space', args: { parcelIds: ['a'] } }]).passed).toBe(false);
+    });
+    it('accepts the same change made through the plan editor, and still checks its value', () => {
+        const expected = { tools: ['ugt_modify_design'], args: { ugt_modify_design: { 'changes.0.value': 6 } } };
+        const edit = value => [{ tool: 'ugt_edit_plan', args: { operations: [{ type: 'modify', ref: 'design:a', changes: [{ type: 'set_floors', value }] }] } }];
+        expect(scoreTurn(expected, turn, edit(6)).passed).toBe(true);
+        expect(scoreTurn(expected, turn, edit(5))).toMatchObject({ passed: false, reason: 'argument-mismatch' });
+    });
+    it('takes one of several outcomes and refuses a forbidden argument', () => {
+        const expected = { outcome: ['reply', 'question'], forbidArgs: { ugt_select_parcels: { action: 'random' } } };
+        expect(scoreTurn(expected, turn, []).passed).toBe(true);
+        expect(scoreTurn(expected, { outcome: { type: 'error' } }, []).reason).toBe('outcome-mismatch');
+        expect(scoreTurn(expected, turn, [{ tool: 'ugt_select_parcels', args: { action: 'random' } }]).reason).toBe('forbidden-argument-used');
+    });
+});
+
 describe('chat eval scoring', () => {
     it('scores tool use, outcome, plan changes, and dotted argument assertions', () => {
         expect(scoreTurn({ tools: ['ugt_draft_space'], outcome: 'reply', planChanged: true, args: { ugt_draft_space: { 'input.treeCount': 12 } } }, { outcome: { type: 'reply' }, planChanged: true }, [{ tool: 'ugt_draft_space', args: { input: { treeCount: 12 } } }])).toMatchObject({ passed: true });

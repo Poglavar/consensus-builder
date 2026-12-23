@@ -188,7 +188,13 @@ function scoreArtifact(expect, readback) {
     return { passed: true, planCid: readback.after.cid, designCid: afterRow.cid, designIndex: afterIndex };
 }
 
-export function scoreTurn(expect = {}, turnResult = {}, calls = [], readback = null) {
+// ugt_edit_plan can make the same change to a member as the design tools; the route does not matter.
+const PLAN_OPERATIONS = { modify: 'ugt_modify_design', edit: 'ugt_edit_design' };
+const withPlanOperations = calls => calls.flatMap(call => (call.tool || call.name) !== 'ugt_edit_plan' ? [call]
+    : [call, ...(argsOf(call).operations || []).filter(row => PLAN_OPERATIONS[row.type]).map(row => ({ tool: PLAN_OPERATIONS[row.type], args: row }))]);
+
+export function scoreTurn(expect = {}, turnResult = {}, made = [], readback = null) {
+    const calls = withPlanOperations(made);
     const tools = calls.map(call => call.tool || call.name);
     const includes = (expect.tools || []).every(tool => tools.includes(tool));
     const excludes = (expect.forbidTools || []).every(tool => !tools.includes(tool));
@@ -196,11 +202,13 @@ export function scoreTurn(expect = {}, turnResult = {}, calls = [], readback = n
     if (!includes || (alternatives.length && !alternatives.some(tool => tools.includes(tool)))) return { passed: false, reason: 'missing-tool', missing: (expect.tools || []).filter(tool => !tools.includes(tool)), anyOf: alternatives };
     if (!excludes) return { passed: false, reason: 'forbidden-tool-used', used: (expect.forbidTools || []).filter(tool => tools.includes(tool)) };
     const outcome = turnResult.outcome?.type;
-    if (expect.outcome && outcome !== expect.outcome) return { passed: false, reason: 'outcome-mismatch', expected: expect.outcome, actual: outcome };
+    for (const [tool, paths] of Object.entries(expect.forbidArgs || {})) for (const [path, value] of Object.entries(paths))
+        if (calls.some(row => (row.tool || row.name) === tool && sameValue(getPath(argsOf(row), path), value))) return { passed: false, reason: 'forbidden-argument-used', tool, path, value };
+    if (expect.outcome && ![expect.outcome].flat().includes(outcome)) return { passed: false, reason: 'outcome-mismatch', expected: expect.outcome, actual: outcome };
     if (expect.planChanged != null && Boolean(turnResult.planChanged) !== Boolean(expect.planChanged)) return { passed: false, reason: 'plan-changed-mismatch' };
     for (const [tool, paths] of Object.entries(expect.args || {})) {
         const call = calls.find(row => (row.tool || row.name) === tool);
-        for (const [path, expected] of Object.entries(paths)) if (!call || getPath(argsOf(call), path) !== expected) return { passed: false, reason: 'argument-mismatch', tool, path, expected, actual: call ? getPath(argsOf(call), path) : undefined };
+        for (const [path, expected] of Object.entries(paths)) if (!call || !sameValue(getPath(argsOf(call), path), expected)) return { passed: false, reason: 'argument-mismatch', tool, path, expected, actual: call ? getPath(argsOf(call), path) : undefined };
     }
     const artifact = expect.artifact ? scoreArtifact(expect.artifact, readback) : null;
     if (artifact && !artifact.passed) return { ...artifact, tools, outcome, planChanged: Boolean(turnResult.planChanged) };
