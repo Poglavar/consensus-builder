@@ -6,6 +6,7 @@
 import { createRequire } from 'node:module';
 import { appTurf as turf } from '../agents/mcp-geometry.js';
 import { footprintParts } from '../proposals/footprint.js';
+import { ASSUMPTIONS as LAND_ASSUMPTIONS, landValues } from './plan-land-value.js';
 const require = createRequire(import.meta.url);
 const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
 const Demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
@@ -63,13 +64,39 @@ function newBuildings(designs) {
     }));
 }
 
+const overlapM2 = (a, b) => {
+    const shared = turf.booleanIntersects(a, b) ? turf.intersect(turf.feature(a), turf.feature(b)) : null;
+    return shared ? turf.area(shared) : 0;
+};
+
+// The plots the plan lays out, and the site of a building design that lays out none: every building
+// stands on the plot that holds most of it.
+export function plotsOf(designs, buildings) {
+    const plot = (key, cid, geometry) => ({ key, cid, geometry, areaM2: Math.round(turf.area(turf.feature(geometry))) });
+    const plots = designs.flatMap(({ cid, content }) => (content.parcelLayout?.plots || []).map((one, index) => plot(`${cid}#${index}`, cid, one.geometry)));
+    const place = building => plots.map(one => ({ key: one.key, area: overlapM2(building.geometry, one.geometry) }))
+        .reduce((best, one) => (one.area > best.area ? one : best), { key: null, area: 0 }).key;
+    const plotKeys = new Map(buildings.map(building => [building.key, place(building)]));
+    for (const { cid, content } of designs) {
+        const loose = buildings.filter(building => building.cid === cid && !plotKeys.get(building.key));
+        const site = loose.length ? siteOf(content) : null;
+        if (!site) continue;
+        plots.push(plot(`${cid}#site`, cid, site));
+        for (const building of loose) plotKeys.set(building.key, `${cid}#site`);
+    }
+    return { plots, plotKeys };
+}
+
 /**
  * plan: { cid, content }, designs: [{ cid, content }] in plan order, stock: the existing buildings
  * under the plan ([{ id, geometry, residents, jobs }]), or null where no residents and jobs per
- * building are known.
+ * building are known. landOf(plots) resolves to plan-land-value.js landUnder's rows and prices.
  */
-export function planEffects({ plan, designs, stock }) {
-    const buildings = newBuildings(designs);
+export async function planEffects({ plan, designs, stock, landOf = null }) {
+    const measured = newBuildings(designs);
+    const { plots, plotKeys } = plotsOf(designs, measured);
+    const buildings = measured.map(building => ({ ...building, plotKey: plotKeys.get(building.key) }));
+    const land = landOf && plots.length ? landValues({ plots, buildings, ...await landOf(plots) }) : null;
     const sites = designs.flatMap(({ cid }) => {
         const own = buildings.filter(building => building.cid === cid);
         return own.length ? own.map(({ key, floorAreaM2 }) => ({ key, cid, floorAreaM2 })) : [{ key: cid, cid, floorAreaM2: 0 }];
@@ -78,8 +105,6 @@ export function planEffects({ plan, designs, stock }) {
     const times = new Map(sites.map(site => [site.key, timing(site)]));
     const startOf = cid => Math.min(...sites.filter(site => site.cid === cid).map(site => times.get(site.key).startMonth));
 
-    const plots = designs.flatMap(({ cid, content }) => (content.parcelLayout?.plots || []).map((plot, index) => ({
-        key: `${cid}#${index}`, cid, geometry: plot.geometry, areaM2: Math.round(turf.area(turf.feature(plot.geometry))) })));
     const publicLand = designs.flatMap(({ cid, content }) => {
         const kind = content.roadProposal ? 'road' : content.structureProposal?.kind;
         const geometry = kind ? (content.structureProposal?.geometry || siteOf(content)) : null;
@@ -97,6 +122,7 @@ export function planEffects({ plan, designs, stock }) {
             const share = record.demolishedPart ? turf.area(turf.feature(record.demolishedPart)) / turf.area(turf.feature(record.geometry)) : 1;
             return { key, geometry: record.demolishedPart || record.geometry, whole: !record.demolishedPart,
                 people: Math.round(building.residents * share), jobs: Math.round(building.jobs * share),
+                plotKeys: plots.filter(plot => overlapM2(plot.geometry, record.demolishedPart || record.geometry) > 1).map(plot => plot.key),
                 startMonth: Math.min(...record.proposalIds.map(startOf)) };
         });
     }
@@ -104,9 +130,9 @@ export function planEffects({ plan, designs, stock }) {
     return {
         planCid: plan.cid, title: plan.content.title,
         timing: plan.content.schedule ? 'plan' : 'simulated',
-        assumptions: { ...PlanYield.DEFAULTS },
+        assumptions: { ...PlanYield.DEFAULTS, ...(land ? { land: LAND_ASSUMPTIONS } : {}) },
         buildings: buildings.map(building => ({ ...building, ...times.get(building.key) })),
-        plots, publicLand, cleared,
+        plots: plots.map(plot => ({ ...plot, land: land?.get(plot.key) || null })), publicLand, cleared,
         totals: { buildings: buildings.length, unmeasuredBuildings: buildings.filter(building => building.floorAreaM2 === null).length,
             floorAreaM2: sum(buildings, 'floorAreaM2'), homes: sum(buildings, 'homes'), people: sum(buildings, 'people'), jobs: sum(buildings, 'jobs'),
             clearedBuildings: cleared && cleared.filter(row => row.whole).length, cutBuildings: cleared && cleared.filter(row => !row.whole).length,
@@ -117,8 +143,13 @@ export function planEffects({ plan, designs, stock }) {
 
 // The current cadastral buildings touching the plan's land with their stored residents and jobs
 // (cadastre-data owns buildings.building_estimate). Null outside the Croatian cadastre.
+const inCroatia = designs => designs.every(design => CROATIAN_SOURCES.has(design.binding?.parcelSource?.sourceId));
+
+// Land values and city ownership are known for Zagreb alone.
+export const landKnown = designs => inCroatia(designs) && designs.every(design => design.content.city === 'zagreb');
+
 export async function stockUnder(pool, designs) {
-    if (!designs.every(design => CROATIAN_SOURCES.has(design.binding?.parcelSource?.sourceId))) return null;
+    if (!inCroatia(designs)) return null;
     const regions = takersOf(designs).map(taker => taker.region);
     if (!regions.length) return [];
     const { rows } = await pool.query(`/* plan effects: stock */

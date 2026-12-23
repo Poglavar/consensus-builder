@@ -9,14 +9,36 @@ It is derived on each request (`backend/planning/plan-effects.js`) and stored no
   Plan stats assumptions (`assumptions`). Homes are whole per building, so their sum can be a little
   under Plan stats' figure for the whole plan. An extended building counts only the floor area it
   gains. A building without a height keeps `floorAreaM2`, `homes`, `people` and `jobs` null.
-- `plots`: the plots of the plan's parcel layouts. `publicLand`: its streets, parks, squares and lakes.
+- `plots`: the plots of the plan's parcel layouts, and the site of a building design that lays out
+  none. Each building names the plot it stands on (`plotKey`). `publicLand`: its streets, parks, squares and lakes.
 - `cleared`: the existing cadastral buildings the plan removes (`whole`) or cuts, by the map's
   demolition rules, with the residents and jobs of the shared building estimates; a cut building loses
-  the share of its footprint. Null outside the Croatian cadastre, where no such estimates exist.
+  the share of its footprint. `plotKeys` are the plots it stood on. Null outside the Croatian cadastre, where no such estimates exist.
 - `startMonth` and `endMonth` count from the plan's beginning: a site is under construction from the
   start month and stands from the end month. `timing` is `plan` when the plan has a schedule and
   `simulated` when it has none; members without a window draw theirs from the
   [simulated build-out](buildout-timeline.md#simulated-build-out), seeded by the plan's CID, so one
   plan always builds up the same way.
+
+## Land values
+
+In Zagreb each plot has `land` (`backend/planning/plan-land-value.js`, assumptions in `assumptions.land`);
+elsewhere it is null.
+
+- `cityShare`: the part of the plot the city owns alone. Co-owned land and public good count as others'.
+- `todayEur`: the plot at the assessed land value (PPV) of its block, latest year.
+- `planEur`: what a developer can pay for the plot with the plan's building on it: sales, less the
+  developer's margin, less building and soft costs, by the residual land value of zagreb.lol/neboderi.
+  Never below `todayEur`, which comes from land sold under today's rules. Null without a measured
+  building. New flats sell at the statistics office's (DZS) latest half-year price for Zagreb without
+  VAT, scaled by how the assessed flat values (PPV) within 1 km compare with the city's median over two
+  years. Building costs are the Chamber of Architects' (HKA) for apartment buildings; shops and
+  offices count as flats.
+- `chargeEur`: the development charge (komunalni doprinos) at the zone III rate, since the charge zones
+  are not in the database.
+
+The developer's margin is 7 %, not neboderi's 15 %. At 15 % land in an average location is worth
+nothing, while 114 plots offered for sale in 2026 with room for over 1,000 m² asked a median of about
+170 EUR per buildable m², which 7 % reproduces.
 
 A plan naming a design that is not published answers 409.
