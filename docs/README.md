@@ -50,7 +50,7 @@ Each document describes a current contract, an open plan or research. Verificati
 - Roads and rail: [road editor](road-editor.md), [corridor elevation](corridor-elevation.md) and its [levels plan](corridor-levels-plan.md), [road in a parcel](road-in-parcel.md), [schelling plans](schelling-parcels.md).
 - Buildings: [urban rules and massing](urban-rule-massing.md), [freeform buildings](freeform-building.md), [floor plans](floor-plans.md), [building floor models](building-floor-models.md), [IFC import](ifc-import.md), [planning rule audit](planning-rule-audit.md), [area estimate](area-estimate.md) (command line).
 - [Underground buildings in proposals](underground-buildings.md) explores attached basements, shared garages, land effects and X-ray.
-- [Agreement editor](agreement-editor.md), [accessible map editing](accessible-map-editing.md), [Bogotá agreement demo data](demo/bogota-agreements/README.md), [build-out timeline](buildout-timeline.md), [Agent city](agent-city.md).
+- [Agreement editor](agreement-editor.md), [accessible map editing](accessible-map-editing.md), [Bogotá agreement demo data](demo/bogota-agreements/README.md), [build-out timeline](buildout-timeline.md), [plan effects](plan-effects.md), [Agent city](agent-city.md).
 
 **Sources and cities**
 

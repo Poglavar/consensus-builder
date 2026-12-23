@@ -1,0 +1,136 @@
+// What a published plan changes on the ground, for a consumer that runs it through time (the transit
+// planner): each new building with its homes, people, jobs and months of work, the plots and public
+// land the plan lays out, and the existing buildings it clears with the people and jobs in them.
+// Counting is Plan stats' (plan-yield.js), clearing is the map's (demolition-derive.js) and the
+// months are the simulated build-out's (buildout-simulation.js) wherever the plan states none.
+import { createRequire } from 'node:module';
+import { appTurf as turf } from '../agents/mcp-geometry.js';
+import { footprintParts } from '../proposals/footprint.js';
+const require = createRequire(import.meta.url);
+const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
+const Demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
+const DemolitionDerive = require('../../frontend/js/demolition-derive.js');
+const { normalizeGoalKey } = require('../../frontend/js/proposals/apply/route.js');
+const Simulation = require('../../frontend/js/buildout-simulation.js');
+const Schedule = require('../../frontend/js/buildout-schedule.js');
+
+const SIMULATION_ORIGIN = '2026-01';
+const CROATIAN_SOURCES = new Set(['hr-cadastre', 'oss-wfs']);
+
+function siteOf(content) {
+    if (content.site) return content.site;
+    const parts = footprintParts(content);
+    if (parts.invalid || parts.approximate || !parts.polygons.length) return null;
+    return parts.polygons.reduce((out, shape) => (out ? turf.union(out, turf.feature(shape)) : turf.feature(shape)), null).geometry;
+}
+
+// The land each design takes from the existing buildings, as the map and ugt_compare read it.
+export function takersOf(designs) {
+    return designs.map(({ cid, content }) => {
+        const region = content.roadProposal ? siteOf(content) : Demolition.demolitionRegionOf(content, { normalizeGoalKey });
+        if (!region) return null;
+        const definition = content.roadProposal?.definition;
+        return { proposalId: cid, region, tunnels: definition ? DemolitionDerive.tunnelRegionsOf(definition) : [],
+            ...(!content.roadProposal && Demolition.extendsExisting(content) ? { extending: true } : {}) };
+    }).filter(Boolean);
+}
+
+// Months after the plan begins at which each site starts and finishes. The plan's own windows count
+// from its first dated month; a site without one draws from the plan's own seed, so a plan always
+// builds up the same way.
+function timingOf(plan, sites) {
+    const range = Schedule.range(plan.content.schedule);
+    const origin = Schedule.monthIndex(range?.start || SIMULATION_ORIGIN);
+    const drawn = Simulation.simulate(sites, { seed: plan.cid, start: Schedule.monthOf(origin) });
+    return site => {
+        const window = plan.content.schedule?.[site.cid] || drawn[site.key];
+        return { startMonth: Schedule.monthIndex(window.start) - origin, endMonth: Schedule.monthIndex(window.end) - origin + 1 };
+    };
+}
+
+function newBuildings(designs) {
+    return designs.flatMap(({ cid, content }) => PlanYield.buildingFeaturesOf(content).map((feature, index, all) => {
+        const measured = PlanYield.measureBuilding(feature, content.buildingProposal, {}, all);
+        const one = { ...content, geometry: { ...content.geometry, buildings: [feature] } };
+        // An extended building adds only what it did not already hold.
+        const added = measured.gfaM2 === null || (measured.extended && measured.keptGfaM2 === null) ? null
+            : measured.gfaM2 - (measured.keptGfaM2 || 0);
+        const total = PlanYield.planYield([one]).total;
+        const share = added === null || !(measured.gfaM2 > 0) ? 0 : added / measured.gfaM2;
+        const whole = value => (added === null ? null : Math.round(value * share));
+        return { key: `${cid}#${index}`, cid, geometry: feature.geometry, floors: measured.floors, floorAreaM2: added === null ? null : Math.round(added),
+            housingFloorAreaM2: whole(total.housingFloorAreaM2), homes: whole(total.apartments), people: whole(total.people), jobs: whole(total.jobs) };
+    }));
+}
+
+/**
+ * plan: { cid, content }, designs: [{ cid, content }] in plan order, stock: the existing buildings
+ * under the plan ([{ id, geometry, residents, jobs }]), or null where no residents and jobs per
+ * building are known.
+ */
+export function planEffects({ plan, designs, stock }) {
+    const buildings = newBuildings(designs);
+    const sites = designs.flatMap(({ cid }) => {
+        const own = buildings.filter(building => building.cid === cid);
+        return own.length ? own.map(({ key, floorAreaM2 }) => ({ key, cid, floorAreaM2 })) : [{ key: cid, cid, floorAreaM2: 0 }];
+    });
+    const timing = timingOf(plan, sites);
+    const times = new Map(sites.map(site => [site.key, timing(site)]));
+    const startOf = cid => Math.min(...sites.filter(site => site.cid === cid).map(site => times.get(site.key).startMonth));
+
+    const plots = designs.flatMap(({ cid, content }) => (content.parcelLayout?.plots || []).map((plot, index) => ({
+        key: `${cid}#${index}`, cid, geometry: plot.geometry, areaM2: Math.round(turf.area(turf.feature(plot.geometry))) })));
+    const publicLand = designs.flatMap(({ cid, content }) => {
+        const kind = content.roadProposal ? 'road' : content.structureProposal?.kind;
+        const geometry = kind ? (content.structureProposal?.geometry || siteOf(content)) : null;
+        return geometry ? [{ key: cid, cid, kind, geometry, areaM2: Math.round(turf.area(turf.feature(geometry))), ...times.get(cid) }] : [];
+    });
+
+    let cleared = null;
+    if (stock) {
+        const byKey = new Map(stock.map(building => [String(building.id), building]));
+        const { records, failures } = DemolitionDerive.derive({ takers: takersOf(designs),
+            buildings: stock.map(building => ({ key: String(building.id), geometry: building.geometry })) }, turf);
+        if (failures.length) throw failures[0].error;
+        cleared = [...records].filter(([, record]) => !record.extended).map(([key, record]) => {
+            const building = byKey.get(key);
+            const share = record.demolishedPart ? turf.area(turf.feature(record.demolishedPart)) / turf.area(turf.feature(record.geometry)) : 1;
+            return { key, geometry: record.demolishedPart || record.geometry, whole: !record.demolishedPart,
+                people: Math.round(building.residents * share), jobs: Math.round(building.jobs * share),
+                startMonth: Math.min(...record.proposalIds.map(startOf)) };
+        });
+    }
+    const sum = (rows, field) => rows.reduce((total, row) => total + (row[field] || 0), 0);
+    return {
+        planCid: plan.cid, title: plan.content.title,
+        timing: plan.content.schedule ? 'plan' : 'simulated',
+        assumptions: { ...PlanYield.DEFAULTS },
+        buildings: buildings.map(building => ({ ...building, ...times.get(building.key) })),
+        plots, publicLand, cleared,
+        totals: { buildings: buildings.length, unmeasuredBuildings: buildings.filter(building => building.floorAreaM2 === null).length,
+            floorAreaM2: sum(buildings, 'floorAreaM2'), homes: sum(buildings, 'homes'), people: sum(buildings, 'people'), jobs: sum(buildings, 'jobs'),
+            clearedBuildings: cleared && cleared.filter(row => row.whole).length, cutBuildings: cleared && cleared.filter(row => !row.whole).length,
+             clearedPeople: cleared && sum(cleared, 'people'), clearedJobs: cleared && sum(cleared, 'jobs'),
+            months: Math.max(0, ...[...times.values()].map(time => time.endMonth)) }
+    };
+}
+
+// The current cadastral buildings touching the plan's land with their stored residents and jobs
+// (cadastre-data owns buildings.building_estimate). Null outside the Croatian cadastre.
+export async function stockUnder(pool, designs) {
+    if (!designs.every(design => CROATIAN_SOURCES.has(design.binding?.parcelSource?.sourceId))) return null;
+    const regions = takersOf(designs).map(taker => taker.region);
+    if (!regions.length) return [];
+    const { rows } = await pool.query(`/* plan effects: stock */
+        WITH land AS (
+            SELECT ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(entry.value::text), 4326), 3765) AS geom
+              FROM jsonb_array_elements($1::jsonb) AS entry(value)
+        )
+        SELECT DISTINCT ON (b.zgrada_id) b.zgrada_id AS id, ST_AsGeoJSON(ST_Transform(b.geom, 4326))::json AS geometry,
+               coalesce(e.residents, 0)::float8 AS residents, coalesce(e.jobs, 0)::float8 AS jobs
+          FROM public.dgu_building b
+          JOIN land ON b.geom && land.geom AND ST_Intersects(b.geom, land.geom)
+          LEFT JOIN buildings.building_estimate e ON e.zgrada_id = b.zgrada_id
+         WHERE b.current = true`, [JSON.stringify(regions)]);
+    return rows;
+}

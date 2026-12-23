@@ -3,6 +3,8 @@ import { normalizeCityCode } from '../utils/city-code.js';
 import { createRequire } from 'node:module';
 import { canonicalBytes, cidOf, isCid } from '../cid.js';
 import { createUploadRateLimiter } from '../utils/upload-guards.js';
+import { loadDesigns } from './designs.js';
+import { planEffects, stockUnder } from '../planning/plan-effects.js';
 const require = createRequire(import.meta.url);
 const PlanRecord = require('../../frontend/js/plan-record.js');
 
@@ -83,6 +85,20 @@ export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
             const record = await read(req.params.cid);
             if (!record) return res.status(404).json({ error: 'This named plan was not found.' });
             return res.json(record);
+        } catch (error) { return fail(res, error); }
+    });
+    // What the plan builds, lays out and clears, building by building and month by month
+    // (planning/plan-effects.js; docs/plan-effects.md).
+    app.get('/plans/:cid/effects', async (req, res) => {
+        if (!isCid(req.params.cid)) return res.status(400).json({ error: 'Invalid plan link.' });
+        try {
+            const plan = await read(req.params.cid);
+            if (!plan) return res.status(404).json({ error: 'This named plan was not found.' });
+            const rows = await loadDesigns(pool, plan.content.designCids);
+            const designs = plan.content.designCids.map(cid => rows.get(cid)).filter(Boolean);
+            if (designs.length !== plan.content.designCids.length) return res.status(409).json({ error: 'Some designs of this plan are not published.' });
+            res.set('Cache-Control', 'public, max-age=3600');
+            return res.json(planEffects({ plan, designs, stock: await stockUnder(pool, designs) }));
         } catch (error) { return fail(res, error); }
     });
 }
