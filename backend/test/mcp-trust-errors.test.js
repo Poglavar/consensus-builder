@@ -100,7 +100,8 @@ describe('MCP schemas, data and recovery trust boundaries', () => {
             expect(restored.untrusted.plan).toEqual(plan.untrusted.plan);
             expect(restored.designs[0].untrusted.content).toEqual(draft.untrusted.design);
             expect(restored.designs[0].parcelSourceId).toBe('source-a');
-            expect(fetchImpl).toHaveBeenCalledTimes(1);
+            // Drafting reads the binding and what the building covers; restoring the artifact fetches nothing.
+            expect(fetchImpl.mock.calls.map(([url])=>new URL(url).pathname).sort()).toEqual(['/buildings/under','/designs/binding','/osm-road']);
         } finally {await client.close();await server.close();}
     });
     it('requires explicit local branding for actionable success metadata', () => {

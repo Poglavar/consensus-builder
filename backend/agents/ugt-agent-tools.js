@@ -20,6 +20,7 @@ import { createMcpReadTools } from './mcp-read-tools.js';
 import { createMcpNavigation } from './mcp-navigation.js';
 import { createMcpAssetTools } from './mcp-assets.js';
 import { createMcpComparison } from './mcp-compare.js';
+import { createCoverReader } from './mcp-covers.js';
 import { existingWithFacts } from '../planning/restrictions.js';
 import { createMcpValidationTools } from './mcp-validation.js';
 import { createMcpVotingTools } from './mcp-voting.js';
@@ -1296,6 +1297,8 @@ export function createUrbanGameTheoryTools({
     Object.assign(actions, createMcpAssetTools({ read: companion, drafts, plans: actions, appOrigin, apiBase, fetchImpl, resolveDraftReference }));
     // Every authored design is placed in the agent's working plan, its applied map (docs/agent-working-plan.md).
     // The result keeps the design's own fields and adds the plan revision, the placement and its consequences.
+    // What each placed design covers of the streets, tracks and buildings already there (mcp-covers.js).
+    const coversOf = createCoverReader({ read: companion });
     const placing = (method, beforeOf = () => null) => {
         const author = actions[method];
         return async ({ plan, displace = false, replaceDesignCid = null, ...args }) => {
@@ -1321,13 +1324,23 @@ export function createUrbanGameTheoryTools({
             // Junctions are the plan's now: neighbours revised by this placement are in consequences.junctions.
             const own = ({ changes, revisedCorridors, ...row }) => row;
             const { designs, ...rest } = own(drafted);
-            return { ...(designs ? { ...rest, designs: final.map(own) } : own(final[0])),
+            const covers = placed.placement.status === 'placed' ? await coversOf(final.map((row, index) => ({ cid: row.cid, content: row.design, before: placed.revised[index] }))) : new Map();
+            const covering = row => ({ ...own(row), ...(covers.has(row.cid) ? { covers: covers.get(row.cid) } : {}) });
+            return { ...(designs ? { ...rest, designs: final.map(covering) } : covering(final[0])),
                 plan: placed.plan, placement: placed.placement, consequences: placed.consequences };
         };
     };
     for (const method of ['draftRoad', 'draftTrack', 'draftStation', 'draftBuilding', 'draftSpace', 'draftParcelLayout', 'draftUrbanRule', 'importDesign']) actions[method] = placing(method);
     actions.editDesign = placing('editDesign', (_row, args) => args.expectedCid);
     actions.modifyDesign = placing('modifyDesign', row => row.design.origin?.cid || null);
+    actions.editPlan = async args => {
+        const result = await namedPlanTools.editPlan(args);
+        const changed = new Map(result.changes.filter(change => change.afterCid).map(change => [change.afterCid, change.beforeCid]));
+        const members = changed.size ? (await namedPlanTools.resolvePlan(args.plan)).designs : [];
+        const covers = await coversOf(result.designs.filter(row => changed.has(row.cid))
+            .map(row => ({ cid: row.cid, content: row.content, before: members.find(member => member.cid === changed.get(row.cid))?.content })));
+        return { ...result, changes: result.changes.map(change => covers.has(change.afterCid) ? { ...change, covers: covers.get(change.afterCid) } : change) };
+    };
     Object.assign(actions, createMcpValidationTools({ read: companion, drafts, plans: actions }));
     // Crowdfunding progress under ugt_compare's backing, read from the chain (funding-progress.js).
     const readFunding = agreements => require('../../frontend/js/solana/funding-progress.js').readProgress(agreements, {

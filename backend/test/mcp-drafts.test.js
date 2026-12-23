@@ -281,7 +281,7 @@ describe('intent design artifacts', () => {
         expect(() => builder.build({ ...common, kind: 'building', floors: null }, { turf })).toThrow(/floors or height/);
         expect(() => builder.build({ ...common, kind: 'road', points: [[0, 0], [0.001, 0]], lanes: [{ type: 'made-up', width: 4 }] }, { turf })).toThrow(/known lane/);
     });
-    it('drafts through a read-only binding call, derives takes and never pins', async () => {
+    it('drafts through read-only calls, derives takes and never pins', async () => {
         const calls = [];
         const fetchImpl = async (url, init) => {
             calls.push([new URL(url).pathname, init?.method || 'GET']);
@@ -294,7 +294,8 @@ describe('intent design artifacts', () => {
         expect(result.takes).toEqual(['parcel-A']);
         expect(result.parcelSourceId).toBe('selected-source');
         expect(result.parcelSourceId).toBe('selected-source');
-        expect(calls).toEqual([['/designs/binding', 'POST']]);
+        // The parcel binding, then what the park covers; all three only read.
+        expect(calls).toEqual([['/designs/binding', 'POST'], ['/osm-road', 'GET'], ['/buildings/under', 'POST']]);
     });
     it('preserves the indexed non-default parcel source when forking, comparing and drafting an agreement', async () => {
         const design = builder.build({ ...common, kind: 'space', spaceKind: 'park' }, { turf });

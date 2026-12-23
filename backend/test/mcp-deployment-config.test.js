@@ -17,15 +17,15 @@ const port = Number(mcp.env.MCP_PORT);
 describe('MCP production routing', () => {
     it('launches the guarded CLI as a real credential-isolated listener', async () => {
         expect(mcp.interpreter).toBe('none');
-        const reserved = createServer();
-        reserved.listen(0);
-        await once(reserved, 'listening');
-        const listenPort = reserved.address().port;
-        await new Promise(resolve => reserved.close(resolve));
+        // Two free ports: a server already running here holds the default internal one.
+        const reserved = [createServer(), createServer()];
+        for (const server of reserved) { server.listen(0, '127.0.0.1'); await once(server, 'listening'); }
+        const [listenPort, internalPort] = reserved.map(server => server.address().port);
+        for (const server of reserved) await new Promise(resolve => server.close(resolve));
         const directory = mkdtempSync(join(tmpdir(), 'mcp-launch-test-'));
         const child = spawn(mcp.script, mcp.args, {
             cwd: fileURLToPath(new URL('../', import.meta.url)),
-            env: { PATH: process.env.PATH, HOME: process.env.HOME, MCP_PORT: String(listenPort), MCP_DRAFT_DIRECTORY: directory, NODE_ENV: 'test' },
+            env: { PATH: process.env.PATH, HOME: process.env.HOME, MCP_PORT: String(listenPort), MCP_INTERNAL_PORT: String(internalPort), MCP_DRAFT_DIRECTORY: directory, NODE_ENV: 'test' },
             stdio: ['ignore', 'ignore', 'pipe']
         });
         try {

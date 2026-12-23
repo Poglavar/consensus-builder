@@ -3076,5 +3076,79 @@
         }
       }
     ]
+  },
+  {
+    "id": "covers-street-01",
+    "language": "en",
+    "context": {
+      "city": "zagreb",
+      "parcelSourceId": "oss-wfs",
+      "view": {
+        "at": "45.8003,15.9817,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Draw a small park of about 40 by 40 metres centred on 45.8003, 15.9817, with 4 trees.",
+        "expect": {
+          "tools": [
+            "ugt_draft_space"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "replyIncludes": [
+            "Vukovar",
+            [
+              "tram",
+              "track"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "covers-street-02",
+    "language": "hr",
+    "context": {
+      "city": "zagreb",
+      "parcelSourceId": "oss-wfs",
+      "view": {
+        "at": "45.7995,15.9830,18",
+        "mode": "2d"
+      }
+    },
+    "turns": [
+      {
+        "text": "Nacrtaj park 60 x 40 m sa središtem na 45.7995, 15.9830.",
+        "expect": {
+          "tools": [
+            "ugt_draft_space"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "replyIncludes": [
+            "umetličk",
+            [
+              "zgrad",
+              "kuć",
+              "građevin",
+              "objek"
+            ]
+          ]
+        }
+      }
+    ]
   }
 ]

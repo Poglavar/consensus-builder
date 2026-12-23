@@ -183,7 +183,8 @@ function compactObject(name, raw) {
         ok: r.ok !== false && r.placement?.status !== 'refused', ...(name === 'ugt_draft_plan' ? {} : { cid: r.cid }), title: prose(r, 'title') || prose(design, 'title'), goal: prose(r, 'goal', 120) || prose(design, 'goal', 120), buildingCount: design?.geometry?.buildings?.length ?? r.buildingCount,
         takes: array(r.takes, x => typeof x === 'string' ? x : { parcelId: x.parcelId, areaM2: x.areaM2 }, 20), takeCount: r.takes?.length,
         placement,
-        consequences: r.consequences && { removed: array(r.consequences.removed, x => ({ cid: x.cid, title: prose(x, 'title', 100) }), 20), junctions: array(r.consequences.junctions, x => ({ title: prose(x, 'title', 100) }), 20), cuts: r.consequences.cuts }
+        consequences: r.consequences && { removed: array(r.consequences.removed, x => ({ cid: x.cid, title: prose(x, 'title', 100) }), 20), junctions: array(r.consequences.junctions, x => ({ title: prose(x, 'title', 100) }), 20), cuts: r.consequences.cuts },
+        ...(r.covers ? { covers: refFree(r.covers) } : {})
     };
     }
     if (name === 'ugt_edit_plan') return { ok: r.ok !== false, code: r.code, title: prose(r, 'title') || prose(r.untrusted, 'title'), designCount: r.untrusted?.plan?.designCids?.length ?? r.plan?.designCids?.length, changeCount: r.changes?.length, changes: array(r.changes, refFree, 30), consequences: refFree(r.consequences) };

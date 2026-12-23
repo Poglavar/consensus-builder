@@ -17,6 +17,11 @@ describe('scoring what a turn did, not how', () => {
         expect(scoreTurn({ args: { ugt_modify_design: { 'changes.0.buildingIndex': 0 } } }, turn, named).passed).toBe(false);
         expect(scoreTurn(expected, turn, edit(5))).toMatchObject({ passed: false, reason: 'argument-mismatch' });
     });
+    it('checks what the reply says, any one word of a list being enough', () => {
+        const said = text => scoreTurn({ replyIncludes: ['Vukovara', ['tram', 'track']] }, { outcome: { type: 'reply', text } });
+        expect(said('It covers Ulica grada Vukovara and its tracks.').passed).toBe(true);
+        expect(said('It covers the tram line.')).toMatchObject({ reason: 'reply-missing', expected: 'Vukovara' });
+    });
     it('checks that a design stands where and as large as asked', () => {
         const e = 20 / (111320 * Math.cos(51.5 * Math.PI / 180)), n = 20 / 111320;
         const square = (dx = 0, k = 1) => ({ type: 'Polygon', coordinates: [[[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(([x, y]) => [-0.1 + dx + x * e * k, 51.5 + y * n * k])] });

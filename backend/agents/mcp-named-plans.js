@@ -175,10 +175,11 @@ export function createMcpNamedPlanTools({ read, drafts, appOrigin, resolveDraftR
             if (!members.some(row => row.cid === replaceDesignCid)) fail('replace-design-not-found', 'The replacement target is not a member of this working-plan revision.');
             if (incoming.length !== 1) fail('replace-design-count', 'Replace exactly one design at a time.');
         }
-        const placed = [], consequences = { removed: [], junctions: [], cuts: [] }, renames = new Map();
+        const placed = [], revised = [], consequences = { removed: [], junctions: [], cuts: [] }, renames = new Map();
         for (const { before = null, ...row } of incoming) {
             const target = replaceDesignCid || before;
             const member = target && members.some(other => other.cid === target) ? target : null;
+            revised.push(members.find(other => other.cid === member)?.content || null);
             const result = placeInPlan({ members, incoming: row, before: member, displace });
             if (result.placement.status === 'refused') {
                 return { placement: { ...result.placement, designCid: row.cid, designTitle: row.content.title || null },
@@ -195,7 +196,7 @@ export function createMcpNamedPlanTools({ read, drafts, appOrigin, resolveDraftR
         try { plan = PlanRecord.create(original?.plan.title || incoming[0]?.content.title || 'Working plan', cids, original?.plan.view || defaultView(members),
             carrySchedule(original?.plan.schedule, renames, cids), original?.plan.codes); }
         catch (error) { fail('invalid-plan', error.message); }
-        return { placement: { status: 'placed' }, designs: placed, consequences,
+        return { placement: { status: 'placed' }, designs: placed, revised, consequences,
             plan: await privateResult(plan, members, original ? { previousCid: original.cid } : {}) };
     }
     async function getPlan({ plan: value, when = null, buildout = null }) {

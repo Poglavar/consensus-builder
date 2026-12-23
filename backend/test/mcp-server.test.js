@@ -135,7 +135,8 @@ describe('Urban Game Theory MCP server', () => {
         expect(edited.isError).not.toBe(true);
         expect(edited.structuredContent.untrusted.design.title).toBe('Edited garden');
         expect(edited.structuredContent.untrusted.design.structureProposal.decorationDesign.trees).toHaveLength(1);
-        expect(calls.every(path=>path==='/designs/binding')).toBe(true);
+        // Only reads: the parcel binding and what the design covers.
+        expect(calls.every(path=>['/designs/binding','/osm-road','/buildings/under'].includes(path))).toBe(true);
         expect(observations.map(row => [row.operation, row.outcome])).toEqual([['create', 'success'], ['edit', 'success']]);
         expect(observations.every(row => row.source === 'mcp' && row.test === 'known-test' && row.sessionId === null)).toBe(true);
         expect(JSON.stringify(observations)).not.toContain('Edited garden');

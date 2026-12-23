@@ -220,6 +220,10 @@ export function scoreTurn(expect = {}, turnResult = {}, made = [], readback = nu
     for (const [tool, paths] of Object.entries(expect.forbidArgs || {})) for (const [path, value] of Object.entries(paths))
         if (calls.some(row => (row.tool || row.name) === tool && sameValue(getPath(argsOf(row), path), value))) return { passed: false, reason: 'forbidden-argument-used', tool, path, value };
     if (expect.outcome && ![expect.outcome].flat().includes(outcome)) return { passed: false, reason: 'outcome-mismatch', expected: expect.outcome, actual: outcome };
+    // Each entry is a word the reply must hold, or a list of which one is enough.
+    const reply = [turnResult.outcome?.text, turnResult.outcome?.question].filter(Boolean).join(' ');
+    for (const words of expect.replyIncludes || []) if (![words].flat().some(word => reply.toLowerCase().includes(word.toLowerCase())))
+        return { passed: false, reason: 'reply-missing', expected: words, actual: reply.slice(0, 300) };
     if (expect.planChanged != null && Boolean(turnResult.planChanged) !== Boolean(expect.planChanged)) return { passed: false, reason: 'plan-changed-mismatch' };
     for (const [tool, paths] of Object.entries(expect.args || {})) {
         const call = calls.find(row => (row.tool || row.name) === tool);

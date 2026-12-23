@@ -39,7 +39,8 @@ const designDraft = mcpResultSchema.extend({ cid, untrusted: authored('design/v1
 const placement = {
     plan: z.object({ cid }).passthrough().nullable(),
     placement: z.object({ status: z.enum(['placed', 'refused']) }).passthrough(),
-    consequences: z.object({ removed: z.array(object), junctions: z.array(object), cuts: z.array(object) })
+    consequences: z.object({ removed: z.array(object), junctions: z.array(object), cuts: z.array(object) }),
+    covers: object.optional().describe('Existing streets, rail tracks and buildings under the design, from OpenStreetMap: streets and tracks with the metres of mapped centreline covered, buildings replaced or cut. Information only; unknown names what could not be read. Absent when the design takes no ground.')
 };
 const placedDesign = designDraft.extend(placement);
 const agreementDraft = mcpResultSchema.extend({ cid, untrusted: authored('agreement/v1'), designs: z.array(object), ...privatePreview });

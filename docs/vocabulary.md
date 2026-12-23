@@ -603,6 +603,10 @@ A design that redraws existing buildings on their own footprints (a [Growth rule
 
 It shows the plan fully built out: the buildings that give way if everything on its land is built as designed. A design does not order a building's demolition, and an urban rule only bounds what a replacement may be, so the app says **replaced** (the building card's "Replaced by", Compare plans' "Existing buildings replaced", the model view's Surviving and Removed states), never "demolished". A building rebuilt on its own, or raised by storeys, is its own design.
 
+### Existing ground covered
+
+The existing streets, rail tracks and buildings under a placed design, as the MCP result's `covers` lists them from OpenStreetMap. A street or track counts by the metres of its mapped centreline inside the design's land (each carriageway adds up); one in a tunnel does not. Buildings count as replaced or cut by the [derived demolition](#derived-demolition) thresholds. It informs and never refuses a placement; `unknown` names what could not be read, which is not clear ground. Roads, tracks and stations are drawn to meet streets, so for them only buildings are listed.
+
 ### Building tunnel
 
 A span of a road's centre line (an edge, from one portal to the other) along which the road passes under buildings. The record is the span; which buildings it passes under is derived from it against the buildings shown, at the road's width along that span.
