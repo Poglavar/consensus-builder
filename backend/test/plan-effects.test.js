@@ -69,12 +69,12 @@ describe('plan effects', () => {
     it('values a plot today and with the plan, never below today', async () => {
         const plots = [square(0, 0, 50), square(60, 0, 50), square(120, 0, 50)].map(geometry => ({ geometry }));
         const content = block([building(square(5, 5, 20)), building(square(65, 5, 20))], { parcelLayout: { plots } });
-        const row = { city_share: 0.996, land_eur_m2: 160, flat_ratio: 1 };
+        const row = { city_share: 0.996, land_eur_m2: 160, flat_ratio: 1.1 };
         const landOf = async () => ({ rows: [row, { ...row, city_share: 0.4, flat_ratio: 0.7 }, { ...row, city_share: 0.004, land_eur_m2: null }],
             prices: { newFlatEurM2: 2843, buildCostEurM2: 1649 } });
         const [paying, losing, empty] = (await effects([{ cid: 'a', content }], { landOf })).plots.map(plot => plot.land);
         expect(paying).toMatchObject({ cityShare: 1, todayEur: 160 * 2497, chargeEur: 2397 * 48 });
-        expect(paying.planEur / 2397).toBeCloseTo(146.4, 0);
+        expect(paying.planEur / 2397).toBeCloseTo(357.9, 0);
         expect(losing).toMatchObject({ cityShare: 0.4, planEur: losing.todayEur });
         expect(empty).toEqual({ cityShare: 0, todayEur: null, planEur: null, chargeEur: 0 });
     });
