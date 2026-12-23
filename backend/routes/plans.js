@@ -4,8 +4,7 @@ import { createRequire } from 'node:module';
 import { canonicalBytes, cidOf, isCid } from '../cid.js';
 import { createUploadRateLimiter } from '../utils/upload-guards.js';
 import { loadDesigns } from './designs.js';
-import { landKnown, planEffects, stockUnder } from '../planning/plan-effects.js';
-import { landUnder, privateBuildingValues, privateLandUnder } from '../planning/plan-land-value.js';
+import { planEffects, stockUnder } from '../planning/plan-effects.js';
 const require = createRequire(import.meta.url);
 const PlanRecord = require('../../frontend/js/plan-record.js');
 
@@ -98,10 +97,7 @@ export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
             const rows = await loadDesigns(pool, plan.content.designCids);
             const designs = plan.content.designCids.map(cid => rows.get(cid)).filter(Boolean);
             if (designs.length !== plan.content.designCids.length) return res.status(409).json({ error: 'Some designs of this plan are not published.' });
-            const known = landKnown(designs);
-            const effects = await planEffects({ plan, designs, stock: await stockUnder(pool, designs),
-                landOf: known ? plots => landUnder(pool, plots) : null,
-                purchase: known ? { land: pieces => privateLandUnder(pool, pieces), buildings: ids => privateBuildingValues(pool, ids) } : null });
+            const effects = planEffects({ plan, designs, stock: await stockUnder(pool, designs) });
             res.set('Cache-Control', 'public, max-age=3600');
             return res.json(effects);
         } catch (error) { return fail(res, error); }

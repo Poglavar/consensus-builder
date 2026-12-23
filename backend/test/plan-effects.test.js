@@ -1,7 +1,6 @@
 // A plan's effects: people and jobs per new building, clearing, and months that never move between reads.
 import { describe, it, expect, vi } from 'vitest';
 import { planEffects, stockUnder } from '../planning/plan-effects.js';
-import { landUnder, privateBuildingValues, privateLandUnder, residualPerFloorM2 } from '../planning/plan-land-value.js';
 
 // A square of `m` metres at an offset in metres from a point in Zagreb.
 const square = (x, y, m) => {
@@ -12,8 +11,8 @@ const building = (geometry, properties = {}) => ({ type: 'Feature', geometry, pr
 const block = (buildings, extra = {}) => ({ schema: 'design/v1', city: 'zagreb', goal: 'buildings', site: null,
     geometry: { buildings }, buildingProposal: { typologyType: 'single', parameters: { typology: 'single' } }, ...extra });
 const park = geometry => ({ schema: 'design/v1', city: 'zagreb', goal: 'park', site: null, geometry, structureProposal: { kind: 'park', geometry } });
-const effects = (designs, { schedule, stock = [], landOf, purchase } = {}) => planEffects({
-    plan: { cid: 'plan', content: { title: 'Test', designCids: designs.map(d => d.cid), ...(schedule ? { schedule } : {}) } }, designs, stock, landOf, purchase });
+const effects = (designs, { schedule, stock = [] } = {}) => planEffects({
+    plan: { cid: 'plan', content: { title: 'Test', designCids: designs.map(d => d.cid), ...(schedule ? { schedule } : {}) } }, designs, stock });
 
 describe('plan effects', () => {
     it('gives each new building its people and jobs, and sums them', async () => {
@@ -62,77 +61,13 @@ describe('plan effects', () => {
         const result = await effects([{ cid: 'a', content: laid }, { cid: 'b', content: block([building(square(200, 0, 20))], { site: square(190, 0, 60) }) }],
             { stock: [{ id: 1, geometry: square(70, 30, 10), residents: 4, jobs: 0 }, { id: 2, geometry: square(210, 5, 5), residents: 1, jobs: 0 }] });
         expect(result.buildings.map(row => row.plotKey)).toEqual(['a#0', 'a#1', 'b#site']);
-        expect(result.plots.map(({ key, land }) => [key, land])).toEqual([['a#0', null], ['a#1', null], ['b#site', null]]);
+        expect(result.plots.map(({ key }) => key)).toEqual(['a#0', 'a#1', 'b#site']);
         expect(result.cleared.find(row => row.key === '2').plotKeys).toEqual(['b#site']);
     });
 
-    it('values a plot today and with the plan, never below today', async () => {
-        const plots = [square(0, 0, 50), square(60, 0, 50), square(120, 0, 50)].map(geometry => ({ geometry }));
-        const content = block([building(square(5, 5, 20)), building(square(65, 5, 20))], { parcelLayout: { plots } });
-        const row = { city_share: 0.996, land_eur_m2: 160, flat_ratio: 1.1 };
-        const landOf = async () => ({ rows: [row, { ...row, city_share: 0.4, flat_ratio: 0.7 }, { ...row, city_share: 0.004, land_eur_m2: null }],
-            prices: { newFlatEurM2: 2843, buildCostEurM2: 1649 } });
-        const [paying, losing, empty] = (await effects([{ cid: 'a', content }], { landOf })).plots.map(plot => plot.land);
-        expect(paying).toMatchObject({ cityShare: 1, todayEur: 160 * 2497, chargeEur: 2397 * 48 });
-        expect(paying.planEur / 2397).toBeCloseTo(357.9, 0);
-        expect(losing).toMatchObject({ cityShare: 0.4, planEur: losing.todayEur });
-        expect(empty).toEqual({ cityShare: 0, todayEur: null, planEur: null, chargeEur: 0 });
-    });
-
-    it('prices streets, parks and squares by area where the city\'s prices are known', async () => {
-        const place = (cid, kind) => ({ cid, content: { ...park(square(0, 0, 100)), structureProposal: { kind, geometry: square(0, 0, 100) } } });
-        const designs = [place('p', 'park'), place('s', 'square'), place('x', 'stadium')];
-        const priced = await effects(designs, { landOf: async () => ({ rows: [], prices: {} }) });
-        const [green, paved, unknown] = priced.publicLand;
-        expect(green.costEur).toBe(Math.round(green.areaM2 * 30 * 1.15));
-        expect(paved.costEur).toBe(Math.round(paved.areaM2 * 200 * 1.15));
-        expect(unknown.costEur).toBeNull();
-        expect(priced.assumptions.land.publicWorksEurM2.road).toBe(150);
-        expect((await effects(designs)).publicLand.map(row => row.costEur)).toEqual([null, null, null]);
-    });
-
-    it('buys the private land and buildings under each street or park, parcel by parcel', async () => {
-        const designs = [{ cid: 'p', content: park(square(0, 0, 100)) }, { cid: 'q', content: park(square(200, 0, 100)) }];
-        // A house inside the first park, one it cuts in half, one on public land and one beside both.
-        const stock = [[1, square(10, 10, 10)], [2, square(90, 40, 20)], [3, square(210, 10, 10)], [4, square(150, 0, 10)]]
-            .map(([id, geometry]) => ({ id, geometry, residents: 1, jobs: 0 }));
-        const purchase = { land: vi.fn(async () => [{ n: 1, parcel_id: 7, area_m2: 120.4, land_eur: 19264.2 }]),
-            buildings: vi.fn(async () => [{ id: 1, parcel_id: 7, value_eur: 50000 }, { id: 2, parcel_id: 8, value_eur: 80000 }]) };
-        const [first, second] = (await effects(designs, { stock, purchase })).publicLand.map(piece => piece.purchases);
-        expect(purchase.buildings).toHaveBeenCalledWith([1, 2, 3]);
-        expect(first[0]).toEqual({ parcelId: 7, areaM2: 120, landEur: 19264, buildingsEur: 50000 });
-        expect(first[1]).toMatchObject({ parcelId: 8, areaM2: 0, landEur: 0 });
-        expect(first[1].buildingsEur / 40000).toBeCloseTo(1, 1);
-        expect(second).toEqual([]);
-        expect((await effects(designs, { stock })).publicLand.map(piece => piece.purchases)).toEqual([null, null]);
-        await effects([{ cid: 'a', content: block([building(square(0, 0, 20))]) }], { stock, purchase });
-        expect(purchase.land).toHaveBeenCalledTimes(1);
-    });
-
-    it('buys only land on record as private and never returns an owner', async () => {
-        const pool = { query: vi.fn(async () => ({ rows: [] })) };
-        await privateLandUnder(pool, [{ geometry: square(0, 0, 10) }]);
-        await privateBuildingValues(pool, [1]);
-        for (const [sql] of pool.query.mock.calls) {
-            expect(sql).toContain('JOIN public.parcel_owner_summary o');
-            expect(sql).toContain('AND NOT o.is_public');
-            expect(sql).not.toContain('owner1_name');
-        }
-    });
-
-    it('leaves less for the land the higher the building, and the more for it the dearer the flats', () => {
-        const at = (salePriceEurM2, floors) => residualPerFloorM2({ salePriceEurM2, buildCostEurM2: 1649, floors });
-        expect(at(2843, 20)).toBeLessThan(at(2843, 6));
-        expect(at(3500, 6)).toBeGreaterThan(at(2843, 6));
-    });
-
-    it('counts only land the city owns alone and never returns an owner', async () => {
-        const pool = { query: vi.fn(async sql => ({ rows: sql.includes('prices') ? [{ newFlatEurM2: 1, buildCostEurM2: 1 }] : [{ city_share: 1 }] })) };
-        await landUnder(pool, [{ geometry: square(0, 0, 10) }]);
-        const sql = pool.query.mock.calls[0][0];
-        expect(sql).toContain('o.owners_count = 1');
-        expect(sql).toContain("NOT ILIKE '%JAVNO DOBRO%'");
-        expect(sql.split('SELECT least(1,')[1].split('FROM plot')[0]).not.toContain('owner1_name');
+    it('says nothing about money: prices are the consumer\'s own', async () => {
+        const result = await effects([{ cid: 'a', content: block([building(square(0, 0, 20))]) }, { cid: 'p', content: park(square(60, 0, 50)) }]);
+        expect(JSON.stringify(result)).not.toMatch(/eur|price|cost|value/i);
     });
 
     it('reads existing residents only where the Croatian cadastre binds the plan', async () => {
