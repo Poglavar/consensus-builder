@@ -102,3 +102,30 @@ export async function landUnder(pool, plots) {
     ]);
     return { rows, prices };
 }
+
+// The private land under each street, park or square, and its assessed value today: what the city buys
+// before building there. Land whose owner is not on record is left out; in the plans checked it was
+// all the state's, the railways' or the city's. A parcel without a price of its own takes the nearest.
+export async function privateLandUnder(pool, pieces) {
+    const { rows } = await pool.query(`/* plan effects: private land */
+        WITH piece AS (
+            SELECT ordinality AS n, ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(value::text), 4326), 3765)) AS geom
+              FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY
+        ), held AS MATERIALIZED (
+            SELECT piece.n, ST_PointOnSurface(p.geom) AS point, ST_Area(ST_Intersection(p.geom, piece.geom)) AS area
+              FROM piece
+              JOIN public.parcel p ON p.current AND p.geom && piece.geom AND ST_Intersects(p.geom, piece.geom)
+              JOIN public.parcel_owner_summary o ON o.cestica_id = p.cestica_id AND NOT o.is_public
+        )
+        SELECT piece.n, coalesce(sum(held.area), 0)::float8 AS private_m2, coalesce(sum(held.area * land.rate), 0)::float8 AS land_eur
+          FROM piece
+          LEFT JOIN held ON held.n = piece.n
+          LEFT JOIN LATERAL (
+            SELECT l.value_eur_m2 AS rate
+              FROM ppv.block b JOIN ppv.land_value l ON l.gml_id = b.gml_id AND l.slot = 1 AND l.value_eur_m2 > 0
+             WHERE ST_DWithin(b.geom, held.point, ${NEARBY_M})
+             ORDER BY ST_Distance(b.geom, held.point), l.year DESC, l.value_eur_m2 DESC LIMIT 1
+          ) land ON true
+         GROUP BY piece.n ORDER BY piece.n`, [JSON.stringify(pieces.map(piece => piece.geometry))]);
+    return rows;
+}

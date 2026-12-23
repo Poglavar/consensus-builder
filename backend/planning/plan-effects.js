@@ -90,9 +90,10 @@ export function plotsOf(designs, buildings) {
 /**
  * plan: { cid, content }, designs: [{ cid, content }] in plan order, stock: the existing buildings
  * under the plan ([{ id, geometry, residents, jobs }]), or null where no residents and jobs per
- * building are known. landOf(plots) resolves to plan-land-value.js landUnder's rows and prices.
+ * building are known. landOf(plots) resolves to plan-land-value.js landUnder's rows and prices, and
+ * purchaseOf(pieces) to its privateLandUnder's rows.
  */
-export async function planEffects({ plan, designs, stock, landOf = null }) {
+export async function planEffects({ plan, designs, stock, landOf = null, purchaseOf = null }) {
     const measured = newBuildings(designs);
     const { plots, plotKeys } = plotsOf(designs, measured);
     const buildings = measured.map(building => ({ ...building, plotKey: plotKeys.get(building.key) }));
@@ -105,13 +106,16 @@ export async function planEffects({ plan, designs, stock, landOf = null }) {
     const times = new Map(sites.map(site => [site.key, timing(site)]));
     const startOf = cid => Math.min(...sites.filter(site => site.cid === cid).map(site => times.get(site.key).startMonth));
 
-    const publicLand = designs.flatMap(({ cid, content }) => {
+    const laidOut = designs.flatMap(({ cid, content }) => {
         const kind = content.roadProposal ? 'road' : content.structureProposal?.kind;
         const geometry = kind ? (content.structureProposal?.geometry || siteOf(content)) : null;
         if (!geometry) return [];
         const areaM2 = Math.round(turf.area(turf.feature(geometry)));
         return [{ key: cid, cid, kind, geometry, areaM2, costEur: landOf ? publicWorksEur({ kind, areaM2 }) : null, ...times.get(cid) }];
     });
+    const bought = purchaseOf && laidOut.length ? await purchaseOf(laidOut) : null;
+    const publicLand = laidOut.map((piece, index) => ({ ...piece,
+        privateM2: bought && Math.round(bought[index].private_m2), landEur: bought && Math.round(bought[index].land_eur) }));
 
     let cleared = null;
     if (stock) {

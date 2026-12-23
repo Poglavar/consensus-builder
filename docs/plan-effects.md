@@ -55,6 +55,11 @@ and OpenStreetMap data, so they are rough:
 | Park | 30 EUR | Park mladenaca about 12, mostly existing lawn; raised by judgement for a small park with paths, playground and lighting |
 | Lake | 30 EUR | none found; counted as a park |
 
-Buying private land for them is not counted.
+`privateM2` is the private land under each piece and `landEur` its assessed value today (PPV), parcel
+by parcel: what the city pays the owners before building there. Both are null outside Zagreb. A parcel
+without an assessed value takes the nearest one within 1 km. Land whose owner is not in
+`parcel_owner_summary` is not counted; in Gredelj and Podbrežje it all turned out to belong to the
+state, the railways or the city. A city-owned company still counts as private when the summary lists it
+as a company. The buildings on the land are not priced.
 
 A plan naming a design that is not published answers 409.
