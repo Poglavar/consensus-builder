@@ -79,6 +79,18 @@ describe('plan effects', () => {
         expect(empty).toEqual({ cityShare: 0, todayEur: null, planEur: null, chargeEur: 0 });
     });
 
+    it('prices streets, parks and squares by area where the city\'s prices are known', async () => {
+        const place = (cid, kind) => ({ cid, content: { ...park(square(0, 0, 100)), structureProposal: { kind, geometry: square(0, 0, 100) } } });
+        const designs = [place('p', 'park'), place('s', 'square'), place('x', 'stadium')];
+        const priced = await effects(designs, { landOf: async () => ({ rows: [], prices: {} }) });
+        const [green, paved, unknown] = priced.publicLand;
+        expect(green.costEur).toBe(Math.round(green.areaM2 * 30 * 1.15));
+        expect(paved.costEur).toBe(Math.round(paved.areaM2 * 200 * 1.15));
+        expect(unknown.costEur).toBeNull();
+        expect(priced.assumptions.land.publicWorksEurM2.road).toBe(150);
+        expect((await effects(designs)).publicLand.map(row => row.costEur)).toEqual([null, null, null]);
+    });
+
     it('leaves less for the land the higher the building, and the more for it the dearer the flats', () => {
         const at = (salePriceEurM2, floors) => residualPerFloorM2({ salePriceEurM2, buildCostEurM2: 1649, floors });
         expect(at(2843, 20)).toBeLessThan(at(2843, 6));

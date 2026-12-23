@@ -41,4 +41,20 @@ The developer's margin is 7 %, not neboderi's 15 %. At 15 % land in an average l
 nothing, while 114 plots offered for sale in 2026 with room for over 1,000 m² asked a median of about
 170 EUR per buildable m², which 7 % reproduces.
 
+## Streets, parks and squares
+
+In Zagreb each piece of `publicLand` has `costEur`, what the city pays to build it; elsewhere it is
+null. The rates per m² (`assumptions.land.publicWorksEurM2`) are without VAT, with 15 % added for
+design and supervision. They are rounded from city contracts (EOJN) over areas measured in our road
+and OpenStreetMap data, so they are rough:
+
+| Kind | Rate | Contracts |
+|---|---|---|
+| Street | 150 EUR | Klin extension 198 (new, with a bridge); Saljska 107, Kalabarovo vrelo 79, Virovitička 67 (rebuilt, if the contract covers the whole street) |
+| Square | 200 EUR | Meštrovićev trg about 210 of paving; Stara Vlaška 840, in stone |
+| Park | 30 EUR | Park mladenaca about 12, mostly existing lawn; raised by judgement for a small park with paths, playground and lighting |
+| Lake | 30 EUR | none found; counted as a park |
+
+Buying private land for them is not counted.
+
 A plan naming a design that is not published answers 409.

@@ -6,7 +6,7 @@
 import { createRequire } from 'node:module';
 import { appTurf as turf } from '../agents/mcp-geometry.js';
 import { footprintParts } from '../proposals/footprint.js';
-import { ASSUMPTIONS as LAND_ASSUMPTIONS, landValues } from './plan-land-value.js';
+import { ASSUMPTIONS as LAND_ASSUMPTIONS, landValues, publicWorksEur } from './plan-land-value.js';
 const require = createRequire(import.meta.url);
 const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
 const Demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
@@ -108,7 +108,9 @@ export async function planEffects({ plan, designs, stock, landOf = null }) {
     const publicLand = designs.flatMap(({ cid, content }) => {
         const kind = content.roadProposal ? 'road' : content.structureProposal?.kind;
         const geometry = kind ? (content.structureProposal?.geometry || siteOf(content)) : null;
-        return geometry ? [{ key: cid, cid, kind, geometry, areaM2: Math.round(turf.area(turf.feature(geometry))), ...times.get(cid) }] : [];
+        if (!geometry) return [];
+        const areaM2 = Math.round(turf.area(turf.feature(geometry)));
+        return [{ key: cid, cid, kind, geometry, areaM2, costEur: landOf ? publicWorksEur({ kind, areaM2 }) : null, ...times.get(cid) }];
     });
 
     let cleared = null;
@@ -130,7 +132,7 @@ export async function planEffects({ plan, designs, stock, landOf = null }) {
     return {
         planCid: plan.cid, title: plan.content.title,
         timing: plan.content.schedule ? 'plan' : 'simulated',
-        assumptions: { ...PlanYield.DEFAULTS, ...(land ? { land: LAND_ASSUMPTIONS } : {}) },
+        assumptions: { ...PlanYield.DEFAULTS, ...(landOf ? { land: LAND_ASSUMPTIONS } : {}) },
         buildings: buildings.map(building => ({ ...building, ...times.get(building.key) })),
         plots: plots.map(plot => ({ ...plot, land: land?.get(plot.key) || null })), publicLand, cleared,
         totals: { buildings: buildings.length, unmeasuredBuildings: buildings.filter(building => building.floorAreaM2 === null).length,

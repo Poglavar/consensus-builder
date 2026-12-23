@@ -11,6 +11,9 @@ export const ASSUMPTIONS = Object.freeze({
     // Development charge (komunalni doprinos), zone III of Zagreb, on 3 m storeys. The zones are not in
     // the database, so every plan pays this rate.
     chargeEurM3: 16, storeyHeightM: 3,
+    // What the city pays a contractor per m² of new public land, without VAT, from its own contracts
+    // of 2023-2026 (docs/plan-effects.md). No lake was among them; it counts as a park.
+    publicWorksEurM2: Object.freeze({ road: 150, square: 200, park: 30, lake: 30 }),
 });
 // One block's flat value swings by half from year to year, on few sales; the blocks around a plot over
 // two years, against the city's median, say how dear flats are there.
@@ -21,6 +24,12 @@ export function residualPerFloorM2({ salePriceEurM2, buildCostEurM2, floors }, a
     const k = a.heightPremiumPerFloor, n = Math.max(1, floors || 1);
     const averageStorey = ((1 + k) ** n - 1) / (k * n);
     return a.sellableShare * salePriceEurM2 * (1 - a.developerMargin) - (1 + a.softCostShare) * buildCostEurM2 * averageStorey;
+}
+
+// Building a street, park or square, with design and supervision. Null for a kind without a price.
+export function publicWorksEur({ kind, areaM2 }, a = ASSUMPTIONS) {
+    const rate = a.publicWorksEurM2[kind];
+    return rate ? Math.round(areaM2 * rate * (1 + a.softCostShare)) : null;
 }
 
 const cleanShare = share => (share > 0.99 ? 1 : share < 0.01 ? 0 : Math.round(share * 1000) / 1000);
