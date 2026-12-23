@@ -221,7 +221,18 @@ function compactObject(name, raw) {
     if (name === 'ugt_explain') return { text: clip((r.untrusted?.text || r.text || r.entries?.join?.('') || r.markdown || ''), LIMIT - 100) };
     return refFree(r);
 }
-export function compactForModel(name, result) { return bounded(compactObject(name, result), name === 'ugt_help' ? HELP_LIMIT : LIMIT); }
+// What a plan listing means for "that building": whether something is selected on the map, and how many
+// separate things the listing holds. A design and its only building, or a coupled block, are one thing.
+function listingOf(result, selected) {
+    const items = result?.structuredContent?.items || result?.items || [];
+    const things = new Set(items.filter(row => row.kind === 'building').map(row => row.coupledMassing ? row.designCid : row.ref));
+    const built = new Set(items.filter(row => row.kind === 'building').map(row => row.designCid));
+    for (const row of items) if (row.kind === 'design' && !built.has(row.designCid)) things.add(row.designCid);
+    return { selectedOnMap: selected, separateObjects: things.size };
+}
+export function compactForModel(name, result, { selected = null } = {}) {
+    const compact = compactObject(name, result);
+    return bounded(name === 'ugt_inspect_plan' && selected != null && compact.ok ? { ok: compact.ok, ...listingOf(result, selected), ...compact } : compact, name === 'ugt_help' ? HELP_LIMIT : LIMIT); }
 export function summarizeStep(name, args, result) {
     const r = payloadOf(result), title = prose(r, 'title') || prose(r.untrusted?.design, 'title') || prose(r.plan?.untrusted, 'title') || args?.title;
     const status = result?.isError || r.ok === false || r.placement?.status === 'refused' ? `failed (${r.code || r.placement?.code || result?.error?.code || 'placement-refused'})` : 'completed';

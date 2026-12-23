@@ -12,6 +12,9 @@ describe('scoring what a turn did, not how', () => {
         const expected = { tools: ['ugt_modify_design'], args: { ugt_modify_design: { 'changes.0.value': 6 } } };
         const edit = value => [{ tool: 'ugt_edit_plan', args: { operations: [{ type: 'modify', ref: 'design:a', changes: [{ type: 'set_floors', value }] }] } }];
         expect(scoreTurn(expected, turn, edit(6)).passed).toBe(true);
+        const named = [{ tool: 'ugt_edit_plan', args: { operations: [{ type: 'modify', ref: 'building:a:1', changes: [{ type: 'set_floors', value: 6 }] }] } }];
+        expect(scoreTurn({ args: { ugt_modify_design: { 'changes.0.buildingIndex': 1 } } }, turn, named).passed).toBe(true);
+        expect(scoreTurn({ args: { ugt_modify_design: { 'changes.0.buildingIndex': 0 } } }, turn, named).passed).toBe(false);
         expect(scoreTurn(expected, turn, edit(5))).toMatchObject({ passed: false, reason: 'argument-mismatch' });
     });
     it('takes one of several outcomes and refuses a forbidden argument', () => {

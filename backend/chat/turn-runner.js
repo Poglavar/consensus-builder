@@ -144,7 +144,7 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
             result = await callTool(name, args, { signal });
         } catch (error) { result = { isError: true, structuredContent: { ok: false, code: error.code || 'tool-error', message: error.message } }; }
         const wasAborted = signal?.aborted;
-        const compact = compactForModel(name, result), parsed = (() => { try { return JSON.parse(compact); } catch { return {}; } })();
+        const compact = compactForModel(name, result, { selected: !!mapContext.selection?.designCid }), parsed = (() => { try { return JSON.parse(compact); } catch { return {}; } })();
         const ok = !result?.isError && parsed.ok !== false;
         const navigation = ok ? navigationResult(name, result) : null;
         if (navigation) {

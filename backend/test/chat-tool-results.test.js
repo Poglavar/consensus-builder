@@ -3,6 +3,16 @@ import { createMcpDiscoveryTools } from '../agents/mcp-discovery.js';
 import { agreementFromResult, compactForModel, planFromResult, summarizeStep } from '../chat/tool-results.js';
 
 describe('chat tool results', () => {
+    it('says in a plan listing whether anything is selected and how many separate things there are', () => {
+        const design = (cid, extra) => ({ kind: 'design', ref: `design:${cid}`, designCid: cid, ...extra }), building = (cid, n, extra) => ({ kind: 'building', ref: `building:${cid}:${n}`, designCid: cid, ...extra });
+        const listed = (items, options) => JSON.parse(compactForModel('ugt_inspect_plan', { structuredContent: { items } }, options));
+        expect(listed([design('a'), building('a', 0), design('b'), building('b', 0)], { selected: false })).toMatchObject({ selectedOnMap: false, separateObjects: 2 });
+        // A design and its only building are one thing, a coupled block is one, a park without buildings counts.
+        expect(listed([design('a'), building('a', 0)], { selected: true })).toMatchObject({ selectedOnMap: true, separateObjects: 1 });
+        expect(listed([design('a'), building('a', 0, { coupledMassing: true }), building('a', 1, { coupledMassing: true }), design('park')], { selected: false }).separateObjects).toBe(2);
+        expect(listed([design('row'), building('row', 0), building('row', 1)], { selected: false }).separateObjects).toBe(2);
+        expect(listed([design('a')])).not.toHaveProperty('selectedOnMap');
+    });
     it('keeps useful compact placement data without geometry or preview links', () => {
         const result = { structuredContent: { cid: 'cid-1', draftRef: 'https://secret.example/design-draft', takes: Array.from({ length: 40 }, (_, i) => `parcel-${i}`), previewUrl: 'https://secret.example', untrusted: { title: 'Park', goal: 'park', design: { schema: 'design/v1', title: 'Park', goal: 'park', geometry: { buildings: [{ geometry: { coordinates: 'x'.repeat(50000) } }] } } }, plan: { cid: 'plan-1', draftRef: 'https://secret.example/plan-draft', untrusted: { plan: { schema: 'plan/v1', designCids: ['cid-1'] } } }, placement: { status: 'placed' }, consequences: { removed: [{ cid: 'old', untrusted: { title: 'Old' } }] } } };
         const text = compactForModel('ugt_draft_space', result);

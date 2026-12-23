@@ -191,7 +191,12 @@ function scoreArtifact(expect, readback) {
 // ugt_edit_plan can make the same change to a member as the design tools; the route does not matter.
 const PLAN_OPERATIONS = { modify: 'ugt_modify_design', edit: 'ugt_edit_design' };
 const withPlanOperations = calls => calls.flatMap(call => (call.tool || call.name) !== 'ugt_edit_plan' ? [call]
-    : [call, ...(argsOf(call).operations || []).filter(row => PLAN_OPERATIONS[row.type]).map(row => ({ tool: PLAN_OPERATIONS[row.type], args: row }))]);
+    : [call, ...(argsOf(call).operations || []).filter(row => PLAN_OPERATIONS[row.type]).map(row => {
+        // There a building is named by its ref (building:<cid>:<n>), not by an index in each change.
+        const index = /^building:[^:]+:(\d+)$/.exec(row.ref || '')?.[1];
+        return { tool: PLAN_OPERATIONS[row.type], args: index == null || !Array.isArray(row.changes) ? row
+            : { ...row, changes: row.changes.map(change => ({ buildingIndex: Number(index), ...change })) } };
+    })]);
 
 export function scoreTurn(expect = {}, turnResult = {}, made = [], readback = null) {
     const calls = withPlanOperations(made);

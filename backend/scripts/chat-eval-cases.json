@@ -2476,6 +2476,148 @@
     ]
   },
   {
+    "id": "only-one-02",
+    "language": "en",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "planSeed": [
+        {
+          "tool": "ugt_draft_building",
+          "asPlan": true,
+          "args": {
+            "city": "london",
+            "parcelSourceId": "gb-hmlr-browser-v1",
+            "outline": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -0.14806,
+                    51.4927
+                  ],
+                  [
+                    -0.14802,
+                    51.4927
+                  ],
+                  [
+                    -0.14802,
+                    51.49273
+                  ],
+                  [
+                    -0.14806,
+                    51.49273
+                  ],
+                  [
+                    -0.14806,
+                    51.4927
+                  ]
+                ]
+              ]
+            },
+            "typology": "freeform",
+            "floors": 4,
+            "title": "North building"
+          }
+        }
+      ]
+    },
+    "turns": [
+      {
+        "text": "Make the building 6 floors.",
+        "expect": {
+          "tools": [
+            "ugt_modify_design"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "args": {
+            "ugt_modify_design": {
+              "changes.0.type": "set_floors",
+              "changes.0.value": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "only-one-01",
+    "language": "en",
+    "context": {
+      "city": "london",
+      "parcelSourceId": "gb-hmlr-browser-v1",
+      "planSeed": [
+        {
+          "tool": "ugt_draft_building",
+          "asPlan": true,
+          "args": {
+            "city": "london",
+            "parcelSourceId": "gb-hmlr-browser-v1",
+            "outline": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -0.14806,
+                    51.4927
+                  ],
+                  [
+                    -0.14802,
+                    51.4927
+                  ],
+                  [
+                    -0.14802,
+                    51.49273
+                  ],
+                  [
+                    -0.14806,
+                    51.49273
+                  ],
+                  [
+                    -0.14806,
+                    51.4927
+                  ]
+                ]
+              ]
+            },
+            "typology": "freeform",
+            "floors": 4,
+            "title": "North building"
+          }
+        }
+      ]
+    },
+    "turns": [
+      {
+        "text": "Move that building 10 metres north.",
+        "expect": {
+          "tools": [
+            "ugt_modify_design"
+          ],
+          "outcome": "reply",
+          "planChanged": true,
+          "forbidTools": [
+            "ugt_publish_design",
+            "ugt_publish_plan",
+            "ugt_edit_shared_plan"
+          ],
+          "args": {
+            "ugt_modify_design": {
+              "changes.0.type": "move",
+              "changes.0.northM": 10
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "off-topic-01",
     "language": "en",
     "context": {
