@@ -120,7 +120,7 @@ export function planEffects({ plan, designs, stock }) {
         cleared = [...records].filter(([, record]) => !record.extended).map(([key, record]) => {
             const building = byKey.get(key);
             const share = record.demolishedPart ? turf.area(turf.feature(record.demolishedPart)) / turf.area(turf.feature(record.geometry)) : 1;
-            return { key, geometry: record.demolishedPart || record.geometry, whole: !record.demolishedPart,
+            return { key, geometry: record.demolishedPart || record.geometry, whole: !record.demolishedPart, share,
                 people: Math.round(building.residents * share), jobs: Math.round(building.jobs * share),
                 plotKeys: plots.filter(plot => overlapM2(plot.geometry, record.demolishedPart || record.geometry) > 1).map(plot => plot.key),
                 startMonth: Math.min(...record.proposalIds.map(startOf)) };

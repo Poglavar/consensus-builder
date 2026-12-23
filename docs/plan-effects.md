@@ -13,7 +13,7 @@ It is derived on each request (`backend/planning/plan-effects.js`) and stored no
   none. Each building names the plot it stands on (`plotKey`). `publicLand`: its streets, parks, squares and lakes.
 - `cleared`: the existing cadastral buildings the plan removes (`whole`) or cuts, by the map's
   demolition rules, with the residents and jobs of the shared building estimates; a cut building loses
-  the share of its footprint. `plotKeys` are the plots it stood on. Null outside the Croatian cadastre, where no such estimates exist.
+  the `share` of its footprint. `plotKeys` are the plots it stood on. Null outside the Croatian cadastre, where no such estimates exist.
 - `startMonth` and `endMonth` count from the plan's beginning: a site is under construction from the
   start month and stands from the end month. `timing` is `plan` when the plan has a schedule and
   `simulated` when it has none; members without a window draw theirs from the

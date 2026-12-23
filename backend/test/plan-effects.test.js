@@ -41,6 +41,7 @@ describe('plan effects', () => {
             { id: 2, geometry: square(90, 10, 20), residents: 10, jobs: 0 }, { id: 3, geometry: square(200, 0, 10), residents: 9, jobs: 9 }];
         const result = await effects([{ cid: 'p', content: park(square(0, 0, 100)) }], { stock });
         expect(result.cleared.map(({ key, whole, people, jobs }) => [key, whole, people, jobs])).toEqual([['1', true, 8, 2], ['2', false, 5, 0]]);
+        expect(result.cleared.map(({ share }) => Math.round(share * 100))).toEqual([100, 50]);
         expect(result.totals).toMatchObject({ clearedBuildings: 1, cutBuildings: 1, clearedPeople: 13, clearedJobs: 2 });
         expect((await effects([{ cid: 'p', content: park(square(0, 0, 100)) }], { stock: null })).cleared).toBeNull();
     });
