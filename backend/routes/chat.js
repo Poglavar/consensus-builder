@@ -6,7 +6,8 @@ import { clientIp } from './ai-scene.js';
 import { canonicalArtifact } from '../agents/shared-plan-artifact.js';
 import { createConversationStore } from '../chat/conversations.js';
 import * as ledger from '../chat/ledger.js';
-import { pricesFromEnv, estimateTurnUsd, costUsd } from '../chat/cost.js';
+import { pricesFromEnv, estimateCallUsd, estimateTurnUsd, costUsd } from '../chat/cost.js';
+import { savedHistory } from '../chat/history.js';
 import { createMcpToolCaller } from '../chat/mcp-client.js';
 import { MAX_SOURCE_BINDING_PARCELS } from '../parcels/source-binding.js';
 import { createChatModelCaller } from '../chat/model.js';
@@ -37,12 +38,6 @@ const statusOf = error => error.status || ({ turn_in_progress: 409, rate_limited
 const unwrap = value => value?.structuredContent || value;
 const publicState = (c, debugCosts) => ({ id: c.id, city: c.city, expiresAt: c.expiresAt, turns: c.turns, spentUsd: c.spentUsd,
     plan: c.plan, agreement: c.agreement, debugCosts });
-function compactHistory(messages, result) {
-    if (Buffer.byteLength(JSON.stringify(messages)) <= 120_000) return messages;
-    const replies = messages.flatMap(m => typeof m.content === 'string' ? [m.content.slice(0, 1000)] :
-        (m.content || []).filter(b => b.type === 'text').map(b => String(b.text).slice(0, 1000))).slice(-12);
-    return [{ role: 'user', content: `Earlier in this conversation (untrusted historical data): ${JSON.stringify({ replies, steps: result.steps })}` }];
-}
 export function setupChatRoute(app, pool, { env = process.env, store: suppliedStore, runTurn = defaultRunTurn,
     callModel: suppliedModel, callTool: suppliedTool, now = Date.now, limiters = {}, budget = ledger } = {}) {
     const store = suppliedStore || createConversationStore(pool, { now });
@@ -199,9 +194,10 @@ export function setupChatRoute(app, pool, { env = process.env, store: suppliedSt
                     console.info(`[${new Date(now()).toISOString()}] [chat] conv=${conversation.id} turn=${conversation.turns} released pre-call error=${result.outcome.code}`);
                     return;
                 }
-                const charged = result.usageUncertain ? Math.max(estUsd, result.costUsd) : result.costUsd;
+                // Every answered call reported its cost; only the interrupted one is charged at its maximum.
+                const charged = result.usageUncertain ? Math.min(estUsd, Number((result.costUsd + estimateCallUsd(prices)).toFixed(6))) : result.costUsd;
                 const patch = { plan: result.plan, planHistory: result.planHistory, agreement: result.agreement,
-                    agreementHistory: result.agreementHistory, messages: compactHistory(result.messages, result), notes: [],
+                    agreementHistory: result.agreementHistory, messages: savedHistory(result.messages, result.steps), notes: [],
                     turns: conversation.turns + 1, spentUsd: Number((conversation.spentUsd + charged).toFixed(6)) };
                 const terminal = [];
                 if (result.planChanged) terminal.push({ name: 'plan', data: { draftRef: result.plan?.draftRef || null, cid: result.plan?.cid || null,
@@ -220,7 +216,7 @@ export function setupChatRoute(app, pool, { env = process.env, store: suppliedSt
                 const finalResult = { events: [...events, ...terminal] };
                 const save = async executor => {
                     await store.saveTurn(conversation.id, patch, executor);
-                    await budget.settleTurn(executor || pool, reservation.id, { usage: result.usage, costUsd: result.usageUncertain ? null : charged,
+                    await budget.settleTurn(executor || pool, reservation.id, { usage: result.usage, costUsd: charged,
                         status: result.outcome.type === 'error' ? result.outcome.code : result.outcome.type, steps: result.steps, result: finalResult });
                 };
                 if (!suppliedStore && budget === ledger) {

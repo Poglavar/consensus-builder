@@ -4,6 +4,7 @@ import { contextBlock, SYSTEM_PROMPT } from './system-prompt.js';
 import { injectMapArgs, navigationResult, READ_SELECTION_PAGE_BYTES, selectionPage } from './navigation.js';
 import { costUsd } from './cost.js';
 import { feedbackArgs } from './feedback.js';
+import { shrinkHistory } from './history.js';
 
 // Pure orchestration for one chat turn; callers own persistence, transport, and cancellation policy.
 const clone = value => structuredClone(value ?? []);
@@ -18,7 +19,8 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
     let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
     const mapContext = structuredClone(context);
     let totalCost = 0, planChanged = false, agreementChanged = false, modelCalls = 0, usageUncertain = false, outcome;
-    messages.push({ role: 'user', content: contextBlock({ ...context, instruction: text }, plan, conversation.notes || [], agreement) });
+    const turnMessage = { role: 'user', content: contextBlock({ ...context, instruction: text }, plan, conversation.notes || [], agreement) };
+    messages.push(turnMessage);
     const finish = () => ({ messages, plan, planHistory, agreement, agreementHistory, steps, usage, costUsd: totalCost,
         planChanged, agreementChanged, modelCalls, usageUncertain, outcome });
     const steps = [];
@@ -27,14 +29,23 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
     const editorActive = !!context.activeEditor;
     const toolList = toModelTools(Array.isArray(listed) ? listed : listed.tools || [], { activeEditor: editorActive });
     const modelCall = async closing => {
-        modelCalls++;
-        const response = await callModel({ system: SYSTEM_PROMPT, tools: toolList, messages, ...(closing ? { toolChoice: { type: 'none' } } : {}) }, { signal });
-        addUsage(response.usage);
-        return response;
+        for (let step = 0; ;) {
+            modelCalls++;
+            try {
+                const response = await callModel({ system: SYSTEM_PROMPT, tools: toolList, messages, ...(closing ? { toolChoice: { type: 'none' } } : {}) }, { signal });
+                addUsage(response.usage);
+                return response;
+            } catch (error) {
+                // An over-long prompt is refused before any charge: drop the oldest detail and ask again.
+                step = error.code === 'context-limit' ? shrinkHistory(messages, turnMessage, step) : null;
+                if (step === null) throw error;
+                modelCalls--;
+            }
+        }
     };
+    let emptyReplies = 0;
     for (let n = 1; n <= maxSteps + 1; n++) {
         if (signal?.aborted) { outcome = err('The turn was cancelled.', 'aborted'); break; }
-        const beforeCall = messages.length;
         let response;
         try { response = await modelCall(n === maxSteps + 1); }
         catch (error) {
@@ -42,15 +53,25 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
             else usageUncertain = true;
             outcome = err(error.message || 'The model request failed.', error.code || 'model-error'); break;
         }
-        if (response.stop_reason === 'refusal') { outcome = err('I can only help with design work in this app.', 'refused'); messages.splice(beforeCall); break; }
+        if (response.stop_reason === 'refusal') { outcome = err('I can only help with design work in this app.', 'refused'); break; }
+        const beforeReply = messages.length;
         const assistant = { role: 'assistant', content: response.content || [] };
-        messages.push(assistant);
         const uses = toolBlock(assistant.content);
         if (!uses.length) {
             const reply = (assistant.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
-            outcome = { type: 'reply', text: reply }; break;
+            if (reply) { messages.push(assistant); outcome = { type: 'reply', text: reply }; break; }
+            // The output limit can run out while the model is still reasoning. Ask once more, then say so.
+            if (++emptyReplies > 1 || n > maxSteps) { outcome = err('The agent gave no answer.', 'empty-reply'); break; }
+            messages.push({ role: 'user', content: 'Your last reply was empty. Answer in 1–3 sentences or make one tool request.' });
+            continue;
         }
-        if (n > maxSteps) { messages.splice(beforeCall); outcome = err('I reached the step limit. Please ask me to continue.', 'step_limit'); break; }
+        messages.push(assistant);
+        if (response.stop_reason === 'max_tokens') {
+            // A cut-off request can still parse; running it would act on half of its arguments.
+            messages.push({ role: 'user', content: uses.map(block => toolResultBlock(block.id, JSON.stringify({ ok: false, code: 'tool-request-cut-off', message: 'The request was cut off before it ended, so it was not run. Send a shorter one.' }), true)) });
+            continue;
+        }
+        if (n > maxSteps) { messages.splice(beforeReply); outcome = err('I reached the step limit. Please ask me to continue.', 'step_limit'); break; }
         if (uses.length > 1) {
             messages.push({ role: 'user', content: uses.map(block => toolResultBlock(block.id, JSON.stringify({ ok: false, code: 'parallel-tools-not-supported', message: 'Please make one tool request at a time.' }), true)) });
             continue;

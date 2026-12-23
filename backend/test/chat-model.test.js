@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createChatModelCaller, createOpenAIModelCaller, MAX_CHAT_INPUT_TOKENS } from '../chat/model.js';
-import { pricesFromEnv, estimateTurnUsd, costUsd } from '../chat/cost.js';
+import { CHAT_MAX_OUTPUT_TOKENS, pricesFromEnv, estimateTurnUsd, costUsd } from '../chat/cost.js';
+import { savedHistory } from '../chat/history.js';
 import { DEFAULT_CHAT_PROVIDER, isSupportedChatModel, modelForProvider } from '../chat/openai-config.js';
 
 const input = { system: 'Design places.', tools: [{ name: 'find', input_schema: { type: 'object', properties: { query: { type: 'string' }, optional: { type: 'string' } }, required: ['query'], additionalProperties: false } }], messages: [{ role: 'user', content: 'A park.' }] };
@@ -24,7 +25,7 @@ describe('chat model boundary', () => {
         const client = clientStub(), call = createOpenAIModelCaller({ client, model: 'test' });
         const result = await call(input);
         expect(client.responses.inputTokens.count.mock.invocationCallOrder[0]).toBeLessThan(client.responses.create.mock.invocationCallOrder[0]);
-        expect(client.responses.create).toHaveBeenCalledWith(expect.objectContaining({ model: 'test', max_output_tokens: 2048,
+        expect(client.responses.create).toHaveBeenCalledWith(expect.objectContaining({ model: 'test', max_output_tokens: CHAT_MAX_OUTPUT_TOKENS,
             tool_choice: 'auto', parallel_tool_calls: false, reasoning: { effort: 'low' }, store: false,
             tools: [{ type: 'function', name: 'find', description: '', strict: false, parameters: { type: 'object', properties: { query: { type: 'string' }, optional: { type: 'string' } }, required: ['query'], additionalProperties: false } }] }), expect.objectContaining({ maxRetries: 0 }));
         expect(result).toMatchObject({ content: [{ type: 'text', text: 'Ready' }], stop_reason: 'end_turn', usage: { input_tokens: 100, output_tokens: 10 } });
@@ -54,6 +55,18 @@ describe('chat model boundary', () => {
         expect(invalid.content).toEqual([{ type: 'tool_use', id: 'call-2', name: '__invalid_tool_arguments__', input: { malformedArguments: '{invalid' } }]);
         expect(invalid.usage).toMatchObject({ input_tokens: 12, output_tokens: 3 });
     });
+    it('passes a turn\'s reasoning back unchanged between tool steps, and reads a filtered reply as a refusal', async () => {
+        const client = clientStub(), reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'opaque' };
+        client.responses.create.mockResolvedValueOnce({ output: [reasoning, { type: 'function_call', call_id: 'call-1', name: 'find', arguments: '{}' }], usage: {} });
+        const call = createOpenAIModelCaller({ client, model: 'test' });
+        const first = await call(input);
+        const messages = [...input.messages, { role: 'assistant', content: first.content }, { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'call-1', content: '{}' }] }];
+        await call({ ...input, messages });
+        expect(client.responses.create.mock.calls[1][0].input[1]).toEqual(reasoning);
+        expect(JSON.stringify(savedHistory(messages, []))).not.toContain('opaque');
+        client.responses.create.mockResolvedValueOnce({ status: 'incomplete', incomplete_details: { reason: 'content_filter' }, output: [], usage: {} });
+        expect((await call(input)).stop_reason).toBe('refusal');
+    });
     it('redacts provider failures while marking count failures as uncharged', async () => {
         const client = clientStub();
         client.responses.inputTokens.count.mockRejectedValue(new Error('private-provider-detail'));
@@ -67,6 +80,6 @@ describe('chat model boundary', () => {
         expect(() => costUsd({}, { input: null, output: 0, cache_read: 0, cache_creation: 0 })).toThrow(/prices/);
         expect(() => pricesFromEnv({ CHAT_PRICE_USD_PER_MTOK_INPUT: '', CHAT_PRICE_USD_PER_MTOK_OUTPUT: 0, CHAT_PRICE_USD_PER_MTOK_CACHE_READ: 0, CHAT_PRICE_USD_PER_MTOK_CACHE_WRITE: 0 })).toThrow(/configured/);
         const prices = { input: .1, output: .5, cache_read: .01, cache_creation: .125 };
-        expect(estimateTurnUsd(prices, { maxSteps: 8 })).toBeGreaterThanOrEqual(costUsd({ cache_creation_input_tokens: 9 * MAX_CHAT_INPUT_TOKENS, output_tokens: 9 * 2048 }, prices));
+        expect(estimateTurnUsd(prices, { maxSteps: 8 })).toBeGreaterThanOrEqual(costUsd({ cache_creation_input_tokens: 9 * MAX_CHAT_INPUT_TOKENS, output_tokens: 9 * CHAT_MAX_OUTPUT_TOKENS }, prices));
     });
 });

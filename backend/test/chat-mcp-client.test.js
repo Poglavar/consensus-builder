@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -20,9 +20,22 @@ describe('chat MCP client', () => {
         const result = await caller.callTool('ugt_explain', { term: 'test' });
         expect(result.structuredContent.entries).toEqual(['ok']);
     });
-    it('maps an expired tool call deadline to tool-timeout', async () => {
-        const client = { connect: vi.fn(), callTool: vi.fn((_, __, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason || new Error('aborted')), { once: true }))), close: vi.fn() };
-        caller = createMcpToolCaller({ url: 'http://127.0.0.1:1/mcp', timeoutMs: 10, clientFactory: () => client });
-        await expect(caller.callTool('anything')).rejects.toMatchObject({ code: 'tool-timeout' });
+    // The SDK's own client, not a stand-in: a stand-in once accepted options the SDK ignores.
+    it.each([
+        ['a deadline', { timeoutMs: 60 }, null, 'tool-timeout'],
+        ['a cancelled turn', {}, 60, 'aborted']
+    ])('stops waiting for a tool on %s', async (_label, options, abortAfterMs, code) => {
+        storeDirectory = mkdtempSync(join(tmpdir(), 'chat-mcp-'));
+        let release; const pending = new Promise(resolve => { release = resolve; });
+        service = createMcpHttpService({ env: {}, storeDirectory, factory: settings => createUrbanGameTheoryMcpServer({ ...settings, mode: 'hosted', env: {}, tools: { explain: () => pending } }) });
+        await new Promise(resolve => service.http.listen(0, '127.0.0.1', resolve));
+        caller = createMcpToolCaller({ url: `http://127.0.0.1:${service.http.address().port}/mcp`, ...options });
+        await caller.listTools();
+        const controller = new AbortController();
+        if (abortAfterMs) setTimeout(() => controller.abort(), abortAfterMs);
+        const outcome = await Promise.race([caller.callTool('ugt_explain', { term: 'x' }, { signal: controller.signal }).catch(error => error.code),
+            new Promise(resolve => setTimeout(() => resolve('still waiting'), 3000))]);
+        release({ entries: [] });
+        expect(outcome).toBe(code);
     });
 });

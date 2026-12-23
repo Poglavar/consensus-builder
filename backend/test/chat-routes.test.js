@@ -106,7 +106,7 @@ describe('chat conversation routes', () => {
         expect(configured.headers['cache-control']).toBe('no-store');
         expect(configured.body).toMatchObject({ provider: 'openai', model: 'gpt-6-luna', currency: 'USD',
             pricesPerMillionTokens: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
-            maximumTurnReservationUsd: 0.130716 });
+            maximumTurnReservationUsd: 0.139932 });
         expect(configured.body).not.toHaveProperty('estimate');
         const estimate = await request(app).get('/chat/cost?inputTokens=100&outputTokens=50&cachedInputTokens=20&cacheWriteTokens=10');
         expect(estimate.status).toBe(200);
@@ -295,6 +295,15 @@ describe('chat conversation routes', () => {
         expect(settled.result.events[1].data).toMatchObject({ cid: 'new-plan-cid', draftRef: 'https://mcp.example/plan-draft' });
     });
 
+    it('charges an interrupted model call at one call\'s maximum, not the whole turn\'s', async () => {
+        const runTurn = async ({ callModel: model }) => { await model({}); return { plan: null, planHistory: [], messages: [], steps: [], usage: { input_tokens: 10 }, costUsd: 0.002,
+            planChanged: false, agreementChanged: false, usageUncertain: true, outcome: { type: 'error', code: 'aborted', message: 'The turn was cancelled.' } }; };
+        const { app, budget } = makeHarness({ runTurn });
+        await turn(app, 'conv-1', body({ turnKey: '00000000-0000-4000-8000-000000000046' }));
+        const [row] = budget.rows.values();
+        expect(row.costUsd).toBeCloseTo(0.002 + 60_000 * 0.225e-6 + 4096 * 0.5e-6, 6);
+        expect(row.costUsd).toBeLessThan(row.estUsd / 5);
+    });
     it('releases reservation without burning a turn when a pre-call error occurs before any provider call', async () => {
         const runTurn = vi.fn(async () => ({
             plan: null, planHistory: [], agreement: null, agreementHistory: [],

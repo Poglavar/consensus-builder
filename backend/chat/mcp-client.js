@@ -15,17 +15,19 @@ export function createMcpToolCaller({ url = process.env.MCP_INTERNAL_URL ?? 'htt
             if (cached && cached.expiresAt > Date.now()) return cached.value;
             await connect();
             const value = await client.listTools();
-            listCache.set(endpoint.href, { value, expiresAt: Date.now() + 600_000 });
+            listCache.set(endpoint.href, { value, expiresAt: Date.now() + 60_000 });
             return value;
         },
         async callTool(name, args = {}, { signal } = {}) {
+            if (signal?.aborted) throw Object.assign(new Error('Tool call aborted.'), { code: 'aborted' });
             await connect();
             if (signal?.aborted) throw Object.assign(new Error('Tool call aborted.'), { code: 'aborted' });
             const controller = new AbortController();
             const abort = () => controller.abort(signal?.reason);
             signal?.addEventListener('abort', abort, { once: true });
             const timer = setTimeout(() => controller.abort(Object.assign(new Error('Tool call timed out.'), { code: 'tool-timeout' })), timeoutMs);
-            try { return await client.callTool({ name, arguments: args }, undefined, { signal: controller.signal }); }
+            // The SDK's own limit (60 s by default) sits just above ours, so ours is the one reported.
+            try { return await client.callTool({ name, arguments: args }, { signal: controller.signal, timeout: timeoutMs + 5000 }); }
             catch (error) {
                 if (controller.signal.aborted) throw Object.assign(new Error(signal?.aborted ? 'Tool call aborted.' : 'Tool call timed out.'), { code: signal?.aborted ? 'aborted' : 'tool-timeout', cause: error });
                 throw error;

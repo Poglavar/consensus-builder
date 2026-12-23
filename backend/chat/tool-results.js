@@ -1,6 +1,8 @@
 // This module keeps raw MCP payloads out of model context while preserving user-visible design facts.
 import { selectionSummary } from './navigation.js';
 const LIMIT = 4096;
+// One guide section or one tool's input schema has to arrive whole: a cut schema is worse than none.
+const HELP_LIMIT = 18_000;
 const payloadOf = result => result?.structuredContent ?? result?.result ?? result ?? {};
 const clip = (value, max = 240) => typeof value === 'string' ? value.slice(0, max) : value;
 const array = (value, mapper = x => x, count = 20) => Array.isArray(value) ? value.slice(0, count).map(mapper) : [];
@@ -20,8 +22,8 @@ const refFree = value => {
     if (value.untrusted) for (const key of ['title','goal','message','text']) if (value.untrusted[key] != null && out[key] == null) out[key] = clip(value.untrusted[key], 220);
     return out;
 };
-function bounded(value) {
-    if (byteLength(value) <= LIMIT) return JSON.stringify(value);
+function bounded(value, limit = LIMIT) {
+    if (byteLength(value) <= limit) return JSON.stringify(value);
     const out = structuredClone(value);
     out.truncated = true;
     const arrays = item => {
@@ -52,7 +54,7 @@ function bounded(value) {
         for (const child of Object.values(item)) if (removeOptional(child)) return true;
         return false;
     };
-    while (byteLength(out) > LIMIT) {
+    while (byteLength(out) > limit) {
         const list = arrays(out).filter(({ value, key }) => value.length > (['changes','conflicts'].includes(key) ? 1 : 0)).sort((a, b) => b.value.length - a.value.length);
         if (list.length) { list[0].value.pop(); continue; }
         const long = strings(out).sort((a, b) => Array.from(b.child).length - Array.from(a.child).length)[0];
@@ -63,7 +65,7 @@ function bounded(value) {
         break;
     }
     let text = JSON.stringify(out);
-    if (Buffer.byteLength(text, 'utf8') <= LIMIT) return text;
+    if (Buffer.byteLength(text, 'utf8') <= limit) return text;
     // Keep the stable decision facts even for a pathological payload with very large required fields.
     const tiny = { truncated: true };
     if (value.ok === false) tiny.ok = false;
@@ -128,6 +130,12 @@ function compactObject(name, raw) {
     const r = payloadOf(raw);
     if (name === 'ugt_submit_feedback') return { ok: r.report?.status === 'received', report: r.report ? { id: r.report.id, status: r.report.status } : null };
     if (name === 'ugt_help' && r.topic === 'schemes') return { topic: 'schemes', schemes: array(r.schemes, scheme => ({ id: scheme.id, version: scheme.version, country: scheme.country, family: scheme.family, name: clip(scheme.name, 100) }), 40), text: clip(r.instructions, 600) };
+    if (name === 'ugt_help') {
+        if (r.contract) return { topic: r.topic, description: r.contract.description, inputSchema: r.contract.inputSchema, resultFields: Object.keys(r.contract.outputSchema?.properties || {}) };
+        if (r.steps) return { topic: r.topic, steps: r.steps, features: array(r.features, row => row.feature, 60) };
+        if (r.sections) return { topic: r.topic, text: r.intro, sections: r.sections, next: 'Read one section with ugt_help and its topic.' };
+        return { topic: r.topic, text: r.instructions || r.text || '' };
+    }
     if (name === 'ugt_draft_agreement' || name === 'ugt_edit_agreement') {
         const agreement = r.untrusted?.agreement || r.agreement || r.untrusted?.content || {};
         const settlement = agreement.rule?.settlement;
@@ -210,10 +218,10 @@ function compactObject(name, raw) {
         const { parcelIds, ...selection } = r.selection;
         return refFree({ ...r, selection: { ...selection, ...selectionSummary(parcelIds) } });
     }
-    if (name === 'ugt_explain' || name === 'ugt_help') return { text: clip((r.untrusted?.text || r.instructions || r.text || r.entries?.join?.('') || r.markdown || ''), LIMIT - 100) };
+    if (name === 'ugt_explain') return { text: clip((r.untrusted?.text || r.text || r.entries?.join?.('') || r.markdown || ''), LIMIT - 100) };
     return refFree(r);
 }
-export function compactForModel(name, result) { return bounded(compactObject(name, result)); }
+export function compactForModel(name, result) { return bounded(compactObject(name, result), name === 'ugt_help' ? HELP_LIMIT : LIMIT); }
 export function summarizeStep(name, args, result) {
     const r = payloadOf(result), title = prose(r, 'title') || prose(r.untrusted?.design, 'title') || prose(r.plan?.untrusted, 'title') || args?.title;
     const status = result?.isError || r.ok === false || r.placement?.status === 'refused' ? `failed (${r.code || r.placement?.code || result?.error?.code || 'placement-refused'})` : 'completed';

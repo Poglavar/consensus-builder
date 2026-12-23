@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createMcpDiscoveryTools } from '../agents/mcp-discovery.js';
 import { agreementFromResult, compactForModel, planFromResult, summarizeStep } from '../chat/tool-results.js';
 
 describe('chat tool results', () => {
@@ -65,13 +66,27 @@ describe('chat tool results', () => {
             ['ugt_edit_plan', { ok: false, code: 'conflict', cid: 'private-plan-cid', changes: Array.from({ length: 40 }, (_, i) => ({ type: 'modify', ref: `design:${i}`, beforeCid: `before-${i}`, afterCid: `after-${i}`, label: huge })) }],
             ['ugt_find_place', { candidates: Array.from({ length: 50 }, (_, i) => ({ kind: 'parcel', title: huge, untrusted: { title: huge }, city: huge, parcelIds: [`parcel-${i}`] })) }],
             ['ugt_parcel_context', { parcelSourceId: huge, designs: Array.from({ length: 40 }, () => ({ cid: 'design-cid', untrusted: { title: huge }, goal: huge })) }],
-            ['ugt_help', { text: huge }]
+            ['ugt_explain', { text: huge }]
         ];
         for (const [name, payload] of cases) {
             const text = compactForModel(name, { structuredContent: payload });
             expect(Buffer.byteLength(text, 'utf8'), name).toBeLessThanOrEqual(4096);
             if (name === 'ugt_edit_plan') expect(JSON.parse(text)).toMatchObject({ ok: false, code: 'conflict', truncated: true, changeCount: 40 });
             if (name === 'ugt_draft_building') expect(JSON.parse(text).placement).toMatchObject({ status: 'refused', conflictCount: 30 });
+        }
+    });
+    it('gives the model every help topic it can ask for, whole', () => {
+        const { help } = createMcpDiscoveryTools({ read: {}, contracts: new Map([['ugt_draft_road', { name: 'ugt_draft_road', description: 'Draft a road.',
+            inputSchema: { type: 'object', properties: { widthM: { type: 'number' } } }, outputSchema: { type: 'object', properties: { cid: { type: 'string' } } } }]]) });
+        const seen = topic => JSON.parse(compactForModel('ugt_help', { structuredContent: help({ topic }) }));
+        expect(seen('workflow').steps.join(' ')).toContain('ugt_find_place');
+        expect(seen('ugt_draft_road')).toEqual({ topic: 'ugt_draft_road', description: 'Draft a road.', inputSchema: { type: 'object', properties: { widthM: { type: 'number' } } }, resultFields: ['cid'] });
+        const editing = seen('editing');
+        expect(editing.sections.length).toBeGreaterThan(5);
+        for (const { topic } of [...editing.sections, { topic: 'app' }, { topic: 'app/parcel-layout' }]) {
+            const section = seen(topic);
+            expect(section.truncated, topic).toBeUndefined();
+            expect(section.text, topic).toBe(help({ topic }).instructions);
         }
     });
     it('reports an oversized inspect value by pointer without dropping its contents silently', () => {

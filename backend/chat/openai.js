@@ -1,4 +1,4 @@
-import { CHAT_MAX_INPUT_TOKENS } from './cost.js';
+import { CHAT_MAX_INPUT_TOKENS, CHAT_MAX_OUTPUT_TOKENS } from './cost.js';
 
 export const MAX_CHAT_INPUT_TOKENS = CHAT_MAX_INPUT_TOKENS;
 const endpoint = 'https://api.openai.com/v1/responses';
@@ -9,6 +9,7 @@ function inputItems(messages = []) {
     return messages.flatMap(message => {
         const content = Array.isArray(message.content) ? message.content : [{ type: 'text', text: String(message.content ?? '') }];
         return content.flatMap(block => {
+            if (block.type === 'openai_reasoning') return [block.item];
             if (block.type === 'tool_use') return [{ type: 'function_call', call_id: block.id, name: block.name, arguments: JSON.stringify(block.input || {}) }];
             if (block.type === 'tool_result') return [{ type: 'function_call_output', call_id: block.tool_use_id, output: typeof block.content === 'string' ? block.content : JSON.stringify(block.content ?? '') }];
             if (block.type === 'text') return [{ type: 'message', role: message.role, content: [{ type: message.role === 'assistant' ? 'output_text' : 'input_text', text: String(block.text ?? '') }] }];
@@ -18,8 +19,10 @@ function inputItems(messages = []) {
 }
 function normalizedResponse(response) {
     const content = [];
-    let refused = false;
+    let refused = response.incomplete_details?.reason === 'content_filter';
     for (const item of response.output || []) {
+        // Opaque to us; passed back unchanged so the next step of this turn continues the same reasoning.
+        if (item.type === 'reasoning') content.push({ type: 'openai_reasoning', item });
         if (item.type === 'message') for (const block of item.content || []) {
             if (block.type === 'output_text') content.push({ type: 'text', text: block.text });
             else if (block.type === 'refusal') { refused = true; content.push({ type: 'text', text: block.refusal }); }
@@ -62,7 +65,7 @@ export function createOpenAIModelCaller({ apiKey, model = process.env.CHAT_MODEL
         return response.json();
     };
     return async ({ system, tools = [], messages = [], toolChoice }, { signal } = {}) => {
-        const payload = { model, instructions: system, input: inputItems(messages), tools: openAITools(tools), max_output_tokens: 2048, store: false,
+        const payload = { model, instructions: system, input: inputItems(messages), tools: openAITools(tools), max_output_tokens: CHAT_MAX_OUTPUT_TOKENS, store: false,
             reasoning: { effort: 'low' }, parallel_tool_calls: false,
             ...(toolChoice?.type === 'none' ? { tool_choice: 'none' } : { tool_choice: 'auto' }) };
         let counted;

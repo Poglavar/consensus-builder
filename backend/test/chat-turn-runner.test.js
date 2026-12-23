@@ -164,6 +164,41 @@ describe('chat turn runner', () => {
         const capped = await runTurn({ ...base, limits: { maxSteps: 1 }, callModel: model({ content: [tool('ugt_find_place')] }, { content: [tool('ugt_find_place', {}, 't2')] }), callTool: vi.fn(async () => ({ structuredContent: { ok: true } })) });
         expect(capped.outcome.code).toBe('step_limit');
     });
+    it('shortens an over-long conversation until the model accepts it, keeping what was said', async () => {
+        const old = [
+            { role: 'user', content: contextBlock({ city: 'london', instruction: 'Draw a park' }) },
+            { role: 'assistant', content: [tool('ugt_find_place', {}, 'old')] },
+            { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'old', content: 'x'.repeat(4000) }] },
+            { role: 'assistant', content: [{ type: 'text', text: 'The park is on the map.' }] }
+        ];
+        const sizes = [];
+        const accepts = maximum => vi.fn(async ({ messages }) => {
+            const size = JSON.stringify(messages).length; sizes.push(size);
+            if (size > maximum) throw Object.assign(new Error('too long'), { code: 'context-limit', noModelCall: true });
+            return { content: [{ type: 'text', text: 'Done.' }] };
+        });
+        const results = await runTurn({ ...base, conversation: { messages: old }, callModel: accepts(3000), callTool: vi.fn() });
+        expect(results.outcome).toEqual({ type: 'reply', text: 'Done.' });
+        expect(results.modelCalls).toBe(1);
+        expect(JSON.stringify(results.messages)).toContain('removed to save space');
+        const recapped = await runTurn({ ...base, conversation: { messages: old }, callModel: accepts(sizes.at(-1) - 200), callTool: vi.fn() });
+        expect(recapped.outcome).toEqual({ type: 'reply', text: 'Done.' });
+        expect(recapped.messages[0].content).toContain('{"person":"Draw a park"},{"agent":"The park is on the map."}');
+        const never = await runTurn({ ...base, conversation: { messages: old }, callModel: accepts(0), callTool: vi.fn() });
+        expect(never.outcome.code).toBe('context-limit'); expect(never.modelCalls).toBe(0);
+    });
+    it('asks again after an empty reply and never sends a blank one', async () => {
+        const again = await runTurn({ ...base, callModel: model({ stop_reason: 'max_tokens', content: [] }, { content: [{ type: 'text', text: 'Here.' }] }), callTool: vi.fn() });
+        expect(again.outcome).toEqual({ type: 'reply', text: 'Here.' });
+        const blank = await runTurn({ ...base, callModel: model({ content: [] }, { content: [{ type: 'text', text: ' ' }] }), callTool: vi.fn() });
+        expect(blank.outcome).toMatchObject({ type: 'error', code: 'empty-reply' });
+    });
+    it('does not run a tool request that was cut off at the output limit', async () => {
+        const callTool = vi.fn();
+        const result = await runTurn({ ...base, callModel: model({ stop_reason: 'max_tokens', content: [tool('ugt_draft_space')] }, { content: [{ type: 'text', text: 'Shorter.' }] }), callTool });
+        expect(callTool).not.toHaveBeenCalled();
+        expect(JSON.stringify(result.messages)).toContain('tool-request-cut-off');
+    });
     it('does not append a refused assistant message', async () => {
         const result = await runTurn({ ...base, callModel: model({ stop_reason: 'refusal', content: [{ type: 'text', text: 'refused' }] }), callTool: vi.fn() });
         expect(result.outcome.code).toBe('refused'); expect(result.messages.filter(m => m.role === 'assistant')).toHaveLength(0);

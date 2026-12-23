@@ -95,5 +95,5 @@ export function injectPlanArgs(name, input = {}, plan = null, agreement = null) 
 
 export function restrictHelpTopic(input = {}) {
     const topic = String(input.topic || 'workflow');
-    return { ...input, topic: ['workflow', 'editing', 'schemes', 'app', 'app/parcel-layout'].includes(topic) || allowed.has(topic) ? topic : 'workflow' };
+    return { ...input, topic: ['workflow', 'editing', 'schemes', 'app', 'app/parcel-layout'].includes(topic) || topic.startsWith('editing/') || allowed.has(topic) ? topic : 'workflow' };
 }
