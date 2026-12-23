@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { toNodeHandler, hostHeaderValidation, originValidation } from '@modelcontextprotocol/node';
 import { createUrbanGameTheoryMcpServer } from './mcp-server.mjs';
+import { MCP_TOOLSETS } from './mcp-catalog.js';
 import { createPreviewLinks } from './mcp-preview-links.js';
 import { createSharedPlanClient } from './shared-plan-client.js';
 import { canonicalArtifact } from './shared-plan-artifact.js';
@@ -44,9 +45,22 @@ export function assertHostedEnvironment(env) {
     if (names.length) throw new Error(`Hosted MCP environment must contain no credentials: ${names.join(', ')}`);
 }
 
+const serverCard = origin => ({
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: 'xyz.urbangametheory/urban-game-theory', version: '0.4.0', title: 'Urban Game Theory', websiteUrl: origin,
+    description: 'Create, edit and publish named urban plans and designs; private drafts and wallet approval links.',
+    remotes: [{ type: 'streamable-http', url: `${origin}/mcp`, supportedProtocolVersions: ['2026-07-28', '2025-11-25'] }]
+});
+
+// One line a call in the service log: which tool, how it ended and how long it took.
+function logToolCall({ caller, tool, ok, code, ms }) {
+    console.error(`[${new Date().toISOString()}] [ugt-mcp] call from=${caller} tool=${tool} ok=${ok}${code ? ` code=${code}` : ''} ms=${ms}`);
+}
+
 export function createMcpHttpService({ env = process.env, fetchImpl, factory,
     publicOrigin = 'https://urbangametheory.xyz', maxConcurrent = 8, maxPerMinute = 600,
-    maxPublishPerMinute = 10, requestTimeoutMs = 30_000, providedPreviews, now = Date.now, previewOrigin = env.MCP_PREVIEW_ORIGIN || publicOrigin, previewTtlMs,
+    // A request must arrive within requestTimeoutMs; a tool may then work silently for idleTimeoutMs.
+    maxPublishPerMinute = 10, requestTimeoutMs = 30_000, idleTimeoutMs = 120_000, caller = 'public', recordToolCall = logToolCall, providedPreviews, now = Date.now, previewOrigin = env.MCP_PREVIEW_ORIGIN || publicOrigin, previewTtlMs,
     storeDirectory = env.MCP_DRAFT_DIRECTORY || fileURLToPath(new URL('../uploads/mcp-drafts/', import.meta.url)), sharedPlans: providedSharedPlans } = {}) {
     assertHostedEnvironment(env);
     const origin = new URL(publicOrigin);
@@ -73,7 +87,8 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
     const makeServer = factory || (options => createUrbanGameTheoryMcpServer({ mode: 'hosted', env, fetchImpl, ...options }));
     // Count writes at the tool boundary too: this covers legacy clients without MCP routing headers.
     const guardedFactory = () => {
-        const server = makeServer({ decorateResult: previews.decorate, resolveDraftReference: previews.resolve, sharedPlans });
+        const server = makeServer({ decorateResult: previews.decorate, resolveDraftReference: previews.resolve, sharedPlans,
+            toolset: requestContext.getStore()?.toolset || null, recordToolCall: call => recordToolCall({ caller, ...call }) });
         // The shared server applies its write budget through an injected gate, not request headers.
         server.ugtPublishGate = () => {
             resetWindow();
@@ -106,7 +121,18 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
     const http = createServer(async (req, res) => {
         res.setHeader('Cache-Control', 'no-store');
         res.setHeader('X-Content-Type-Options', 'nosniff');
-        if (!hostGuard(req, res) || !originGuard(req, res)) return;
+        if (!hostGuard(req, res)) return;
+        const [path, search = ''] = (req.url || '').split('?'), query = new URLSearchParams(search);
+        // Public metadata, so any site may read it (the server card specification's headers).
+        if (path === '/mcp/server-card' && ['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+            const body = JSON.stringify(serverCard(origin.origin)), etag = `"${createHash('sha256').update(body).digest('hex').slice(0, 32)}"`;
+            const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET', 'Access-Control-Allow-Headers': 'Content-Type, If-None-Match',
+                'Access-Control-Expose-Headers': 'ETag', 'Cache-Control': 'public, max-age=3600', ETag: etag };
+            if (req.method === 'OPTIONS' || req.headers['if-none-match'] === etag) { res.writeHead(req.method === 'OPTIONS' ? 204 : 304, headers); return res.end(); }
+            res.writeHead(200, { ...headers, 'Content-Type': 'application/mcp-server-card+json' });
+            return res.end(req.method === 'HEAD' ? undefined : body);
+        }
+        if (!originGuard(req, res)) return;
         const json = (status, body, headers = {}) => { res.writeHead(status, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(body)); };
         const rawSessionPath = req.url?.split('?')[0] || '';
         const sessionRoot = rawSessionPath === '/mcp/plan-sessions' || rawSessionPath === '/mcp/plan-sessions/';
@@ -191,13 +217,9 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
             return json(200, record);
         }
         if (req.url === '/healthz' && req.method === 'GET') return json(200, { service: 'ugt-mcp', status: 'ok', upstreamChecked: false });
-        if (req.url === '/mcp/server-card' && req.method === 'GET') return json(200, {
-            $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
-            name: 'xyz.urbangametheory/urban-game-theory', version: '0.4.0', description: 'Create, edit and publish named urban plans and designs; private drafts and wallet approval links.',
-            remotes: [{ type: 'streamable-http', url: `${origin.origin}/mcp`, supportedProtocolVersions: ['2026-07-28', '2025-11-25'] }],
-            _meta: { 'xyz.urbangametheory/discovery-status': 'experimental-server-card-extension' }
-        });
-        if (!['/mcp', '/mcp/'].includes(req.url)) return json(404, { code: 'not-found' });
+        if (!['/mcp', '/mcp/'].includes(path)) return json(404, { code: 'not-found' });
+        const toolset = query.get('tools');
+        if (toolset !== null && !Object.hasOwn(MCP_TOOLSETS, toolset)) return json(400, { code: 'unknown-toolset', allowedValues: Object.keys(MCP_TOOLSETS), message: 'Leave tools out for every hosted tool.' });
         if (!['POST', 'GET', 'DELETE'].includes(req.method)) return json(405, { code: 'method-not-allowed' }, { Allow: 'POST, GET, DELETE' });
         const ip = clientKey(req);
         if (active >= maxConcurrent || !allowIpRequest(ip)) return json(429, { code: 'rate-limited', message: 'MCP request budget exhausted.', next: { action: 'Retry after 60 seconds.' } }, { 'Retry-After': '60' });
@@ -207,7 +229,7 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
             next: { action: 'Pass the returned draftRef and expectedCid to publication tools instead of retransmitting geometry.' }
         });
         active++;
-        try { await requestContext.run({ ip }, () => nodeHandler(req, res)); }
+        try { await requestContext.run({ ip, toolset }, () => nodeHandler(req, res)); }
         catch (error) {
             console.error(`[${new Date().toISOString()}] [ugt-mcp] transport failed (${error.code || 'internal'})`);
             if (!res.headersSent) json(500, { code: 'mcp-unavailable', message: 'MCP transport unavailable.', next: { action: 'Retry later.' } });
@@ -215,12 +237,12 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
         } finally { active--; }
     });
     http.requestTimeout = requestTimeoutMs;
-    http.timeout = requestTimeoutMs;
+    http.timeout = idleTimeoutMs;
     http.headersTimeout = 10_000;
     let closing;
     return { http, createInternal() {
         return createMcpHttpService({ env, fetchImpl, factory, publicOrigin, previewOrigin, now,
-            requestTimeoutMs: 120_000, providedPreviews: previews, sharedPlans });
+            caller: 'chat', recordToolCall, providedPreviews: previews, sharedPlans });
     }, close() {
         return closing ||= (async () => {
             // Streams are long-lived; close them before waiting for accepted requests.

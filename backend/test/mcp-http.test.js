@@ -6,7 +6,7 @@ import { createSharedPlanSessions } from '../agents/mcp-shared-plan-sessions.js'
 import { createSharedPlanClient } from '../agents/shared-plan-client.js';
 import { canonicalArtifact } from '../agents/shared-plan-artifact.js';
 import { createMemorySharedPlanRepository } from './helpers/shared-plan-repository.js';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -16,7 +16,7 @@ import { assertHostedEnvironment, createMcpHttpService, MCP_MAX_REQUEST_BYTES } 
 import { createUrbanGameTheoryMcpServer } from '../agents/mcp-server.mjs';
 import { createUrbanGameTheoryTools } from '../agents/ugt-agent-tools.js';
 import { hostedEnvironment } from '../agents/mcp-launch.mjs';
-import { MCP_HOSTED_SHARED_TOOLS } from '../agents/mcp-catalog.js';
+import { MCP_HOSTED_SHARED_TOOLS, MCP_TOOLSETS } from '../agents/mcp-catalog.js';
 import { cidOfObject } from '../cid.js';
 import { previewArtifact } from '../agents/mcp-preview.js';
 import { checkContracts } from '../scripts/mcp-check-contracts.mjs';
@@ -255,6 +255,55 @@ describe('hosted MCP HTTP', () => {
         const update = await reader.read();
         expect(update.done).toBe(false);
         await reader.cancel();
+    });
+    it('lets a tool work longer than a request may take to arrive, and records how each call ended', async () => {
+        const calls = [], options = { requestTimeoutMs: 60, recordToolCall: call => calls.push(call), factory: settings => createUrbanGameTheoryMcpServer({ ...settings, mode: 'hosted', env: {}, tools: {
+            explain: async ({ term }) => {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                if (term === 'nothing') throw Object.assign(new Error('secret detail'), { code: 'term-unknown' });
+                return { entries: ['ok'] };
+            }
+        } }) };
+        const connect = async (base, query = '') => {
+            const client = new Client({ name: 'slow-tool', version: '1' }); clients.push(client);
+            await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp${query}`)));
+            return client;
+        };
+        const client = await connect(await host(options));
+        expect((await client.callTool({ name: 'ugt_explain', arguments: { term: 'plan' } })).structuredContent.entries).toEqual(['ok']);
+        await client.callTool({ name: 'ugt_explain', arguments: { term: 'nothing' } });
+        expect(calls).toEqual([{ caller: 'public', tool: 'ugt_explain', ok: true, code: null, ms: expect.any(Number) },
+            { caller: 'public', tool: 'ugt_explain', ok: false, code: 'term-unknown', ms: expect.any(Number) }]);
+        // The same request on a service that allows less silence than the tool needs is cut off.
+        const impatient = await connect(await host({ ...options, idleTimeoutMs: 80 }));
+        await expect(impatient.callTool({ name: 'ugt_explain', arguments: { term: 'plan' } })).rejects.toThrow();
+    });
+    it('serves a named smaller tool set and refuses an unknown one', async () => {
+        const base = await host();
+        for (const [name, tools] of Object.entries(MCP_TOOLSETS)) {
+            expect(MCP_HOSTED_SHARED_TOOLS, name).toEqual(expect.arrayContaining([...tools]));
+            const client = new Client({ name: 'toolset', version: '1' }); clients.push(client);
+            await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp?tools=${name}`)));
+            const listed = (await client.listTools()).tools;
+            expect(listed.map(tool => tool.name).sort(), name).toEqual([...tools].sort());
+            if (name === 'read') expect(listed.filter(tool => !tool.annotations.readOnlyHint)).toEqual([]);
+            const capabilities = (await client.callTool({ name: 'ugt_capabilities', arguments: {} })).structuredContent;
+            expect(capabilities.tools).toHaveLength(tools.length);
+        }
+        const refused = await fetch(`${base}/mcp?tools=everything`, { method: 'POST', body: '{}' });
+        expect(refused.status).toBe(400); expect((await refused.json()).allowedValues).toEqual(Object.keys(MCP_TOOLSETS));
+    });
+    it('serves its server card to any site, as the catalogue says', async () => {
+        const base = await host();
+        const response = await fetch(`${base}/mcp/server-card`, { headers: { origin: 'https://elsewhere.example' } });
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toBe('application/mcp-server-card+json');
+        expect(response.headers.get('access-control-allow-origin')).toBe('*');
+        const card = await response.json();
+        expect(card.description.length).toBeLessThanOrEqual(100);
+        const [entry] = JSON.parse(readFileSync(new URL('../../frontend/.well-known/ai-catalog.json', import.meta.url), 'utf8')).entries;
+        expect(entry).toMatchObject({ type: 'application/mcp-server-card+json', url: `${card.remotes[0].url}/server-card` });
+        expect((await fetch(`${base}/mcp/server-card`, { headers: { 'if-none-match': response.headers.get('etag') } })).status).toBe(304);
     });
     it('bounds concurrent upstream work', async () => {
         let release, entered;

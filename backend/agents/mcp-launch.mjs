@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Launch the hosted HTTP process with a public-only environment even when PM2 inherited API secrets.
-import { spawn } from 'node:child_process';
+// Become the hosted HTTP process with a public-only environment even when PM2 inherited API secrets.
+// The process is replaced, not wrapped: PM2 then watches, limits and signals the server itself.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export function hostedEnvironment(env) {
@@ -8,8 +8,5 @@ export function hostedEnvironment(env) {
     return Object.fromEntries(allowed.filter(name => env[name] !== undefined).map(name => [name, env[name]]));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const child = spawn(process.execPath, [fileURLToPath(new URL('./mcp-http.mjs', import.meta.url))], { env: hostedEnvironment(process.env), stdio: 'inherit' });
-    for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => child.kill(signal));
-    child.once('error', error => { console.error(`[${new Date().toISOString()}] [ugt-mcp] ${error.message}`); process.exitCode = 1; });
-    child.once('exit', code => { process.exitCode = code ?? 1; });
+    process.execve(process.execPath, [process.execPath, ...process.execArgv, fileURLToPath(new URL('./mcp-http.mjs', import.meta.url))], hostedEnvironment(process.env));
 }

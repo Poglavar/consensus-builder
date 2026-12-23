@@ -109,7 +109,9 @@ module.exports = {
     name: 'ugt-mcp',
     // Run the CLI directly: PM2's module loader does not satisfy its direct-entry guard.
     script: process.execPath,
-    args: ['agents/mcp-launch.mjs'],
+    // The launcher replaces itself with the server (same pid), so the limits below apply to the server.
+    // It holds about 370 MB (measured 2026-12-23): the heap limit makes it collect before PM2 restarts it.
+    args: ['--max-old-space-size=640', 'agents/mcp-launch.mjs'],
     interpreter: 'none',
     cwd: __dirname,
     exec_mode: 'fork',
@@ -117,7 +119,7 @@ module.exports = {
     autorestart: true,
     watch: false,
     kill_timeout: 15000,
-    max_memory_restart: '512M',
+    max_memory_restart: '1G',
     env: {
       NODE_ENV: 'production',
       MCP_PORT: '3097',

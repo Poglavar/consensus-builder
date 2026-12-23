@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:urbangametheory.xyz:mcp:urban-game-theory",
+      "type": "application/mcp-server-card+json",
+      "url": "https://urbangametheory.xyz/mcp/server-card"
+    }
+  ]
+}

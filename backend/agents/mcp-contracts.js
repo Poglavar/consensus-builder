@@ -134,6 +134,13 @@ assign(['ugt_compare'], mcpResultSchema.extend({ alternatives: z.array(z.object(
 
 export function resultSchemaFor(name) { return shapes.get(name) || mcpResultSchema; }
 
+// What tools/list advertises: the fields a successful result always has. The complete schema, optional
+// fields included, is what the server checks every result against and what ugt_help returns; repeated
+// for every tool it was half of the catalogue.
+export function advertisedSchema(schema) {
+    return z.object(Object.fromEntries(Object.entries(schema.shape).filter(([, field]) => !field.isOptional()))).passthrough();
+}
+
 export function argumentError(tool, issues = [], message = 'The tool arguments do not match its schema.') {
     return Object.assign(new Error(message), {
         code: 'invalid-arguments',

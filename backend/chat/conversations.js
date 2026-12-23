@@ -16,7 +16,8 @@ export function createConversationStore(pool, { now = Date.now, ttlMs = 86_400_0
             await client.query('BEGIN');
             const row = (await client.query('SELECT turn_in_progress_since FROM consensus.chat_conversation WHERE id=$1 FOR UPDATE', [id])).rows[0];
             if (row?.turn_in_progress_since) throw Object.assign(new Error('A turn is running.'), { code: 'turn_in_progress', status: 409 });
-            await client.query('UPDATE consensus.chat_turn SET steps=\'[]\',result=NULL,updated_at=now() WHERE conversation_id=$1', [id]);
+            // `steps` stays: each is a tool's name, outcome and duration, the only record of what fails in chat.
+            await client.query('UPDATE consensus.chat_turn SET result=NULL,updated_at=now() WHERE conversation_id=$1', [id]);
             await client.query('DELETE FROM consensus.chat_conversation WHERE id=$1', [id]);
             await client.query('COMMIT');
         } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error; } finally { client.release(); }

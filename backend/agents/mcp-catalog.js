@@ -29,3 +29,19 @@ export const MCP_HOSTED_SHARED_TOOLS = Object.freeze([
     ...MCP_SHARED_PLAN_TOOLS,
     ...MCP_HOSTED_TOOLS.slice(MCP_HOSTED_TOOLS.indexOf('ugt_publish_plan'))
 ]);
+
+// Smaller sets for clients that want fewer tools in context: /mcp?tools=<name>. Every set can discover
+// and explain itself; the plain endpoint keeps the whole hosted catalogue.
+const BASICS = ['ugt_capabilities', 'ugt_help', 'ugt_explain', 'ugt_list_sources', 'ugt_find_place', 'ugt_parcel_context', 'ugt_planning_areas',
+    'ugt_list_designs', 'ugt_get_design', 'ugt_inspect_design', 'ugt_get_plan', 'ugt_inspect_plan', 'ugt_render_preview'];
+export const MCP_TOOLSETS = Object.freeze({
+    read: Object.freeze([...BASICS, 'ugt_validate_plan', 'ugt_compare', 'ugt_activity', 'ugt_list_agreements', 'ugt_get_agreement', 'ugt_agreement_evidence',
+        'ugt_inspect_agreement', 'ugt_list_property_offer', 'ugt_get_property_offer', 'ugt_list_holding_requests', 'ugt_list_attesters', 'ugt_support_status',
+        'ugt_oracle_events', 'ugt_inspect_verified_fact', 'ugt_voting_status', 'ugt_apartment_offers', 'ugt_markets']),
+    design: Object.freeze([...BASICS, 'ugt_select_parcels', 'ugt_draft_road', 'ugt_draft_building', 'ugt_draft_track', 'ugt_draft_station', 'ugt_draft_space',
+        'ugt_draft_parcel_layout', 'ugt_draft_urban_rule', 'ugt_modify_design', 'ugt_edit_design', 'ugt_compare', 'ugt_draft_plan', 'ugt_validate_plan',
+        'ugt_edit_plan', 'ugt_import_design', 'ugt_import_model', 'ugt_export_draft', 'ugt_publish_design', 'ugt_publish_plan', ...MCP_SHARED_PLAN_TOOLS, 'ugt_submit_feedback']),
+    agreements: Object.freeze([...BASICS, 'ugt_draft_agreement', 'ugt_inspect_agreement', 'ugt_edit_agreement', 'ugt_propose_agreement', 'ugt_list_agreements',
+        'ugt_get_agreement', 'ugt_agreement_evidence', 'ugt_list_attesters', 'ugt_support_status', 'ugt_voting_status', 'ugt_cast_community_vote',
+        'ugt_approval_link', 'ugt_export_draft', 'ugt_submit_feedback'])
+});

@@ -26,8 +26,8 @@ function createPool(now) {
                 const row = conversations.get(values[0]);
                 return { rows: row ? [{ turn_in_progress_since: row.turn_in_progress_since }] : [] };
             }
-            if (/^UPDATE consensus\.chat_turn SET steps='\[\]',result=NULL/.test(text)) {
-                turns.filter(turn => turn.conversation_id === values[0]).forEach(turn => { turn.steps = []; turn.result = null; });
+            if (/^UPDATE consensus\.chat_turn SET result=NULL/.test(text)) {
+                turns.filter(turn => turn.conversation_id === values[0]).forEach(turn => { turn.result = null; });
                 return { rows: [] };
             }
             if (text === 'DELETE FROM consensus.chat_conversation WHERE id=$1') {
@@ -81,7 +81,7 @@ describe('chat conversation store', () => {
         } finally { store.dispose(); }
     });
 
-    it('prunes an abandoned turn, clears its replay payload and keeps its estimated spend after conversation expiry', async () => {
+    it('prunes an abandoned turn, clears its replay payload and keeps its estimated spend and tool outcomes after conversation expiry', async () => {
         const now = () => 1_800_000_000_000, pool = createPool(now), store = createConversationStore(pool, { now });
         const id = 'conversation_1234567890123';
         pool.conversations.set(id, { id, token_hash: 'a'.repeat(64), client_ip: '198.51.100.4', language: 'en', city: 'london',
@@ -93,7 +93,7 @@ describe('chat conversation store', () => {
             await store.prune();
             expect(pool.conversations.has(id)).toBe(false);
             expect(pool.turns).toEqual([{ id: 1, conversation_id: null, status: 'interrupted', created_at: now() - 31 * 60_000,
-                est_usd: 0.04, cost_usd: null, steps: [], result: null, finished_at: now() }]);
+                est_usd: 0.04, cost_usd: null, steps: [{ n: 1 }], result: null, finished_at: now() }]);
         } finally { store.dispose(); }
     });
 

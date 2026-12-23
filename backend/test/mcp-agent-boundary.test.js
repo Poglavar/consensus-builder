@@ -85,7 +85,8 @@ describe('hosted MCP agent acceptance boundary', () => {
         expect(tools.map(tool => tool.name)).toEqual(MCP_HOSTED_TOOLS);
         for (const tool of tools) {
             expect(tool.inputSchema.type).toBe('object'); expect(tool.outputSchema.type).toBe('object');
-            expect(tool.outputSchema.properties).toHaveProperty('code');
+            // The list says what a result always has; ugt_help has the whole schema (below).
+            expect(Object.keys(tool.outputSchema.properties).sort()).toEqual([...(tool.outputSchema.required || [])].sort());
             expect(tool.title).toBeTypeOf('string');
         }
         const required = {
@@ -99,6 +100,7 @@ describe('hosted MCP agent acceptance boundary', () => {
         for (const [name, fields] of Object.entries(required)) {
             expect(tools.find(tool => tool.name === name).outputSchema.required).toEqual(expect.arrayContaining(fields));
         }
+        expect(JSON.stringify(tools).length).toBeLessThan(225_000);
         expect(client.getInstructions()).toMatch(/ugt_capabilities/);
         expect(client.getInstructions()).toMatch(/Hosted MCP never signs or pays/);
         const capabilities = await ok('ugt_capabilities');
@@ -118,6 +120,7 @@ describe('hosted MCP agent acceptance boundary', () => {
         const contract = await ok('ugt_help', { topic: 'ugt_draft_building' });
         expect(contract.contract.inputSchema.properties.typology.enum).toContain('freeform');
         expect(contract.contract.outputSchema.properties).toHaveProperty('draftRef');
+        expect(contract.contract.outputSchema.properties).toHaveProperty('code');
     });
     it('recovers invalid lane, missing site and missing source using protocol-returned guidance', async () => {
         const { call, ok } = await connect();

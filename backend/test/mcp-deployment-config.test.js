@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -37,6 +37,10 @@ describe('MCP production routing', () => {
                     if (String(chunk).includes(`listening on loopback:${listenPort}`)) { clearTimeout(timer); resolve(); }
                 });
             });
+            // The launcher became the server: PM2's memory limit and signals act on this very process.
+            const command = execFileSync('ps', ['-o', 'args=', '-p', String(child.pid)], { encoding: 'utf8' });
+            expect(command).toContain('mcp-http.mjs');
+            expect(command).toContain('--max-old-space-size');
             const response = await fetch(`http://127.0.0.1:${listenPort}/healthz`);
             expect(await response.json()).toMatchObject({ service: 'ugt-mcp', status: 'ok' });
         } finally {
