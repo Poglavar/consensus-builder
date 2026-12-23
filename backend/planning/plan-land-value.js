@@ -58,7 +58,7 @@ export async function landUnder(pool, plots) {
                 SELECT gml_id, year, coalesce(price_eur_m2_55_75, price_eur_m2_35_55, price_eur_m2_75_100) AS eur
                   FROM ppv.apartment_value
                  WHERE year > (SELECT max(year) FROM ppv.apartment_value) - ${FLAT_YEARS}
-            ), flat AS (
+            ), flat AS MATERIALIZED (
                 SELECT price.gml_id, price.eur / city.eur AS ratio
                   FROM price JOIN (SELECT year, percentile_cont(0.5) WITHIN GROUP (ORDER BY eur) AS eur FROM price GROUP BY year) city USING (year)
                  WHERE price.eur > 0
