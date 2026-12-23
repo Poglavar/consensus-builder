@@ -87,13 +87,36 @@ export function plotsOf(designs, buildings) {
     return { plots, plotKeys };
 }
 
+// What the city buys for each street, park and square: the private parcels under it, and the private
+// buildings the plan clears there, each at the share of its footprint the piece takes.
+async function purchasesUnder(pieces, cleared, stock, purchase) {
+    if (!pieces.length) return [];
+    const footprints = new Map(stock.map(building => [String(building.id), building.geometry]));
+    const taken = pieces.flatMap((piece, index) => cleared.map(({ key, geometry }) => ({ index, key, areaM2: overlapM2(geometry, piece.geometry) }))
+        .filter(({ areaM2 }) => areaM2 > 1));
+    const ids = [...new Set(taken.map(({ key }) => Number(key)))];
+    const [land, buildings] = await Promise.all([purchase.land(pieces), ids.length ? purchase.buildings(ids) : []]);
+    const values = new Map(buildings.map(row => [String(row.id), row]));
+    const parcels = pieces.map(() => new Map());
+    const parcel = (index, id) => {
+        if (!parcels[index].has(id)) parcels[index].set(id, { parcelId: id, areaM2: 0, landEur: 0, buildingsEur: 0 });
+        return parcels[index].get(id);
+    };
+    for (const row of land) Object.assign(parcel(row.n - 1, row.parcel_id), { areaM2: Math.round(row.area_m2), landEur: Math.round(row.land_eur) });
+    for (const { index, key, areaM2 } of taken) {
+        const value = values.get(key);
+        if (value) parcel(index, value.parcel_id).buildingsEur += Math.round(value.value_eur * Math.min(1, areaM2 / turf.area(turf.feature(footprints.get(key)))));
+    }
+    return parcels.map(rows => [...rows.values()]);
+}
+
 /**
  * plan: { cid, content }, designs: [{ cid, content }] in plan order, stock: the existing buildings
  * under the plan ([{ id, geometry, residents, jobs }]), or null where no residents and jobs per
  * building are known. landOf(plots) resolves to plan-land-value.js landUnder's rows and prices, and
- * purchaseOf(pieces) to its privateLandUnder's rows.
+ * purchase = { land(pieces), buildings(ids) } to its privateLandUnder's and privateBuildingValues' rows.
  */
-export async function planEffects({ plan, designs, stock, landOf = null, purchaseOf = null }) {
+export async function planEffects({ plan, designs, stock, landOf = null, purchase = null }) {
     const measured = newBuildings(designs);
     const { plots, plotKeys } = plotsOf(designs, measured);
     const buildings = measured.map(building => ({ ...building, plotKey: plotKeys.get(building.key) }));
@@ -113,9 +136,6 @@ export async function planEffects({ plan, designs, stock, landOf = null, purchas
         const areaM2 = Math.round(turf.area(turf.feature(geometry)));
         return [{ key: cid, cid, kind, geometry, areaM2, costEur: landOf ? publicWorksEur({ kind, areaM2 }) : null, ...times.get(cid) }];
     });
-    const bought = purchaseOf && laidOut.length ? await purchaseOf(laidOut) : null;
-    const publicLand = laidOut.map((piece, index) => ({ ...piece,
-        privateM2: bought && Math.round(bought[index].private_m2), landEur: bought && Math.round(bought[index].land_eur) }));
 
     let cleared = null;
     if (stock) {
@@ -132,6 +152,8 @@ export async function planEffects({ plan, designs, stock, landOf = null, purchas
                 startMonth: Math.min(...record.proposalIds.map(startOf)) };
         });
     }
+    const purchases = purchase && await purchasesUnder(laidOut, cleared || [], stock || [], purchase);
+    const publicLand = laidOut.map((piece, index) => ({ ...piece, purchases: purchases && purchases[index] }));
     const sum = (rows, field) => rows.reduce((total, row) => total + (row[field] || 0), 0);
     return {
         planCid: plan.cid, title: plan.content.title,

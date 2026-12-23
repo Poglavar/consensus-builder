@@ -5,7 +5,7 @@ import { canonicalBytes, cidOf, isCid } from '../cid.js';
 import { createUploadRateLimiter } from '../utils/upload-guards.js';
 import { loadDesigns } from './designs.js';
 import { landKnown, planEffects, stockUnder } from '../planning/plan-effects.js';
-import { landUnder, privateLandUnder } from '../planning/plan-land-value.js';
+import { landUnder, privateBuildingValues, privateLandUnder } from '../planning/plan-land-value.js';
 const require = createRequire(import.meta.url);
 const PlanRecord = require('../../frontend/js/plan-record.js');
 
@@ -101,7 +101,7 @@ export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
             const known = landKnown(designs);
             const effects = await planEffects({ plan, designs, stock: await stockUnder(pool, designs),
                 landOf: known ? plots => landUnder(pool, plots) : null,
-                purchaseOf: known ? pieces => privateLandUnder(pool, pieces) : null });
+                purchase: known ? { land: pieces => privateLandUnder(pool, pieces), buildings: ids => privateBuildingValues(pool, ids) } : null });
             res.set('Cache-Control', 'public, max-age=3600');
             return res.json(effects);
         } catch (error) { return fail(res, error); }

@@ -55,11 +55,17 @@ and OpenStreetMap data, so they are rough:
 | Park | 30 EUR | Park mladenaca about 12, mostly existing lawn; raised by judgement for a small park with paths, playground and lighting |
 | Lake | 30 EUR | none found; counted as a park |
 
-`privateM2` is the private land under each piece and `landEur` its assessed value today (PPV), parcel
-by parcel: what the city pays the owners before building there. Both are null outside Zagreb. A parcel
+`purchases` is what the city buys from private owners before building there, parcel by parcel: `areaM2`
+and `landEur` of the land under the piece at its assessed value today (PPV), and `buildingsEur` for the
+buildings the plan clears there, by the share of the footprint the piece takes. Null outside Zagreb. A parcel
 without an assessed value takes the nearest one within 1 km. Land whose owner is not in
 `parcel_owner_summary` is not counted; in Gredelj and Podbrežje it all turned out to belong to the
 state, the railways or the city. A city-owned company still counts as private when the summary lists it
-as a company. The buildings on the land are not priced.
+as a company.
+
+A building's value on top of its land is `buildings.building_value` (cadastre-data,
+`api/ddl/buildings/054_building_value.sql`, which gives the rates): flats at the assessed flat price less
+the land, a house at 30 % of what a new one costs, which reproduces Zagreb's house sales of 2025. The
+city's own plots sell at their land value, since its buildings there are run down.
 
 A plan naming a design that is not published answers 409.
