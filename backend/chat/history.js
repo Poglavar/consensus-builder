@@ -47,10 +47,12 @@ export function shrinkHistory(messages, turnMessage, step = 0) {
     return null;
 }
 
-// The provider's reasoning belongs to the tool calls of its own turn, so a finished turn drops it.
+// The provider's reasoning belongs to the tool calls of its own turn, and a picture shows the plan as it
+// was then, so a finished turn drops both.
 export function savedHistory(messages, steps) {
     const kept = messages.map(message => Array.isArray(message.content)
-        ? { ...message, content: message.content.filter(block => block.type !== 'openai_reasoning') } : message)
+        ? { ...message, content: message.content.filter(block => block.type !== 'openai_reasoning')
+            .map(block => isResult(block) && Array.isArray(block.content) ? { ...block, content: block.content.filter(part => part.type === 'text').map(part => part.text).join('\n') } : block) } : message)
         .filter(message => !Array.isArray(message.content) || message.content.length);
     return Buffer.byteLength(JSON.stringify(kept)) <= SAVED_HISTORY_BYTES ? kept : [recap(kept, steps)];
 }

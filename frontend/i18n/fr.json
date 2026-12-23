@@ -11263,6 +11263,7 @@
         "agreementStale": "Cet accord concerne une version antérieure du plan. Demandez un nouvel accord pour le plan actuel.",
         "placeholder": "Que souhaitez-vous modifier ?",
         "send": "Envoyer",
+        "stop": "Arrêter",
         "undo": "Annuler le changement du plan",
         "newConversation": "Nouvelle conversation",
         "copyReply": "Copier la réponse",
@@ -11295,7 +11296,14 @@
             "rateLimited": "Attendez avant d’envoyer un autre message.",
             "unavailable": "Le service de chat est indisponible.",
             "stream": "La réponse a été interrompue. Vous pouvez réessayer.",
-            "mapCommand": "La commande de la carte n’a pas pu être effectuée. Les changements du projet n’ont pas été appliqués."
+            "mapCommand": "La commande de la carte n’a pas pu être effectuée. Les changements du projet n’ont pas été appliqués.",
+            "stopped": "Arrêté.",
+            "stepLimit": "Cette demande exigeait plus d’étapes qu’un message n’en permet. Ce qui est fait est conservé ; demandez de continuer.",
+            "conversationLimit": "Cette conversation a atteint sa limite. Commencez-en une nouvelle ; votre carte reste telle quelle.",
+            "dailyLimit": "Vous avez atteint la limite de chat du jour. Réessayez demain.",
+            "inProgress": "Votre dernier message est encore en cours de traitement. Patientez un instant.",
+            "noAnswer": "Pas de réponse cette fois. Réessayez ou demandez un changement à la fois.",
+            "refused": "Je peux seulement aider à concevoir dans cette application."
         }
     },
     "agentCity": {

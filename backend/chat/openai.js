@@ -11,7 +11,9 @@ function inputItems(messages = []) {
         return content.flatMap(block => {
             if (block.type === 'openai_reasoning') return [block.item];
             if (block.type === 'tool_use') return [{ type: 'function_call', call_id: block.id, name: block.name, arguments: JSON.stringify(block.input || {}) }];
-            if (block.type === 'tool_result') return [{ type: 'function_call_output', call_id: block.tool_use_id, output: typeof block.content === 'string' ? block.content : JSON.stringify(block.content ?? '') }];
+            if (block.type === 'tool_result') return [{ type: 'function_call_output', call_id: block.tool_use_id, output: Array.isArray(block.content)
+                ? block.content.map(part => part.type === 'image' ? { type: 'input_image', image_url: `data:${part.source.media_type};base64,${part.source.data}`, detail: 'auto' } : { type: 'input_text', text: part.text })
+                : typeof block.content === 'string' ? block.content : JSON.stringify(block.content ?? '') }];
             if (block.type === 'text') return [{ type: 'message', role: message.role, content: [{ type: message.role === 'assistant' ? 'output_text' : 'input_text', text: String(block.text ?? '') }] }];
             return [];
         });

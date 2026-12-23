@@ -103,6 +103,7 @@
                 ...(agreement ? { agreement } : {}) });
             return value;
         }
+        async function stop(id) { return json(`/conversations/${encodeURIComponent(id)}/stop`, { method: 'POST', body: {} }); }
         async function undo(id) { return json(`/conversations/${encodeURIComponent(id)}/undo`, { method: 'POST', body: {} }); }
         async function turn(id, payload, { onEvent = () => {}, signal: externalSignal } = {}) {
             const controller = new AbortController(); let timer;
@@ -140,7 +141,7 @@
                 throw error;
             } finally { clearTimeout(timer); externalSignal?.removeEventListener('abort', abort); }
         }
-        return { token, conversation, start, get, sync, end, undo, turn };
+        return { token, conversation, start, get, sync, end, stop, undo, turn };
     }
     return { create, parseSse };
 });

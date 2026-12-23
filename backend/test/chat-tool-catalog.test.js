@@ -3,20 +3,20 @@ import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { createUrbanGameTheoryMcpServer } from '../agents/mcp-server.mjs';
 import { MCP_HOSTED_SHARED_TOOLS, MCP_DEBUG_TOOLS } from '../agents/mcp-catalog.js';
-import { ACTIVE_EDITOR_TOOL_ALLOWLIST, CHAT_TOOL_ALLOWLIST, injectPlanArgs, RELAY_TOOLS, restrictHelpTopic, STRIPPED_PARAMS, toModelTools } from '../chat/tool-catalog.js';
+import { ACTIVE_EDITOR_TOOL_ALLOWLIST, AGREEMENT_TOOLS, CHAT_TOOL_ALLOWLIST, injectPlanArgs, RELAY_TOOLS, restrictHelpTopic, STRIPPED_PARAMS, toModelTools } from '../chat/tool-catalog.js';
 
 describe('chat tool catalog', () => {
     it('is a subset of hosted tools and strips internal parameters', () => {
         expect(CHAT_TOOL_ALLOWLIST).toContain('ugt_planning_areas');
         expect(CHAT_TOOL_ALLOWLIST.every(name => [...MCP_HOSTED_SHARED_TOOLS, ...MCP_DEBUG_TOOLS].includes(name))).toBe(true);
-        const tools = toModelTools(CHAT_TOOL_ALLOWLIST.map(name => ({ name, inputSchema: { $schema: 'ignore', type: 'object', properties: Object.fromEntries(STRIPPED_PARAMS.map(key => [key, { type: 'string' }])) , required: [...STRIPPED_PARAMS] } })));
+        const tools = toModelTools(CHAT_TOOL_ALLOWLIST.map(name => ({ name, inputSchema: { $schema: 'ignore', type: 'object', properties: Object.fromEntries(STRIPPED_PARAMS.map(key => [key, { type: 'string' }])) , required: [...STRIPPED_PARAMS] } })), { agreements: false });
         expect(tools.slice(-RELAY_TOOLS.length).map(x => x.name)).toEqual(RELAY_TOOLS.map(x => x.name));
         expect(tools.at(-1).cache_control).toEqual({ type: 'ephemeral' });
         expect(tools.slice(0, -RELAY_TOOLS.length).every(x => x.input_schema.type === 'object' && !x.input_schema.$schema && !STRIPPED_PARAMS.some(p => x.input_schema.properties[p]) && !x.input_schema.required.length)).toBe(true);
         expect(JSON.stringify(tools).length).toBeLessThan(90_000);
         expect(toModelTools({ tools: [{ name: 'ugt_find_place', inputSchema: { type: 'object', properties: {} } }] })[0].name).toBe('ugt_find_place');
     });
-    it('keeps the connected hosted tool catalogue below 90 KB with the agreement tools', async () => {
+    it('keeps the connected hosted tool catalogue below 85 KB, with the agreement tools on request', async () => {
         const server = createUrbanGameTheoryMcpServer({ mode: 'hosted', env: { CHAT_DEBUG_COSTS: '1' } });
         const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
         const client = new Client({ name: 'chat-catalog-test', version: '1' });
@@ -24,8 +24,16 @@ describe('chat tool catalog', () => {
             await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
             const actual = (await client.listTools()).tools;
             expect(CHAT_TOOL_ALLOWLIST.every(name => actual.some(tool => tool.name === name))).toBe(true);
-            const tools = toModelTools(actual.filter(tool => CHAT_TOOL_ALLOWLIST.includes(tool.name)));
-            expect(tools.slice(-RELAY_TOOLS.length).map(x => x.name)).toEqual(RELAY_TOOLS.map(x => x.name));
+            const chatTools = actual.filter(tool => CHAT_TOOL_ALLOWLIST.includes(tool.name));
+            const usual = toModelTools(chatTools, { agreements: false }), tools = toModelTools(chatTools);
+            expect(usual.slice(-RELAY_TOOLS.length).map(x => x.name)).toEqual(RELAY_TOOLS.map(x => x.name));
+            // Loading the agreement tools only appends, so the provider's cached prefix still matches.
+            expect(tools.slice(0, usual.length)).toEqual(usual);
+            expect(tools.slice(usual.length).map(x => x.name)).toEqual([...AGREEMENT_TOOLS]);
+            expect(JSON.stringify(usual).length).toBeLessThan(85_000);
+            const operations = tools.find(tool => tool.name === 'ugt_edit_plan').input_schema.properties.operations.items;
+            const modify = (operations.oneOf || operations.anyOf).find(row => row.properties.type.const === 'modify');
+            expect(modify.properties.changes).toEqual({ type: 'array', description: expect.stringContaining('ugt_modify_design') });
             // The three agreement tools add 13,649 bytes to the 69,135-byte base catalogue. Street votes,
             // apartment reservations and the agreement editors grew it to ~98 KB; the user chose to keep
             // every chat ability and raise the budget to 100 KB (2026-11-26) rather than cut tools.
@@ -46,6 +54,7 @@ describe('chat tool catalog', () => {
         expect(injectPlanArgs('ugt_edit_design', { design: { cid: 'design-cid' } }, { draftRef: 'https://example.test/draft' })).toEqual({ design: { cid: 'design-cid' }, plan: 'https://example.test/draft', expectedCid: 'design-cid' });
         expect(() => injectPlanArgs('ugt_inspect_plan', {})).toThrowError(expect.objectContaining({ code: 'no-working-plan' }));
         expect(injectPlanArgs('ugt_inspect_plan', { limit: 999, includeGeometry: true }, { draftRef: 'https://example.test/draft' })).toMatchObject({ limit: 50, includeGeometry: false });
+        expect(injectPlanArgs('ugt_render_preview', { design: 'guess', view: '3d' }, { draftRef: 'https://example.test/draft' })).toEqual({ plan: 'https://example.test/draft' });
         expect(() => injectPlanArgs('ugt_publish_design', {}, null)).toThrowError(expect.objectContaining({ code: 'tool-not-available' }));
     });
     it('injects the working plan and exact private agreement revision, hiding terms.plan', () => {
@@ -56,8 +65,8 @@ describe('chat tool catalog', () => {
         expect(injectPlanArgs('ugt_edit_agreement', { terms: { title: 'Revised', plan: { cid: 'other' } } }, plan, agreement))
             .toEqual({ terms: { title: 'Revised' }, plan: agreement.draftRef, expectedCid: agreement.cid });
         expect(() => injectPlanArgs('ugt_inspect_agreement', {})).toThrowError(expect.objectContaining({ code: 'no-working-agreement' }));
-        const [edit] = toModelTools([{ name: 'ugt_edit_agreement', inputSchema: { type: 'object', properties: {
-            plan: {}, expectedCid: {}, terms: { type: 'object', properties: { plan: {}, title: {} } } }, required: ['plan'] } }]);
+        const edit = toModelTools([{ name: 'ugt_edit_agreement', inputSchema: { type: 'object', properties: {
+            plan: {}, expectedCid: {}, terms: { type: 'object', properties: { plan: {}, title: {} } } }, required: ['plan'] } }]).at(-1);
         expect(edit.input_schema.properties.terms.properties.plan).toBeUndefined();
     });
     it('hides relay-owned current view and cursor from model parameters', () => {

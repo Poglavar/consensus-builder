@@ -121,6 +121,13 @@ export function setupChatRoute(app, pool, { env = process.env, store: suppliedSt
         await exclusive(req, async () => { if (conversation.turnInProgressSince) throw fail('turn_in_progress', 409); await store.remove(conversation.id); });
         res.status(204).end();
     }));
+    // Stops the running turn; its stream still ends normally, with whatever was already changed.
+    app.post('/chat/conversations/:id/stop', wrap(async (req, res) => {
+        await load(req);
+        const turn = running.get(req.params.id);
+        turn?.controller.abort();
+        res.status(202).json({ stopped: !!turn });
+    }));
     app.post('/chat/conversations/:id/undo', wrap(async (req, res) => {
         await load(req);
         const plan = await exclusive(req, () => store.undo(req.params.id));

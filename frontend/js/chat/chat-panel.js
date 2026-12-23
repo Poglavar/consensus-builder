@@ -7,7 +7,7 @@
     // until its animation ends, and the pointer his eyes follow.
     let moodHost = null, reaction = null, portraitSource = null, faceCount = 0, gazePoint = null, gazeFrame = 0;
     const t = (key, values) => win.i18n?.t?.(key, values) || key;
-    let host, scroller, greetingText, tipsTitle, tipList, tipButtons = [], tipKeys = '', messages, status, agreementStatus, agreementLink, total, input, sendButton, undoButton, newButton, conversationCopyButton, state = transcript.initial(), lastSynced = null, turnBaseRow = null, turnBaseCaptured = false, resetAfterTurn = false, operation = false;
+    let host, scroller, greetingText, tipsTitle, tipList, tipButtons = [], tipKeys = '', messages, status, agreementStatus, agreementLink, total, input, sendButton, stopButton, turnRequest = null, undoButton, newButton, conversationCopyButton, state = transcript.initial(), lastSynced = null, turnBaseRow = null, turnBaseCaptured = false, resetAfterTurn = false, operation = false;
     const records = () => win.proposalStorage?.getAllProposals?.() || win.proposals || win.currentProposals || [];
     const currentCity = () => win.CityConfigManager?.getCurrentCityId?.() || win.currentCityId || win.currentCity;
     const activeEditor = () => {
@@ -145,7 +145,11 @@
         const composer = node('div', 'chat-composer'); input = node('textarea', 'chat-input'); input.rows = 2; input.enterKeyHint = 'send'; input.placeholder = t('chat.placeholder'); input.setAttribute('aria-label', t('chat.placeholder'));
         sendButton = actionButton('chat.send', 'btn btn-primary btn-sm', () => send(input.value));
         input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); win.BusyControl.track(sendButton, () => send(input.value)).catch(showError); } });
-        composer.append(input, sendButton); scroller.append(greeting, messages);
+        stopButton = node('button', 'btn btn-quiet btn-sm chat-stop-button'); stopButton.type = 'button'; stopButton.hidden = true;
+        stopButton.setAttribute('aria-label', t('chat.stop')); stopButton.title = t('chat.stop');
+        const stopIcon = node('i', 'fas fa-stop'); stopIcon.setAttribute('aria-hidden', 'true'); stopButton.append(stopIcon);
+        stopButton.addEventListener('click', () => win.BusyControl.track(stopButton, stop).catch(showError));
+        composer.append(input, stopButton, sendButton); scroller.append(greeting, messages);
         root.append(scroller, status, agreementStatus, agreementLink, total, composer, controls);
         const saved = win.ChatClient.conversation(); if (saved) dispatch({ type: 'conversation', conversation: saved }); else render();
     }
@@ -214,16 +218,19 @@
             if (!conv) await startConversation();
             dispatch({ type: 'turn:start', text: value }); let planEvent = null, navigation = Promise.resolve(), navigationError = null;
             const turnKey = win.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-            const sendTurn = includeArtifact => win.ChatClient.turn(conv.id, { text: value,
-                language: win.i18n?.getLanguage?.() || 'en', turnKey, context: buildContext(includeArtifact) },
-                { onEvent(event) {
-                    if (['plan', 'view', 'selection'].includes(event.name) && editorBlocksChanges()) return;
-                    if (event.name === 'plan') planEvent = event;
-                    if (['view', 'selection'].includes(event.name)) navigation = navigation.then(async () => {
-                        if (!navigationError && !editorBlocksChanges()) await win.ChatNavigation.apply(event);
-                    }).catch(error => { navigationError = error; });
-                    dispatch({ type: 'event', event });
-                } });
+            const sendTurn = includeArtifact => {
+                turnRequest = { id: conv.id, controller: new AbortController() };
+                return win.ChatClient.turn(conv.id, { text: value,
+                    language: win.i18n?.getLanguage?.() || 'en', turnKey, context: buildContext(includeArtifact) },
+                    { signal: turnRequest.controller.signal, onEvent(event) {
+                        if (['plan', 'view', 'selection'].includes(event.name) && editorBlocksChanges()) return;
+                        if (event.name === 'plan') planEvent = event;
+                        if (['view', 'selection'].includes(event.name)) navigation = navigation.then(async () => {
+                            if (!navigationError && !editorBlocksChanges()) await win.ChatNavigation.apply(event);
+                        }).catch(error => { navigationError = error; });
+                        dispatch({ type: 'event', event });
+                    } });
+            };
             try { await sendTurn(false); }
             catch (error) {
                 if (error.status === 409 && error.code === 'conversation_city_mismatch') {
@@ -256,12 +263,19 @@
             showError(error);
         }
         finally {
-            operation = false; dispatch({ type: 'turn:end' });
+            operation = false; turnRequest = null; dispatch({ type: 'turn:end' });
             turnHasEditor = false;
             turnBaseRow = null; turnBaseCaptured = false;
             if (resetAfterTurn) { resetAfterTurn = false; await reset({ locked: true }); }
             else if (host?.closest('.map-sheet') && !host.closest('.map-sheet').hidden) input.focus({ preventScroll: true });
         }
+    }
+    // The server ends the turn and its stream, so a change it had already made still reaches the map. A
+    // turn it does not know (the request has not arrived, or the server restarted) is dropped here.
+    async function stop() {
+        const request = turnRequest; if (!request) return;
+        const result = await win.ChatClient.stop(request.id).catch(() => null);
+        if (!result?.stopped) request.controller.abort(Object.assign(new Error('Stopped.'), { code: 'aborted' }));
     }
     async function applyPlan(event, kind = 'edit') {
         if (editorBlocksChanges()) return;
@@ -342,7 +356,7 @@
             if (message.role === 'agent') { const avatar = node('i', 'cb-avatar-hippodamus'); avatar.setAttribute('aria-hidden', 'true'); author.append(avatar); }
             author.append(t(message.role === 'user' ? 'chat.roles.you' : 'chat.roles.agent'));
             article.append(author);
-            if (message.text) article.append(node('p', '', message.text));
+            if (message.text || message.errorKey) article.append(node('p', '', message.text || t(message.errorKey)));
             if (message.pending) article.append(workingSketch());
             if (state.conversation?.debugCosts === true && message.steps?.length) {
                 const details = node('details', 'chat-steps'), key = String(message.id), summary = node('summary', '', t('chat.steps.other', { count: message.steps.length })), list = node('ol');
@@ -364,10 +378,12 @@
         showMood();
         if (focused) [...messages.querySelectorAll('.chat-option')].find(button => button.dataset.chatOptionKey === focused)?.focus({ preventScroll: true });
         // While a turn runs, the pending reply's sketch says so (its label is read out from the log).
-        status.textContent = state.pending ? '' : state.error ? t(state.error.key || transcript.errorKey(state.error.code, state.error.status)) : '';
+        // An error the turn itself reported stands in the conversation.
+        status.textContent = state.pending || state.messages.at(-1)?.errorKey ? '' : state.error ? t(state.error.key || transcript.errorKey(state.error.code, state.error.status)) : '';
         total.hidden = state.conversation?.debugCosts !== true || !state.totals.turns;
         total.textContent = !total.hidden ? t('chat.sessionTotal', { cost: formatCost(state.totals.spentUsd) }) : '';
         conversationCopyButton.disabled = !serializeConversation();
+        stopButton.hidden = !state.pending;
         input.disabled = !!state.pending || operation; sendButton.disabled = !!state.pending || operation;
         tipButtons.forEach(button => { button.disabled = !!state.pending || operation; });
         undoButton.disabled = !!activeEditor() || !state.lastPlan?.applied || !!state.pending || operation; newButton.disabled = !!state.pending || operation;
@@ -410,7 +426,7 @@
         tipsTitle.textContent = t('chat.tips.title');
         tipButtons.forEach(button => { button.textContent = t(button.dataset.chatTipKey); });
         input.placeholder = t('chat.placeholder'); input.setAttribute('aria-label', t('chat.placeholder'));
-        sendButton.textContent = t('chat.send'); undoButton.textContent = t('chat.undo'); newButton.textContent = t('chat.newConversation'); agreementLink.textContent = t('chat.reviewAgreement');
+        sendButton.textContent = t('chat.send'); stopButton.setAttribute('aria-label', t('chat.stop')); stopButton.title = t('chat.stop'); undoButton.textContent = t('chat.undo'); newButton.textContent = t('chat.newConversation'); agreementLink.textContent = t('chat.reviewAgreement');
         conversationCopyButton.setAttribute('aria-label', t('chat.copyConversation')); conversationCopyButton.title = t('chat.copyConversation');
         messages.setAttribute('aria-label', t('chat.title')); render();
     });

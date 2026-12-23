@@ -4,6 +4,8 @@ import { contextBlock } from '../chat/system-prompt.js';
 import { createMcpDiscoveryTools } from '../agents/mcp-discovery.js';
 import { READ_SELECTION_PAGE_BYTES, selectionPage, SELECTION_PAGE_BYTES } from '../chat/navigation.js';
 import { compactForModel } from '../chat/tool-results.js';
+import { savedHistory } from '../chat/history.js';
+import { createOpenAIModelCaller } from '../chat/openai.js';
 
 const tool = (name, input = {}, id = 't1') => ({ type: 'tool_use', id, name, input });
 const model = (...responses) => vi.fn(async () => responses.shift());
@@ -186,6 +188,28 @@ describe('chat turn runner', () => {
         expect(recapped.messages[0].content).toContain('{"person":"Draw a park"},{"agent":"The park is on the map."}');
         const never = await runTurn({ ...base, conversation: { messages: old }, callModel: accepts(0), callTool: vi.fn() });
         expect(never.outcome.code).toBe('context-limit'); expect(never.modelCalls).toBe(0);
+    });
+    it('loads the agreement tools when asked and keeps them for the conversation', async () => {
+        const mcpTools = { tools: ['ugt_find_place', 'ugt_draft_agreement'].map(name => ({ name, inputSchema: { type: 'object', properties: {} } })) };
+        const listed = [], callModel = responses => vi.fn(async ({ tools }) => { listed.push(tools.some(row => row.name === 'ugt_draft_agreement')); return responses.shift(); });
+        const first = await runTurn({ ...base, mcpTools, callModel: callModel([{ content: [tool('open_agreement_tools')] }, { content: [{ type: 'text', text: 'Which terms?' }] }]), callTool: vi.fn() });
+        expect(listed).toEqual([false, true]);
+        await runTurn({ ...base, mcpTools, conversation: { messages: first.messages }, callModel: callModel([{ content: [{ type: 'text', text: 'Ready.' }] }]), callTool: vi.fn() });
+        expect(listed.at(-1)).toBe(true);
+    });
+    it('shows the model a rendered plan and stores only its description', async () => {
+        const png = { type: 'image', mimeType: 'image/png', data: 'cGl4ZWxz' };
+        const callModel = model({ content: [tool('ugt_render_preview')] }, { content: [{ type: 'text', text: 'It looks right.' }] });
+        const result = await runTurn({ ...base, conversation: { plan: { draftRef: 'http://localhost/plan', cid: 'p' } }, callModel,
+            callTool: vi.fn(async () => ({ structuredContent: { ready: true, metrics: { width: 800 } }, content: [png] })) });
+        const [block] = callModel.mock.calls[1][0].messages.at(-2).content;
+        expect(block.content[1]).toEqual({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: png.data } });
+        const client = { responses: { inputTokens: { count: async () => ({ input_tokens: 1 }) }, create: vi.fn(async () => ({ output: [] })) } };
+        await createOpenAIModelCaller({ client, model: 'test' })({ messages: result.messages });
+        expect(client.responses.create.mock.calls[0][0].input.find(item => item.type === 'function_call_output').output[1])
+            .toEqual({ type: 'input_image', image_url: 'data:image/png;base64,cGl4ZWxz', detail: 'auto' });
+        const saved = JSON.stringify(savedHistory(result.messages, []));
+        expect(saved).toContain('width'); expect(saved).not.toContain(png.data);
     });
     it('asks again after an empty reply and never sends a blank one', async () => {
         const again = await runTurn({ ...base, callModel: model({ stop_reason: 'max_tokens', content: [] }, { content: [{ type: 'text', text: 'Here.' }] }), callTool: vi.fn() });

@@ -48,6 +48,16 @@ describe('chat transcript reducer', () => {
         expect(chat.errorKey('map_command_failed')).toBe('chat.errors.mapCommand');
         expect(chat.errorKey('stream_error')).toBe('chat.errors.stream');
     });
+    it('names what ended a turn instead of showing the server\'s English', () => {
+        let state = chat.reduce(chat.initial(), { type: 'turn:start', text: 'Draw a town' });
+        state = chat.reduce(state, { type: 'event', event: { name: 'error', code: 'step_limit', message: 'I reached the step limit.' } });
+        expect(state.messages.at(-1)).toMatchObject({ text: '', errorKey: 'chat.errors.stepLimit' });
+        expect(chat.errorKey('context-limit')).toBe('chat.errors.conversationLimit');
+        expect(chat.errorKey('conversation_turn_limit', 429)).toBe('chat.errors.conversationLimit');
+        expect(chat.errorKey('rate_limited_quota', 429)).toBe('chat.errors.dailyLimit');
+        expect(chat.errorKey('rate_limited_cooldown', 429)).toBe('chat.errors.rateLimited');
+        expect(chat.errorKey('aborted')).toBe('chat.errors.stopped');
+    });
     it('does not mutate prior state and resets conversation totals', () => {
         const original = chat.initial();
         const changed = chat.reduce(original, { type: 'conversation', conversation: { id: 'c1' } });

@@ -295,6 +295,25 @@ describe('chat conversation routes', () => {
         expect(settled.result.events[1].data).toMatchObject({ cid: 'new-plan-cid', draftRef: 'https://mcp.example/plan-draft' });
     });
 
+    it('stops a running turn and still ends its stream with what it had changed', async () => {
+        let entered; const ready = new Promise(resolve => { entered = resolve; });
+        const callModel = vi.fn(async () => ({ stop_reason: 'tool_use', usage: {}, content: [{ type: 'tool_use', id: 't', name: 'ugt_draft_space', input: { city: 'london', spaceKind: 'park' } }] }));
+        const callTool = vi.fn(async (_name, _args, { signal }) => {
+            entered(); await new Promise(resolve => signal.addEventListener('abort', resolve, { once: true }));
+            return { structuredContent: { plan: { draftRef: 'https://mcp.example/d', cid: 'new-plan' }, placement: { status: 'placed' } } };
+        });
+        callTool.listTools = async () => [{ name: 'ugt_draft_space', inputSchema: { type: 'object', properties: {} } }];
+        const { app } = makeHarness({ defaultRunner: true, callModel, callTool });
+        const stop = () => auth(request(app).post('/chat/conversations/conv-1/stop')).send({});
+        expect((await stop()).body).toEqual({ stopped: false });
+        const running = turn(app, 'conv-1', body({ turnKey: '00000000-0000-4000-8000-000000000047' })).then(response => response);
+        await ready;
+        expect((await stop()).body).toEqual({ stopped: true });
+        const events = parseSse((await running).text);
+        expect(events.map(event => event.name)).toEqual(['step', 'plan', 'error']);
+        expect(events.at(-1).data.code).toBe('aborted');
+        expect((await request(app).post('/chat/conversations/conv-1/stop').set('authorization', `Bearer ${'b'.repeat(64)}`).send({})).status).toBe(404);
+    });
     it('charges an interrupted model call at one call\'s maximum, not the whole turn\'s', async () => {
         const runTurn = async ({ callModel: model }) => { await model({}); return { plan: null, planHistory: [], messages: [], steps: [], usage: { input_tokens: 10 }, costUsd: 0.002,
             planChanged: false, agreementChanged: false, usageUncertain: true, outcome: { type: 'error', code: 'aborted', message: 'The turn was cancelled.' } }; };

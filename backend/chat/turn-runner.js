@@ -1,4 +1,4 @@
-import { ACTIVE_EDITOR_TOOL_ALLOWLIST, CHAT_TOOL_ALLOWLIST, injectPlanArgs, restrictHelpTopic, toModelTools } from './tool-catalog.js';
+import { ACTIVE_EDITOR_TOOL_ALLOWLIST, AGREEMENT_TOOLS, CHAT_TOOL_ALLOWLIST, injectPlanArgs, OPEN_AGREEMENT_TOOLS, RELAY_TOOLS, restrictHelpTopic, toModelTools } from './tool-catalog.js';
 import { agreementFromResult, compactForModel, planFromResult, summarizeStep } from './tool-results.js';
 import { contextBlock, SYSTEM_PROMPT } from './system-prompt.js';
 import { injectMapArgs, navigationResult, READ_SELECTION_PAGE_BYTES, selectionPage } from './navigation.js';
@@ -27,7 +27,10 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
     const addUsage = value => { for (const key of Object.keys(usage)) usage[key] += Number(value?.[key]) || 0; totalCost = costUsd(usage, prices); };
     const listed = mcpTools || await callTool.listTools?.() || conversation.mcpTools || [];
     const editorActive = !!context.activeEditor;
-    const toolList = toModelTools(Array.isArray(listed) ? listed : listed.tools || [], { activeEditor: editorActive });
+    // Once a conversation has turned to agreements it keeps their tools.
+    let agreementTools = !!agreement || messages.some(message => toolBlock(message.content).some(block => [OPEN_AGREEMENT_TOOLS, ...AGREEMENT_TOOLS].includes(block.name)));
+    const listTools = () => toModelTools(Array.isArray(listed) ? listed : listed.tools || [], { activeEditor: editorActive, agreements: agreementTools });
+    let toolList = listTools();
     const modelCall = async closing => {
         for (let step = 0; ;) {
             modelCalls++;
@@ -77,7 +80,7 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
             continue;
         }
         const use = uses[0], name = use.name, input = use.input || {};
-        const turnTools = editorActive ? ACTIVE_EDITOR_TOOL_ALLOWLIST : [...CHAT_TOOL_ALLOWLIST, 'ask_person', 'read_selection', 'undo_last_change', 'undo_last_agreement_change'];
+        const turnTools = editorActive ? ACTIVE_EDITOR_TOOL_ALLOWLIST : [...CHAT_TOOL_ALLOWLIST, ...RELAY_TOOLS.map(tool => tool.name)];
         if (!turnTools.includes(name)) {
             const code = editorActive ? 'editor-active' : 'tool-not-available';
             const message = editorActive
@@ -99,6 +102,14 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
             const selection = mapContext.selection || {};
             const reply = { ok: true, parcelSourceId: selection.parcelSourceId || mapContext.parcelSourceId || null,
                 ...selectionPage(selection.parcelIds, input.offset, READ_SELECTION_PAGE_BYTES) };
+            messages.push({ role: 'user', content: [toolResultBlock(use.id, JSON.stringify(reply))] });
+            steps.push({ n, tool: name, ok: true, ms: 0 });
+            emit('step', { n, tool: name, summary: summarizeStep(name, input, reply), ok: true });
+            continue;
+        }
+        if (name === OPEN_AGREEMENT_TOOLS) {
+            agreementTools = true; toolList = listTools();
+            const reply = { ok: true, tools: AGREEMENT_TOOLS };
             messages.push({ role: 'user', content: [toolResultBlock(use.id, JSON.stringify(reply))] });
             steps.push({ n, tool: name, ok: true, ms: 0 });
             emit('step', { n, tool: name, summary: summarizeStep(name, input, reply), ok: true });
@@ -169,7 +180,9 @@ export async function runTurn({ conversation = {}, text = '', context = {}, call
         const ms = Math.max(0, now() - toolStarted);
         steps.push({ n, tool: name, ok, ...(ok ? {} : { code: parsed.code || 'tool-error' }), ms });
         emit('step', { n, tool: name, summary: summarizeStep(name, args, result), ok, ...(!ok ? { code: parsed.code || 'tool-error' } : {}) });
-        messages.push({ role: 'user', content: [toolResultBlock(use.id, compact, !ok)] });
+        const image = ok ? result?.content?.find?.(block => block.type === 'image') : null;
+        messages.push({ role: 'user', content: [toolResultBlock(use.id, image
+            ? [{ type: 'text', text: compact }, { type: 'image', source: { type: 'base64', media_type: image.mimeType, data: image.data } }] : compact, !ok)] });
         if (wasAborted) { outcome = err('The turn was cancelled.', 'aborted'); break; }
     }
     if (!outcome) outcome = err('The turn could not be completed.', 'turn-incomplete');

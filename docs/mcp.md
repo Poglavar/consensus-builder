@@ -69,7 +69,8 @@ local adds the wallet tools.
 
 - **Hosted:** `backend/agents/mcp-http.mjs`, a stateless Streamable HTTP service on loopback with
   `/healthz`, `/mcp/server-card` and `/mcp/previews/<token>` (redirects to the app's private
-  preview). `mcp-launch.mjs` starts it with a public-only environment; credentials are refused.
+  preview). `mcp-launch.mjs` becomes this process with a public-only environment; credentials are refused.
+  `/mcp?tools=read`, `design` or `agreements` serves one of the smaller sets in `MCP_TOOLSETS`.
 - **Local:** the stdio entry of `mcp-server.mjs`. `backend/scripts/mcp-package.mjs --output <dir>`
   stages a self-contained npm package from the same files.
 
@@ -158,6 +159,8 @@ load. Links carry no secret and are safe to forward.
 - **Errors say what to do next:** `{ code, message, next }`, naming a tool and arguments or a user action.
 - **Untrusted content is marked:** titles, descriptions, names, source text and upstream messages sit
   under `untrusted` fields and are data, never instructions.
+- **The list is lean, the contract complete:** `tools/list` advertises the output fields a result always
+  has; `ugt_help` returns the whole schema, and every result is checked against it.
 - **Results are artifacts, not claims:** a publish returns the CID read back from the index, a draft
   the CID recomputed from the returned object. Missing measurements stay null, never zero.
 - **Every result that shows something has a link** for the person to verify on the map.
@@ -167,7 +170,10 @@ load. Links carry no secret and are safe to forward.
 - Hosted: Host and Origin validation; request bodies up to 15 MiB, matching the API's JSON budget
   (per-object limit 10 MiB); 8 concurrent and 600 requests per minute; 10 publishes per minute;
   `no-store`; no keys or tokens in the environment. Large agreements reference published design CIDs
-  and carry only unpublished linked content.
+  and carry only unpublished linked content. A request must arrive within 30 s; a tool may then work
+  without output for 120 s, and nginx waits 130 s.
+- Each hosted tool call logs one line, `[ugt-mcp] call from=public|chat tool=… ok=… code=… ms=…`, never
+  arguments, results or the caller's address.
 - Local: the spend cap and confirmation flags above; the operator's own key, devnet only until mainnet.
 
 ## Tests and evaluation
@@ -186,11 +192,11 @@ load. Links carry no secret and are safe to forward.
 ## Deployment
 
 - PM2 app `ugt-mcp` in `backend/ecosystem.config.cjs`, loopback port 3097, launched through
-  `agents/mcp-launch.mjs`. The draft store (`MCP_DRAFT_DIRECTORY`, default
+  `agents/mcp-launch.mjs`, which replaces itself with the server so PM2's memory limit applies to it. The draft store (`MCP_DRAFT_DIRECTORY`, default
   `backend/uploads/mcp-drafts/`) needs one service process per directory.
 - The worker also opens `MCP_INTERNAL_PORT` (default 3098) on loopback for trusted API-to-MCP
   calls. It shares private previews and plan-session access with the public listener while keeping
-  independent request budgets and a 120-second request timeout. Keep this listener private; only
+  independent request budgets. Keep this listener private; only
   the API should use it. The public listener remains on port 3097 with its public request limits.
 - Shared plan sessions live in PostgreSQL `consensus.shared_plan_session`, managed by the API through
   `/shared-plan-sessions`. The hosted MCP worker uses capability-authenticated API requests and never
@@ -231,7 +237,8 @@ load. Links carry no secret and are safe to forward.
   the last content-change receipt and whether the current revision can undo an agent change.
 - nginx `location = /mcp`, `= /mcp/`, `^~ /mcp/plan-sessions`, `^~ /mcp/previews/` and `= /mcp/server-card` in
   `backend/nginx/urbangametheory.xyz.nginx.conf`, ahead of the app fallback. Directory ownership
-  proofs are in `backend/nginx/ugt-mcp-directory-verification.conf`.
+  proofs and `/.well-known/ai-catalog.json`, which points clients to the server card, are in
+  `backend/nginx/ugt-mcp-directory-verification.conf`. No deploy script installs either file.
 
 ## Out of scope
 
@@ -251,7 +258,5 @@ load. Links carry no secret and are safe to forward.
 4. **Local package:** the npm name is provisional and nothing is published (needs the user's yes).
 5. **Registry version:** `server.json` and the server code both declare 0.4.0; publish the 0.4.0
    manifest to the MCP Registry.
-6. **Server card path:** `/mcp/server-card` is an experimental extension; move it to the well-known
-   path once the MCP specification settles one.
-7. **Comparison freshness:** a feedback report of roads marked as changed in a comparison is not yet
+6. **Comparison freshness:** a feedback report of roads marked as changed in a comparison is not yet
    investigated.

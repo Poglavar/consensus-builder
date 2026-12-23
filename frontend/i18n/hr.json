@@ -11314,6 +11314,7 @@
         "agreementStale": "Ovaj je sporazum za stariju verziju plana. Zatražite novi sporazum za trenutačni plan.",
         "placeholder": "Što želite promijeniti?",
         "send": "Pošalji",
+        "stop": "Zaustavi",
         "undo": "Poništi promjenu plana",
         "newConversation": "Novi razgovor",
         "copyReply": "Kopiraj odgovor",
@@ -11348,7 +11349,14 @@
             "rateLimited": "Pričekajte prije slanja nove poruke.",
             "unavailable": "Usluga chata nije dostupna.",
             "stream": "Odgovor je prekinut. Pokušajte ponovno.",
-            "mapCommand": "Nije moguće izvršiti naredbu na karti. Promjene dizajna nisu primijenjene."
+            "mapCommand": "Nije moguće izvršiti naredbu na karti. Promjene dizajna nisu primijenjene.",
+            "stopped": "Zaustavljeno.",
+            "stepLimit": "Za ovo je trebalo više koraka nego što jedna poruka dopušta. Dosad napravljeno je sačuvano; zatražite nastavak.",
+            "conversationLimit": "Ovaj je razgovor dosegnuo ograničenje. Započnite novi razgovor; karta ostaje kakva jest.",
+            "dailyLimit": "Dosegnuli ste današnje ograničenje chata. Pokušajte ponovno sutra.",
+            "inProgress": "Vaša se posljednja poruka još obrađuje. Pričekajte trenutak.",
+            "noAnswer": "Ovaj put nema odgovora. Pokušajte ponovno ili tražite jednu po jednu promjenu.",
+            "refused": "Mogu pomoći samo s oblikovanjem u ovoj aplikaciji."
         }
     },
     "agentCity": {

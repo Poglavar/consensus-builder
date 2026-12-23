@@ -130,6 +130,12 @@ describe('intent design artifacts', () => {
         } } });
         await expect(refusing.draftSpace({ city: 'london', outline: large, spaceKind: 'park' })).rejects.toMatchObject({ code: 'too-many-parcels', field: 'site',
             status: 413, constraints: { maximumParcels: 5000 }, next: { action: expect.stringMatching(/smaller site/) } });
+        const sourceless = createMcpDraftTools({ appOrigin: 'https://app.example', read: { ...read, request: async path => {
+            if (path === '/streets/near') return { features: [] };
+            throw Object.assign(new Error('Source returned HTTP 400'), { code: 'http-400', status: 400, upstream: { error: 'Choose an explicit parcel source.', code: 'invalid-parcel-source' } });
+        } } });
+        await expect(sourceless.draftSpace({ city: 'zagreb', outline: site, spaceKind: 'park' })).rejects.toMatchObject({ code: 'invalid-parcel-source', field: 'parcelSourceId',
+            next: { tool: 'ugt_list_sources', action: expect.stringContaining('ugt_list_sources') } });
     });
     it('regenerates an exact layout member in place and refuses stale or unrelated replacement conflicts', async () => {
         const neighbor = { type: 'Polygon', coordinates: [[[-0.099, 51.5], [-0.098, 51.5], [-0.098, 51.501], [-0.099, 51.501], [-0.099, 51.5]]] };

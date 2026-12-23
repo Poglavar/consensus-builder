@@ -29,7 +29,7 @@ function panel(initialEditor = editorSummary) {
         handleSharedDesignRoute: vi.fn(),
         BusyControl: { track: (_button, action) => action() }
     };
-    vm.runInNewContext(source, { window, document, URL });
+    vm.runInNewContext(source, { window, document, URL, AbortController });
     const root = document.createElement('div'); document.body.append(root);
     window.ChatPanel.mount(root);
     return { window, document, root, setEditor(value) {
@@ -55,6 +55,27 @@ function expectNoMapChanges(window) {
 }
 
 describe('chat beside an active editor', () => {
+    it('stops a running turn through the server, or drops a turn the server does not know', async () => {
+        for (const stopped of [true, false]) {
+            const { window, root } = panel(null);
+            let end;
+            window.ChatClient.stop = vi.fn(async () => { if (stopped) end.server(); return { stopped }; });
+            window.ChatClient.turn.mockImplementation((_id, _body, { onEvent, signal }) => new Promise((resolve, reject) => {
+                end = { server() { onEvent({ name: 'error', code: 'aborted', message: 'The turn was cancelled.', turns: 1 }); resolve(); } };
+                signal.addEventListener('abort', () => reject(signal.reason));
+            }));
+            const button = root.querySelector('.chat-stop-button');
+            expect(button.hidden).toBe(true);
+            const sent = window.ChatPanel.send('Draw a town');
+            await vi.waitFor(() => expect(window.ChatClient.turn).toHaveBeenCalled());
+            expect(button.hidden).toBe(false);
+            button.dispatchEvent({ type: 'click' });
+            await sent;
+            expect(window.ChatClient.stop).toHaveBeenCalledWith('conversation');
+            expect(window.ChatPanel.state().error).toMatchObject({ code: 'aborted', key: 'chat.errors.stopped' });
+            expect(button.hidden).toBe(true);
+        }
+    });
     it('sends the current editor summary and renders help while ignoring stale mutation events', async () => {
         const { window, root } = panel();
         window.ChatClient.turn.mockImplementation(async (_id, body, { onEvent }) => {

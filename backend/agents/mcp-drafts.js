@@ -71,6 +71,8 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
                 { action: 'Choose a smaller site or fewer parcels, or split the plan into several designs.' }), { field: 'site', constraints: { maximumParcels: MAX_SOURCE_BINDING_PARCELS }, status: error.status, upstream: error.upstream });
             if (code === 'parcel-source-area-limit') throw Object.assign(fail(code, 'The parcel source cannot be read for a site this large.',
                 { action: 'Choose a smaller site, or split the plan into several designs.' }), { field: 'site', status: error.status, upstream: error.upstream });
+            if (code === 'invalid-parcel-source') throw Object.assign(fail(code, 'This city needs an explicit parcelSourceId.',
+                { tool: 'ugt_list_sources', arguments: { abstraction: 'parcels' }, action: 'List the parcel sources of the city with ugt_list_sources, then retry with the id as parcelSourceId.' }), { field: 'parcelSourceId', status: error.status, upstream: error.upstream });
             if (code === 'invalid-site') throw Object.assign(fail(code, 'The server cannot bind this site; its reason is in the upstream answer.',
                 { action: 'Correct the site as the upstream reason says (a WGS84 Polygon or MultiPolygon within the vertex and extent limits), then retry.' }), { field: 'site', status: error.status, upstream: error.upstream });
             throw error;

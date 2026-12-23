@@ -19,9 +19,13 @@
             return lines.filter(Boolean).join('\n');
         }).filter(Boolean).join('\n\n');
     }
+    const ERROR_KEYS = { aborted: 'stopped', step_limit: 'stepLimit', conversation_turn_limit: 'conversationLimit', 'context-limit': 'conversationLimit',
+        rate_limited_quota: 'dailyLimit', turn_in_progress: 'inProgress', 'empty-reply': 'noAnswer', refused: 'refused',
+        'model-unavailable': 'unavailable', 'token-count-failed': 'unavailable' };
     function errorKey(code, status) {
         if (code === 'map_command_failed') return 'chat.errors.mapCommand';
         if (code === 'budget_exhausted' || status === 402) return 'chat.errors.budget';
+        if (Object.hasOwn(ERROR_KEYS, code || '')) return `chat.errors.${ERROR_KEYS[code]}`;
         if (String(code || '').startsWith('rate_limited') || status === 429) return 'chat.errors.rateLimited';
         if (status >= 500 || ['unavailable', 'budget_check_failed'].includes(code)) return 'chat.errors.unavailable';
         return 'chat.errors.stream';
@@ -74,11 +78,12 @@
                 else if (Number.isFinite(message.costUsd)) next.totals.spentUsd += message.costUsd;
             } else if (event.name === 'error') {
                 if (next.conversation) next.conversation = { ...next.conversation, debugCosts: event.debugCosts === true };
-                message.code = event.code || 'stream_error'; message.text = event.message || '';
+                message.code = event.code || 'stream_error'; message.text = '';
                 if (event.turnCostUsd != null) message.costUsd = Number(event.turnCostUsd);
                 if (Number.isFinite(Number(event.turns))) next.totals.turns = Number(event.turns);
                 if (Number.isFinite(Number(event.conversationSpentUsd))) next.totals.spentUsd = Number(event.conversationSpentUsd);
-                message.pending = false; next.pending = false; next.error = { code: message.code, status: event.status };
+                message.pending = false; next.pending = false;
+                message.errorKey = errorKey(message.code, event.status); next.error = { code: message.code, status: event.status, key: message.errorKey };
             }
             break;
         }

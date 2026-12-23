@@ -11284,6 +11284,7 @@
         "agreementStale": "Este acuerdo corresponde a una versión anterior del plan. Pide un acuerdo nuevo para el plan actual.",
         "placeholder": "¿Qué quieres cambiar?",
         "send": "Enviar",
+        "stop": "Detener",
         "undo": "Deshacer cambio del plan",
         "newConversation": "Nueva conversación",
         "copyReply": "Copiar respuesta",
@@ -11316,7 +11317,14 @@
             "rateLimited": "Espera antes de enviar otro mensaje.",
             "unavailable": "El servicio de chat no está disponible.",
             "stream": "La respuesta se interrumpió. Puedes volver a intentarlo.",
-            "mapCommand": "No se pudo completar el comando del mapa. No se aplicaron los cambios del diseño."
+            "mapCommand": "No se pudo completar el comando del mapa. No se aplicaron los cambios del diseño.",
+            "stopped": "Detenido.",
+            "stepLimit": "Esto necesitó más pasos de los que permite un mensaje. Lo hecho hasta ahora se conserva; pide que continúe.",
+            "conversationLimit": "Esta conversación llegó a su límite. Empieza una nueva; tu mapa queda como está.",
+            "dailyLimit": "Alcanzaste el límite de chat de hoy. Vuelve a intentarlo mañana.",
+            "inProgress": "Tu último mensaje aún se está procesando. Espera un momento.",
+            "noAnswer": "Esta vez no hubo respuesta. Inténtalo de nuevo o pide un cambio cada vez.",
+            "refused": "Solo puedo ayudar con el diseño en esta aplicación."
         }
     },
     "agentCity": {

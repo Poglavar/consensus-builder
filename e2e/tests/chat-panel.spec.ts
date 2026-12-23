@@ -113,6 +113,48 @@ test('chat panel sends a turn and announces the streamed reply @core', async ({ 
   await expect(page.locator('#chat-button')).toBeFocused();
 });
 
+test('a running turn can be stopped, and its end is explained in the page language @core', async ({ mockApi: page }) => {
+  await stubBasemapTiles(page);
+  let release = () => {};
+  const stopped = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/chat/conversations', async route => {
+    if (route.request().method() !== 'POST') return route.fallback();
+    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'conv-stop', city: route.request().postDataJSON().city, expiresAt: new Date(Date.now() + 60_000).toISOString() }) });
+  });
+  await page.route('**/chat/conversations/conv-stop/turns', async route => {
+    await stopped;
+    await route.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream' }, body: 'event: error\ndata: {"code":"aborted","message":"The turn was cancelled.","turns":1}\n\n' });
+  });
+  await page.route('**/chat/conversations/conv-stop/stop', async route => {
+    await route.fulfill({ status: 202, contentType: 'application/json', body: '{"stopped":true}' });
+    release();
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await openCity(page);
+  await page.locator(selectors.chatButton).click();
+  const sheet = page.locator(selectors.chatSheet), composer = sheet.locator('.chat-input');
+  const stop = sheet.getByRole('button', { name: 'Stop', exact: true });
+  await expect(composer).toBeVisible();
+  await expect(stop).toBeHidden();
+  await composer.fill('Draw a whole town');
+  await composer.press('Enter');
+  await expect(stop).toBeVisible();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const [stopBox, sendBox, sheetBox] = await Promise.all([stop.boundingBox(), sheet.getByRole('button', { name: 'Send', exact: true }).boundingBox(), sheet.boundingBox()]);
+    expect(stopBox!.x + stopBox!.width).toBeLessThanOrEqual(sendBox!.x);
+    expect(sendBox!.x + sendBox!.width).toBeLessThanOrEqual(sheetBox!.x + sheetBox!.width);
+    if (process.env.CHAT_SHOTS) await sheet.screenshot({ path: `${process.env.CHAT_SHOTS}/chat-stop-${width}.png` });
+  }
+  await stop.focus();
+  await stop.press('Enter');
+  await expect(sheet.locator('.chat-message').last()).toContainText('Stopped.');
+  await expect(sheet.getByText('The turn was cancelled.')).toHaveCount(0);
+  await expect(stop).toBeHidden();
+  await expect(composer).toBeFocused();
+  if (process.env.CHAT_SHOTS) await sheet.screenshot({ path: `${process.env.CHAT_SHOTS}/chat-stopped.png` });
+});
+
 test('failed map navigation does not recover and apply the streamed plan @core', async ({ mockApi: page, baseURL }) => {
   test.setTimeout(120_000);
   await stubBasemapTiles(page);
