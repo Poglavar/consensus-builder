@@ -29,7 +29,7 @@ export async function mockPhotoTiles(page: Page) {
     bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: data.length, target: 34962 }],
     accessors: [{ bufferView: 0, componentType: 5126, count: positions.length / 3, type: 'VEC3', min: [-150,0,-150], max: [150,15,150] }],
   };
-  await page.route('https://api.cesium.com/v1/assets/*/endpoint**', route => route.fulfill({ json: {
+  await page.route('**/api/reality-mesh/endpoint?**', route => route.fulfill({ json: {
     type: '3DTILES', url: 'https://tiles.example.test/tileset.json', accessToken: 'fixture-token',
   } }));
   await page.route('https://tiles.example.test/tileset.json**', route => route.fulfill({ json: {

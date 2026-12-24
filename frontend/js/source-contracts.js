@@ -145,9 +145,9 @@
             unavailable: { description: 'A message: the source could not answer for this building and is asked again later.' } }, ['building'], true)),
         'read(buildings, { signal }) returns fact rows for every field the source has: a value row per fact, optionally a null row with a reason, or an `unavailable` row for a building it could not answer for. A missing value is never a default; a failed read throws.', ['buildings', 'options?']) };
 
-    operations['reality-mesh'] = { authentication: operation(obj({ accessToken: string('Private runtime access token; never persisted in source metadata.') }),
-        obj({ apiToken: string('Runtime authentication token.'), assetId: number('Provider asset id.') }),
-        'authentication({accessToken}) produces the native Cesium credentials at runtime; catalogue config contains only assetId.', ['options']) };
+    operations['reality-mesh'] = { authentication: operation(obj({}, [], true),
+        obj({ endpoint: string('Address that names the mesh provider for this session.', 'uri'), apiToken: string('Token sent with that request; empty, the shared API holds the keys.') }),
+        'authentication(global) resolves the shared endpoint that signs the tiles renderer in; global is injected runtime context, and no provider key is part of the source.', ['global? [runtime context]']) };
     operations['terrain-profile'].url = operation(obj({}, [], true), string('Resolved profile endpoint.', 'uri'),
         'url(global) resolves configured endpoint or runtime API base; global is injected runtime context.', ['global? [runtime context]']);
 
@@ -195,10 +195,10 @@
         'block-barriers': ['overpass-block-roads'], 'street-register': ['postgis-street-register'], 'street-identity': ['osm-tag-ref', 'postgis-street-register-match'],
         'planned-roads': ['postgis-road-reservations'], 'road-classification': ['postgis-road-classification'],
         trees: ['osm-decor-trees'], water: ['openfreemap-water'], ownership: ['http', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'hr-oss-public-fallback'],
-        'building-details': ['floor-plan-publication'], 'reality-mesh': ['cesium-ion-3dtiles'],
+        'building-details': ['floor-plan-publication'], 'reality-mesh': ['shared-mesh-endpoint'],
         'building-facts': ['record', 'wcs-surface-terrain', 'shared-building-facts']
     };
-    const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'shared-building-facts', 'cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
+    const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'shared-building-facts', 'shared-mesh-endpoint','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
         'ppv-land', 'osm-road-network', 'osm-street-frontage', 'postgis-street-register', 'osm-tag-ref', 'postgis-street-register-match', 'postgis-road-reservations', 'postgis-road-classification', 'osm-decor-trees',
         'floor-plan-publication', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'kz-nsdi-buildings', 'global-building-atlas', 'kz-municipal-zoning']);
     const requiredMethods = {

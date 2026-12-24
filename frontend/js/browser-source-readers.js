@@ -83,10 +83,17 @@
                 attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } })
     ] });
     const reality = Runtime.createRegistry({ abstraction: 'reality-mesh', runtime: 'browser', required: ['authentication'], adapters: {
-        'cesium-ion-3dtiles': { custom: false, create: config => ({
-            authentication: ({ accessToken }) => ({ apiToken: accessToken, assetId: config.assetId })
+        // The shared API (cadastre-data, /api/reality-mesh) holds the provider's key, says which provider serves the
+        // mesh (Google or Cesium ion) and counts the sessions. A local page may ask a local copy with `?sharedApi=`.
+        'shared-mesh-endpoint': { custom: false, create: config => ({
+            authentication: (global = root) => {
+                const page = global?.location;
+                const local = ['localhost', '127.0.0.1'].includes(page?.hostname) && new URLSearchParams(page.search).get('sharedApi');
+                const base = local && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/api$/.test(local) ? local : config.apiRoot;
+                return { endpoint: `${base}/reality-mesh/endpoint?app=${encodeURIComponent(config.app)}`, apiToken: '' };
+            }
         }) }
-    }, sources: [Runtime.source('reality-mesh', 'cesium-ion-3dtiles', { id: 'google-photorealistic', assetId: 2275207 })] });
+    }, sources: [Runtime.source('reality-mesh', 'shared-mesh-endpoint', { id: 'google-photorealistic', apiRoot: 'https://zagreb.lol/api', app: 'consensus-builder' })] });
     function loadTransit(source, options) {
         const canonical = source.abstraction ? source : Runtime.source('transit-alignments', 'static-geojson', source);
         if (canonical.kind === 'default') transit.register(canonical, { replace: true });
@@ -97,6 +104,6 @@
         terrainSource: global => terrain.source(selected('terrain-profile', 'dgu-dtm-20m', global)),
         terrainReader: global => terrain.open(selected('terrain-profile', 'dgu-dtm-20m', global)),
         basemap: (id, options) => basemaps.open(id).basemap(options),
-        realityAuthentication: (options, global) => reality.open(selected('reality-mesh', 'google-photorealistic', global)).authentication(options)
+        realityAuthentication: (global = root) => reality.open(selected('reality-mesh', 'google-photorealistic', global)).authentication(global)
     });
 });

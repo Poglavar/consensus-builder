@@ -313,7 +313,7 @@ These adapters retain their current provider contracts. They do not pretend to i
 
 Imagery server readers also expose `tileRequest(z,x,y)` and `image(spec)`; WMS additionally exposes `mapRequest(bbox,width,height)`. Request methods return guarded URL specifications. `image` returns `{bytes:Buffer,contentType,width,height,decoded?}`, marked `runtimeType: "Binary"` and `outputSchema:null`; image bytes and decoded image objects have no published JSON projection. Browser XYZ/WMS `tileUrl` is the gateway URL method for the same selected source. Basemap adapters have their separate `basemap` operation.
 
-The browser `reality-mesh/cesium-ion-3dtiles` adapter receives `authentication({accessToken})` in runtime context and returns `{apiToken,assetId}`. Only public `assetId` belongs in source config. Terrain additionally exposes `url(global)` to resolve its endpoint from configured metadata and runtime host context.
+The browser `reality-mesh/shared-mesh-endpoint` adapter's `authentication(global)` returns `{endpoint,apiToken}`: the shared API address that names the mesh provider, and an empty token, since the provider's key stays with that API. Source config holds its `apiRoot` and the `app` name the sessions are counted under. Terrain additionally exposes `url(global)` to resolve its endpoint from configured metadata and runtime host context.
 
 ## Verification of this refactor
 

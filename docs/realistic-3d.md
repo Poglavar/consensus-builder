@@ -17,10 +17,14 @@ our own geometry stays the editable, semantic layer on top of it.
   `TilesRenderer` with `CesiumIonAuthPlugin`, `ReorientationPlugin`, glTF/Draco and compression
   plugins. The camera far plane is clamped while tiles are shown so a tilted view does not
   stream the horizon.
-- **Source and token.** The tileset is the `reality-mesh` source `google-photorealistic`
-  (Cesium ion asset 2275207) in `frontend/js/browser-source-readers.js`. The ion access token is
-  client-side by design and lives in `photoreal-mode.js`; it was rotated on 2026-10-15 and is
-  scoped to asset 2275207 and the app's own origins.
+- **Source and key.** The tileset is the `reality-mesh` source `google-photorealistic` in
+  `frontend/js/browser-source-readers.js`. It asks the shared API
+  (`https://zagreb.lol/api/reality-mesh/endpoint?app=consensus-builder`, in the cadastre-data
+  repository), which holds the keys, says which provider serves the mesh (a direct Google key or
+  Cesium ion, asset 2275207), counts every session and refuses new ones past the month's limit.
+  The provider is switched there, for all apps at once, with `scripts/reality-mesh.mjs`; nothing
+  changes here. A page on localhost is served through Cesium ion. A local copy of the API is
+  used with `?sharedApi=http://localhost:<port>/api`.
 - **Supporting modules**, all loaded with the photo group: `photoreal-frame.js` (pure frame math
   from the reoriented true-metre tiles into the EPSG:3857 scene frame), `photoreal-ground.js`
   (bare-ground estimate from the sampled mesh), `photoreal-seam.js` (capping the mesh where it
@@ -49,15 +53,16 @@ billing account fetches them from Google and serves them under our ion token. Go
 sees an EEA billing address, so there is no 403. The Zagreb mesh exists and its coverage is
 confirmed; only the direct-API billing path is blocked.
 
-**Takeaway:** for any EEA city, use the ion path, never a direct Google key. Google's own
-`gmp-map-3d` element also still works in the EEA (Google renders it), as a fallback option.
+**Takeaway:** a direct Google key works for Zagreb and other EEA cities only from a billing
+account outside the EEA. Checked 2026-12-24: a key billed in Serbia served Zagreb's tiles.
+Google's own `gmp-map-3d` element also still works in the EEA (Google renders it).
 
 ## Free-tier limits and pricing
 
 Checked 2026-06-25; re-verify against the sources below before citing a number in a decision.
 Both paths give about 1,000 sessions a month free, but the licensing differs.
 
-**Path A, through Cesium ion (the current path).** It uses the ion Community (free) plan:
+**Path A, through Cesium ion.** It uses the ion Community (free) plan:
 
 - 1,000 Google Photorealistic 3D Tiles root tiles a month, the binding limit (about 1,000
   "open the photo view" events).
@@ -72,11 +77,12 @@ Both paths give about 1,000 sessions a month free, but the licensing differs.
   $3.30, above 5M $2.40.
 - A billable event is one root tileset request, about one user session, giving up to three
   hours of streaming; child tiles within the session are free and unlimited.
-- No non-commercial restriction, but EEA-blocked (see above).
+- No non-commercial restriction; needs a billing account outside the EEA (see above).
 - Daily cap: at most 10,000 root tileset queries a day.
 
-**The tension:** ion unlocks Zagreb but its free tier is non-commercial only; a direct key is
-commercial and cheap (about $6 per 1,000 sessions) but returns 403 for Zagreb.
+**The difference:** ion's free tier is non-commercial only and stops at 1,000 sessions; a direct
+key is commercial and about $6 per 1,000 sessions after the first 1,000. Google offers no monthly
+spending cap for it, so the shared API's own limit is what bounds the cost.
 
 ## Why we do not use Cesium OSM Buildings
 
@@ -99,13 +105,9 @@ terrain, so the question is purely "Google photoreal, yes or no, per city".
 
 ## Decision
 
-The app is not commercial yet, and we avoid paying for as long as possible:
-
-- Use Path A, the Cesium ion Community (free) plan, for all cities, so Zagreb and other EEA
-  cities work. 1,000 sessions a month is enough for development and demos.
+- All our apps get the mesh through the shared API, which can use either path and is switched in
+  one place. Its monthly limit for the direct Google key is about $10 worth of sessions.
 - Do not add Cesium OSM Buildings (redundant with our own extrusions).
-- Revisit licensing when the app goes commercial: either a paid ion plan (keeps Zagreb) or a
-  direct Google key (cheaper, but drop EEA cities or fall back to `gmp-map-3d`).
 
 ## Sources
 

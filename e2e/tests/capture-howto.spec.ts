@@ -788,7 +788,7 @@ test.describe('Capture how-to screenshots', () => {
     });
 
     // ============================================ REALISTIC / PHOTOREAL (prikazi-03)
-    // Google Photorealistic 3D Tiles via Cesium ion (token is baked into photoreal-mode.js).
+    // Google Photorealistic 3D Tiles, through the shared API's /api/reality-mesh.
     // A photoreal shot of bare city is pointless — the figure is about seeing YOUR proposal on the
     // real mesh — so a block of proposed buildings is applied first, on parcels away from the park.
     await shot('prikazi-03-realisticno', async () => {

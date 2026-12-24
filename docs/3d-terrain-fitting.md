@@ -21,7 +21,7 @@ Everything below is the fight to make the two surfaces meet cleanly.
 ## 2. How photoreal mode works (the setup you must understand)
 
 - **Renderer:** `frontend/js/photoreal-mode.js` streams Google Photorealistic 3D Tiles
-  (`3d-tiles-renderer` + Cesium ion asset 2275207) **into three-mode's own Three.js scene** — one
+  (`3d-tiles-renderer`, provider named by the shared API) **into three-mode's own Three.js scene** — one
   canvas, one renderer. There is no second engine. See `[[project_photoreal_three_port]]` memory.
 - **Frame:** three-mode's scene is EPSG:3857 — XY inflated by `1/cos(lat)`, **Z is true metres,
   Z-up**, origin `origin3857`. The proposal content is built by three-mode at **z ≈ 0** (a flat

@@ -122,13 +122,16 @@ describe('browser source readers', () => {
         expect(JSON.stringify(BrowserSources.basemaps.source('maptiler'))).not.toContain(key);
     });
 
-    it('returns reality-mesh auth context to the caller without cataloguing the access token', () => {
-        const token = 'runtime-token-marker';
-        expect(BrowserSources.realityAuthentication({ accessToken: token })).toEqual({ apiToken: token, assetId: 2275207 });
-        const catalogue = JSON.stringify(SourceRuntime.catalogue());
-        expect(catalogue).not.toContain(token);
-        expect(catalogue).toContain('google-photorealistic');
-        expect(BrowserSources.reality.adapters().find(adapter => adapter.id === 'cesium-ion-3dtiles').custom).toBe(false);
+    it('asks the shared API for the reality mesh, and a local copy of it on a local page only', () => {
+        const page = (hostname, search = '') => ({ location: { hostname, search } });
+        const shared = { endpoint: 'https://zagreb.lol/api/reality-mesh/endpoint?app=consensus-builder', apiToken: '' };
+        const local = '?sharedApi=http://localhost:3051/api';
+        expect(BrowserSources.realityAuthentication(page('urbangametheory.xyz'))).toEqual(shared);
+        expect(BrowserSources.realityAuthentication(page('urbangametheory.xyz', local))).toEqual(shared);
+        expect(BrowserSources.realityAuthentication(page('localhost', '?sharedApi=https://example.com/api'))).toEqual(shared);
+        expect(BrowserSources.realityAuthentication(page('localhost', local)).endpoint)
+            .toBe('http://localhost:3051/api/reality-mesh/endpoint?app=consensus-builder');
+        expect(BrowserSources.reality.adapters().find(adapter => adapter.id === 'shared-mesh-endpoint').custom).toBe(false);
     });
 
     it('keeps configured source identities and public configuration separate from runtime context', () => {
@@ -139,9 +142,8 @@ describe('browser source readers', () => {
         expect(terrain.config).toMatchObject({ source: 'dgu-dtm-20m', datum: 'EVRF2000', path: '/terrain/profile' });
         expect(photon.config.endpoint).toBe('https://photon.komoot.io/api/');
         expect(BrowserSources.geocoding.adapters().find(adapter => adapter.id === 'photon').custom).toBe(true);
-        expect(BrowserSources.reality.source('google-photorealistic')).toMatchObject({ kind: 'default', adapter: 'cesium-ion-3dtiles' });
+        expect(BrowserSources.reality.source('google-photorealistic')).toMatchObject({ kind: 'default', adapter: 'shared-mesh-endpoint' });
         const serialized = JSON.stringify(SourceRuntime.catalogue());
         expect(serialized).not.toContain('runtime-context-marker');
-        expect(serialized).not.toContain('runtime-token-marker');
     });
 });

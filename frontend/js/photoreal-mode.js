@@ -1,4 +1,4 @@
-// Photorealistic base layer: streams Google Photorealistic 3D Tiles (brokered by Cesium ion)
+// Photorealistic base layer: streams Google Photorealistic 3D Tiles (provider named by the shared API)
 // straight into three-mode's OWN scene via 3d-tiles-renderer — no second renderer, no Cesium.
 // Ported from zagreb-isochrone's photoreal sim (station-3d/world/photoreal.js): same tile
 // stack, same seating technique, adapted to this app's scene frame (EPSG:3857 — XY inflated
@@ -8,10 +8,6 @@
 (function () {
     'use strict';
 
-    // Cesium ion access token (client-side by design) — ion only brokers the Google tileset;
-    // no Cesium code runs. Same token + asset as the isochrone sim.
-    // Rotated 2026-10-15: this token is scoped to asset 2275207 and to the zagreb.lol / urbangametheory.xyz origins.
-    const ION_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IjByd19iYkpMaW1yWU1aVWciLCJqdGkiOiJiNGU3YWZiMy02YjQ4LTQ3MjQtOWY2YS0yZmM2YTMyZjI5YjEiLCJpZCI6NDI0MDY3LCJzdWIiOiJwb2dsYXZhciIsImlzcyI6Imh0dHBzOi8vYXBpLmNlc2l1bS5jb20iLCJhdWQiOiJ6YWdyZWItbG9sIHBob3RvcmVhbCByZXN0cmljdGVkIDIwMjYtMTAiLCJpYXQiOjE3OTIwNjE2ODF9.ZTMHuX13FJ-HojChWk1Ip7V9gDBkRGHcACC8J_Hwopc';
     const DRACO_DECODER = 'https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/libs/draco/gltf/';
 
     // How far (true metres) the camera may see while the tile layer is up: keeps a tilted view
@@ -24,7 +20,7 @@
     const LOCK_MAX_WAIT_S = 12;
     const LOCK_SAMPLE_INTERVAL_S = 0.25;
     const FAR_EARTH_LIMIT_M = 1500;       // |ground z| beyond this = a coarse far-earth tile
-    // Ion authentication and Google's root tileset are sequential network requests. Give slow
+    // Asking the shared API and Google's root tileset are sequential network requests. Give slow
     // connections the same 45-second completion budget as the other interactive map loaders.
     const NO_CONTENT_TIMEOUT_S = 45;
     const MAX_UNSEATED_WAIT_S = 60;
@@ -2895,8 +2891,10 @@
             profT.lib = performance.now();
             if (!isCurrent() || !window.isThreeModeActive?.()) return false;
 
-            tiles = new TilesRenderer();
-            tiles.registerPlugin(new CesiumIonAuthPlugin(window.BrowserSources.realityAuthentication({ accessToken: ION_TOKEN }, window)));
+            // The shared API answers as a Cesium ion endpoint: the plugin asks it once and signs in to the provider it names.
+            const mesh = window.BrowserSources.realityAuthentication(window);
+            tiles = new TilesRenderer(mesh.endpoint);
+            tiles.registerPlugin(new CesiumIonAuthPlugin({ apiToken: mesh.apiToken }));
             // Anchor the ECEF tileset so the scene origin's lat/lng sits at (0,0,0) in the
             // plugin's local ENU frame; photoreal-frame.js maps that frame into the scene.
             tiles.registerPlugin(new ReorientationPlugin({
