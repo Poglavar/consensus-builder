@@ -18,7 +18,7 @@
             ...floorPlans, ...xrayParts, 'js/corridor-terrain-formation.js',
             'js/three-mesh-sanitize.js',
             'js/three-screen-door.js', 'js/three-smooth-transparency.js', 'js/three-building-display.js?v=20261127-extended', 'vendor/interior-viewer/interior-meshes.js', 'vendor/interior-viewer/interior-hover.js', 'js/three-use-bands.js',
-            'js/three-floor-plans.js?v=20261229-section', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js', 'js/model-section.js?v=20261229-section', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
+            'js/three-floor-plans.js?v=20261229-steps', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js?v=20261229-steps', 'js/model-section.js?v=20261229-section', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-scene-readiness.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js', 'js/three-lake-basin.js',
             'js/camera-input.js?v=20261221-keys', 'js/three-snapshot-navigation.js?v=20261220-navigation', 'js/three-regional-water.js', 'js/three-keyboard-context.js?v=20261126-building-overview', 'js/three-scene-isolation.js',
             'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261121-stack-body-classes',

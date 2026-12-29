@@ -6,13 +6,14 @@ const require = createRequire(import.meta.url);
 const drag = require('../../frontend/js/three-storey-drag.js');
 const THREE = require('three');
 
-const floors = [{ level: 1, base: 3, height: 2.8 }, { level: 0, base: 0, height: 2.8 }, { level: 2, base: 6, height: 2.8 }];
-const bands = drag.storeyBands(floors);
 const square = [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]];
+const floors = [{ level: 1, base: 3, height: 2.8 }, { level: 0, base: 0, height: 2.8 }, { level: 2, base: 6, height: 2.8 }]
+    .map(floor => ({ ...floor, outline: square }));
+const bands = drag.storeyBands(floors);
 
 describe('storey drag', () => {
     it('lays storeys out as bands from each floor to the next', () => {
-        expect(bands).toEqual([{ level: 0, base: 0, top: 3 }, { level: 1, base: 3, top: 6 }, { level: 2, base: 6, top: 8.8 }]);
+        expect(bands).toEqual([{ level: 0, base: 0, top: 3, outline: square }, { level: 1, base: 3, top: 6, outline: square }, { level: 2, base: 6, top: 8.8, outline: square }]);
         expect(drag.levelAt(bands, 4.5)).toBe(1);
         expect(drag.levelAt(bands, 3)).toBe(1);
         // Below the building the lowest storey, above it the highest: a drag past either end stops there.
@@ -23,14 +24,23 @@ describe('storey drag', () => {
 
     it('grabs the open storey by its outer wall, opens a lower one by its wall, and leaves the rooms to apartments', () => {
         const outside = [-0.2, 5], inside = [5, 5];
-        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 4, outline: square })).toEqual({ kind: 'open', level: 1 });
-        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 1, outline: square })).toEqual({ kind: 'below', level: 0 });
+        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 4 })).toEqual({ kind: 'open', level: 1 });
+        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 1 })).toEqual({ kind: 'below', level: 0 });
         // Seen from above, inside the footprint: a room or a slab, not a wall.
-        expect(drag.storeyTarget({ bands, openLevel: 1, before: inside, hitZ: 4, outline: square })).toBeNull();
+        expect(drag.storeyTarget({ bands, openLevel: 1, before: inside, hitZ: 4 })).toBeNull();
         // Storeys above the cut are hidden; without an outline or an open storey there is nothing to grab.
-        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 7, outline: square })).toBeNull();
-        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 4, outline: [] })).toBeNull();
-        expect(drag.storeyTarget({ bands, openLevel: null, before: outside, hitZ: 4, outline: square })).toBeNull();
+        expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 7 })).toBeNull();
+        expect(drag.storeyTarget({ bands: bands.map(band => ({ ...band, outline: [] })), openLevel: 1, before: outside, hitZ: 4 })).toBeNull();
+        expect(drag.storeyTarget({ bands, openLevel: null, before: outside, hitZ: 4 })).toBeNull();
+    });
+
+    it('finds the outer wall of a storey set back from the ones below it', () => {
+        const tower = [[[0, 0], [4, 0], [4, 10], [0, 10], [0, 0]]];
+        const stepped = drag.storeyBands(floors.map(floor => (floor.level === 2 ? { ...floor, outline: tower } : floor)));
+        // Over the lower storeys' roof: outside the tower's outline, inside theirs.
+        const overRoof = [4.2, 5];
+        expect(drag.storeyTarget({ bands: stepped, openLevel: 2, before: overRoof, hitZ: 7 })).toEqual({ kind: 'open', level: 2 });
+        expect(drag.storeyTarget({ bands: stepped, openLevel: 2, before: overRoof, hitZ: 5.99 })).toBeNull();
     });
 
     it('starts at the grabbed point on a deep building and follows it between storeys', () => {

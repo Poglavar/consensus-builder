@@ -569,6 +569,12 @@ describe('three-mode Xray wiring', () => {
         expect(c.suggestedPlanContext.planBuilding).toHaveBeenCalledOnce();
         expect(c.suggestedPlanContext.planBuilding.mock.calls[0][1].parts).toEqual([{ feature: podium, heightM: 17.5 }, { feature: shaft, heightM: 65.5 }]);
         expect(c.polygonFeatureToMeshes.mock.calls.map(call => [call[0], call[3]])).toEqual([[podium, 17.5], [shaft, 65.5]]);
+        // With a layout, its closed storeys take each part's own outline and storey count.
+        const okPlans = { storeys: [{ id: 'f0', units: [] }], generator: { parameters: { plates: [4, 17] } } };
+        const fits = suggestedHarness({ slices: [{ ...flagged[0], result: { floorPlans: okPlans, warnings: [], summary: { heightM: 65.5 } } }],
+            stubs: { window, estimateBuildingHeightMeters: feature => heights.get(feature) ?? 12 } });
+        await fits.append(podium, 'm', group, {});
+        expect(fits.c.appendBuildingFloorPlans.mock.calls[0].at(-1)).toEqual([{ geometry: podium.geometry, floors: 4 }, { geometry: shaft.geometry, floors: 17 }]);
         // The other part draws nothing of its own; another building of the design is its own.
         await expect(append(shaft, 'm', group, {})).resolves.toBe(true);
         expect(c.suggestedPlanContext.planBuilding).toHaveBeenCalledOnce();

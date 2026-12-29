@@ -187,7 +187,8 @@ write into the proposal. X-ray has one palette for built, proposed and estimated
   on the core's side the two end flats wrap round behind the core (rooms are not laid out). A storey's plate is
   the parts that reach it and its use the lowest such part's, so a podium of offices carries flats,
   and the floor over a lower part's roof is a terrace. Parts drawn a hair apart are closed into one
-  outline.
+  outline. X-ray closes the storeys below the open one at each part's own storey count, so the steps stay
+  visible, and a storey is hovered, clicked and dragged by its own outline.
 - **Wings.** A compound slice (L, U, a courtyard ring) is split into bar-like wings along the
   bisectors of its inside corners and courtyard corners. Each wing is planned as its own building
   with the other wings as party walls, so a perimeter block gets entrances on every street side.

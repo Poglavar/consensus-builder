@@ -1444,9 +1444,10 @@
         scene.traverseVisible(node => {
             // A floor plan already owns an exterior shell. Outlining its storeys would
             // draw every wall, window and door through the apartments.
-            const object = node.userData.cbFloorPlan
-                ? node.children.find(child => child.userData.cbFloorPlanDistantShell) : node;
-            if (!object?.isMesh || !object.geometry || object.isInstancedMesh) return;
+            const objects = (node.userData.cbFloorPlan
+                ? node.children.filter(child => child.userData.cbFloorPlanDistantShell) : [node])
+                .filter(object => object.isMesh && object.geometry && !object.isInstancedMesh);
+            if (!objects.length) return;
             let matches = false;
             for (let owner = node; owner && owner !== scene; owner = owner.parent) {
                 const data = owner.userData || {};
@@ -1457,18 +1458,20 @@
                     && clickedBuildingId(data.planningBuiltFeature) === String(instance.id)) matches = true;
             }
             if (!matches) return;
-            object.geometry.computeBoundingBox();
-            const box = object.geometry.boundingBox;
-            // Ignore the interaction slab and flat ground surfaces, even for a building design.
-            if (!box || box.max.z - box.min.z < 0.5) return;
-            const edges = new THREE.EdgesGeometry(object.geometry, 25);
-            const positions = edges.attributes.position;
-            const point = new THREE.Vector3();
-            for (let i = 0; i < positions.count; i++) {
-                point.fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
-                segments.push(point.x, point.y, point.z);
+            for (const object of objects) {
+                object.geometry.computeBoundingBox();
+                const box = object.geometry.boundingBox;
+                // Ignore the interaction slab and flat ground surfaces, even for a building design.
+                if (!box || box.max.z - box.min.z < 0.5) continue;
+                const edges = new THREE.EdgesGeometry(object.geometry, 25);
+                const positions = edges.attributes.position;
+                const point = new THREE.Vector3();
+                for (let i = 0; i < positions.count; i++) {
+                    point.fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
+                    segments.push(point.x, point.y, point.z);
+                }
+                edges.dispose();
             }
-            edges.dispose();
         });
         return segments;
     }
@@ -9756,7 +9759,10 @@
                 const modelled = { type: 'Feature', id: owner.id, geometry: slice.footprint.geometry, properties: {
                     ...owner.properties, parcelId: slice.parcelId ?? owner.properties?.parcelId ?? null, floorPlans: result.floorPlans
                 } };
-                const group = await appendBuildingFloorPlans(modelled, buildingMaterial, result.summary.heightM);
+                // A stepped building's closed storeys keep its steps: each part ends at its own storey count.
+                const partFloors = parts.length > 1 ? result.floorPlans.generator?.parameters?.plates : null;
+                const volumes = partFloors?.length === parts.length ? parts.map((part, index) => ({ geometry: part.geometry, floors: partFloors[index] })) : null;
+                const group = await appendBuildingFloorPlans(modelled, buildingMaterial, result.summary.heightM, null, 'planned', undefined, volumes);
                 if (group) {
                     // Its place among the building's slices, which number each storey's flats in turn.
                     if (group.isObject3D) group.userData.layoutSlice = sliceIndex;
@@ -9949,14 +9955,14 @@
         const direction = hit.point.clone().sub(camera.position).normalize();
         const before = group.worldToLocal(hit.point.clone().addScaledVector(direction, -0.3));
         const target = storeyDragApi.storeyTarget({ bands, openLevel, before: [before.x, before.y, before.z],
-            hitZ: group.worldToLocal(hit.point.clone()).z, outline: group.userData.outlineRings });
+            hitZ: group.worldToLocal(hit.point.clone()).z });
         return target && { ...target, group, building, bands };
     }
 
     // A building drawing's storeys as bands (three-storey-drag.js storeyBands), lowest first.
     function storeyBandsOf(group) {
         return storeyDragApi.storeyBands(group.children.filter(child => child.userData.cbFloorPlanFloor)
-            .map(floor => ({ level: floor.userData.level, base: floor.position.z, height: floor.userData.heightM })));
+            .map(floor => ({ level: floor.userData.level, base: floor.position.z, height: floor.userData.heightM, outline: floor.userData.outlineRings })));
     }
 
     // The apartments panel's floor rows: hovering one outlines that storey of the chosen building as a
@@ -9980,14 +9986,14 @@
         storeyHoverKey = key;
         renderer.domElement.classList.toggle('three-storey-grab', target?.kind === 'open');
         renderer.domElement.classList.toggle('three-storey-target', target?.kind === 'below');
-        if (target) storeyOverlay.band(target.group, target.group.userData.outlineRings, target.bands.find(band => band.level === target.level));
+        if (target) storeyOverlay.band(target.group, target.bands.find(band => band.level === target.level));
         else storeyOverlay.clear();
         queueThreeFrame();
     }
 
     function drawStoreyGhost() {
         const { group, bands } = storeyDrag;
-        storeyOverlay.ghost(group, group.userData.outlineRings, bands,
+        storeyOverlay.ghost(group, bands,
             floorPlanProximity.openLevel(bands.map(band => band.level), group.userData.cutawayLevel ?? null));
         queueThreeFrame();
     }
@@ -10404,7 +10410,7 @@
     // `family`: 'planned' (a design's model or suggested layout) or 'existing-suggested'; existing
     // buildings' models are added by addExistingFloorPlanGroup (disposeFloorPlans). Returns the group,
     // true when the drawing is already shown.
-    async function appendBuildingFloorPlans(feature, proxyMaterial, proxyHeightM, inspectionFeature = null, family = 'planned', isRequested = () => true) {
+    async function appendBuildingFloorPlans(feature, proxyMaterial, proxyHeightM, inspectionFeature = null, family = 'planned', isRequested = () => true, volumes = null) {
         const plans = feature?.properties?.floorPlans;
         const scope = family === 'planned' ? 'proposed' : 'built';
         if (xrayScope !== scope || !floorPlanGroup || !plans) return false;
@@ -10420,7 +10426,7 @@
                 && (isExisting ? suggestedExisting.generation : buildingsWorkGeneration) === generation;
             const group = retainedFloorPlans.take(key, floorPlanGroup, family, proxyMaterial) || await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature,
                 (lng, lat) => latLngToXY(lat, lng), floorPlanGeometry,
-                { proxyMaterial, proxyHeightM, useSourceShellAtDistance: family === 'existing-suggested', turf },
+                { proxyMaterial, proxyHeightM, volumes, useSourceShellAtDistance: family === 'existing-suggested', turf },
                 { forEach: sceneWork.forEach, isCurrent: current, onDetailWork: trackXrayWork, onDetailChange: xrayDetailChanged });
             if (!current()) { if (group) floorPlanRenderer.disposeGroup(group); return false; }
             if (group) {

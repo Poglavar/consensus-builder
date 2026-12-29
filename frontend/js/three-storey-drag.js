@@ -5,12 +5,13 @@
 (function (global) {
     'use strict';
 
-    // A building's storeys as bands, lowest first: [{ level, base, top }] from [{ level, base, height }],
-    // each reaching up to the next storey's floor (the last to its own height).
+    // A building's storeys as bands, lowest first: [{ level, base, top, outline }] from [{ level, base, height,
+    // outline }], each reaching up to the next storey's floor (the last to its own height). `outline` is the
+    // storey's own outer rings: a stepped building's upper storeys have less of them.
     function storeyBands(floors) {
         const sorted = floors.filter(floor => Number.isInteger(floor.level) && Number.isFinite(floor.base))
             .sort((a, b) => a.base - b.base);
-        return sorted.map((floor, index) => ({ level: floor.level, base: floor.base,
+        return sorted.map((floor, index) => ({ level: floor.level, base: floor.base, outline: floor.outline || [],
             top: index + 1 < sorted.length ? sorted[index + 1].base : floor.base + (Number.isFinite(floor.height) ? floor.height : 3) }));
     }
 
@@ -46,15 +47,16 @@
 
     /**
      * What a hit on a building in X-ray means for its storeys. `before` is a point on the ray just short
-     * of the hit (building-local [x, y, z]); `outline` the footprint's outer rings. A ray arriving from
-     * outside the footprint hit an outer wall: the open storey's wall is grabbed ('open'), a lower
+     * of the hit (building-local [x, y, z]). A ray arriving from outside the outline of the storey it hit
+     * found an outer wall: the open storey's wall is grabbed ('open'), a lower
      * storey's wall opens that storey ('below'). Anything else (the rooms, a roof seen from above) is null.
      */
-    function storeyTarget({ bands, openLevel, before, hitZ, outline }) {
-        if (!bands?.length || !outline?.length || !before || openLevel === null || openLevel === undefined) return null;
-        if (outline.some(ring => inRing(before[0], before[1], ring))) return null;
+    function storeyTarget({ bands, openLevel, before, hitZ }) {
+        if (!bands?.length || !before || openLevel === null || openLevel === undefined) return null;
         const level = levelAt(bands, hitZ);
         if (level === null || level > openLevel) return null;
+        const { outline } = bands.find(band => band.level === level);
+        if (!outline.length || outline.some(ring => inRing(before[0], before[1], ring))) return null;
         return { kind: level === openLevel ? 'open' : 'below', level };
     }
 
@@ -101,19 +103,19 @@
             root.add(lines);
             drawn.push(lines);
         }
-        const bandSegments = (outline, band) => outlineSegments(outline, [band.base, band.top], band.base, band.top);
+        const bandSegments = band => outlineSegments(band.outline, [band.base, band.top], band.base, band.top);
         return {
-            band(group, outline, band) {
+            band(group, band) {
                 clear();
-                if (group && band) add(group, bandSegments(outline, band), material, 'StoreyHover');
+                if (group && band) add(group, bandSegments(band), material, 'StoreyHover');
             },
-            ghost(group, outline, bands, openLevel) {
+            ghost(group, bands, openLevel) {
                 clear();
                 const open = bands.find(item => item.level === openLevel);
                 if (!group || !open) return;
                 const above = bands.filter(item => item.level > openLevel);
-                add(group, bandSegments(outline, open), material, 'StoreyDragOpen');
-                if (above.length) add(group, outlineSegments(outline, [...above.map(item => item.base), above.at(-1).top], open.top, above.at(-1).top),
+                add(group, bandSegments(open), material, 'StoreyDragOpen');
+                add(group, above.flatMap((item, index) => outlineSegments(item.outline, index === above.length - 1 ? [item.base, item.top] : [item.base], item.base, item.top)),
                     ghostMaterial, 'StoreyDragAbove');
             },
             clear,

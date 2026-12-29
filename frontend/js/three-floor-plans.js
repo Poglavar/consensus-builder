@@ -166,16 +166,29 @@ outgoingLight = mix(outgoingLight, cbShade, 0.35 * step(0.6, cbFloorZ - vCbZ) + 
         const bands = api.uncoveredFloorBands ? api.uncoveredFloorBands(feature, options.proxyHeightM) : [];
         const polygons = feature.geometry?.type === 'Polygon' ? [feature.geometry.coordinates]
             : feature.geometry?.type === 'MultiPolygon' ? feature.geometry.coordinates : [];
-        // The footprint's outer rings: X-ray's storey drag tells an outer wall from the rooms by them.
-        wrapper.userData.outlineRings = polygons.map(rings => rings[0].map(p => project(p[0], p[1])));
+        // The volumes that close the storeys not drawn: the whole footprint to the building's height, or a
+        // stepped building's parts (options.volumes: { geometry, floors }), each to its own top storey's.
+        const ringsOf = polygons => polygons.map(rings => rings.map(ring => ring.map(p => project(p[0], p[1]))));
+        const volumes = options.volumes?.length ? options.volumes.map(({ geometry, floors: storeys }) => ({
+            polygons: ringsOf(geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates),
+            topM: floors.find(floor => floor.level === storeys)?.elevationM ?? options.proxyHeightM
+        })) : [{ polygons: ringsOf(polygons), topM: options.proxyHeightM }];
+        // Each storey's outer rings: X-ray's storey drag tells an outer wall from the rooms by them.
+        wrapper.userData.outlineRings = ringsOf(polygons).map(rings => rings[0]);
+        for (const floor of wrapper.children) {
+            const reaching = volumes.filter(volume => volume.topM > floor.userData.elevationM + .01);
+            floor.userData.outlineRings = reaching.length < volumes.length
+                ? reaching.flatMap(volume => volume.polygons.map(rings => rings[0])) : wrapper.userData.outlineRings;
+        }
         if (bands.length && polygons.length && options.proxyMaterial) {
             const material = options.proxyMaterial.clone();
             const declaredLevels = props.floors ?? props.storeys;
             wrapper.userData.proxyStoreyHeightM = Number.isFinite(declaredLevels) && declaredLevels > 0
                 ? options.proxyHeightM / declaredLevels : 3;
             for (const band of bands) {
-                const parts = polygons.map(rings => ({ rings: rings.map(ring => ring.map(p => project(p[0],p[1]))),
-                    baseM: 0, heightM: band.heightM }));
+                const parts = volumes.filter(volume => !(volume.topM <= band.baseM + .01)).flatMap(volume => volume.polygons.map(rings => ({
+                    rings, baseM: 0, heightM: Math.min(band.heightM, volume.topM - band.baseM) })));
+                if (!parts.length) continue;
                 const mesh = new THREE.Mesh(geometryFor(THREE, parts), material);
                 mesh.name = 'UnmodeledFloorVolume';
                 mesh.position.z = band.baseM;
@@ -184,15 +197,16 @@ outgoingLight = mix(outgoingLight, cbShade, 0.35 * step(0.6, cbFloorZ - vCbZ) + 
             }
         }
         if (polygons.length && options.proxyMaterial && Number.isFinite(options.proxyHeightM) && options.proxyHeightM > 0) {
-            const shell = new THREE.Mesh(geometryFor(THREE, polygons.map(rings => ({
-                rings: rings.map(ring => ring.map(p => project(p[0], p[1]))), baseM: 0, heightM: options.proxyHeightM
-            }))), options.proxyMaterial.clone());
-            shell.name = 'DistantFloorPlanShell';
-            shell.userData.cbFloorPlanDistantShell = true;
-            shell.userData.heightM = options.proxyHeightM;
-            shell.userData.useSourceShellAtDistance = options.useSourceShellAtDistance === true;
-            shell.visible = false;
-            wrapper.add(shell);
+            const material = options.proxyMaterial.clone();
+            for (const { polygons: outlines, topM } of volumes) {
+                const shell = new THREE.Mesh(geometryFor(THREE, outlines.map(rings => ({ rings, baseM: 0, heightM: topM }))), material);
+                shell.name = 'DistantFloorPlanShell';
+                shell.userData.cbFloorPlanDistantShell = true;
+                shell.userData.heightM = topM;
+                shell.userData.useSourceShellAtDistance = options.useSourceShellAtDistance === true;
+                shell.visible = false;
+                wrapper.add(shell);
+            }
         }
         const xy = corners.map(p => project(p[0], p[1]));
         wrapper.userData.detailBounds = {
@@ -227,10 +241,10 @@ outgoingLight = mix(outgoingLight, cbShade, 0.35 * step(0.6, cbFloorZ - vCbZ) + 
         group.userData.visibleStoreys = levels;
         setCutaway(group, group.userData.cutawayLevel ?? null);
         // Other storeys retain coarse massing. Merge adjoining intervals and reuse the
-        // distant shell's geometry/material, rather than drawing their interior meshes.
-        const shell = group.children.find(child => child.userData.cbFloorPlanDistantShell);
+        // distant shells' geometry/material, rather than drawing their interior meshes.
+        const shells = group.children.filter(child => child.userData.cbFloorPlanDistantShell);
         group.children.filter(child => child.userData.cbFloorPlanCoarseBand).forEach(child => group.remove(child));
-        if (!shell || !levels.size) return true;
+        if (!shells.length || !levels.size) return true;
         const maxLevel = group.userData.cutawayLevel;
         const floors = group.children.filter(child => child.userData.cbFloorPlanFloor).sort((a,b) => a.position.z - b.position.z);
         const intervals = [];
@@ -243,7 +257,9 @@ outgoingLight = mix(outgoingLight, cbShade, 0.35 * step(0.6, cbFloorZ - vCbZ) + 
             if (last && Math.abs(last[1] - base) < .01) last[1] = top;
             else intervals.push([base, top]);
         });
-        for (const [base, top] of intervals) {
+        for (const [base, intervalTop] of intervals) for (const shell of shells) {
+            const top = Math.min(intervalTop, shell.userData.heightM);
+            if (top <= base + .01) continue;
             const band = new THREE.Mesh(shell.geometry, shell.material);
             band.userData.cbFloorPlanCoarseBand = true;
             band.position.z = base; band.scale.z = Math.max(.001, top - base - .01) / shell.userData.heightM;

@@ -210,6 +210,27 @@ describe('three-floor-plans volumetric adapter',()=>{
         expect(group.children.filter(c=>c.userData.cbFloorPlanCoarseBand)).toHaveLength(0);
         renderer.disposeGroup(group);expect(shell.geometry.disposeCount).toBe(1);expect(shell.material.disposeCount).toBe(1);
     });
+    it('closes the storeys of a stepped building at each part\'s own height, not the whole footprint\'s',()=>{
+        const ring=(a,b)=>[[[a,0],[b,0],[b,1],[a,0]]];
+        const podium={type:'Polygon',coordinates:ring(0,1)},tower={type:'MultiPolygon',coordinates:[ring(1,2)]};
+        const f={geometry:{type:'Polygon',coordinates:ring(0,2)},properties:feature.properties};
+        const group=renderer.createBuildingGroup(THREE,f,(x,y)=>[x,y],api,{proxyHeightM:6,proxyMaterial:new Material({color:1}),
+            volumes:[{geometry:podium,floors:1},{geometry:tower,floors:2}]});
+        const shells=group.children.filter(c=>c.userData.cbFloorPlanDistantShell);
+        expect(shells.map(shell=>shell.userData.heightM)).toEqual([3,6]);
+        const outline=level=>group.children.find(c=>c.userData.cbFloorPlanFloor&&c.userData.level===level).userData.outlineRings;
+        expect(outline(0)).toBe(group.userData.outlineRings);
+        expect(outline(1)).toEqual(ring(1,2));
+        const bands=()=>group.children.filter(c=>c.userData.cbFloorPlanCoarseBand);
+        renderer.setVisibleStoreys(THREE,group,new Set([1]));
+        expect(bands().map(band=>band.geometry)).toEqual(shells.map(shell=>shell.geometry));
+        expect(bands().map(band=>band.scale.z)).toEqual([expect.closeTo(2.99/3),expect.closeTo(2.99/6)]);
+        // With the ground storey open only the tower has a storey left to close.
+        renderer.setVisibleStoreys(THREE,group,new Set([0]));
+        expect(bands().map(band=>band.geometry)).toEqual([shells[1].geometry]);
+        renderer.disposeGroup(group);
+        expect(shells.map(shell=>shell.geometry.disposeCount)).toEqual([1,1]);expect(shells[0].material.disposeCount).toBe(1);
+    });
     it('batches all flagged apartments into one overlay mesh per storey',()=>{
         const material=new Material({color:1});
         const overlay=renderer.createFloorOverlay(THREE,[square,square,square],material);
