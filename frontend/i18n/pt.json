@@ -6700,6 +6700,7 @@
         "zoomLevel": "Zoom {zoom}",
         "zoomLevelTitle": "Nível de zoom do mapa. Em 3D, o zoom 2D que mostra o mesmo terreno.",
         "viewCoordinates": "Copiar as coordenadas do centro da vista: {{coordinates}}",
+        "copyViewLink": "Copiar uma ligação para esta vista",
         "layers": "Camadas",
         "layerActions": {
             "open2d": "Abrir em 2D",

@@ -7509,6 +7509,7 @@
         "zoomLevel": "Zoom {zoom}",
         "zoomLevelTitle": "Nivel de zoom del mapa. En 3D, el zoom 2D que muestra el mismo terreno.",
         "viewCoordinates": "Copiar las coordenadas del centro de la vista: {{coordinates}}",
+        "copyViewLink": "Copiar un enlace a esta vista",
         "layers": "Capas",
         "settings": "Ajustes",
         "proposals": "Diseños",

@@ -149,7 +149,7 @@
                 'css/utilities.css?v=20261030-use-highlight',
                 'css/photoreal-mode.css',
                 'css/ai-scene.css',
-                'css/map-shell.css?v=20261229-chevrons',
+                'css/map-shell.css?v=20261229-share',
                 'css/chat-panel.css',
                 'css/activity-feed.css?v=20261027-style',
                 'css/area-monitor-list.css',
@@ -516,6 +516,11 @@
                 <span id="layers-button-zoom" class="cb-badge map-shell-button-zoom" aria-hidden="true"
                     title="Map zoom level. In 3D, the 2D zoom that shows the same ground." hidden></span>
                 <span id="layers-button-zoom-text" hidden></span>
+            </button>
+            <!-- Copies a link to the whole view (js/ui/share-view.js). -->
+            <button type="button" id="share-view-button" class="map-shell-button" title="Copy a link to this view" aria-label="Copy a link to this view"
+                data-i18n-key="mapShell.copyViewLink" data-i18n-attr="title,aria-label">
+                <i class="fas fa-link" aria-hidden="true"></i>
             </button>
         </div>
 
@@ -2172,7 +2177,7 @@
             'js/version-history.js',
             'js/environment.js',
             // Capture named-link parameters before map-core writes the remembered local view.
-            'js/map-share.js?v=20261121-deep-link-address',
+            'js/map-share.js?v=20261229-view-link',
             'js/plan-record.js?v=20261127-street-code',
             'js/buildout-schedule.js?v=20261121-clock-end',
             'js/buildout-simulation.js',
@@ -2181,7 +2186,7 @@
             'js/chain/read-source.js?v=20261127-read-source-2',
             'js/chain/ipfs-read.js?v=20261127-sol-reader',
             'js/chain/chain-reader.js?v=20261127-chain-plans',
-            'js/named-plans.js?v=20261127-read-source',
+            'js/named-plans.js?v=20261229-view-link',
             'js/plan-composition.js?v=20261127-street-code',
             'js/plan-workspace.js?v=20261127-sol-reader',
             'js/shared-plan-events.js',
@@ -2369,11 +2374,12 @@
             'js/world/globe-city-display.js?v=20261012-city-counts',
             'js/world/activity-model.js?v=20261008-mobile-globe',
             'js/world/activity.js?v=20261008-mobile-globe',
-            'js/world/proposal-entry.js?v=20261112-opened-address',
+            'js/world/proposal-entry.js?v=20261229-view-link',
             'js/world/arrival.js?v=20261009-view-buttons',
             'js/world/globe.js?v=20261118-globe-label',
             'js/ui/map-search.js?v=20261026-globe-failure',
             'js/ui/view-coordinates.js',
+            'js/ui/share-view.js',
             'js/ui/command-palette.js',
             'js/parcels/parcel-id.js',
             'js/parcels/state.js',
@@ -2431,7 +2437,7 @@
             'js/parcels/ui/visibility.js',
             'js/parcels/ui/claim.js?v=20261218-evm-anchor',
             'js/parcels/index.js?v=20261126-no-claim',
-            'js/parcels/route.js?v=20261112-opened-address',
+            'js/parcels/route.js?v=20261229-view-link',
             'js/proposals/selection.js',
             // bundle:end map-ui
             'js/proposals/state.js',
@@ -2444,7 +2450,7 @@
             'js/corridor-profile.js',
             // bundle:start proposal-geometry
             'js/corridor-format.js',
-            'js/corridor-osm-form.js',
+            'js/corridor-osm-form.js?v=20261230-kept-cid',
             'js/proposals/footprint-parts.js',
             'js/proposals/plan-order.js',
             'js/proposals/site-binding.js',
@@ -2545,7 +2551,7 @@
             'js/proposals/layer-render.js',
             // bundle:start proposal-inspection
             'js/proposals/drill-ui.js',
-            'js/selection-address.js?v=20261204-vote-link',
+            'js/selection-address.js?v=20261229-view-link',
             'js/click-stack/click-stack-model.js?v=20261127-extended',
             'js/click-stack/click-stack-relations.js?v=20261121-plan-analysis',
             'js/click-stack/click-stack-navigation.js?v=20261121-critic-tour',
@@ -2606,7 +2612,7 @@
             'js/agreement-ground.js?v=20261028-abstract-parties',
             'js/agreement-store.js',
             'js/agreement-list.js?v=20261129-labels',
-            'js/agreement-sync.js?v=20261217-evm-lens',
+            'js/agreement-sync.js?v=20261229-view-link',
             'js/property-offer-record.js',
             'js/holding-request.js',
             'js/key-label.js',
@@ -2884,7 +2890,7 @@
         window.writeVersionedLocalScripts([
             // bundle:start map-mode
             'js/map-mode-transition.js',
-            'js/map-mode-loader.js?v=20261221-keys'
+            'js/map-mode-loader.js?v=20261229-view-link'
             // bundle:end map-mode
         ]);
     </script>

@@ -1,5 +1,5 @@
 // Existing rail renderers for the 3D view: heavy rail becomes a concrete viaduct, while OSM
-// tram alignments become a compact surface trackbed with sleepers and twin rails. The viaduct was
+// tram alignments become a paved surface trackbed with twin rails. The viaduct was
 // ported from zagreb-isochrone's tram sim
 // (station-3d/world/elevated-rail.js) and remapped to this scene's frame: ground = XY (from
 // latLngToXY / Web Mercator), height = +Z. Merge-free on purpose: every part is one
@@ -17,16 +17,20 @@
     const RAIL_W = 0.10;
     const RAIL_H = 0.12;
     const PILLAR_SPACING = 30;
-    const SURFACE_TRACKBED_Z = 0.33;
-    const SURFACE_TRACKBED_H = 0.04;
-    const SURFACE_RAIL_Z = 0.43;
-    const SURFACE_SLEEPER_Z = 0.375;
-    const SURFACE_SLEEPER_SPACING = 1.35;
+    // Surface tracks: the bed's top and the foot of its edge, and the head of a rail.
+    const SURFACE_BED_Z = 0.35;
+    const SURFACE_BED_FOOT_Z = 0.29;
+    const SURFACE_RAIL_W = 0.07;
+    const SLEEPER_PITCH = 0.62;
+    const SLEEPER_WIDTH = 0.24;
+    const SLEEPER_LENGTH = 2.6;
 
     const COLOR_CONCRETE = 0xb8b6ad;
     const COLOR_CONCRETE_CAP = 0xa6a49b;
     const COLOR_STEEL = 0x6b7280;
     const COLOR_RAIL = 0x9aa1ab;
+    const COLOR_TRAM_PAVING = 0x8a8c8a;
+    const COLOR_BALLAST = 0x9a9488;
 
     // Resample one projected polyline at uniform arc length. Returns ordered samples
     // [{x, y}] including both endpoints, so girders reach the ends of every way.
@@ -201,8 +205,69 @@
         return group;
     }
 
-    // Existing OSM tram alignments: a restrained paved bed, sleepers and two steel rails.
-    // The physical z separation keeps them smooth over the existing-road surface without depth bias.
+    // The alignments as continuous runs of scene points within the radius, so a bed and its rails bend
+    // round a corner without a gap. `stepUnits` adds points where the ground under a long chord varies.
+    function projectRailRuns(featureCollection, coordsToXY, maxRadius, stepUnits = Infinity) {
+        const runs = [];
+        for (const segment of projectRailSegments(featureCollection, coordsToXY, maxRadius)) {
+            let run = runs[runs.length - 1];
+            const last = run?.[run.length - 1];
+            if (!last || Math.hypot(last.x - segment.ax, last.y - segment.ay) > 0.2) {
+                run = [{ x: segment.ax, y: segment.ay }];
+                runs.push(run);
+            }
+            const steps = Math.max(1, Math.ceil(segment.length / stepUnits));
+            for (let step = 1; step <= steps; step++) {
+                run.push({ x: segment.ax + (segment.bx - segment.ax) * step / steps, y: segment.ay + (segment.by - segment.ay) * step / steps });
+            }
+        }
+        return runs;
+    }
+
+    // Sweeps a cross-section along the runs. profile: [across, height] corners from right to left, in
+    // scene units; zAt gives the ground under the track's middle, so the section stays level across.
+    // `paving` holds metres along and across the track for each corner (three-tram-paving.js).
+    function sweepProfile(runs, profile, zAt, metresPerUnit) {
+        const positions = [], normals = [], paving = [], indices = [];
+        for (const run of runs) {
+            let along = 0;
+            const stations = run.map((point, index) => {
+                const before = run[index - 1], after = run[index + 1];
+                if (before) along += Math.hypot(point.x - before.x, point.y - before.y);
+                const side = (a, b) => { const d = Math.hypot(b.x - a.x, b.y - a.y) || 1; return [-(b.y - a.y) / d, (b.x - a.x) / d]; };
+                const first = side(before || point, before ? point : after), second = side(after ? point : before, after || point);
+                let nx = first[0] + second[0], ny = first[1] + second[1];
+                const size = Math.hypot(nx, ny);
+                if (size < 1e-6) [nx, ny] = first; else { nx /= size; ny /= size; }
+                // A mitre keeps the bed's width through the bend; a hairpin is cut at twice that.
+                const stretch = 1 / Math.max(0.5, nx * first[0] + ny * first[1]);
+                return { ...point, nx, ny, stretch, along, z: zAt(point.x, point.y) };
+            });
+            for (let k = 0; k < profile.length - 1; k++) {
+                const from = profile[k], to = profile[k + 1];
+                const width = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
+                const across = -(to[1] - from[1]) / width, up = (to[0] - from[0]) / width;
+                const base = positions.length / 3;
+                for (const at of stations) {
+                    for (const [offset, height] of [from, to]) {
+                        positions.push(at.x + at.nx * offset * at.stretch, at.y + at.ny * offset * at.stretch, at.z + height);
+                        normals.push(at.nx * across, at.ny * across, up);
+                        paving.push(at.along * metresPerUnit, offset * metresPerUnit);
+                    }
+                }
+                for (let i = 0; i < stations.length - 1; i++) {
+                    const a = base + i * 2;
+                    indices.push(a, a + 2, a + 3, a, a + 3, a + 1);
+                }
+            }
+        }
+        return { positions, normals, paving, indices };
+    }
+
+    // Surface tracks: a metre-gauge tramway is paved as in Station3D (three-tram-paving.js), with the
+    // rails nearly flush in the paving and no sleepers; a railway lies on ballast with a sleeper every
+    // 62 cm. All sizes are metres; `unitsPerMetre` turns them into the scene's (Web Mercator) units.
+    // The physical z separation keeps the bed over the existing-road surface without depth bias.
     function buildSurfaceRail3D(featureCollection, coordsToXY, options = {}) {
         const THREE = global.THREE;
         if (!THREE) {
@@ -211,80 +276,70 @@
         }
         const maxRadius = Number(options.maxRadius) > 0 ? Number(options.maxRadius) : 7000;
         const gauge = Number(options.gaugeM) > 0 ? Number(options.gaugeM) : 1.0;
-        // Optional terrain hook: base ground z at a scene point, added to the (fixed) trackbed/rail/
-        // sleeper heights so a proposal track rides the corridor terrain instead of floating at a
-        // fixed z. Existing-tram callers pass none → flat surface z, exactly as before.
-        const zAt = typeof options.zAt === 'function' ? options.zAt : function () { return 0; };
-        const groundZ = function (x, y) { const z = Number(zAt(x, y)); return Number.isFinite(z) ? z : 0; };
-        const segments = projectRailSegments(featureCollection, coordsToXY, maxRadius);
-        if (!segments.length) return null;
-
-        const sleepers = [];
-        for (const segment of segments) {
-            const count = Math.max(1, Math.floor(segment.length / SURFACE_SLEEPER_SPACING));
-            for (let index = 0; index <= count; index++) {
-                const t = index / count;
-                sleepers.push({
-                    x: segment.ax + (segment.bx - segment.ax) * t,
-                    y: segment.ay + (segment.by - segment.ay) * t,
-                    angle: segment.angle
-                });
-            }
-        }
+        const units = Number(options.unitsPerMetre) > 0 ? Number(options.unitsPerMetre) : 1;
+        const paved = gauge < 1.2;
+        // Optional terrain hook: base ground z at a scene point, so a proposal track rides the corridor
+        // terrain. Existing-tram callers pass none → flat surface z.
+        const terrain = typeof options.zAt === 'function' ? options.zAt : null;
+        const groundZ = (x, y) => { const z = terrain ? Number(terrain(x, y)) : 0; return Number.isFinite(z) ? z : 0; };
+        const runs = projectRailRuns(featureCollection, coordsToXY, maxRadius, terrain ? 4 * units : Infinity);
+        if (!runs.length) return null;
 
         const group = new THREE.Group();
         group.name = 'ExistingSurfaceRail';
         group.userData.isExistingTransitAlignment = true;
         group.userData.renderStyle = 'surface';
-        const dummy = new THREE.Object3D();
-        const bedMat = new THREE.MeshLambertMaterial({ color: 0x9a9488 });
-        const sleeperMat = new THREE.MeshLambertMaterial({ color: 0x5f554a });
-        const railMat = new THREE.MeshPhongMaterial({ color: COLOR_RAIL, specular: 0x555b66, shininess: 60 });
-        const bedGeo = new THREE.BoxGeometry(1, gauge + 1.15, SURFACE_TRACKBED_H);
-        const sleeperGeo = new THREE.BoxGeometry(0.16, gauge + 0.72, 0.06);
-        const railGeo = new THREE.BoxGeometry(1, RAIL_W, RAIL_H);
-        const bedMesh = new THREE.InstancedMesh(bedGeo, bedMat, segments.length);
-        const sleeperMesh = new THREE.InstancedMesh(sleeperGeo, sleeperMat, sleepers.length);
-        const railMesh = new THREE.InstancedMesh(railGeo, railMat, segments.length * 2);
+        const add = (name, profile, material) => {
+            const swept = sweepProfile(runs, profile.map(([across, height]) => [across * units, height]), groundZ, 1 / units);
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(swept.positions, 3));
+            geometry.setAttribute('normal', new THREE.Float32BufferAttribute(swept.normals, 3));
+            geometry.setAttribute('paving', new THREE.Float32BufferAttribute(swept.paving, 2));
+            geometry.setIndex(swept.indices);
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.name = name;
+            group.add(mesh);
+        };
+        const half = gauge / 2 + (paved ? 0.55 : 0.75);
+        const bed = [[-half, SURFACE_BED_FOOT_Z], [-half, SURFACE_BED_Z], [half, SURFACE_BED_Z], [half, SURFACE_BED_FOOT_Z]];
+        const bedMaterial = new THREE.MeshLambertMaterial({ color: paved ? COLOR_TRAM_PAVING : COLOR_BALLAST });
+        add('SurfaceRailBed', bed, paved ? global.TramPaving.apply(bedMaterial, { kerbM: half - 0.155, railM: gauge / 2 }) : bedMaterial);
+        const railTop = SURFACE_BED_Z + (paved ? 0.04 : 0.14);
+        const railMaterial = new THREE.MeshPhongMaterial({ color: COLOR_RAIL, specular: 0x555b66, shininess: 60 });
+        for (const middle of [-gauge / 2, gauge / 2]) {
+            const right = middle - SURFACE_RAIL_W / 2, left = middle + SURFACE_RAIL_W / 2;
+            add('SurfaceRail', [[right, SURFACE_BED_Z], [right, railTop], [left, railTop], [left, SURFACE_BED_Z]], railMaterial);
+        }
+        if (!paved) group.add(sleeperMesh(THREE, runs, groundZ, units));
+        return group;
+    }
 
-        segments.forEach((segment, index) => {
-            // One ground z per station keeps the bed and its two rails coplanar across the gauge.
-            const gz = groundZ(segment.cx, segment.cy);
-            dummy.position.set(segment.cx, segment.cy, SURFACE_TRACKBED_Z + gz);
-            dummy.rotation.set(0, 0, segment.angle);
-            dummy.scale.set(segment.length, 1, 1);
-            dummy.updateMatrix();
-            bedMesh.setMatrixAt(index, dummy.matrix);
-
-            const nx = -Math.sin(segment.angle);
-            const ny = Math.cos(segment.angle);
-            [-1, 1].forEach((side, railIndex) => {
-                const offset = side * gauge * 0.5;
-                dummy.position.set(segment.cx + nx * offset, segment.cy + ny * offset, SURFACE_RAIL_Z + gz);
-                dummy.rotation.set(0, 0, segment.angle);
-                dummy.scale.set(segment.length, 1, 1);
-                dummy.updateMatrix();
-                railMesh.setMatrixAt(index * 2 + railIndex, dummy.matrix);
+    function sleeperMesh(THREE, runs, groundZ, units) {
+        const sleepers = runs.flatMap(run => {
+            const samples = resampleXY(run.map(point => [point.x, point.y]), SLEEPER_PITCH * units);
+            return samples.map((sample, index) => {
+                const from = samples[index - 1] || sample, to = samples[index + 1] || sample;
+                return { ...sample, angle: Math.atan2(to.y - from.y, to.x - from.x) };
             });
         });
+        const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(SLEEPER_WIDTH * units, SLEEPER_LENGTH * units, 0.08),
+            new THREE.MeshLambertMaterial({ color: 0x5f554a }), sleepers.length);
+        mesh.name = 'SurfaceRailSleepers';
+        const dummy = new THREE.Object3D();
         sleepers.forEach((sleeper, index) => {
-            dummy.position.set(sleeper.x, sleeper.y, SURFACE_SLEEPER_Z + groundZ(sleeper.x, sleeper.y));
+            dummy.position.set(sleeper.x, sleeper.y, SURFACE_BED_Z + 0.02 + groundZ(sleeper.x, sleeper.y));
             dummy.rotation.set(0, 0, sleeper.angle);
-            dummy.scale.set(1, 1, 1);
             dummy.updateMatrix();
-            sleeperMesh.setMatrixAt(index, dummy.matrix);
+            mesh.setMatrixAt(index, dummy.matrix);
         });
-        bedMesh.instanceMatrix.needsUpdate = true;
-        sleeperMesh.instanceMatrix.needsUpdate = true;
-        railMesh.instanceMatrix.needsUpdate = true;
-        group.add(bedMesh, sleeperMesh, railMesh);
-        return group;
+        mesh.instanceMatrix.needsUpdate = true;
+        return mesh;
     }
 
     global.buildElevatedRail3D = buildElevatedRail3D;
     global.buildSurfaceRail3D = buildSurfaceRail3D;
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { resampleXY, segmentDistanceToOrigin, projectRailSegments, buildElevatedRail3D, buildSurfaceRail3D };
+        module.exports = { resampleXY, segmentDistanceToOrigin, projectRailSegments, projectRailRuns, sweepProfile, buildElevatedRail3D, buildSurfaceRail3D };
     }
 })(typeof window !== 'undefined' ? window : globalThis);

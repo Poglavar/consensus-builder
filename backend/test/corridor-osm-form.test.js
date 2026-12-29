@@ -185,6 +185,22 @@ describe('record <-> view (step two: the form is stored, the stretch fields run)
         expect(form.isRecord(designation)).toBe(false);
     });
 
+    // Opening a published plan must not change its designs: a gained field is another CID, and the plan's link is lost.
+    it('gives a road stored without engineering data none, until its line is edited', () => {
+        const osm = { version: 0.6, elements: [
+            { type: 'node', id: -1, lat: 45.8, lon: 15.96 },
+            { type: 'node', id: -2, lat: 45.801, lon: 15.96, tags: { 'cb:level': '1' } },
+            { type: 'way', id: -1, nodes: [-1, -2], tags: { highway: 'road', width: '4', 'cb:lanes': 'sidewalk:4', 'cb:segment': 'path' } }] };
+        const stored = { osm, kind: 'road' };
+        expect(form.toRecord(stored)).toEqual(stored);
+        const again = form.toRecord(form.toView(stored));
+        expect(again).not.toHaveProperty('engineering');
+        expect(form.toRecord(form.toView(again))).toEqual(again);
+        const view = form.toView(stored);
+        view.segments = view.segments.map(points => points.map((point, index) => (index ? { ...point, lat: 45.802 } : point)));
+        view.points = view.segments;
+        expect(form.toRecord(view).engineering).toMatchObject({ schema: 'corridor/v1', alignments: [{ id: 'path' }] });
+    });
     it('keeps a stretch without an id nameless, and names one only when its own cross-section needs a key', () => {
         const nameless = form.toView(form.toRecord({ points: [[A, B], [B, C]], segments: [[A, B], [B, C]], profile: strips(10) }));
         expect(nameless.segmentIds).toBeUndefined();

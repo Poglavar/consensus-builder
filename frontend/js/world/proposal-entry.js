@@ -118,7 +118,9 @@
             opening = false;
         }
     }
-    global.WorldProposalEntry = { href, open, openAgreement, openBet, isOpening: () => opening };
+    // A design named beside a plan link (selection-address.js openBesidePlan), once the plan is applied.
+    const openSelected = id => open({ proposalId: id, cityId: global.CityConfigManager.getCurrentCityId(), href: '' }, { fromUrl: true });
+    global.WorldProposalEntry = { href, open, openSelected, openAgreement, openBet, isOpening: () => opening };
     // The address the page was opened with. The route runs at window `load`, which waits for the
     // basemap tiles: by then the reader may already have selected a design, and the selection
     // address (selection-address.js) has written that ?design= into the live address. Read live,
@@ -127,7 +129,7 @@
     async function fromUrl() {
         const params = new URLSearchParams(openedWith);
         const id = params.get('design');
-        if (!id) return;
+        if (!id || global.SelectionAddress?.besidePlan) return;
         const arrive = params.get('arrive');
         if (arrive) {
             // Consumed once: a reload of this URL reopens the design without diving again.

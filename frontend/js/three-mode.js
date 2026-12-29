@@ -641,7 +641,13 @@
         applyParcelVisibilityForMode(derivedParcelVisibilityMode());
     }
 
-    function setFacadeAppearance(enabled, style = facadeStyle, savePreference = true) {
+    function writeFacadeAddress() {
+        const next = window.MapShare.withFacades(window.location.href, { enabled: facadesEnabled, style: facadeStyle });
+        if (next !== window.location.href) window.history.replaceState(window.history.state, '', next);
+    }
+
+    // `chosen`: the reader's own pick, kept as their preference and named in the address (?facades=).
+    function setFacadeAppearance(enabled, style = facadeStyle, chosen = true) {
         facadesEnabled = !!enabled;
         facadeStyle = buildingFacades.STYLES.some(preset => preset.id === style) ? style : 'mixed';
         buildingFacades.setState(facadeState, facadesEnabled, facadeStyle);
@@ -652,7 +658,8 @@
             facadeStyleSelect.disabled = !facadesEnabled;
         }
         if (facadeNote) facadeNote.hidden = !facadesEnabled;
-        if (savePreference) {
+        if (chosen) {
+            writeFacadeAddress();
             try {
                 PersistentStorage.setItem(FACADE_PREF_KEY, facadesEnabled ? '1' : '0');
                 PersistentStorage.setItem(FACADE_STYLE_KEY, facadeStyle);
@@ -4495,7 +4502,8 @@
                 } else if (source.render3d === 'surface' && typeof window.buildSurfaceRail3D === 'function') {
                     child = window.buildSurfaceRail3D(featureCollection, coordsToXY, {
                         maxRadius,
-                        gaugeM: source.mode === 'tram' ? 1.0 : 1.435
+                        gaugeM: source.mode === 'tram' ? 1.0 : 1.435,
+                        unitsPerMetre: lifeMercatorK()
                     });
                 }
                 if (!child) continue;
@@ -4984,7 +4992,7 @@
     }
 
     // Rail/tram TRACK rendering. A proposal's track lane is drawn with buildSurfaceRail3D — the SAME
-    // renderer that draws the existing tram tracks (trackbed + sleepers + rails) — so proposal and
+    // renderer that draws the existing tram tracks (paved bed + rails) — so proposal and
     // existing track read identically, rather than hand-rolled geometry that needs per-pixel tuning.
 
     // Rail-to-rail spacing in metres from the lane's gauge (1.0 metre / 1.435 standard).
@@ -5021,7 +5029,7 @@
             const zAt = (formation && formation.ok && helper && typeof helper.heightAt === 'function')
                 ? function (x, y) { return helper.heightAt(formation, x, y); }
                 : null;
-            const child = window.buildSurfaceRail3D(fc, coordsToXY, { gaugeM: railGaugeMetres(strip), zAt: zAt });
+            const child = window.buildSurfaceRail3D(fc, coordsToXY, { gaugeM: railGaugeMetres(strip), unitsPerMetre: lifeMercatorK(), zAt: zAt });
             if (!child) return false;
             child.userData.isCorridorStrip = true;
             child.userData.laneType = 'rail';
@@ -12001,10 +12009,13 @@
         greenEnabled = loadGreenEnabledPref();
         plannedRepresentation = window.PlanningViews.getState().proposedForm;
         buildOutDisplaySalt = window.PlanningViews.getState().proposedVariation;
+        // The address's choice, else this reader's own; facades on are named there, so a copied address shows them.
+        const linkedFacades = window.MapShare.readFacades(window.location.search);
         try {
-            setFacadeAppearance(PersistentStorage.getItem(FACADE_PREF_KEY) === '1',
-                PersistentStorage.getItem(FACADE_STYLE_KEY), false);
+            setFacadeAppearance(linkedFacades ? linkedFacades.enabled : PersistentStorage.getItem(FACADE_PREF_KEY) === '1',
+                linkedFacades?.style || PersistentStorage.getItem(FACADE_STYLE_KEY), false);
         } catch (_) { }
+        if (facadesEnabled) writeFacadeAddress();
         treesGroup.visible = treesEnabled;
         waterGroup.visible = waterEnabled && !realisticLayerActive;
         greenGroup.visible = greenEnabled && !realisticLayerActive;

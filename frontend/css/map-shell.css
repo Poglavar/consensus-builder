@@ -40,8 +40,18 @@
 
 /* Search owns the row when expanded; keep the adjacent Layers control from sitting beneath its
    full-width mobile input. */
-body.map-search-expanded #layers-button { display: none; }
+body.map-search-expanded #layers-button,
+body.map-search-expanded #share-view-button { display: none; }
 .map-shell-slot--search .map-search { flex: 1 1 auto; min-width: 0; }
+
+/* Phones have no room for a fourth control in the top row: the link button sits under Layers. */
+@media (max-width: 767.98px) {
+    #share-view-button {
+        position: absolute;
+        top: calc(100% + var(--map-shell-gap));
+        right: 0;
+    }
+}
 
 
 

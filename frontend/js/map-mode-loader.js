@@ -21,14 +21,14 @@
             'js/three-floor-plans.js?v=20261229-steps', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js?v=20261229-steps', 'js/model-section.js?v=20261229-section', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-scene-readiness.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js', 'js/three-lake-basin.js',
             'js/camera-input.js?v=20261221-keys', 'js/three-snapshot-navigation.js?v=20261220-navigation', 'js/three-regional-water.js', 'js/three-keyboard-context.js?v=20261126-building-overview', 'js/three-scene-isolation.js',
-            'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261121-stack-body-classes',
+            'js/three-tram-paving.js', 'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261121-stack-body-classes',
             'js/life/life-graph.js', 'js/life/life-surface.js', 'js/life/life-agents.js', 'js/three-life.js',
             'js/life/ground-geometry.js', 'js/three-ground.js', 'js/tree-species.js', 'js/three-grass.js', 'js/three-ground-cover.js',
             'js/three-site-ground.js?v=20261028-trees-grass',
             'vendor/suncalc-1.9.0/suncalc.js', 'vendor/tz-lookup-11.7.0/tz.js', 'js/sun-shadows.js', 'js/three-sun.js',
             'js/sky-colors.js', 'js/three-atmosphere.js', 'js/three-sky.js', 'js/three-water-sheen.js', 'js/three-night-windows.js', 'js/three-birds.js', 'js/three-fountains.js', 'js/three-sound.js',
             'js/buildout-parts.js', 'js/three-buildout.js', 'js/buildings/height-growth.js', 'js/three-corridor-terrain.js', 'js/three-effect-drawings.js',
-            'js/three-mode.js?v=20261221-keys',
+            'js/three-mode.js?v=20261229-view-link',
             // The on-map editors' drag handles; they read three-mode's internals.
             'js/model-edit-handles-math.js', 'js/model-edit-handles.js'
         ],

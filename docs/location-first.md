@@ -100,9 +100,23 @@ link that opened a record (`/designs/<cid>`, `/parcel/<id>`) gives way to the se
 as soon as the stack shows it, so a reload does not import and apply its designs again. Plan and
 vote links are the exception: `/plans/<cid>` and `/agreements/<cid>` draw the plan where `?plan=`
 and `?agreement=` only open the panel (a reload finds its designs applied and uses them as they
-stand), so the address stays while the stack shows that plan or vote, or nothing, and gives way to
-any other selection. A design, plan or agreement that exists only in this browser reopens only
-here; a link for others is the Share button's.
+stand), so the address stays while the plan's designs are all on the map, and names any other
+selection beside it (`/agreements/<cid>?design=<cid>`). Arriving there applies the plan first and
+then opens that selection instead of the plan's own panel. Once one of its designs is taken off the
+map, the next other selection takes the address. A design, plan or agreement that exists only in
+this browser reopens only here; a link for others is the Share button's.
+
+Display settings that differ from the defaults are in the address too (`planning/views.js`), and so
+are the 3D facades: `?facades=<style>` (`mixed` or a style of `three-building-facades.js`), or `off`
+once the reader turned them off. A link's facades apply to that visit; without the parameter the
+reader's own last choice does.
+
+**Copy a link to this view** (the chain button beside Layers, `ui/share-view.js`) copies the whole
+view: place, camera, every display setting, facades and selection, with the designs on the map
+(`MapShare.viewLink`). It keeps the open plan or vote link while that plan is exactly what is
+published on the map, and otherwise names the applied designs (`/designs/<cid>,<cid>…`). A design
+that exists only in this browser cannot be in it, and the button says so. The chain icon in a panel's
+section still copies a link to that one object, which frames it.
 
 Moving the camera across a coverage edge inside a session: geography follows the camera without
 asking (phase 2). Parcels, proposals and the local database stay with the boot jurisdiction until

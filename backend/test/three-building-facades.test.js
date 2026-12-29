@@ -280,10 +280,13 @@ describe('procedural building facades', () => {
             facadeCheckbox: {}, facadeStyleSelect: {}, facadeNote: {},
             FACADE_PREF_KEY: 'enabled', FACADE_STYLE_KEY: 'style',
             PersistentStorage: { setItem: (key, value) => saved.set(key, value) },
+            addressed: [],
             frames: 0
         };
         // the view renders on demand: every appearance change must ask for a frame
         context.invalidateThreeView = () => { context.frames += 1; };
+        // only the reader's own change goes to the address (?facades=)
+        context.writeFacadeAddress = () => { context.addressed.push(context.facadesEnabled ? context.facadeStyle : 'off'); };
         vm.runInNewContext(setter + '\nsetFacadeAppearance(false, "mixed", false);', context);
         expect(saved.get('enabled')).toBe('1');
         expect(saved.get('style')).toBe('brick');
@@ -291,7 +294,9 @@ describe('procedural building facades', () => {
         expect(context.facadeCheckbox.checked).toBe(true);
         expect(context.facadeStyleSelect).toMatchObject({ value: 'brick', disabled: false });
         expect(context.facadeFloorLineMaterial.visible).toBe(false);
+        expect(context.addressed).toEqual([]);
         context.setFacadeAppearance(false, 'plaster');
+        expect(context.addressed).toEqual(['off']);
         expect(saved.get('enabled')).toBe('0');
         expect(saved.get('style')).toBe('plaster');
         expect(context.facadeNote.hidden).toBe(true);

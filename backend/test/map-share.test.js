@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { link, address, capture, createAddressSync, readCamera, arrivalOptions } = require('../../frontend/js/map-share.js');
+const { link, address, capture, createAddressSync, readCamera, arrivalOptions, planOnMap, viewLink, readFacades, withFacades } = require('../../frontend/js/map-share.js');
 const camera = { targetLat: 45, targetLng: 16, headingDeg: 90, pitchRad: -0.6, range: 300 };
 
 describe('current-map sharing', () => {
@@ -185,3 +185,54 @@ function addressWindow() {
     };
     return win;
 }
+
+describe('the link to the whole view', () => {
+    // applied: published CIDs on the map, null for a design that exists only in this browser.
+    function view(href, applied, { plan = ['a', 'b'], mode = 'model' } = {}) {
+        const url = new URL(href), records = applied.map(cid => ({ cid }));
+        return { location: { href, search: url.search }, map: { getCenter: () => ({ lat: 45, lng: 16 }), getZoom: () => 18 },
+            __mapModeState: { desired: mode }, getThree3DGeoView: () => camera, i18n: { getLanguage: () => 'hr' },
+            CityConfigManager: { getCurrentCityId: () => 'zagreb' }, PlanningScene: { settings: () => ({ existing: 'solid', existingScope: 'surviving' }) },
+            proposalStorage: { getAllProposals: () => records }, isApplied: () => true,
+            DesignSync: { publishedCid: record => record.cid, parseDesignsPath: path => path.startsWith('/designs/') ? path.slice(9).split(',') : null },
+            AgreementSync: { localCopyOf: () => (plan ? { plan: { content: { designCids: plan } } } : null) } };
+    }
+    it('keeps the vote link with its place, camera, settings, facades and selection', () => {
+        const { href, unpublished } = viewLink(view('https://x.test/agreements/v?facades=glass-large&design=a', ['b', 'a']));
+        const url = new URL(href);
+        expect(url.pathname).toBe('/agreements/v');
+        expect(Object.fromEntries(url.searchParams)).toMatchObject({ city: 'zagreb', lang: 'hr', existing: 'solid', existingScope: 'surviving',
+            facades: 'glass-large', design: 'a', at: '45,16,18', '3d': '' });
+        expect(readCamera(url.searchParams.get('camera'))).toEqual(camera);
+        expect(unpublished).toBe(0);
+    });
+    it('names the applied designs when no link does, or when they are not that plan', () => {
+        expect(new URL(viewLink(view('https://x.test/?design=a', ['a', 'b'])).href).pathname).toBe('/designs/a,b');
+        expect(new URL(viewLink(view('https://x.test/?design=a', ['a', 'b'])).href).searchParams.has('design')).toBe(false);
+        expect(new URL(viewLink(view('https://x.test/agreements/v', ['a', 'b', 'c'])).href).pathname).toBe('/designs/a,b,c');
+        expect(new URL(viewLink(view('https://x.test/', [])).href).pathname).toBe('/');
+    });
+    it('counts the designs that exist only here, and never gives up a plan that is still opening', () => {
+        const local = viewLink(view('https://x.test/agreements/v', ['a', 'b', null]));
+        expect(new URL(local.href).pathname).toBe('/agreements/v');
+        expect(local.unpublished).toBe(1);
+        expect(new URL(viewLink(view('https://x.test/agreements/v', [], { plan: null })).href).pathname).toBe('/agreements/v');
+        expect(new URL(viewLink({ ...view('https://x.test/agreements/v', []), proposalStorage: null }).href).pathname).toBe('/agreements/v');
+    });
+    it('says that a 3D view shows no facades, so the reader\'s own choice does not change it', () => {
+        expect(new URL(viewLink(view('https://x.test/', [])).href).searchParams.get('facades')).toBe('off');
+        expect(new URL(viewLink(view('https://x.test/', [], { mode: '2d' })).href).searchParams.has('facades')).toBe(false);
+    });
+    it('knows whether the plan of the address is on the map whole', () => {
+        expect(planOnMap(view('https://x.test/agreements/v', ['a', 'b', 'c', null]))).toBe(true);
+        expect(planOnMap(view('https://x.test/agreements/v', ['a']))).toBe(false);
+        expect(planOnMap(view('https://x.test/agreements/v', [], { plan: null }))).toBe(true);
+    });
+    it('reads and writes the facade choice', () => {
+        expect(readFacades('?at=1')).toBeNull();
+        expect(readFacades('?facades=off')).toEqual({ enabled: false, style: undefined });
+        expect(readFacades('?facades=brick')).toEqual({ enabled: true, style: 'brick' });
+        expect(withFacades('https://x.test/plans/p?3d=', { enabled: true, style: 'mixed' })).toBe('https://x.test/plans/p?3d=&facades=mixed');
+        expect(withFacades('https://x.test/?facades=mixed', { enabled: false, style: 'mixed' })).toBe('https://x.test/?facades=off');
+    });
+});

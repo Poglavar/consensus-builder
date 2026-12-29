@@ -69,7 +69,7 @@ describe('the address with a selection', () => {
         expect(withSelection('http://x/bets/acct', null)).toBeNull();
     });
     // A plan link opens the plan's panel itself; ?plan= would open the panel without drawing the plan.
-    it('keeps a plan link while the stack shows that plan or nothing, and gives it up to any other selection', () => {
+    it('keeps a plan link while the stack shows that plan or nothing, and gives it up to another selection once the plan is off the map', () => {
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', { kind: 'plans', id: 'bafyp' })).toBeNull();
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', null)).toBeNull();
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17&parcel=7&parcelTab=designs', { kind: 'plans', id: 'bafyp' })).toBe('http://x/plans/bafyp?at=45.8,15.9,17');
@@ -77,13 +77,33 @@ describe('the address with a selection', () => {
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', { kind: 'parcels', id: '7' })).toBe('http://x/?at=45.8,15.9,17&parcel=7');
     });
     // The user asked (4 Dec 2026) that a vote link keep its address as a plan link does.
-    it('keeps a vote link while the stack shows that vote or nothing, and gives it up to any other selection', () => {
+    it('keeps a vote link while the stack shows that vote or nothing, and gives it up to another selection once the plan is off the map', () => {
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'agreements', id: 'bafya' })).toBeNull();
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', null)).toBeNull();
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17&agreement=bafya', { kind: 'agreements', id: 'bafya' })).toBe('http://x/agreements/bafya?at=45.8,15.9,17');
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'agreements', id: 'other' })).toBe('http://x/?at=45.8,15.9,17&agreement=other');
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'plans', id: 'bafya' })).toBe('http://x/?at=45.8,15.9,17&plan=bafya');
         expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'parcels', id: '7' })).toBe('http://x/?at=45.8,15.9,17&parcel=7');
+    });
+});
+
+// The user asked (29 Dec 2026) that clicking around a plan never costs its link.
+describe('a selection beside a plan or vote link', () => {
+    const onMap = { planOnMap: true };
+    it('names the selection beside the link while the plan is on the map, and drops only the selection', () => {
+        const design = withSelection('http://x/agreements/bafya?at=45.8,15.9,17&facades=mixed', { kind: 'designs', id: 'bafyd' }, onMap);
+        expect(design).toBe('http://x/agreements/bafya?at=45.8,15.9,17&facades=mixed&design=bafyd');
+        expect(withSelection(design, { kind: 'designs', id: 'bafyd' }, onMap)).toBeNull();
+        expect(withSelection(design, { kind: 'parcels', id: '7' }, onMap)).toBe('http://x/agreements/bafya?at=45.8,15.9,17&facades=mixed&parcel=7');
+        expect(withSelection(design, null, onMap)).toBe('http://x/agreements/bafya?at=45.8,15.9,17&facades=mixed');
+        expect(withSelection(design, { kind: 'agreements', id: 'bafya' }, onMap)).toBe('http://x/agreements/bafya?at=45.8,15.9,17&facades=mixed');
+        expect(withSelection('http://x/plans/bafyp', { kind: 'plans', id: 'other' }, onMap)).toBe('http://x/plans/bafyp?plan=other');
+    });
+    it('keeps the link when a draft selected beside it is published', () => {
+        expect(SelectionAddress.renamed('http://x/plans/bafyp?design=local-7', 'designs', 'local-7', 'bafyd')).toBe('http://x/plans/bafyp?design=bafyd');
+    });
+    it('still replaces a design link, whose designs a reload would apply again', () => {
+        expect(withSelection('http://x/designs/bafyd', { kind: 'designs', id: 'bafyd' }, onMap)).toBe('http://x/?design=bafyd');
     });
 });
 
@@ -150,12 +170,12 @@ describe('objectLink for click-stack shareable links', () => {
 // live address; only the opening address names a reload.
 describe('reopening a selection on load', () => {
     const source = createRequire(import.meta.url)('node:fs').readFileSync(new URL('../../frontend/js/selection-address.js', import.meta.url), 'utf8');
-    function page(openedSearch) {
+    function page(openedSearch, pathname = '/') {
         let onLoad;
         const shown = [];
         const window = {
             document: { readyState: 'loading', addEventListener: (name, handler) => { if (name === 'DOMContentLoaded') onLoad = handler; } },
-            location: { search: openedSearch }, console, addEventListener() {},
+            location: { search: openedSearch, pathname }, console, addEventListener() {},
             whenAppBooted: async () => {},
             ClickStack: { keepNextView() {}, showPlan: async plan => { shown.push(plan.cid); } },
             NamedPlans: { list: () => [{ cid: 'bafyopened', published: true }, { cid: 'bafypicked', published: true }] },
@@ -176,5 +196,18 @@ describe('reopening a selection on load', () => {
         window.location.search = '?at=45.8,15.9,17&plan=bafypicked';
         await load();
         expect(shown).toEqual(['bafyopened']);
+    });
+    it('leaves a selection beside a plan link to that link\'s route, which opens it once', async () => {
+        const { window, load, shown } = page('?plan=bafypicked', '/plans/bafyopened');
+        await load();
+        expect(shown).toEqual([]);
+        expect(await window.SelectionAddress.openBesidePlan()).toBe(true);
+        expect(shown).toEqual(['bafypicked']);
+        expect(await window.SelectionAddress.openBesidePlan()).toBe(false);
+    });
+    it('reports a selection it could not open, so the plan\'s own panel opens', async () => {
+        const { window } = page('?design=bafygone', '/agreements/bafyopened');
+        window.WorldProposalEntry = { openSelected: async () => { throw new Error('gone'); } };
+        expect(await window.SelectionAddress.openBesidePlan()).toBe(false);
     });
 });

@@ -174,14 +174,18 @@
                 current = result.record;
                 remember(current);
                 win.document.title = `${current.content.title} · Consensus Builder`;
-                const loaded = await win.handleSharedDesignRoute(current.content.designCids, { frame: false, openDetails: false });
+                // A selection named beside the link opens before a requested 3D view, which carries it along.
+                const selected = !!win.SelectionAddress?.besidePlan;
+                const loaded = await win.handleSharedDesignRoute(current.content.designCids, { frame: false, openDetails: false, ...(selected ? { enter3D: false } : {}) });
                 // A scheduled plan opens its time control; ?when= opens it at that month, ?buildout= simulates it.
                 win.BuildoutClock?.arrive(current);
                 if (!loaded.blocked && !loaded.failed.length) {
                     const lineage = current.originalCid ? ' (' + current.originalCid.slice(-8) + ' → ' + current.cid.slice(-8) + ')' : '';
                     win.showEphemeralMessage(t('proposals.share.named.opened', 'Opened “{{title}}”.', { title: current.content.title }) + lineage, 6000, 'success');
                 }
-                await showArrivedPlan(current);
+                if (!selected || loaded.blocked) return showArrivedPlan(current);
+                await win.SelectionAddress.openBesidePlan();
+                win.enterRequested3DFromUrl?.();
             }
         };
     }

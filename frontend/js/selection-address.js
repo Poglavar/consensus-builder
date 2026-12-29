@@ -68,15 +68,15 @@
     const RECORD_PATH = /^\/(designs|plans|agreements|parcel)\/./;
     // Plan and vote links are the exception: /plans/<cid> and /agreements/<cid> draw the plan (a
     // reload finds its designs already applied and uses them as they stand), where ?plan= and
-    // ?agreement= only open the panel. So the link stays while the stack shows that plan or vote, or
-    // nothing, and the address goes on reproducing the map; any other selection takes the address
-    // as above.
+    // ?agreement= only open the panel. So the link stays while the plan is on the map (`planOnMap`,
+    // map-share.js), and the address goes on reproducing it; another selection is named beside it.
+    // Once a design of the plan is taken off, another selection takes the address as above.
     const KEPT_PATH = /^\/(plans|agreements)\/([^/]+)\/?$/;
     // commas are valid in a query: keep the view readable (WorldEntryModel.addressWithView)
     const readable = url => url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
 
     // The address with exactly this selection (null: none), or null when it already says so.
-    function withSelection(href, selection) {
+    function withSelection(href, selection, { planOnMap = false } = {}) {
         const url = new URL(href);
         const wanted = selection ? String(selection.id) : null;
         const current = read(url.search);
@@ -87,12 +87,13 @@
             url.searchParams.delete(PARCEL_TAB);
             return readable(url);
         }
+        const givesWay = RECORD_PATH.test(url.pathname) && !(keptLink && planOnMap);
         const keepTab = selection?.kind === 'parcels' && current?.kind === 'parcels' && current.id === wanted
             && parcelTabFromSearch(url.search);
-        if (!RECORD_PATH.test(url.pathname) && (current ? current.kind === selection?.kind && current.id === wanted
+        if (!givesWay && (current ? current.kind === selection?.kind && current.id === wanted
             && Object.values(PARAMS).filter(param => url.searchParams.has(param)).length === 1 : !selection)
             && (keepTab || !url.searchParams.has(PARCEL_TAB))) return null;
-        if (RECORD_PATH.test(url.pathname)) url.pathname = '/';
+        if (givesWay) url.pathname = '/';
         Object.values(PARAMS).forEach(param => url.searchParams.delete(param));
         if (!keepTab) url.searchParams.delete(PARCEL_TAB);
         if (selection) url.searchParams.set(PARAMS[selection.kind], wanted);
@@ -104,7 +105,7 @@
     function renamed(href, kind, from, to) {
         const current = read(new URL(href).search);
         if (!current || current.kind !== kind || current.id !== String(from) || !to || String(to) === current.id) return null;
-        return withSelection(href, { kind, id: String(to) });
+        return withSelection(href, { kind, id: String(to) }, { planOnMap: true });
     }
 
     const LINKABLE = Object.freeze(new Set(['parcels', 'formed', 'built', 'permitted', 'permittedArea', 'designs', 'plans', 'agreements']));
@@ -164,7 +165,7 @@
 
     function write(selection) {
         try {
-            const next = withSelection(global.location.href, selection);
+            const next = withSelection(global.location.href, selection, { planOnMap: global.MapShare?.planOnMap(global) });
             if (next) global.history.replaceState(global.history.state, '', next);
         } catch (error) {
             console.warn(`[${new Date().toISOString()}] [SelectionAddress] could not keep the selection in the address`, error);
@@ -203,10 +204,32 @@
     // app has booted, and by then write() may have put the reader's own pick into the live address,
     // which must not be reopened over what they are doing.
     const openedWith = global.location.search;
+    // A selection named beside a plan or vote link waits for that link: its route applies the plan's
+    // designs first and then opens the selection (openBesidePlan) instead of the plan's own panel.
+    const besidePlan = KEPT_PATH.test(global.location.pathname || '') ? read(openedWith) : null;
+    let waiting = besidePlan;
+    // Whether it opened one, which it does once: the route then leaves its own panel closed.
+    async function openBesidePlan() {
+        const selection = waiting;
+        waiting = null;
+        if (!selection) return false;
+        try {
+            if (selection.kind === 'parcels') await global.handleParcelRouteFromUrl(selection.id, parcelTabFromSearch(openedWith));
+            else if (selection.kind === 'designs') await global.WorldProposalEntry.openSelected(selection.id);
+            else await reopen(selection);
+            return true;
+        } catch (error) {
+            console.warn(`[${new Date().toISOString()}] [SelectionAddress] could not reopen ${selection.kind} ${selection.id} beside its plan`, error);
+            return false;
+        }
+    }
     async function restore() {
         const selection = read(openedWith);
-        if (!selection || (selection.kind !== 'plans' && selection.kind !== 'agreements')) return;
+        if (besidePlan || !selection || (selection.kind !== 'plans' && selection.kind !== 'agreements')) return;
         await global.whenAppBooted();
+        await reopen(selection);
+    }
+    async function reopen(selection) {
         try {
             if (keepsView()) global.ClickStack.keepNextView();
             if (selection.kind === 'plans') {
@@ -285,6 +308,6 @@
         return true;
     }
 
-    return Object.freeze({ ...pure, write, writeParcelTab, rename, restore, keepsView, copyObjectLink,
+    return Object.freeze({ ...pure, write, writeParcelTab, rename, restore, keepsView, copyObjectLink, openBesidePlan, besidePlan,
         selectionOf: (stack, selectedInstance) => selectionOf(stack, selectedInstance, record => global.DesignSync?.publishedCid?.(record) || null) });
 });

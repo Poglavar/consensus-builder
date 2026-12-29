@@ -289,7 +289,8 @@
         // live address. Read live, it would reopen the reader's own pick as a link arrival.
         const openedParcelId = parseParcelIdFromUrl();
         const openedSearch = global.location.search;
-        global.whenAppBooted().then(() => handleParcelRouteFromUrl(openedParcelId,
+        // Beside a plan link the plan comes first: its route opens the parcel (openBesidePlan).
+        global.whenAppBooted().then(() => global.SelectionAddress?.besidePlan || handleParcelRouteFromUrl(openedParcelId,
             global.SelectionAddress?.parcelTabFromSearch(openedSearch) || null));
     } else if (typeof global.addEventListener === 'function') {
         console.error(`[${new Date().toISOString()}] [parcels/route] whenAppBooted is missing (map-core.js not loaded); /parcel/ route not handled.`);

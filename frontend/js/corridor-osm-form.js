@@ -328,7 +328,7 @@
         if (!hasView) {
             if (!definition.osm) return { ...definition };
             const record = withoutViewFields(definition);
-            record.engineering = format().engineeringFor(record.osm, record.engineering, null, options);
+            if (record.engineering) record.engineering = format().engineeringFor(record.osm, record.engineering, null, options);
             return record;
         }
         const form = osmFormOf(definition);
@@ -337,6 +337,12 @@
         if (why) throw new Error(`corridor-osm-form: the record cannot carry this road as an OSM document: ${why}`);
         const record = withoutViewFields(definition);
         record.osm = form;
+        // A road stored without engineering data keeps its content, and so its CID, until its line is edited.
+        if (!definition.engineering && definition.corridorBaseline
+            && JSON.stringify(definition.corridorBaseline) === JSON.stringify(format().baseline(form))) {
+            delete record.engineering;
+            return record;
+        }
         record.engineering = format().engineeringFor(form, definition.engineering, definition.corridorBaseline, options);
         return record;
     }
@@ -348,7 +354,7 @@
         if (!definition || typeof definition !== 'object' || !definition.osm) return definition;
         const decoded = definitionFromOsmForm(definition.osm);
         const view = withoutViewFields(definition);
-        if (definition.engineering) view.corridorBaseline = format().baseline(definition.osm);
+        view.corridorBaseline = format().baseline(definition.osm);
         delete view.osm;
         return decoded ? Object.assign(view, decoded) : view;
     }

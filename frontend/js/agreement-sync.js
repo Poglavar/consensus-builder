@@ -559,7 +559,7 @@
                 // A mint this device made but the index has not recorded yet stays on the record.
                 const saved = store().save(!record.onchain && existing && existing.onchain ? { ...record, onchain: existing.onchain } : record);
                 log(`stored ${cid} as ${saved.id}${saved.outputs.every(output => output.geometry) ? '' : ' (its pieces differ here)'}`);
-                await win.AgreementPanel.open(saved.id);
+                if (!await win.SelectionAddress?.openBesidePlan?.()) await win.AgreementPanel.open(saved.id);
                 if (intent?.target === cid) win.ApprovalLink.preselect(win.document, intent);
                 // A link asking for 3D (?3d, ?photo) enters it now, so the switch carries the open vote along.
                 win.enterRequested3DFromUrl?.();

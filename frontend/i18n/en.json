@@ -7482,6 +7482,7 @@
         "zoomLevel": "Zoom {zoom}",
         "zoomLevelTitle": "Map zoom level. In 3D, the 2D zoom that shows the same ground.",
         "viewCoordinates": "Copy the coordinates of the view's centre: {{coordinates}}",
+        "copyViewLink": "Copy a link to this view",
         "layers": "Layers",
         "settings": "Settings",
         "proposals": "Designs",

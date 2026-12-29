@@ -27,6 +27,16 @@
         const zoom = (camera ? win.LoadView?.current?.()?.zoom : null) ?? win.map.getZoom();
         return { mode, camera, lat: camera?.targetLat ?? center.lat, lng: camera?.targetLng ?? center.lng, zoom };
     }
+    // Whether the 3D view shows facades, and in which style (three-mode.js): ?facades=<style>, or off.
+    function readFacades(search) {
+        const value = new URLSearchParams(search || '').get('facades');
+        return value ? { enabled: value !== 'off', style: value === 'off' ? undefined : value } : null;
+    }
+    function withFacades(href, { enabled, style }) {
+        const url = new URL(href);
+        url.searchParams.set('facades', enabled ? style : 'off');
+        return url.toString();
+    }
     function capture(win) {
         const { mode, camera, lat, lng, zoom } = position(win);
         const settings = win.PlanningScene?.settings(win.PlanningViews?.getState());
@@ -43,6 +53,7 @@
             rotate: mode !== '2d' && source.get('rotate') === '1',
             language: win.i18n?.getLanguage?.(),
             ...(source.has('backend') ? { backend: source.get('backend') } : {}),
+            ...(source.has('facades') ? { facades: source.get('facades') } : {}),
             ...(settings ? { settings } : {}),
             city: win.CityConfigManager?.getCurrentCityId?.() };
     }
@@ -52,6 +63,7 @@
         if (context.city) url.searchParams.set('city', context.city);
         if (context.language) url.searchParams.set('lang', context.language);
         if (context.backend) url.searchParams.set('backend', context.backend);
+        if (context.facades) url.searchParams.set('facades', context.facades);
         for (const [key, value] of Object.entries(context.settings || {})) url.searchParams.set(key, value);
         return address(url, context);
     }
@@ -86,34 +98,69 @@
         }
         return { write, schedule };
     }
-    // Publication alone is insufficient: the address must name the exact applied revisions too.
-    function compositionStatus(win) {
-        if (!win.proposalStorage || !win.DesignSync || !win.isApplied) return 'pending';
-        if (win.BrowserWorkspace?.status === 'loading') return 'pending';
-        const applied = win.proposalStorage.getAllProposals().filter(win.isApplied);
-        const current = applied.map(record => {
-            try { return win.DesignSync.publishedCid(record); } catch (_) { return null; }
+    // The applied designs by published CID (null: only in this browser), or null while they load.
+    function appliedCids(win) {
+        if (!win.proposalStorage || !win.DesignSync || !win.isApplied) return null;
+        if (win.BrowserWorkspace?.status === 'loading') return null;
+        return win.proposalStorage.getAllProposals().filter(win.isApplied).map(record => {
+            try { return win.DesignSync.publishedCid(record) || null; } catch (_) { return null; }
         });
-        if (current.some(cid => !cid)) return 'local';
+    }
+    // The designs the address's record path (/designs, /plans, /agreements) applies: [] for no such
+    // path, null while its plan is still being read.
+    function referencedCids(win) {
         const path = new URL(win.location.href).pathname.replace(/\/$/, '');
         let referenced = win.DesignSync.parseDesignsPath(path);
         if (path.startsWith('/plans/')) {
             const plan = win.NamedPlans?.current;
-            if (!plan || path !== `/plans/${plan.cid}`) return 'pending';
+            if (!plan || path !== `/plans/${plan.cid}`) return null;
             referenced = plan.content.designCids;
         } else if (path.startsWith('/agreements/')) {
             const agreement = win.AgreementSync?.localCopyOf(path.slice('/agreements/'.length));
-            if (!agreement) return 'pending';
+            if (!agreement) return null;
             referenced = agreement.plan.content.designCids;
-        } else if (!referenced) {
-            referenced = [];
         }
+        return referenced || [];
+    }
+    // Whether the plan the address names is still on the map whole, whatever else is there too. Not
+    // yet known counts as yes: a plan link is never given up because it is still opening.
+    function planOnMap(win) {
+        const applied = appliedCids(win), referenced = referencedCids(win);
+        return !applied || !referenced || referenced.every(cid => applied.includes(cid));
+    }
+    // Publication alone is insufficient: the address must name the exact applied revisions too.
+    function compositionStatus(win) {
+        const current = appliedCids(win);
+        if (!current) return 'pending';
+        if (current.some(cid => !cid)) return 'local';
+        const referenced = referencedCids(win);
+        if (!referenced) return 'pending';
         const signature = cids => JSON.stringify([...new Set(cids)].sort());
         return signature(current) === signature(referenced) ? 'shared' : 'local';
+    }
+    // A link that reproduces the view as it stands: the place, camera, display settings and selection
+    // of the address, with the designs on the map. A plan or vote link stays while its whole plan is
+    // what is published here; any other set of published designs is named one by one. `unpublished`
+    // counts the applied designs no link can carry until they are shared.
+    function viewLink(win) {
+        const known = appliedCids(win), applied = known || [], referenced = known && referencedCids(win);
+        const published = [...new Set(applied.filter(Boolean))];
+        const url = new URL(win.location.href);
+        const same = !referenced || (referenced.length === published.length && referenced.every(cid => published.includes(cid)));
+        if (!same) {
+            url.pathname = published.length ? `/designs/${published.join(',')}` : '/';
+            // A design link opens its own designs; a selection beside it would be opened a second time.
+            if (published.length) url.searchParams.delete('design');
+        }
+        const context = capture(win);
+        // In 3D an address without a facade choice means none is shown: say so, or the reader's own applies.
+        if (context.mode !== '2d' && !context.facades) context.facades = 'off';
+        return { href: link(url.href, context), unpublished: applied.length - applied.filter(Boolean).length };
     }
     function arrivalOptions(search) {
         const params = new URLSearchParams(search);
         return { restoreView: readCamera(params.get('camera')), rotate: params.get('rotate') === '1' };
     }
-    return Object.freeze({ readCamera, position, capture, link, address, createAddressSync, compositionStatus, arrivalOptions });
+    return Object.freeze({ readCamera, position, capture, link, address, createAddressSync, compositionStatus,
+        planOnMap, viewLink, readFacades, withFacades, arrivalOptions });
 });

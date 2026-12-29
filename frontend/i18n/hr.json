@@ -7522,6 +7522,7 @@
         "zoomLevel": "Zum {zoom}",
         "zoomLevelTitle": "Razina zumiranja karte. U 3D prikazu, 2D zum koji prikazuje isto tlo.",
         "viewCoordinates": "Kopiraj koordinate središta prikaza: {{coordinates}}",
+        "copyViewLink": "Kopiraj poveznicu na ovaj prikaz",
         "layers": "Slojevi",
         "settings": "Postavke",
         "proposals": "Dizajni",
