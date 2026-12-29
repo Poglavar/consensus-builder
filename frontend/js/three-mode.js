@@ -8754,6 +8754,24 @@
         });
     }
 
+    const modelKey = feature => `${feature?.properties?.proposalId ?? ''}|${feature?.properties?.modelUrl}`;
+
+    // The models X-ray has cut open now.
+    function openedModels() {
+        return xrayScope === 'proposed' ? [...sectionedModels].filter(wrapper => wrapper.parent && wrapper.visible !== false) : [];
+    }
+
+    // Whether the storey picker moves the models' cut: while no building is chosen (applyModelSection).
+    function storeyMovesModels() {
+        return !apartmentAddress && openedModels().length > 0;
+    }
+
+    // Why Proposed X-ray leaves a building closed, or null. A model cut open is not left out.
+    function plannedXraySkipReason(feature, proposedBuildings) {
+        const reason = window.EstimatedLayoutInputs?.plannedSkipReason?.(feature, { buildingUse: window.BuildingUse, proposedBuildings }) || null;
+        return reason === 'custom-model' && openedModels().some(wrapper => wrapper.userData.cbModelKey === modelKey(feature)) ? null : reason;
+    }
+
     function applyModelSections() {
         for (const wrapper of [...sectionedModels]) {
             if (!wrapper.parent) { sectionedModels.delete(wrapper); continue; }
@@ -8878,6 +8896,7 @@
                 try {
                     wrapper.updateMatrixWorld(true);
                     wrapper.userData.cbModelStoreys = modelSection.storeysOf(horizontalFacesOf(modelMeshes, wrapper.scale.x * wrapper.scale.y));
+                    wrapper.userData.cbModelKey = modelKey(feat);
                     if (wrapper.userData.cbModelStoreys.length) sectionedModels.add(wrapper);
                 } catch (error) {
                     console.error(`[${new Date().toISOString()}] [3D] Storeys of model ${url} could not be read; X-ray will not open it`, error);
@@ -10543,7 +10562,7 @@
             if (unappliedNode.dataset) unappliedNode.textContent = unapplied ? (unappliedNode.dataset.text || '') : '';
         }
         xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach) || cameraTooFar)
-            && !xrayDetailShown && !xrayDetailsInRange));
+            && !xrayDetailShown && !xrayDetailsInRange && !storeyMovesModels()));
         // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
@@ -10659,9 +10678,9 @@
         const proposalId = hit.object.userData?.proposalId;
         const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
         const feature = proposed.find(item => proposalId != null && String(item?.properties?.proposalId) === String(proposalId)
-            && window.EstimatedLayoutInputs?.plannedSkipReason?.(item, { buildingUse: window.BuildingUse, proposedBuildings: proposed }));
+            && plannedXraySkipReason(item, proposed));
         if (!feature) return '';
-        const reason = window.EstimatedLayoutInputs.plannedSkipReason(feature, { buildingUse: window.BuildingUse, proposedBuildings: proposed });
+        const reason = plannedXraySkipReason(feature, proposed);
         return window.EstimatedLayoutInputs.skipReasonLabel(reason, threeI18n);
     }
 
@@ -10725,10 +10744,9 @@
                 pushCandidate(`flagged:${node.uuid}`, worldPoint, 'too-small');
             });
             const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
-            const env = { buildingUse: window.BuildingUse, proposedBuildings: proposed };
             for (let i = 0; i < proposed.length; i++) {
                 const feature = proposed[i];
-                const reason = window.EstimatedLayoutInputs?.plannedSkipReason?.(feature, env) || null;
+                const reason = plannedXraySkipReason(feature, proposed);
                 if (!reason) continue;
                 try {
                     const [lng, lat] = turf.centroid(feature).geometry.coordinates;
@@ -11098,6 +11116,7 @@
     function stepStorey(delta) {
         const next = floorPlanProximity.stepLevel(floorCutawayLevels, floorCutawayLevel, delta);
         if (next === undefined) return false;
+        if (next === null && storeyMovesModels()) { setFloorCutaway(floorCutawayLevels[0]); return true; }
         setFloorCutaway(next);
         return true;
     }
@@ -11187,12 +11206,12 @@
             Object.keys(total).forEach(key => { total[key] += counts[key]; });
             return total;
         }, { floors: 0, buildings: 0, estimatedFloors: 0, apartments: 0 });
-        const openedModels = xrayScope === 'proposed' ? [...sectionedModels].filter(wrapper => wrapper.parent && wrapper.visible !== false).length : 0;
-        const lines = totals.floors || openedModels
+        const modelCount = openedModels().length;
+        const lines = totals.floors || modelCount
             ? []
             : [threeI18n('threeMode.controls.xrayEmpty', 'No floor plans available for the visible buildings.')];
-        if (openedModels) lines.push(threeI18n('threeMode.controls.xrayModels',
-            `Building models cut open at the chosen storey: ${openedModels}.`, { count: openedModels }));
+        if (modelCount) lines.push(threeI18n('threeMode.controls.xrayModels',
+            `Building models cut open at the chosen storey: ${modelCount}.`, { count: modelCount }));
         if (floorPlanGroup?.children.some(group => group.visible && group.userData.registrationAccuracy === 'approximate')) {
             lines.push(threeI18n('threeMode.controls.xrayAlignment', 'Plan alignment is approximate.'));
         }
@@ -11255,7 +11274,7 @@
             window.BusyControl.track(xrayScopeButtons[scope], () => openXrayScope(scope));
         },
         scope: openXrayScope,
-        async open({ scope = 'built', building = null, center = null } = {}) {
+        async open({ scope = 'built', building = null, center = null, storey = null } = {}) {
             if (scope === 'built' && window.__mapModeState?.desired === 'photo' && !await window.requestMapMode('model', { restoreView: getGeoCameraView() })) return;
             if (!isActive) return;
             if (scope === 'proposed' && center) {
@@ -11266,7 +11285,9 @@
                 }
             }
             const work = scope !== xrayScope ? setXrayScope(scope) : Promise.resolve();
-            if (building) setApartmentAddress({ building, unit: null, openFloor: false, storey: null });
+            // Opened without a building (an uploaded model): a flat chosen earlier would keep the models at their ground storey.
+            if (building || apartmentAddress) setApartmentAddress(building ? { building, unit: null, openFloor: false, storey: null } : null);
+            if (storey !== null) setFloorCutaway(storey);
             await work;
             window.ThreeClickStack?.close({ silent: true }); clearStackFocus();
             if (scope === 'built' && window.PlanningViews?.getSelected()?.role === 'existing') window.PlanningViews.select(null);
@@ -11275,8 +11296,8 @@
         },
         access: value => setSuggestedAccess(value),
         step: delta => stepStorey(delta),
-        // The top storey open is the whole building: nothing is cut.
-        storey: level => setFloorCutaway(level === floorCutawayLevels[0] ? null : level),
+        // The top storey open is the whole building: nothing is cut. A model is always cut at a storey.
+        storey: level => setFloorCutaway(level === floorCutawayLevels[0] && !storeyMovesModels() ? null : level),
         apartments: () => setApartmentPanelCollapsed(!apartmentPanelCollapsed),
         close: () => setXrayScope(null),
         zoomIn: () => zoomToApartments(),

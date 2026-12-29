@@ -72,15 +72,6 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
     list-style: none;
 }
 #planning-views-display > .accordion-section > summary.sheet-section-title::-webkit-details-marker { display: none; }
-#planning-views-display > .accordion-section > summary.sheet-section-title::before {
-    content: '▸';
-    font-size: var(--cb-text-sm);
-    line-height: 1;
-    color: var(--cb-text-muted);
-}
-[dir="rtl"] #planning-views-display > .accordion-section > summary.sheet-section-title::before { content: '◂'; }
-#planning-views-display > .accordion-section[open] > summary.sheet-section-title::before { content: '▾'; }
-[dir="rtl"] #planning-views-display > .accordion-section[open] > summary.sheet-section-title::before { content: '▾'; }
 #planning-views-display > .accordion-section > .sheet-section-body {
     border-top: 1px solid var(--cb-line);
     padding: var(--cb-space-2) 0 var(--cb-space-1);
@@ -116,10 +107,6 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 .planning-loading-bar--proposed { color: var(--cb-planning-proposed); }
 @keyframes planning-loading-slide { to { transform: translateX(340%); } }
 @media (prefers-reduced-motion: reduce) { .planning-loading-bar::after { animation: none; transform: none; width: 100%; background: currentColor; } }
-.planning-layer-summary::before { content: '▸'; font-size: var(--cb-text-sm); line-height: 1; color: var(--cb-text-muted); }
-[dir="rtl"] .planning-layer-summary::before { content: '◂'; }
-.planning-role-disclosure[open] > summary::before { content: '▾'; }
-[dir="rtl"] .planning-role-disclosure[open] > summary::before { content: '▾'; }
 .planning-layer-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cb-space-2); min-width: 0; border-top: 1px solid var(--cb-line); padding: var(--cb-space-2) 0; }
 .planning-layer-detail .planning-source-field { margin-top: 0; }
 .planning-layer-source-note { margin: 0; font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text-muted); }

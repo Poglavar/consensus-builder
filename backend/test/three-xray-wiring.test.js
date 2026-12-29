@@ -657,7 +657,7 @@ describe('three-mode Xray wiring', () => {
             let floorCutawayControl=null, floorCutawaySelect=null, storeyUpButton=null, storeyDownButton=null, floorCutawayLevels=[], xrayNote=null;
             const sectionedModels=new Set();
             let xrayZoomNote=this.note, xrayDetailShown=false, isActive=true;
-            const floorPlanGroup={ children: [{ visible: true, userData: { detailBounds: {} } }] };`, { toolbar, buttons, access, select, note }, ['syncXrayZoomNote', 'chosenDesignUnapplied']);
+            const floorPlanGroup={ children: [{ visible: true, userData: { detailBounds: {} } }] };`, { toolbar, buttons, access, select, note }, ['syncXrayZoomNote', 'chosenDesignUnapplied', 'openedModels', 'storeyMovesModels']);
         for (const scope of ['built', 'proposed', null]) {
             c.xrayScope = scope;
             update();
@@ -837,7 +837,7 @@ describe('X-ray note', () => {
         const proposals = new Map(), copies = new Map();
         const window = { getProposalByIdOrHash: id => proposals.get(id) || null, isApplied: proposal => proposal?.applied === true,
             DesignSync: { localCopyOf: cid => copies.get(cid) || null } };
-        const [sync, c] = extracted('syncXrayZoomNote', '', { xrayZoomNote: note, window, floorCutawayControl: { hidden: false } }, ['chosenDesignUnapplied']);
+        const [sync, c] = extracted('syncXrayZoomNote', '', { xrayZoomNote: note, window, floorCutawayControl: { hidden: false }, sectionedModels: new Set() }, ['chosenDesignUnapplied', 'openedModels', 'storeyMovesModels']);
         Object.assign(c, { isActive: true, xrayScope: 'proposed', floorPlanGroup: { children: [] }, xrayDetailShown: false, floorCutawayLevels: [] });
         const shown = () => (note.hidden ? 'none' : zoom.hidden ? 'unapplied' : 'zoom');
         const cid = 'bafkrei' + 'a'.repeat(52);
@@ -873,6 +873,15 @@ describe('X-ray note', () => {
         expect(shown()).toBe('none');
         // Buildings with floor plans, none up close: the zoom note with Zoom in, as before.
         c.floorPlanGroup = { children: [{ visible: true, userData: { detailBounds: {} } }] };
+        sync();
+        expect(shown()).toBe('zoom');
+        // An uploaded model cut open: its storeys can be picked at any zoom, unless another building is chosen.
+        c.sectionedModels.add({ parent: {}, visible: true });
+        c.floorCutawayLevels = [1, 0];
+        sync();
+        expect(shown()).toBe('none');
+        expect(c.floorCutawayControl.hidden).toBe(false);
+        c.apartmentAddress = { building: 'almaty::osm::w1', unit: null };
         sync();
         expect(shown()).toBe('zoom');
     });

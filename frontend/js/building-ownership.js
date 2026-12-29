@@ -324,6 +324,8 @@
             signal.throwIfAborted();
             if (feature.properties?.floorPlans?.storeys?.length) return { feature };
             const skip = root.EstimatedLayoutInputs.plannedSkipReason(feature, { buildingUse: root.BuildingUse, proposedBuildings: buildings });
+            // An uploaded model has no layout; X-ray cuts the model itself open at a storey (model-section.js).
+            if (skip === 'custom-model') return { feature, model: true };
             if (skip) { reason ||= root.EstimatedLayoutInputs.skipReasonLabel(skip, tt); continue; }
             try {
                 const layout = await root.EstimatedLayouts.page().planned(feature, options);
@@ -354,6 +356,7 @@
         root.BusyControl.track(action.button, () => checkLayout(action, controller.signal)).then(result => {
             if (controller.signal.aborted || !page.isConnected) return;
             action.feature = result.feature;
+            action.model = !!result.model;
             action.button.disabled = !result.feature;
             action.note.textContent = result.reason || '';
         }).catch(error => {
@@ -391,9 +394,15 @@
         button.addEventListener('click', () => {
             if (!action.feature || root.BusyControl.isBusy(button)) return;
             const links = root.BuildingUnitLinks;
-            const building = links.designBuildingOf(action.feature, root) || links.localDesignBuilding(action.feature);
+            // A model has no flats to choose, and is cut at the open storey only while no building is chosen.
+            const building = action.model ? null : links.designBuildingOf(action.feature, root) || links.localDesignBuilding(action.feature);
             const center = root.turf.centroid(action.feature).geometry.coordinates;
-            root.BusyControl.track(button, () => root.XrayControls.open({ scope: 'proposed', building, center })).catch(error => {
+            const open = async () => {
+                // The 2D map draws no models.
+                if (action.model && (root.__mapModeState?.desired || '2d') === '2d' && !await root.requestMapMode('model')) return;
+                await root.XrayControls.open({ scope: 'proposed', building, center, storey: action.model ? 0 : null });
+            };
+            root.BusyControl.track(button, open).catch(error => {
                 console.error('[Design X-ray] Could not open the building', error);
                 note.textContent = tt('panel.parcel.measurements.unavailable', 'Unavailable');
             });

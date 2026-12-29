@@ -257,13 +257,18 @@ body.three-mode-active .map-view-pill--2d {
 #layers-open-buildings[hidden] { display: none; }
 [dir="rtl"] #layers-open-buildings .fa-arrow-right { transform: rotate(180deg); }
 
-details > summary.sheet-section-title::before {
-    content: '▸';
+/* The chevron of every folding section in the sheets: Font Awesome 6 solid, in a fixed square so the
+   title keeps its place when the section opens. */
+details > summary:is(.sheet-section-title, .planning-layer-summary)::before {
+    content: '\f054'; /* chevron-right */
+    flex: 0 0 1em;
+    font: var(--fa-font-solid);
+    font-size: var(--cb-text-xs);
+    text-align: center;
+    color: var(--cb-text-muted);
 }
-
-details[open] > summary.sheet-section-title::before {
-    content: '▾';
-}
+[dir="rtl"] details:not([open]) > summary:is(.sheet-section-title, .planning-layer-summary)::before { content: '\f053'; /* chevron-left */ }
+details[open] > summary:is(.sheet-section-title, .planning-layer-summary)::before { content: '\f078'; /* chevron-down */ }
 
 .model-view-controls:empty { display: none; }
 

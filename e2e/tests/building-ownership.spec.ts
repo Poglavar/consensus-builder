@@ -48,6 +48,32 @@ for (const hasSecondBuilding of [false, true]) {
   });
 }
 
+test('Flats opens an uploaded model in X-ray, cut at a storey, from the 2D map', async ({ mockApi: page }) => {
+  await mockBuildingScene(page);
+  await page.route('**/uploads/models/flats-model.glb', route => route.fulfill({ contentType: 'model/gltf-binary', path: '../test-assets/test-building.glb' }));
+  await openCity(page);
+  const cid = fileDesign(pageIndex(page), { schema: 'design/v1', goal: 'single', city: 'zg', title: 'Uploaded model',
+    description: null, author: null, site: null, toleranceM: null, origin: null, authoredAt: '2026-10-28T00:00:00.000Z',
+    buildingProposal: { typologyType: 'single', parameters: { floors: 3, height: 9, use: 'public' } },
+    geometry: { buildings: [{ type: 'Feature',
+      properties: { type: 'proposedBuildingSingle', floors: 3, height: 9, use: 'public', source: 'upload', modelUrl: '/uploads/models/flats-model.glb', modelName: 'Model', rotation: 0 },
+      geometry: { type: 'Polygon', coordinates: [[[15.982, 45.80015], [15.98225, 45.80015], [15.98225, 45.80033], [15.982, 45.80033], [15.982, 45.80015]]] } }] } });
+  await page.evaluate(cid => (window as any).handleSharedDesignRoute([cid], { summary: false, enter3D: false }), cid);
+  await expandStackSection(page, 'designs');
+  const design = stackSection(page, 'designs');
+  await design.getByRole('tab', { name: 'Flats (0)' }).press('Enter');
+  const xray = design.getByRole('button', { name: 'X-ray', exact: true });
+  await expect(xray).toBeEnabled();
+  await xray.press('Enter');
+  await expect(page.locator('#three-xray-proposed')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => (window as any).isThreeModeActive())).toBe(true);
+  await expect(page.locator('#three-mode-floor-cutaway')).toBeVisible();
+  await expect(page.locator('#three-mode-floor-cutaway')).toHaveValue('0');
+  await expect(page.locator('#three-xray-zoom-note')).toBeHidden();
+  await expect(page.locator('.xray-skip-label:visible')).toHaveCount(0);
+  expect(new URL(page.url()).searchParams.get('xrayBuilding')).toBeNull();
+});
+
 test('a published building design lists indexed flats in its own tab', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/property-offers?**', route => {
