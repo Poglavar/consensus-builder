@@ -3,21 +3,49 @@
     'use strict';
     const shared = global.InteriorMeshes || (typeof require === 'function' && require('../vendor/interior-viewer/interior-meshes.js'));
     const { createLocalUnitGroup, createFloorOverlay } = shared;
+    // X-ray's one palette: built, proposed and estimated interiors and cut models all read the same; what
+    // is estimated is said in words (the apartments panel and the X-ray note).
     const COLORS = { wall: 0xf2eee5, slab: 0xbfc4c7, door: 0x8b654b, frame: 0x30363b, glass: 0x8cb8c9, stair: 0xb0aaa0, railing: 0x525b61 };
-    // A generated default layout is a suggestion, so it reads in a cooler, bluer palette than an
-    // evidence-backed interior; the two must never be mistaken for one another in the same scene.
-    const SUGGESTED_COLORS = { wall: 0xd8e4ef, slab: 0xa9b7c4, door: 0x7a8ea2, frame: 0x3a4a5a, glass: 0x9ccbe0, stair: 0xa3b1bd, railing: 0x5a6b7a };
 
     const openFloors = new WeakMap();
     const MAX_CACHED_LAYOUTS = 3;
     let detailQueue = Promise.resolve();
 
-    function materialFor(THREE, kind, colors = COLORS) {
+    function materialFor(THREE, kind) {
         return new THREE.MeshPhongMaterial({
-            color: colors[kind], side: THREE.DoubleSide, depthTest: true,
+            color: COLORS[kind], side: THREE.DoubleSide, depthTest: true,
             depthWrite: kind !== 'glass', transparent: kind === 'glass',
             opacity: kind === 'glass' ? .4 : 1, shininess: kind === 'glass' ? 50 : 8
         });
+    }
+
+    // An uploaded model's material while X-ray cuts it (model-section.js), by what the part is (partOf):
+    // the palette above, as an architectural section. The inside of a cut wall or column is seen through
+    // the cut as its back faces: they are drawn flat and dark, the wall's cut face. A part whose name says
+    // nothing takes the wall or slab colour by whether each face is upright. What lies below the open
+    // storey, seen down an atrium or beside a higher wing, sinks into shade. `floorZ` is that storey's height.
+    // The sun gives only part of the light, so the plan reads the same at any hour.
+    const SECTION_SOLIDS = ['wall', 'column'];
+    function sectionMaterialFor(THREE, part, floorZ) {
+        const material = materialFor(THREE, part === 'column' || !part ? 'wall' : part);
+        const solid = SECTION_SOLIDS.includes(part);
+        material.onBeforeCompile = shader => {
+            Object.assign(shader.uniforms, { cbFloorZ: floorZ, cbCut: { value: new THREE.Color(COLORS.frame) },
+                cbSlab: { value: new THREE.Color(COLORS.slab) }, cbShade: { value: new THREE.Color(0x4a5560) } });
+            shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
+varying float vCbZ; varying float vCbUp;`).replace('#include <project_vertex>', `#include <project_vertex>
+vCbZ = (modelMatrix * vec4(transformed, 1.0)).z; vCbUp = abs(normalize(mat3(modelMatrix) * objectNormal).z);`);
+            shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+varying float vCbZ; varying float vCbUp; uniform float cbFloorZ; uniform vec3 cbCut; uniform vec3 cbSlab; uniform vec3 cbShade;`)
+                .replace('#include <color_fragment>', `#include <color_fragment>
+${part ? '' : 'diffuseColor.rgb = mix(diffuseColor.rgb, cbSlab, step(0.7, vCbUp));'}`)
+                .replace('#include <opaque_fragment>', `outgoingLight = mix(outgoingLight, diffuseColor.rgb, 0.6);
+${solid ? 'if (!gl_FrontFacing) outgoingLight = cbCut;' : ''}
+outgoingLight = mix(outgoingLight, cbShade, 0.35 * step(0.6, cbFloorZ - vCbZ) + 0.4 * smoothstep(0.6, 12.0, cbFloorZ - vCbZ));
+#include <opaque_fragment>`);
+        };
+        material.customProgramCacheKey = () => `cb-model-section:${part ? (solid ? 'solid' : 'part') : 'plain'}`;
+        return material;
     }
 
     function extrudeInto(THREE, part, positions, normals) {
@@ -93,7 +121,6 @@
         if (!floors.length) return null;
         const props = feature.properties, registration = props.floorPlans.registration, corners = registration.corners;
         const suggested = props.floorPlans.suggested === true;
-        const colors = suggested ? SUGGESTED_COLORS : COLORS;
         const wrapper = new THREE.Group(), layouts = new Map(), materials = new Map(), tops = new Map();
         const nonApartmentRegions = new Map();
         for (const floor of floors) if (!tops.has(floor.layoutId)) {
@@ -114,7 +141,7 @@
             if (!prepared && !layout) {
                 const byKind = layoutParts([floor]).get(floor.layoutId);
                 layout = new Map([...byKind].map(([kind, parts]) => [kind, geometryFor(THREE, parts)]));
-                for (const kind of layout.keys()) if (!materials.has(kind)) materials.set(kind, materialFor(THREE, kind, colors));
+                for (const kind of layout.keys()) if (!materials.has(kind)) materials.set(kind, materialFor(THREE, kind));
                 layouts.set(floor.layoutId, layout);
                 if (!prepared && options.turf) nonApartmentRegions.set(floor.layoutId,
                     hoverSurfaces(floor).map(nonApartmentRegionBuilder(floor, options.turf)).filter(Boolean));
@@ -423,9 +450,8 @@
                 }, { isCurrent: current })) return;
             }
             if (!current()) return;
-            const colors = group.userData.suggested ? SUGGESTED_COLORS : COLORS;
             const meshes = [...built].map(([kind, geometry]) => {
-                if (!state.materials.has(kind)) state.materials.set(kind, materialFor(THREE, kind, colors));
+                if (!state.materials.has(kind)) state.materials.set(kind, materialFor(THREE, kind));
                 return floorMesh(THREE, kind, geometry, state.materials.get(kind));
             });
             const triangles = meshes.reduce((sum, mesh) => sum + mesh.geometry.attributes.position.count / 3, 0);
@@ -443,7 +469,7 @@
             if (!cached) built.forEach(geometry => geometry.dispose());
         }
     }
-    const api = { createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys,
+    const api = { sectionMaterialFor, createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys,
         createFloorOverlay, setFloorOverlay, disposeGroup, createRetainedPlans, summarize, renderCutaway };
     global.__threeFloorPlans = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

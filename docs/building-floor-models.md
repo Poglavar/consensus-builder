@@ -53,7 +53,7 @@ The server reads every city's light configuration (`frontend/data/city-index.js`
 
 ## Uploaded building models
 
-A proposed building drawn from an uploaded glTF model (`properties.modelUrl`) needs no floor model: when the model has interiors, X-ray opens it with a horizontal [model section](vocabulary.md#model-section) at the chosen storey, found in the model's own horizontal surfaces (`frontend/js/model-section.js`). With no storey chosen the cut opens the ground storey. The cut is a clipping plane on the model's materials (`applyModelSection` in `three-mode.js`), which also swap the facade skin for the model's own tinted materials, so toggling X-ray or the floor cutaway rebuilds nothing; the model's levels join the floor cutaway's list. A [georeferenced model](vocabulary.md#georeferenced-building-model) keeps its storeys below ground, which show only at a basement cutaway (`renderCutaway` keeps the cut models and hides the rest).
+A proposed building drawn from an uploaded glTF model (`properties.modelUrl`) needs no floor model: when the model has interiors, X-ray opens it with a horizontal [model section](vocabulary.md#model-section) at the chosen storey, found in the model's own horizontal surfaces (`frontend/js/model-section.js`). With no storey chosen the cut opens the ground storey. The cut is a clipping plane on the model's materials (`applyModelSection` in `three-mode.js`), which also swap the facade skin and the building's hue for X-ray's one palette, by what each part is (`partOf` reads wall, floor, glass, door, stair or column from the names in the model; an unnamed part is coloured by whether its faces are upright), with cut walls dark and lower storeys in shade (`sectionMaterialFor` in `three-floor-plans.js`), so toggling X-ray or the floor cutaway rebuilds nothing; the model's levels join the floor cutaway's list. A [georeferenced model](vocabulary.md#georeferenced-building-model) keeps its storeys below ground, which show only at a basement cutaway (`renderCutaway` keeps the cut models and hides the rest).
 
 ## Estimated layouts
 
@@ -61,7 +61,7 @@ In **Proposed** X-ray, the default residential interior has a point-access stair
 street-facing facade, two apartments per core, blind party walls, one core per ~240 m² of floor.
 The shared interior-viewer planner (`frontend/vendor/interior-viewer/interior-planner.js`) produces the same v3 contract with `suggested: true` and layout
 sources of `kind: 'generated'`; the validator accepts such sources only inside a suggested model, the
-renderer draws them in a cooler palette, and they are never stored (the shared publication refuses
+renderer draws them in the same palette as any interior, and they are never stored (the shared publication refuses
 suggested or generated geometry as evidence). A slice whose
 footprint cannot hold the minimum core is painted red instead. Office buildings, towers and buildings
 of stepped parts get a central core instead (stairs, lifts and toilets through every storey; open-plan

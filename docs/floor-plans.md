@@ -102,8 +102,8 @@ register, import. Each new source needs an adapter to the schema, not a new rend
 
 A proposal drawn with the tool has a footprint and a height, nothing inside. The generator gives
 every such building a plausible default interior so X-ray always shows something, while making it
-unmistakable that it is a suggestion: a separate toggle, a cooler palette, a note, and never any
-write into the proposal.
+unmistakable that it is a suggestion: a separate toggle, a note, and never any
+write into the proposal. X-ray has one palette for built, proposed and estimated interiors alike.
 
 ### What the default is
 
@@ -352,8 +352,8 @@ sequenceDiagram
   it and the apartments panel. The view on screen attaches its handlers; the page address (`xray`,
   `xrayBuilding`, `unit`, `storey`, `access`) carries the choice across views, and a copied link
   opens the view it was copied from.
-- `frontend/js/three-floor-plans.js` — a cooler palette for `suggested: true` models and a
-  `suggestedBuildings` count in summaries.
+- `frontend/js/three-floor-plans.js` — X-ray's one palette and a `suggestedBuildings` count in
+  summaries.
 - `frontend/js/building-floor-plans.js` — the validator accepts `source.kind = 'generated'` only
   inside a model flagged `suggested: true`.
 - The shared publication refuses suggested or generated geometry as evidence: suggestions are

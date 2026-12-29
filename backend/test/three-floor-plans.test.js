@@ -123,12 +123,12 @@ describe('three-floor-plans volumetric adapter',()=>{
         renderer.setCutaway(group,null);expect(renderer.summarize(group)).toEqual({floors:2,buildings:1,estimatedFloors:1,apartments:3,suggestedBuildings:0});
         group.visible=false;expect(renderer.summarize(group).floors).toBe(0);
     });
-    it('renders a suggested model in its own palette and counts it as suggested',()=>{
+    it('renders a suggested model in the one X-ray palette and counts it as suggested',()=>{
         const suggested={properties:{...feature.properties,floorPlans:{...feature.properties.floorPlans,suggested:true}}};
         const group=renderer.createBuildingGroup(THREE,suggested,()=>[0,0],api);
         const evidence=create();
         expect(group.userData.suggested).toBe(true);
-        expect(group.children[0].children[0].material.color).not.toBe(evidence.children[0].children[0].material.color);
+        expect(group.children[0].children[0].material.color).toBe(evidence.children[0].children[0].material.color);
         expect(renderer.summarize(group).suggestedBuildings).toBe(1);
         expect(renderer.summarize(evidence).suggestedBuildings).toBe(0);
     });

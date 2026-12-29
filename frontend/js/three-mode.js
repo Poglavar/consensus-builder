@@ -8666,8 +8666,7 @@
 
     // A planned building model takes the facade skin an extruded building does (Facades in the view,
     // the style its building states, else Mixed's), on every wall of the model: the walls are found
-    // in the model's own upright frame (metres, z up, ground at 0). Each mesh keeps its own tinted
-    // material for X-ray, whose cut shows the interior without the skin (applyModelSection).
+    // in the model's own upright frame (metres, z up, ground at 0).
     function prepareModelFacade(wrapper, meshes, feat, buildingMaterial) {
         if (!meshes.length) return;
         const city = window.CityConfigManager?.getCurrentCityId?.() || '';
@@ -8709,8 +8708,6 @@
             mesh.scale.set(1, 1, 1);
             wrapper.add(mesh);
             mesh.geometry = markOwnedGeometry(mesh, geometry);
-            mesh.userData.cbModelPlainMaterial = mesh.material;
-            mesh.userData.cbModelFacadeMaterial = facadeMaterial;
             mesh.material = facadeMaterial;
             mesh.userData.cbFacadeOwned = true;
         }
@@ -8722,7 +8719,19 @@
     // its rooms show from above; outside X-ray the model is whole. Its storeys below ground show only
     // when X-ray's cutaway is a basement, where everything else is hidden too (renderCutaway): the
     // ground surfaces do not cover them otherwise. The clip is a material setting, so no geometry is
-    // rebuilt.
+    // rebuilt. While cut, each part takes X-ray's own palette (three-floor-plans.js sectionMaterialFor),
+    // not the building's hue or facade.
+    function sectionMaterialOf(wrapper, node) {
+        const { materials, floorZ } = wrapper.userData.cbModelSection;
+        const part = node.userData.cbModelPart;
+        if (!materials.has(part)) {
+            const material = floorPlanRenderer.sectionMaterialFor(THREE, part, floorZ);
+            markOwnedMaterial(node, material);
+            materials.set(part, material);
+        }
+        return materials.get(part);
+    }
+
     function applyModelSection(wrapper) {
         const storeys = wrapper?.userData?.cbModelStoreys;
         if (!storeys || !modelSection) return;
@@ -8734,11 +8743,15 @@
         if (heightM !== null) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, -1), heightM));
         if (!basementShown && storeys.some(storey => storey.level < 0)) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.05));
         const signature = planes.map(plane => `${plane.normal.z}`).join(',');
+        if (heightM !== null) {
+            wrapper.userData.cbModelSection ??= { materials: new Map(), floorZ: { value: 0 } };
+            wrapper.userData.cbModelSection.floorZ.value = heightM - modelSection.CUT_ABOVE_FLOOR_M;
+        }
         wrapper.traverse(node => {
             if (!node.isMesh || !node.material) return;
-            // The facade skin outside the cut, the model's own materials inside it.
-            if (node.userData.cbModelFacadeMaterial) {
-                node.material = heightM !== null ? node.userData.cbModelPlainMaterial : node.userData.cbModelFacadeMaterial;
+            if (node.userData.cbModelPart !== undefined) {
+                node.userData.cbModelWholeMaterial ??= node.material;
+                node.material = heightM !== null ? sectionMaterialOf(wrapper, node) : node.userData.cbModelWholeMaterial;
             }
             (Array.isArray(node.material) ? node.material : [node.material]).forEach(material => {
                 if (!material) return;
@@ -8884,6 +8897,11 @@
             const modelMeshes = [];
             wrapper.traverse((node) => {
                 if (node.isMesh && node.material) modelMeshes.push(node);
+            });
+            if (isProposedBuilding && modelSection) modelMeshes.forEach(node => {
+                const names = [];
+                for (let item = node; item && item !== wrapper; item = item.parent) names.push(item.name);
+                node.userData.cbModelPart = modelSection.partOf(names);
             });
             const planningHue = isProposedBuilding && buildingMaterial !== buildingMaterials.massing ? buildingHue(feat) : null;
             modelMeshes.forEach((node) => {

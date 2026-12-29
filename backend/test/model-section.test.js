@@ -9,6 +9,20 @@ const section = require('../../frontend/js/model-section.js');
 // A slab's top and bottom faces, each a floor plate of `areaM2`.
 const slab = (topM, areaM2, thicknessM = 0.4) => [{ z: topM, areaM2 }, { z: topM - thicknessM, areaM2 }];
 
+describe('model parts', () => {
+    it('reads what a part is from its own name, then its parents\'', () => {
+        const parts = { lvl_m2_wal: 'wall', lvl_pp_flo: 'slab', lvl_p4_roof: 'slab', lvl_p1_strs: 'stair', lvl_p3_glaz: 'glass',
+            lvl_p2_col: 'column', lvl_p2_door: 'door', IfcWallStandardCase: 'wall', 'Window 12': 'glass' };
+        for (const [name, part] of Object.entries(parts)) expect(section.partOf([name]), name).toBe(part);
+        expect(section.partOf(['Mesh_12', 'Doors', 'Walls'])).toBe('door');
+    });
+
+    it('says nothing of a name that says nothing', () => {
+        for (const name of ['lvl_m1_misc', 'Colour_box', 'Mesh_12', '', undefined]) expect(section.partOf([name]), String(name)).toBeNull();
+        expect(section.partOf([])).toBeNull();
+    });
+});
+
 describe('model storeys', () => {
     // A building with one basement, three storeys and a roof, plus the flat bits a model carries.
     const faces = [

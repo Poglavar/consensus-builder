@@ -69,5 +69,22 @@
         return storey.elevationM + CUT_ABOVE_FLOOR_M;
     }
 
-    return { BIN_M, MERGE_M, MIN_FLOOR_SHARE, MIN_FLOOR_M2, CUT_ABOVE_FLOOR_M, storeysOf, sectionHeightM };
+    // What a model's part is, from the names its author gave it and its parents ("lvl_p3_wal", "Glazing",
+    // "IfcStairFlight"), nearest first: words, or the short forms architects' layers use. null: not said.
+    const PARTS = Object.entries({
+        door: /door|(^|[^a-z])dr(?![a-z])/, glass: /glaz|glass|window|(^|[^a-z])(gls|win)(?![a-z])/,
+        stair: /stair|escalator|(^|[^a-z])(strs?|steps?|ramp)(?![a-z])/, railing: /railing|balustrade/,
+        column: /column|pillar|(^|[^a-z])cols?(?![a-z])/, wall: /wall|partition|(^|[^a-z])wal(?![a-z])/,
+        slab: /floor|slab|ceiling|roof|(^|[^a-z])flo(?![a-z])/
+    });
+    function partOf(names) {
+        for (const name of names) {
+            const text = String(name || '').toLowerCase();
+            const part = PARTS.find(([, pattern]) => pattern.test(text));
+            if (part) return part[0];
+        }
+        return null;
+    }
+
+    return { partOf, BIN_M, MERGE_M, MIN_FLOOR_SHARE, MIN_FLOOR_M2, CUT_ABOVE_FLOOR_M, storeysOf, sectionHeightM };
 });
