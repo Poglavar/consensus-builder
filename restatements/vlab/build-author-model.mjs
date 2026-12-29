@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Publishes the local vLAB variant whose building is the author's own model with its interiors
+// Publishes the vLAB variant whose building is the author's own model with its interiors
 // (prepare-model.mjs: cache/model-placement.json and cache/model-upload.json), through
-// backend/scripts/lib/restatement-publish.mjs. Local only: the uploaded model is the author's work, and
-// both its upload and this plan's ground file stay in the gitignored cache/.
+// backend/scripts/lib/restatement-publish.mjs. The uploaded model is the author's work, and
+// both its upload record and this plan's ground file stay in the gitignored cache/.
 //
 //   node build-author-model.mjs --dry-run
 //   node build-author-model.mjs --designs --api <api> [--origin <app>] --apply

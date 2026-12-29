@@ -60,9 +60,9 @@ Each building's parts state one `buildingId`, so they share one [building hue](.
 
 The squares and the vLAB building's land take clear the existing buildings inside the embankment that the model does not keep, as the author's model does.
 
-The agreement is a community vote over the nine designs, *vLAB – transformacija prostora između Cibone i Westina*: 20 input parcels and 44 output pieces (`ground/vlab.json`). It is published only to a local API so far.
+The agreement is a community vote over the nine designs, *vLAB – transformacija prostora između Cibone i Westina*: 20 input parcels and 44 output pieces (`ground/vlab.json`). It is published only to a local API; production holds the variant with the author's model below.
 
-## The author's model (local only)
+## The author's model
 
 `build-author-model.mjs` publishes a variant, *vLAB – transformacija prostora između Cibone i Westina (autorov model)*. In it the vLAB building is the author's own `building.glb`, with the interiors of all nine storeys (−2 to +6), standing on the same 6040 m² footprint as a [georeferenced model](../../docs/vocabulary.md#georeferenced-building-model). X-ray opens it storey by storey (a [model section](../../docs/vocabulary.md#model-section)). The other eight designs are the same as in the plan above.
 
@@ -74,7 +74,9 @@ The agreement is a community vote over the nine designs, *vLAB – transformacij
 - the ground-floor slab only under the building, because the author's slab also paves the whole site where the park and the squares are;
 - without the author's programme zones (`lvl_*_prog_*`), coloured boxes filling each zone whose sides lie in the walls' planes and z-fight with them.
 
-`--upload` posts it to an API's `/models` and reads it back. The model, its placement, the upload record and this variant's ground file all stay in the gitignored `cache/`. The model is the author's work: it is uploaded only to a local API, and publishing this variant needs his permission.
+`--upload` posts it to an API's `/models` and reads it back. The model, its placement, the upload record and this variant's ground file all stay in the gitignored `cache/`. The model is the author's work.
+
+The variant is published on production: agreement `bafkreibd3hoh4prwawl7tfemmtuvauxd3rktjq4bysg6qhvkdpcxukwvki`, with the model at `/uploads/models/vlab-building-glb-6efa6934a341.glb`. The design names the model by that path, so another API needs the file under the same name for the CIDs to stay the same.
 
 ```sh
 cd backend
