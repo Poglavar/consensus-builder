@@ -71,7 +71,7 @@ test('Flats opens an uploaded model in X-ray, cut at a storey, from the 2D map',
   await expect(page.locator('#three-mode-floor-cutaway')).toHaveValue('0');
   await expect(page.locator('#three-xray-zoom-note')).toBeHidden();
   await expect(page.locator('.xray-skip-label:visible')).toHaveCount(0);
-  expect(new URL(page.url()).searchParams.get('xrayBuilding')).toBeNull();
+  await expect.poll(() => new URL(page.url()).searchParams.get('xrayBuilding')).toBe(`design::${cid}::0`);
 });
 
 test('a published building design lists indexed flats in its own tab', async ({ mockApi: page }) => {

@@ -912,7 +912,7 @@ A storey level is a storey's position in its building: 0 is the storey at street
 
 ### Model section
 
-How X-ray shows the interior of an uploaded building model: a horizontal cut 1.2 m above the floor of the storey chosen as X-ray's open storey while no building is chosen, or of the ground storey when no storey is chosen (a model's storeys cannot all be open at once) (`frontend/js/model-section.js`). The storeys are found in the model's own horizontal surfaces: a floor is a height holding at least 3 % of the fullest height's area and 25 m², a slab's top and bottom are one floor, and the highest surface is the roof. A model's storeys below ground show only when a basement is chosen, with everything else hidden. The cut is display only and changes no design.
+How X-ray shows the interior of an uploaded building model: a horizontal cut 1.2 m above the floor of X-ray's open storey, or of the ground storey when no storey is chosen or another building is (a model's storeys cannot all be open at once). A model can be X-ray's chosen building, as one with flats can: by its Flats tab, a click, its selected design, or being where the view looks when X-ray opens. The storey picker then lists only its storeys, and the page address keeps it and the open storey (`frontend/js/model-section.js`). The storeys are found in the model's own horizontal surfaces: a floor is a height holding at least 3 % of the fullest height's area and 25 m², a slab's top and bottom are one floor, and the highest surface is the roof. A model's storeys below ground show only when a basement is chosen, with everything else hidden. The cut is display only and changes no design.
 
 ### Urban-rule design
 

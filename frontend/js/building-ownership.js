@@ -394,13 +394,12 @@
         button.addEventListener('click', () => {
             if (!action.feature || root.BusyControl.isBusy(button)) return;
             const links = root.BuildingUnitLinks;
-            // A model has no flats to choose, and is cut at the open storey only while no building is chosen.
-            const building = action.model ? null : links.designBuildingOf(action.feature, root) || links.localDesignBuilding(action.feature);
+            const building = links.designBuildingOf(action.feature, root) || links.localDesignBuilding(action.feature);
             const center = root.turf.centroid(action.feature).geometry.coordinates;
             const open = async () => {
                 // The 2D map draws no models.
                 if (action.model && (root.__mapModeState?.desired || '2d') === '2d' && !await root.requestMapMode('model')) return;
-                await root.XrayControls.open({ scope: 'proposed', building, center, storey: action.model ? 0 : null });
+                await root.XrayControls.open({ scope: 'proposed', building, center });
             };
             root.BusyControl.track(button, open).catch(error => {
                 console.error('[Design X-ray] Could not open the building', error);
