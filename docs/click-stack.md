@@ -278,6 +278,8 @@ replace one with its own (the model view reads buildings from its scene).
     automatic companion parcel panel beside a selected proposal. Hosted Built/Permitted inspectors have no close
     button: their section heading collapses them or another section takes over.
 - The selected object has a pulsing map outline, retained while collapsed and protected from hover.
+  In the model view a selected building or design has none while X-ray is open, and an uploaded model
+  with rooms inside is outlined by its edges in sight above ground only.
   Reduced motion uses a steady border. Desktop highlights the selected card and circular icon
   node, with short connectors behind the cards. Mobile highlights the selected object tab.
 

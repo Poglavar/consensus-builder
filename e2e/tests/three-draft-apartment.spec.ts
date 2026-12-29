@@ -279,6 +279,26 @@ test('X-ray hides the apartments panel while the camera is too far for apartment
   await expect(note).toBeHidden();
 });
 
+test('a selected design has no outline while X-ray is open, and has it again when X-ray closes', async ({ mockApi: page }) => {
+  test.setTimeout(90_000);
+  await mockBuildingScene(page);
+  await openCity(page);
+  const designId = await createBuilding(page);
+  await enter3D(page);
+  await page.evaluate(id => (window as any).selectAndHighlightProposal(id, null, true, true), designId);
+  const outline = () => page.evaluate(() => (window as any).getThreeModeInternals().scene.getObjectByName('click-stack-focus')?.userData.id ?? null);
+  const card = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
+  await expect.poll(outline).toBe(designId);
+  await openXray(page);
+  expect(await outline()).toBeNull();
+  await expect(card).toHaveClass(/is-selected/);
+  // Collapsing its card selects it again: still no outline over the floors.
+  await card.locator('.click-stack__row').click();
+  expect(await outline()).toBeNull();
+  await page.locator('#three-xray-close').click();
+  await expect.poll(outline).toBe(designId);
+});
+
 test('a rebuild while X-ray is open keeps the floors in view instead of drawing them again', async ({ mockApi: page }) => {
   test.setTimeout(90_000);
   await mockBuildingScene(page);

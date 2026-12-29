@@ -1525,11 +1525,33 @@
         if (!count) material.dispose();
         return count > 0;
     }
+    // Line segments (x, y, z, x, y, z, ...) less those lying at or below the ground.
+    function aboveGroundSegments(segments, groundM = 0.3) {
+        const out = [];
+        for (let i = 0; i < segments.length; i += 6) {
+            if (Math.max(segments[i + 2], segments[i + 5]) > groundM) for (let j = i; j < i + 6; j++) out.push(segments[j]);
+        }
+        return out;
+    }
     function highlightStackObject(kind, instance) {
         clearStackFocus();
         if (!scene || !instance) return;
+        // X-ray shows the floors inside; an outline over them hides them. The selection is kept, undrawn,
+        // and setXrayScope draws it when X-ray closes.
+        if (xrayScope && ['built', 'designs', 'permitted'].includes(kind)) {
+            stackFocusGroup = new THREE.Group();
+            stackFocusGroup.userData = { kind, id: instance.id, representation: 'none' };
+            if (kind === 'designs' && !apartmentAddress?.unit) refreshApartmentSelection();
+            invalidateThreeView();
+            return;
+        }
         let segments = stackVolumeSegments(kind, instance);
         const representation = segments.length ? 'volume' : 'ground';
+        // A model with rooms inside is outlined by the edges in sight: its hidden edges are every inner
+        // wall and door, and those below ground would draw its basements across the land around it.
+        const hasInterior = kind === 'designs' && [...sectionedModels].some(wrapper => wrapper.parent
+            && String(wrapper.userData.cbModelFeature.properties?.proposalId) === String(instance.id));
+        if (hasInterior) segments = aboveGroundSegments(segments);
         const groundFeatures = representation === 'ground' ? window.ClickStackHits.featuresFor(kind, instance) : [];
         // In photo view a ground outline is painted on the tile surface, so it stays on the ground
         // when finer tiles or a re-seat move it (a line draped at click time floated off it). A
@@ -1581,6 +1603,7 @@
                 depthFunc: THREE.GreaterDepth, dashed: true, dashSize: dashUnit, gapSize: dashUnit, renderOrder: 9997 }
         ];
         for (const spec of strokes) {
+            if (hasInterior && spec.stroke === 'occluded') continue;
             const geometry = new THREE.LineSegmentsGeometry();
             geometry.setPositions(segments);
             const material = new THREE.LineMaterial({
@@ -1605,7 +1628,6 @@
         scene.add(stackFocusGroup);
         stackFocusPulseStart = 0;
         if (!window.__reducedMotion) frameHooks.push(pulseStackFocus);
-        if (kind === 'designs' && xrayScope && !apartmentAddress?.unit) refreshApartmentSelection();
         invalidateThreeView();
     }
 
@@ -2143,7 +2165,6 @@
     function refreshClickStackFigures() {
         const expanded = window.ThreeClickStack?.expanded?.();
         if (['designs', 'parcels', 'formed'].includes(expanded)) window.ThreeClickStack.refresh();
-        else if (xrayScope && ['built', 'designs'].includes(stackFocusGroup?.userData.kind)) window.ThreeClickStack.restoreFocus();
     }
 
     // Isolation is entered by a click, but exited by clicking "somewhere else" — which nothing on
@@ -11431,7 +11452,12 @@
         reconcileExistingFloorPlans();
         applyModelSections();
         invalidateThreeView();
-        return rebuild3DBuildingsOnly();
+        // The selected object's outline leaves with X-ray's arrival and returns once the closed buildings are drawn.
+        if (scope && stackFocusGroup) window.ThreeClickStack?.restoreFocus();
+        return Promise.resolve(rebuild3DBuildingsOnly()).then(result => {
+            if (!xrayScope && stackFocusGroup?.userData.representation === 'none') window.ThreeClickStack?.restoreFocus();
+            return result;
+        });
     }
 
     function applyRetainedBuildingDisplay() {

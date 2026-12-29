@@ -105,7 +105,9 @@ The blue overlay sits above the red warning patches even in a straight-down view
 north-only apartments show **North orientation only** beside the pointer. Warning patches are
 batched once per storey. Clicking an apartment region or choosing it from the dropdown selects its
 storey's unit, opens the cutaway at that level and highlights the unit until selection changes.
-The building selection outlines the exterior shell. Selecting a unit releases that outline.
+X-ray and the selection outline exclude each other in the model view: while X-ray is open a selected
+design, built or permitted building keeps its card but has no outline over the floors; the outline
+returns when X-ray closes.
 Apartments in a local design can be inspected by clicking or using the same floor and apartment
 picker. Publishing the design gives its apartments addresses for sharing and offers.
 When detailed estimated storeys are visible,

@@ -124,6 +124,11 @@ describe('three-mode Xray wiring', () => {
             expect(coordinates.filter((_, i) => i % 3 === 0).every(value => Math.abs(value) === 10)).toBe(true);
         }
     });
+    it('leaves the edges at and below ground out of the outline of a model with basements', () => {
+        const [aboveGround] = extracted('aboveGroundSegments');
+        const wall = [0, 0, -3, 0, 0, 4], basement = [0, 0, -3, 5, 0, -3], paving = [0, 0, 0, 5, 0, 0], roof = [0, 0, 4, 5, 0, 4];
+        expect([...aboveGround([...wall, ...basement, ...paving, ...roof])]).toEqual([...wall, ...roof]);
+    });
     it('keeps translucent envelopes behind coincident building surfaces in color and depth passes', () => {
         class Material {
             constructor(parameters) { this.userData = {}; Object.assign(this, parameters); }
