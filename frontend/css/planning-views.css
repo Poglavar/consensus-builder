@@ -136,8 +136,8 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 .planning-swatch--zone-reserve { background: var(--cb-planning-zone-reserve); }
 .planning-swatch--zone-restricted { background: var(--cb-planning-zone-restricted); }
 .planning-swatch--dashed { background: transparent; border: 1px dashed var(--cb-text-muted); }
-/* The inspector's key to the colours of the item shown, above the full legend. */
-.planning-colour-key { grid-template-columns: 1fr; }
+/* The inspector's key to the colour of the item shown; the whole map's key is in Layers. */
+.planning-colour-key { grid-template-columns: 1fr; margin-block: 0 var(--cb-space-3); }
 .planning-view-status { margin: var(--cb-space-2) 0 0; font-size: var(--cb-text-sm); line-height: var(--cb-leading); color: var(--cb-text-muted); }
 .planning-view-status:empty, .planning-open-model[hidden] { display: none; }
 .planning-open-model { margin-top: 0; justify-self: start; }
@@ -263,8 +263,8 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
 .planning-limits dd { margin: 0; font-weight: var(--cb-weight-semibold); }
 .planning-evidence { padding-block: var(--cb-space-3); border-top: 1px solid var(--cb-line); color: var(--cb-text-muted); font-size: var(--cb-text-sm); }
 .planning-evidence summary { cursor: pointer; color: var(--cb-text); }
-.planning-map-colours { padding-block: 0 var(--cb-space-2); }
-.planning-map-colours > summary { box-sizing: border-box; min-height: 44px; padding: 12px var(--cb-space-2); }
+/* A source with only a name and a publication: one line under the item, no disclosure. */
+.planning-source-line { margin: var(--cb-space-3) 0 0; color: var(--cb-text-muted); font-size: var(--cb-text-sm); }
 .planning-evidence__terms { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--cb-text-sm); }
 .planning-inspector__footer { margin-top: var(--cb-space-3); font-size: var(--cb-text-sm); }
 /* Configurations list in the inspector: one button per recorded housing type; the shown one is outlined. */

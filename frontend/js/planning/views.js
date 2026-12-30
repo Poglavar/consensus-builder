@@ -653,7 +653,9 @@
     function inspectorBadgeKey(item) {
         if (item.role !== 'permitted') return item.role;
         if (item.assessment?.meaning === 'public-space') return 'publicSpaceBadge';
-        return ['public-screen', 'zoning-area', 'partial-envelope', 'outer-bound', 'source-rule-warning', 'source-rule-precondition'].includes(item.assessment?.meaning) ? 'sourceEvidenceBadge' : 'obligatory';
+        // A zoning area carries no badge: its row already says what it is.
+        if (item.assessment?.meaning === 'zoning-area') return null;
+        return ['public-screen', 'partial-envelope', 'outer-bound', 'source-rule-warning', 'source-rule-precondition'].includes(item.assessment?.meaning) ? 'sourceEvidenceBadge' : 'obligatory';
     }
     async function parcelRecords(parcel, signal, context = {}) {
         if (!(context.source || sourceId)) return [];
@@ -1034,8 +1036,6 @@
         const item = selected();
         const hosted = inspector.classList.contains('is-hosted');
         const hostedBuilt = item?.role === 'existing' && hosted;
-        const previousLegend = inspector.dataset.planningItem === item?.id
-            ? inspector.querySelector('.planning-map-colours') : null;
         const previousSiteAction = inspector.dataset.planningItem === item?.id ? inspector.querySelector('.planning-area-site') : null;
         const siteActionFocused = previousSiteAction?.contains(document.activeElement);
         const xrayActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-building-xray');
@@ -1043,8 +1043,6 @@
         const previousGrowth = inspector.dataset.planningItem === item?.id ? inspector.querySelector('.growth-actions') : null;
         const growthFocused = previousGrowth?.contains(document.activeElement) ? document.activeElement : null;
         const formActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-change-massing');
-        const legendOpen = previousLegend?.open === true;
-        const legendFocused = previousLegend && previousLegend.firstElementChild === document.activeElement;
         inspector.hidden = !item || item.role === 'proposed' || (item.role === 'existing' && !hostedBuilt);
         inspector.dataset.planningItem = inspector.hidden ? '' : item.id;
         inspector.replaceChildren();
@@ -1052,11 +1050,12 @@
         const header = element('header', 'planning-inspector__header');
         const heading = element('div');
         const sourceResult = item.role === 'permitted';
-        if (item.role !== 'existing') {
-            heading.append(element('p', 'planning-eyebrow', item.assessment?.meaning === 'restriction' ? t('designation')
-                : labels.isPublicSpace(item) ? t('sourceProposal') : item.parcelEnvelope ? t('envelopeTitle')
-                : t(item.areas?.length ? (item.landBasis === 'zone' ? 'governmentPlanPlot' : 'zoningArea') : item.volumes.length ? 'sourceProposal' : 'savedResult')));
-        }
+        const zone = item.assessment?.meaning === 'zoning-area';
+        const kindKey = item.role === 'existing' ? null : item.assessment?.meaning === 'restriction' ? 'designation'
+            : labels.isPublicSpace(item) ? 'sourceProposal' : item.parcelEnvelope ? 'envelopeTitle'
+            : item.areas?.length ? (item.landBasis === 'zone' ? 'governmentPlanPlot' : 'zoningArea') : item.volumes.length ? 'sourceProposal' : 'savedResult';
+        // The hosted stack's row already says zoning area, plan plot, permitted massing or designation (click-stack-model.js).
+        if (kindKey && !(hosted && ['governmentPlanPlot', 'zoningArea', 'sourceProposal', 'designation'].includes(kindKey))) heading.append(element('p', 'planning-eyebrow', t(kindKey)));
         // The hosted stack already supplies the object's title and parcel reference.
         if (!hosted && item.title) heading.append(element('h2', 'click-stack__title', itemTitle(item)));
         const wording = labels.sourceWording(item, fullT, resultLabel(item.assessment?.status));
@@ -1082,6 +1081,12 @@
             return node;
         };
         const info = page('info', root.i18n.t('clickStackNavigation.info'));
+        // What the colour this item is drawn in means. A zoning area opens with it: it is what the zone is.
+        // The whole map's key is in Layers.
+        const key = labels.colourKey(item, fullT);
+        const colours = element('ul', 'planning-zone-legend planning-colour-key');
+        colours.setAttribute('aria-label', t('colourKey')); colours.append(...legendRows(key));
+        if (zone && key.length) info.append(colours);
         const areaRef = root.PlanningSourceProposal.designSiteArea(item);
         if (areaRef) {
             const mapOnly = (root.__mapModeState?.desired || '2d') !== '2d';
@@ -1098,8 +1103,8 @@
         // A standing building's Ownership page: its plots and flats, holders and offers (building-ownership.js).
         if (hostedBuilt && root.BuildingOwnership) root.BuildingOwnership.mount(page(root.BuildingOwnership.PAGE_KEY, root.i18n.t('panel.parcel.tabOwnership')), item);
         const badges = element('div', 'planning-inspector__badges');
-        badges.append(element('span', `cb-badge${isParcelTooSmall(item) || labels.isPublicSpace(item) ? ' cb-badge--danger' : ''}`,
-            isParcelTooSmall(item) ? t('parcelTooSmall') : t(inspectorBadgeKey(item))));
+        const badgeKey = isParcelTooSmall(item) ? 'parcelTooSmall' : inspectorBadgeKey(item);
+        if (badgeKey) badges.append(element('span', `cb-badge${isParcelTooSmall(item) || labels.isPublicSpace(item) ? ' cb-badge--danger' : ''}`, t(badgeKey)));
         if (sourceResult && item.volumes.length) badges.append(element('span', 'cb-badge cb-badge--warning',
             t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockBadge' : item.parcelEnvelope ? 'bound' : 'approximate')));
         if (item.assessment.refresh) badges.append(element('span', 'cb-badge cb-badge--warning', t('refreshPending')));
@@ -1123,7 +1128,7 @@
             });
             badges.append(xrayButton);
         }
-        info.append(badges);
+        if (badges.childElementCount) info.append(badges);
         if (xrayActionFocused && xrayButton) xrayButton.focus({ preventScroll: true });
         if (hostedBuilt && item.site) {
             const mapOnly = (root.__mapModeState?.desired || '2d') !== '2d';
@@ -1135,11 +1140,10 @@
         const descriptionText = isParcelTooSmall(item)
             ? t('parcelTooSmallDescription', { candidateArea: area(smallParcelFacts(item).candidateAreaM2 ?? smallParcelFacts(item).areaM2),
                 parcelArea: area(smallParcelFacts(item).areaM2), minimum: area(smallParcelFacts(item).minimumM2) })
-            : item.role === 'existing' ? ''
+            : item.role === 'existing' || zone ? ''
             : t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockEstimate'
                 : item.assessment.meaning === 'public-screen' ? 'evidenceOnly'
                 : item.assessment.meaning === 'restriction' ? 'restrictionNote'
-                : item.assessment.meaning === 'zoning-area' ? 'zoningAreaNote'
                 : labels.isPublicSpace(item) ? `publicSpaceNote.${item.sourceEvidence?.publicSpace?.kind === 'park' ? 'park' : 'street'}`
                 : heightOnly ? 'heightOnlyPlot' : item.parcelEnvelope ? 'envelopeNote'
                 : item.volumes.length ? 'oneOption' : 'savedNoShape', heightOnly ? { illustration: t('configuration') } : undefined);
@@ -1170,20 +1174,7 @@
             for (const entry of item.restrictions) list.append(root.PermittedAdvisor.restrictionItem(entry, 'planning-restrictions__item'));
             info.append(element('h3', 'cb-kicker', t('restrictionsTitle')), list);
         }
-        // What the colours this item is drawn in mean, and the whole map's key below it.
-        const key = labels.colourKey(item, fullT);
-        if (key.length) {
-            const colours = element('ul', 'planning-zone-legend planning-colour-key');
-            colours.setAttribute('aria-label', t('colourKey')); colours.append(...legendRows(key));
-            const all = element('details', 'planning-evidence planning-map-colours');
-            all.open = legendOpen;
-            const summary = element('summary', '', t('mapColours'));
-            all.append(summary);
-            const list = element('ul', 'planning-zone-legend'); list.append(...legendRows(labels.legend(sceneItems().filter(entry => appearance(entry) !== 'off'), fullT)));
-            all.append(list);
-            info.append(colours, all);
-            if (legendFocused) summary.focus({ preventScroll: true });
-        }
+        if (!zone && key.length) info.append(colours);
         if (item.assessment.current === false) info.append(element('p', 'planning-inspector__description', t('savedWithdrawn')));
         if (referenceStatus && referenceStatus !== 'same') info.append(element('p', 'planning-assessment', t('referenceChanged')));
         if (item.assessment.refresh) {
@@ -1265,6 +1256,18 @@
             }
             (rules || info).append(limits);
         }
+        // A page with nothing on it gets no tab.
+        for (const node of [options, rules]) if (node && !node.childElementCount) node.remove();
+        const sourceUrl = sourcePlanUrl(item.source);
+        const reference = sourceUrl ? element('a', 'cb-link cb-link--external', t('publishedReference')) : null;
+        if (reference) { reference.href = sourceUrl; reference.target = '_blank'; reference.rel = 'noopener noreferrer'; }
+        // A source that states only its name and publication is one line; a disclosure would hide nothing more.
+        if (!item.source.computedAt && !item.source.fetchedAt && !item.source.solverVersion && !item.source.parcel && !item.proposal && !item.sourceEvidence) {
+            const line = element('p', 'planning-source-line', item.source.label || '');
+            if (reference) line.append(item.source.label ? ' · ' : '', reference);
+            if (line.textContent) info.append(line);
+            return;
+        }
         const evidence = element('details', 'planning-evidence');
         evidence.append(element('summary', '', t('sourceDetails')));
         if (item.source.label) evidence.append(element('p', '', item.source.label));
@@ -1304,12 +1307,7 @@
             evidence.append(button);
         }
         const footer = element('footer', 'planning-inspector__footer');
-        const sourceUrl = sourcePlanUrl(item.source);
-        if (sourceUrl) {
-            const link = element('a', 'cb-link cb-link--external', t('publishedReference'));
-            link.href = sourceUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
-            footer.append(link);
-        }
+        if (reference) footer.append(reference);
         evidence.append(footer);
     }
     // Every source configuration, with the shown one marked. Picking one pins the housing type;

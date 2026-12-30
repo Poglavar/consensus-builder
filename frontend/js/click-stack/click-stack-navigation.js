@@ -205,6 +205,8 @@
                 const persistent = [...body.children].filter(node => node.hasAttribute('data-stack-persistent'));
                 body.insertBefore(nav, persistent.length ? persistent[persistent.length - 1].nextSibling : body.firstChild);
             }
+            // One page needs no tab bar.
+            nav.hidden = pages.length < 2;
             body.classList.add('has-content-tabs'); apply();
         }
         const observer = new win.MutationObserver(mutations => {

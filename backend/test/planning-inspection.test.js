@@ -160,7 +160,7 @@ describe('shared building and proposal representations', () => {
         vm.runInContext(source.slice(declaration.start, declaration.end), context);
         const badgeKey = vm.runInContext('inspectorBadgeKey', context);
         expect(badgeKey({ role: 'permitted', assessment: { meaning: 'public-screen' } })).toBe('sourceEvidenceBadge');
-        expect(badgeKey({ role: 'permitted', assessment: { meaning: 'zoning-area' } })).toBe('sourceEvidenceBadge');
+        expect(badgeKey({ role: 'permitted', assessment: { meaning: 'zoning-area' } })).toBeNull();
         // A street or park lot: nothing may be built there (backend parcel-envelopes.js publicSpaceItem).
         expect(badgeKey({ role: 'permitted', parcelEnvelope: true, assessment: { meaning: 'public-space' } })).toBe('publicSpaceBadge');
         const gup = gupRecord({ gup_id: 2025, parcel_id: 'HR-1-17', floors: [], result_status: 'evidence_missing' });
@@ -211,10 +211,24 @@ describe('shared building and proposal representations', () => {
             labels, fullT: key => key, sourceText: text => element('q', 'planning-source-text', text), legendRows: () => [], sceneItems: () => [item], appearance: () => 'ghost' });
         for (const name of ['sourcePlanUrl', 'renderInspector']) vm.runInContext(source.slice(declaration(name).start, declaration(name).end), context);
         context.renderInspector();
-        expect(inspector.querySelector('[data-stack-page-key="info"] .planning-evidence')).not.toBeNull();
+        // A source with only a name is one line, not a disclosure.
+        expect(inspector.querySelector('[data-stack-page-key="info"] .planning-source-line').textContent).toBe('Fixture source');
+        expect(inspector.querySelector('.planning-evidence')).toBeNull();
         expect(inspector.querySelector('[data-stack-page-key="options"] .planning-configurations')).not.toBeNull();
         expect(inspector.querySelector('[data-stack-page-key="rules"] .planning-limits').textContent).toContain('12 m · Calculated by UGT · 4 × 3 m');
         expect(inspector.querySelector('[data-stack-page-key="info"] .planning-limits')).toBeNull();
+        // A zoning area in the stack: the row names it, so the body is its colour, then its source, on one page.
+        Object.assign(item, { title: 'Z1', areas: [{}], volumes: [], constraints: [], configurations: [], metrics: {}, use: { key: 'gup-z1', group: 'green', label: 'Z1' },
+            assessment: { meaning: 'zoning-area', status: null, current: true }, source: { label: 'Fixture source', url: 'https://example.org/plan' } });
+        context.inspectorBadgeKey = () => null; context.URL = URL;
+        inspector.classList.add('is-hosted');
+        context.renderInspector();
+        expect(inspector.querySelector('.planning-eyebrow, h2, .cb-badge, .planning-inspector__description, details')).toBeNull();
+        expect([...inspector.querySelectorAll('[data-stack-page-key]')].map(page => page.dataset.stackPageKey)).toEqual(['info']);
+        expect([...inspector.querySelector('[data-stack-page-key="info"]').children][0].className).toContain('planning-colour-key');
+        expect(inspector.querySelector('.planning-source-line').textContent).toContain('Fixture source');
+        expect(inspector.querySelector('.planning-source-line a').textContent).toBe('publishedReference');
+        expect(inspector.querySelector('.planning-source-line a').href).toBe('https://example.org/plan');
     });
     it('names an Alatau envelope in the reader\'s language, quotes the plan\'s words in its language and keys its colours', () => {
         const source = readFileSync(new URL('../../frontend/js/planning/views.js', import.meta.url), 'utf8');
@@ -256,14 +270,8 @@ describe('shared building and proposal representations', () => {
         expect(conditional.textContent).not.toContain('этажей');
         expect([...inspector.querySelectorAll('.planning-colour-key li')].map(row => [row.firstChild.className, row.textContent]))
             .toEqual([['planning-swatch planning-swatch--zone-housing-mid', 'Mid-rise housing']]);
-        const legend = inspector.querySelector('details .planning-zone-legend');
-        expect([...legend.querySelectorAll('li')].map(row => row.textContent)).toEqual(['Mid-rise housing', 'Green land', 'Dashed edge']);
-        inspector.querySelector('.planning-map-colours').open = true;
-        context.renderInspector();
-        expect(inspector.querySelector('.planning-map-colours').open).toBe(true);
-        item.id = 'envelope:alatau-genplan-727:KZ-2';
-        context.renderInspector();
-        expect(inspector.querySelector('.planning-map-colours').open).toBe(false);
+        // The whole map's key is in Layers, not repeated here.
+        expect(inspector.querySelectorAll('.planning-zone-legend')).toHaveLength(1);
     });
     it('does not clear an authored selection when source massing becomes unavailable at a wider zoom', async () => {
         const source = readFileSync(new URL('../../frontend/js/planning/views.js', import.meta.url), 'utf8');

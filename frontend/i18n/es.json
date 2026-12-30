@@ -10024,7 +10024,6 @@
         "referencedSource": "Fuente: {{source}} · {{revision}}",
         "referenceUnavailable": "El registro de fuente citado no está disponible.",
         "scenarioLabel": "Tipo de vivienda",
-        "zoningAreaNote": "El plan asigna un uso del suelo a esta zona.",
         "publicSpaceBadge": "Sin edificación",
         "publicSpaceNote": {
             "street": "Las superficies viales del plan cubren este predio: es calle y no se permite construir en él.",

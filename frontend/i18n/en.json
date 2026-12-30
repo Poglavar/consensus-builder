@@ -9996,7 +9996,6 @@
         "referencedSource": "Source: {{source}} · {{revision}}",
         "referenceUnavailable": "The referenced source record is unavailable.",
         "scenarioLabel": "Housing type",
-        "zoningAreaNote": "The plan assigns a land use to this area.",
         "publicSpaceBadge": "No building",
         "publicSpaceNote": {
             "street": "The plan's street surfaces cover this parcel: it is street, and no building is permitted on it.",

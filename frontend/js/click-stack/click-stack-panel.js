@@ -510,11 +510,14 @@
                 host(body, 'planning-inspector');
                 global.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true });
             } else if (kind === 'permittedArea' || kind === 'permitted') {
+                // Hosted before it is drawn, so its first render leaves the title to the row.
+                host(body, 'planning-inspector');
                 // A zone of the parcel away from the click can lie outside what the view draws.
                 if ((instance.fromModeSwitch || instance.onParcel) && instance.item) global.PlanningViews.selectRecord(instance.item);
                 else global.PlanningViews.selectAt(instance.id, state.latlng);
                 const coverage = kind === 'permittedArea' && global.ClickStackRelations.renderCoverage(instance, doc, global);
-                if (coverage) body.appendChild(coverage);
+                const inspector = doc.getElementById('planning-inspector');
+                if (coverage) body.insertBefore(coverage, inspector?.parentNode === body ? inspector : null);
             } else if (kind === 'selection') {
                 renderCommands(body, 'parcel-selection', global.UiCommands.createBrowserContext(global)).setAttribute('data-stack-persistent', '');
                 if (section.count) global.multiParcelSelection.showSelectionInPanel();

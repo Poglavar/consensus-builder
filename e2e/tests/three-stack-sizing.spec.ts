@@ -129,7 +129,10 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
           await expect(stack.locator('.mobile-dock-sheet-handle')).toHaveCount(0);
           await expect(stack.locator('.click-stack__object-tab')).toHaveCount(4);
           await expect(stack.locator('.click-stack__section:visible')).toHaveCount(1);
-          await expect(stack.locator('.click-stack__content-tabs [data-page="info"]')).toBeVisible();
+          // One page needs no tab bar; with more, Info is among the tabs.
+          const tabs = stack.locator('.click-stack__section:visible .click-stack__content-tabs');
+          if (await tabs.getByRole('tab', { includeHidden: true }).count() > 1) await expect(tabs.locator('[data-page="info"]')).toBeVisible();
+          else await expect(tabs).toBeHidden();
         }
         if (scenario.hosted) {
           const compact = await page.locator('.planning-metrics').evaluate(el => {

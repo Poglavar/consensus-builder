@@ -47,7 +47,9 @@ right-side panels that clicks used to open one at a time.
    covers areas that supply zoning over other parcels. Overlapping areas share an area picker.
    With a parcel or a building selected, every area over that parcel is listed with its share
    of it, and the share without a zone, whatever point of the parcel was clicked. A share under
-   2 % is left out. The section follows the Zoning areas switch in Layers.
+   2 % is left out. The section follows the Zoning areas switch in Layers. An area's card is one
+   page: its share of the parcel, the land use its colour stands for, **Use this area as a design
+   site**, and the plan's name with its published reference.
 7. **Formed parcel**: the live ground a design formed here, with its parcel actions.
 8. **Cadastral parcels** under the point (or under the selected design).
 9. The footer shows the coordinates and lets the reader copy them.
@@ -68,7 +70,7 @@ the content-sized panel. List previews and **Focus** return to map-visible mode.
 uses the header's close button, Escape, or the existing map selection behavior.
 
 Both desktop and mobile use one **content tab bar** at the top of the expanded body,
-above any instance selector. Selection controls and a bare-ground explanation stay above
+above any instance selector. A section with a single page has no tab bar. Selection controls and a bare-ground explanation stay above
 the bar. Actions is first and opens by default wherever available, followed by Info,
 relationship lists, specialized pages and Tools. Existing panel tabs are promoted into
 this bar, retaining their editors, controls, loading behavior and state:
@@ -126,7 +128,10 @@ this bar, retaining their editors, controls, loading behavior and state:
   the source parcel for a new one). Outputs contains allocations;
   Persons contains ownership outcomes and separate By parcel party / By person disclosures.
 - Built: Info with facts and collapsed source evidence. Permitted adds Options for
-  configurations and Rules for limits, conditions and frontage assumptions.
+  configurations and Rules for limits, conditions and frontage assumptions; a page with nothing
+  on it gets no tab. The card does not repeat the kind its row names. It keys the colour of its
+  own item only (the whole map's key is in Layers), and a source that states only its name and
+  publication is one line instead of a disclosure.
 - Ground: context above Actions, without a separate Info page for one sentence.
 
 Changing content tabs remembers the active page per object and the scroll position

@@ -1897,11 +1897,12 @@
                 withStackDriving(() => window.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true }));
                 stackInspector.selectedId = window.PlanningViews.getSelected()?.id || null;
             } else if (kind === 'permitted' || kind === 'permittedArea') {
-                withStackDriving(() => (instance.fromModeSwitch || instance.onParcel) && instance.item
-                    ? window.PlanningViews.selectRecord(instance.item) : window.PlanningViews.select(instance.id));
                 const coverage = kind === 'permittedArea' && window.ClickStackRelations.renderCoverage(instance, document, window);
                 if (coverage) body.append(coverage);
-                hostInspector(body);
+                hostInspector(body); // Before it is drawn, so its first render leaves the title to the row.
+                withStackDriving(() => (instance.fromModeSwitch || instance.onParcel) && instance.item
+                    ? window.PlanningViews.selectRecord(instance.item) : window.PlanningViews.select(instance.id));
+                if (stackInspector) stackInspector.selectedId = window.PlanningViews.getSelected()?.id || null;
             } else if (kind === 'ground' || kind === 'selection') {
                 const pages = [['actions', threeI18n('clickStackNavigation.actions', 'Actions')]];
                 if (kind === 'selection' && instance.count) {

@@ -235,7 +235,10 @@ for (const blocksEnabled of [false, true]) test(`planning source, scenario, disp
   const clickStack = page.locator('#click-stack');
   await expect(clickStack.locator('.click-stack__section[data-kind="permitted"]')).toBeVisible();
   const inspector = page.locator('#planning-inspector');
-  await expect(inspector.getByRole('heading', { name: 'Planning edition B massing', exact: true })).toBeVisible();
+  // The row names the massing; its card does not repeat the title.
+  await expect(clickStack.locator('.click-stack__section[data-kind="permitted"] .click-stack__row')).toContainText('Planning edition B massing');
+  await expect(inspector).toBeVisible();
+  await expect(inspector.getByRole('heading', { name: 'Planning edition B massing', exact: true })).toHaveCount(0);
   expect(new URL(page.url()).searchParams.get('planningSelection')).toBe('zagreb-gup-2016:massing');
   await page.keyboard.press('Escape');
   await expect(clickStack).toBeHidden();
@@ -243,7 +246,8 @@ for (const blocksEnabled of [false, true]) test(`planning source, scenario, disp
   await shape.focus();
   await shape.press('Enter');
   await expect(clickStack.locator('.click-stack__section[data-kind="permitted"]')).toBeVisible();
-  await expect(inspector.getByRole('heading', { name: 'Planning edition B massing', exact: true })).toBeVisible();
+  await expect(clickStack.locator('.click-stack__section[data-kind="permitted"] .click-stack__row')).toContainText('Planning edition B massing');
+  await expect(inspector).toBeVisible();
   expect(new URL(page.url()).searchParams.get('planningSelection')).toBe('zagreb-gup-2016:massing');
   await page.keyboard.press('Escape');
   await expect(clickStack).toBeHidden();
