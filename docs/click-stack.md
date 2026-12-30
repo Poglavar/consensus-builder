@@ -45,6 +45,9 @@ right-side panels that clicks used to open one at a time.
 5. **Permitted massing** shows the building envelope or its illustration.
 6. **Government-plan plot** shows the flat source area used as the lot. **Source zoning area**
    covers areas that supply zoning over other parcels. Overlapping areas share an area picker.
+   With a parcel or a building selected, every area over that parcel is listed with its share
+   of it, and the share without a zone, whatever point of the parcel was clicked. A share under
+   2 % is left out. The section follows the Zoning areas switch in Layers.
 7. **Formed parcel**: the live ground a design formed here, with its parcel actions.
 8. **Cadastral parcels** under the point (or under the selected design).
 9. The footer shows the coordinates and lets the reader copy them.
@@ -145,10 +148,10 @@ object always shows the same sections around it. What each kind contributes:
 - **Agreement**: its plan.
 - **Plan**: its member designs and the agreements of that revision.
 - **Design**: its plans, its formed pieces and its cadastral parcels.
-- **Formed parcel**: its producing design and its source parcels.
-- **Cadastral parcel**: the pieces cut from it, the designs on it, the buildings on it and its
-  permitted massing.
-- **Built building**: the design that affects it.
+- **Formed parcel**: its producing design, its source parcels and the zoning areas over it.
+- **Cadastral parcel**: the pieces cut from it, the designs on it, the buildings on it, its
+  permitted massing and the zoning areas over it.
+- **Built building**: the design that affects it and the zoning areas over the parcel it stands on.
 - **Permitted massing**: its parcel.
 
 Neighbours join the instances already present without displacing them: what the click hit keeps
@@ -160,7 +163,7 @@ replace one with its own (the model view reads buildings from its scene).
 
 - On desktop, the stack displays the selected level and the nearest available level above and below it.
   Selecting a neighbouring row moves this window; the complete inventory remains available.
-  Observed-building inspection instead shows Building and its cadastral parcel: source buildings
+  Observed-building inspection instead shows Building, the zoning of its parcel and that cadastral parcel: source buildings
   are baseline context, not members of a surrounding Plan. An explicit design impact appears as an
   **Affected by design** link inside the building card; overlap alone does not establish that link.
   Selecting the link opens the design's own authored context. Leaving a design for a source building

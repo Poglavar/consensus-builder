@@ -188,6 +188,11 @@
                     && global.PlanningViews.getAppearance?.(item) !== 'off')
                 .map(item => ({ id: item.id, label: item.source?.parcel || global.PlanningViews.itemTitle?.(item) || item.title || item.id, item })),
             permittedParcel: instance => permittedParcelId(instance.item || global.PlanningViews?.getItems?.().find(item => item.id === instance.id)),
+            zonesOnParcel: feature => {
+                const found = global.PlanningViews?.isReady?.() ? global.PlanningViews.zonesOn?.(feature) : null;
+                return found && { ...found, zones: found.zones.map(zone => ({ ...zone,
+                    label: global.PlanningViews.itemTitle?.(zone.item) || zone.item.title || zone.item.id })) };
+            },
             parcelLabel, designLabel, buildingLabel,
             ...(overrides || {})
         };

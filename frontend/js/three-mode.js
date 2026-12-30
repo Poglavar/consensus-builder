@@ -1897,8 +1897,10 @@
                 withStackDriving(() => window.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true }));
                 stackInspector.selectedId = window.PlanningViews.getSelected()?.id || null;
             } else if (kind === 'permitted' || kind === 'permittedArea') {
-                withStackDriving(() => instance.fromModeSwitch && instance.item
+                withStackDriving(() => (instance.fromModeSwitch || instance.onParcel) && instance.item
                     ? window.PlanningViews.selectRecord(instance.item) : window.PlanningViews.select(instance.id));
+                const coverage = kind === 'permittedArea' && window.ClickStackRelations.renderCoverage(instance, document, window);
+                if (coverage) body.append(coverage);
                 hostInspector(body);
             } else if (kind === 'ground' || kind === 'selection') {
                 const pages = [['actions', threeI18n('clickStackNavigation.actions', 'Actions')]];
@@ -2164,7 +2166,12 @@
     function showThreeModeBuilding(feature, key = null) {
         if (!isActive || !feature?.geometry) return false;
         const id = String(key || clickedBuildingId(feature));
-        withStackDriving(() => showClickStack({ builtFeature: feature }, { inspectBuilding: feature, builtId: id }));
+        // The parcel it stands on, as a click on it finds: its row, and the zoning of that land.
+        const [lng, lat] = turf.pointOnFeature(feature).geometry.coordinates;
+        const { formed, parcels } = window.ClickStackHits.hitsAt(window.L.latLng(lat, lng));
+        const parcel = window.ParcelPresenter?.isEnabled?.() === false ? null : formed[0] || parcels[0] || null;
+        withStackDriving(() => showClickStack({ builtFeature: feature },
+            { inspectBuilding: feature, builtId: id, parcel: parcel && { id: String(parcel.id) } }));
         return true;
     }
 

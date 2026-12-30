@@ -10042,6 +10042,9 @@
         "areaSiteHint": "The plan supplies this site’s boundary. Choose a design to make here."
     },
     "clickStack": {
+        "unzonedShare": "unzoned {{share}}",
+        "zoneCoverage": "{{zone}} covers {{share}} of parcel {{parcel}}.",
+        "unzonedCoverage": "{{share}} of the parcel has no zone in this plan.",
         "formedMany": "Formed parcels ({{count}})",
         "permittedMany": "Permitted ({{count}})",
         "building": "Building",

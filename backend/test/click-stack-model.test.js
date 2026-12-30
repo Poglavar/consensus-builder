@@ -62,9 +62,9 @@ it('keeps a planning designation at the spot beside an observed building, in 2D 
     const zone = { id: 'zone', item: { role: 'permitted', assessment: { status: 'allowed', meaning: 'zoning-area' } } };
     const sections = [{ kind: 'designs', instances: [] }, { kind: 'built', instances: [] }, { kind: 'permittedArea', instances: [listed] }, { kind: 'parcels', instances: [] }];
     expect(model.visibleSections({ sections, selectedKind: 'built' }).map(row => row.kind)).toEqual(['built', 'permittedArea', 'parcels']);
-    // An ordinary zoning area under a building stays out of the building's context, as before.
+    // So is the zoning of the land under it.
     const zoned = sections.map(section => section.kind === 'permittedArea' ? { ...section, instances: [zone] } : section);
-    expect(model.visibleSections({ sections: zoned, selectedKind: 'built' }).map(row => row.kind)).toEqual(['built', 'parcels']);
+    expect(model.visibleSections({ sections: zoned, selectedKind: 'built' }).map(row => row.kind)).toEqual(['built', 'permittedArea', 'parcels']);
     expect(model.permittedTitle({ kind: 'permittedArea', instances: [listed], multi: false }, (key, fallback) => fallback)).toBe('Planning designation');
 });
 

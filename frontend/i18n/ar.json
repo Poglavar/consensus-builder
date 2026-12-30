@@ -5900,6 +5900,9 @@
         }
     },
     "clickStack": {
+        "unzonedShare": "بلا منطقة {{share}}",
+        "zoneCoverage": "تغطي {{zone}} نسبة {{share}} من القطعة {{parcel}}.",
+        "unzonedCoverage": "نسبة {{share}} من القطعة بلا منطقة في هذا المخطط.",
         "proposal": "تصميم",
         "proposals": "التصاميم ({{count}})",
         "designs": "التصاميم ({{count}})",

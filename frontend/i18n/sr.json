@@ -10099,6 +10099,9 @@
         "areaSiteHint": "Plan određuje granice ove lokacije. Izaberite projekat koji ćete ovde izvesti."
     },
     "clickStack": {
+        "unzonedShare": "bez zone {{share}}",
+        "zoneCoverage": "{{zone}} pokriva {{share}} parcele {{parcel}}.",
+        "unzonedCoverage": "{{share}} parcele nema zonu u ovom planu.",
         "formedMany": "Nastale parcele ({{count}})",
         "permittedMany": "Dozvoljeno ({{count}})",
         "building": "Zgrada",

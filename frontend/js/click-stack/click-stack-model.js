@@ -164,12 +164,13 @@
     // Keep the complete hit inventory while showing only the selected level and its neighbours.
     function visibleSections(stack) {
         if (!stack?.sections?.length) return [];
-        // Observed buildings are baseline objects, not members of the surrounding authored plan. A
-        // planning designation at the spot (planning/restrictions.js: a listed building, a monument)
-        // is a fact about what stands there, so its Permitted section stays beside the building.
-        const designation = section => ['permittedArea', 'permitted'].includes(section.kind)
+        // Observed buildings are baseline objects, not members of the surrounding authored plan. The
+        // zoning of the land under one, and a planning designation at the spot
+        // (planning/restrictions.js: a listed building, a monument), are facts about what stands
+        // there, so those sections stay beside the building.
+        const regulates = section => section.kind === 'permittedArea' || section.kind === 'permitted'
             && (section.instances || []).some(instance => instance.item?.assessment?.meaning === 'restriction');
-        if (stack.selectedKind === 'built') return stack.sections.filter(section => section.kind === 'built' || section.kind === 'parcels' || designation(section));
+        if (stack.selectedKind === 'built') return stack.sections.filter(section => section.kind === 'built' || section.kind === 'parcels' || regulates(section));
         const selected = Math.max(0, stack.sections.findIndex(section => section.kind === stack.selectedKind));
         // Observed buildings and permitted massing are not the authored chain, so when they sit
         // directly above the selected level the design above them shows too (the design that

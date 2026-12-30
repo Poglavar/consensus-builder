@@ -21,8 +21,10 @@
     //   builtOnParcel(feature)    [{ id, feature, demolition, tunnelled }] existing buildings on it
     //   permittedOnParcel(id)     [{ id, label, item }] permitted massing records for the parcel
     //   permittedParcel(instance) the parcel id a permitted record is for, or null
+    //   zonesOnParcel(feature)    { zones: [{ item, label, share }], unzoned } the zoning areas over a parcel, or null
     //   parcelLabel(id, feature), designLabel(proposal, id), buildingLabel(feature)
-    function neighboursOf(kind, instance, lookups = {}) {
+    // `hits` is what the stack already holds: a building's zoning is that of the parcel it stands on.
+    function neighboursOf(kind, instance, lookups = {}, hits = {}) {
         if (!instance) return {};
         const call = (name, ...args) => {
             const fn = lookups[name];
@@ -52,6 +54,16 @@
             return value == null || String(value) === '' ? null : String(value);
         };
 
+        // The zoning areas over the parcel, whatever point of it was clicked. `coverage` states the
+        // parcel, the area's share of it and the share without any area (null while unknown).
+        const zonesOver = parcel => {
+            const feature = parcel && (parcel.feature || call('parcelFeature', String(parcel.id)));
+            const found = feature ? call('zonesOnParcel', feature) : null;
+            return list(found?.zones).map(({ item, label, share }) => ({ id: String(item.id), item, label, onParcel: true,
+                coverage: { parcelId: String(parcel.id), parcel: parcel.label || call('parcelLabel', String(parcel.id), feature) || String(parcel.id),
+                    share, unzoned: found.unzoned ?? null } }));
+        };
+
         if (kind === 'designs') {
             const proposal = instance.proposal || call('proposalOf', id);
             if (!proposal) return {};
@@ -66,7 +78,8 @@
             const producer = producerId ? call('proposalOf', producerId) : null;
             return {
                 designs: producer ? [designInstance(producer, producerId)] : [],
-                parcels: idsOf(instance.feature?.properties?.cadastreParcelIds).map(parcelInstance)
+                parcels: idsOf(instance.feature?.properties?.cadastreParcelIds).map(parcelInstance),
+                permittedArea: zonesOver(instance)
             };
         }
         if (kind === 'parcels') {
@@ -79,10 +92,17 @@
                 built: feature ? list(call('builtOnParcel', feature)).filter(hit => hit && hit.id != null).map(hit => ({
                     id: String(hit.id), feature: hit.feature, demolition: hit.demolition || null, tunnelled: hit.tunnelled === true,
                     label: call('buildingLabel', hit.feature) || '', onParcel: true })) : [],
-                permitted: list(call('permittedOnParcel', id)).filter(item => item && item.id != null).map(item => ({ ...item, id: String(item.id) }))
+                permitted: list(call('permittedOnParcel', id)).filter(item => item && item.id != null).map(item => ({ ...item, id: String(item.id) })),
+                permittedArea: zonesOver(instance)
             };
         }
-        if (kind === 'built') return instance.affectedDesign ? { designs: [{ ...instance.affectedDesign, id: String(instance.affectedDesign.id) }] } : {};
+        if (kind === 'built') {
+            const ground = list(hits?.formed)[0] || list(hits?.parcels)[0];
+            return {
+                ...(instance.affectedDesign ? { designs: [{ ...instance.affectedDesign, id: String(instance.affectedDesign.id) }] } : {}),
+                ...(ground ? { permittedArea: zonesOver(ground) } : {})
+            };
+        }
         if (kind === 'permitted') {
             const parcelId = call('permittedParcel', instance);
             return parcelId ? { parcels: [parcelInstance(String(parcelId))] } : {};
@@ -96,7 +116,7 @@
     // a rebuild; `added` lists, per kind, the ids this call appended, so a later selection in the
     // same section can take them out again (withoutInstances).
     function withNeighbours(hits, kind, instance, lookups) {
-        const found = neighboursOf(kind, instance, lookups);
+        const found = neighboursOf(kind, instance, lookups, hits);
         const added = {};
         let changed = false;
         const merged = { ...(hits || {}) };
@@ -111,6 +131,11 @@
                 const filled = { ...item, ...present };
                 for (const field of Object.keys(item)) {
                     if (present[field] == null && item[field] != null) { filled[field] = item[field]; changed = true; }
+                }
+                // A share belongs to the parcel selected now, not to the one before it.
+                if (item.coverage && JSON.stringify(item.coverage) !== JSON.stringify(present.coverage)) {
+                    filled.coverage = item.coverage;
+                    changed = true;
                 }
                 next[next.indexOf(present)] = filled;
             }

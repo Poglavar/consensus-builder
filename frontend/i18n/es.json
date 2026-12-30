@@ -10070,6 +10070,9 @@
         "areaSiteHint": "El plan proporciona los límites de este sitio. Elige un diseño para construir aquí."
     },
     "clickStack": {
+        "unzonedShare": "sin zona {{share}}",
+        "zoneCoverage": "{{zone}} cubre el {{share}} de la parcela {{parcel}}.",
+        "unzonedCoverage": "El {{share}} de la parcela no tiene zona en este plan.",
         "formedMany": "Parcelas resultantes ({{count}})",
         "permittedMany": "Permitido ({{count}})",
         "building": "Edificio",

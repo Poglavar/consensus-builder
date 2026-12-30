@@ -35,6 +35,29 @@ function lookups(extra = {}) {
 const ids = list => (list || []).map(item => item.id);
 
 describe('click stack neighbours of each kind', () => {
+    it('gives a parcel, and a building on it, every zoning area over the parcel with its share', () => {
+        const zone = { id: 'z1', role: 'permitted' };
+        const zonesOnParcel = vi.fn(() => ({ zones: [{ item: zone, label: 'Z1', share: 0.77 }], unzoned: 0.23 }));
+        const coverage = { parcelId: 'HR-1-12', parcel: '12', share: 0.77, unzoned: 0.23 };
+        const expected = [{ id: 'z1', item: zone, label: 'Z1', onParcel: true, coverage }];
+        expect(neighboursOf('parcels', { id: 'HR-1-12', feature: PARCEL }, lookups({ zonesOnParcel })).permittedArea).toEqual(expected);
+        expect(zonesOnParcel).toHaveBeenCalledWith(PARCEL);
+        const parcels = [{ id: 'HR-1-12', label: '12', feature: PARCEL }];
+        expect(neighboursOf('built', { id: 'b1' }, lookups({ zonesOnParcel }), { parcels }).permittedArea).toEqual(expected);
+        // Zoning not read yet: nothing is claimed.
+        expect(neighboursOf('parcels', { id: 'HR-1-12', feature: PARCEL }, lookups({ zonesOnParcel: () => null })).permittedArea).toEqual([]);
+    });
+
+    it('states the share of the parcel selected now on a zone the click already hit', () => {
+        const zonesOnParcel = value => ({ zones: [{ item: { id: 'z1' }, label: 'Z1', share: value === PARCEL ? 0.5 : 0.9 }], unzoned: null });
+        const hit = { permittedArea: [{ id: 'z1', label: 'Z1' }] };
+        const first = withNeighbours(hit, 'parcels', { id: 'HR-1-12', label: '12', feature: PARCEL }, lookups({ zonesOnParcel }));
+        expect(first.hits.permittedArea.map(row => row.coverage.share)).toEqual([0.5]);
+        expect(first.added.permittedArea).toBeUndefined();
+        const second = withNeighbours(first.hits, 'parcels', { id: 'HR-1-13', label: '13' }, lookups({ zonesOnParcel }));
+        expect(second.hits.permittedArea[0].coverage).toEqual({ parcelId: 'HR-1-13', parcel: '13', share: 0.9, unzoned: null });
+    });
+
     it('gives a design its formed pieces and its cadastral parcels, each once', () => {
         const found = neighboursOf('designs', { id: 'road', proposal: ROAD }, lookups());
         expect(Object.keys(found).sort()).toEqual(['formed', 'parcels']);
@@ -90,7 +113,7 @@ describe('click stack neighbours of each kind', () => {
     it('takes nothing from a missing lookup', () => {
         expect(neighboursOf('designs', { id: 'road', proposal: ROAD })).toEqual({ formed: [], parcels: [
             { id: 'HR-1-12', label: 'HR-1-12', feature: null, live: false }, { id: 'HR-1-13', label: 'HR-1-13', feature: null, live: false }] });
-        expect(neighboursOf('parcels', { id: 'HR-1-12', feature: PARCEL }, {})).toEqual({ formed: [], designs: [], built: [], permitted: [] });
+        expect(neighboursOf('parcels', { id: 'HR-1-12', feature: PARCEL }, {})).toEqual({ formed: [], designs: [], built: [], permitted: [], permittedArea: [] });
         expect(neighboursOf('permitted', { id: 'm1' }, {})).toEqual({});
     });
 

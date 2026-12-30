@@ -27,6 +27,25 @@
     function instanceLabel(instance, kind, win, peers = []) {
         return recordLabels(win).label(displayName(instance, kind, win), recordId(instance, kind, win), peers);
     }
+    const percent = (share, win) => win.CbFormat.formatPercent(share);
+    // A zoning area's name with its share of the selected parcel, and the share without any zone.
+    function zoneLabel(instance, win, { rest = true } = {}) {
+        const { share, unzoned } = instance?.coverage || {};
+        if (!Number.isFinite(share)) return instance?.label || '';
+        return [`${instance.label} ${percent(share, win)}`,
+            rest && unzoned > 0 && win.i18n.t('clickStack.unzonedShare', { share: percent(unzoned, win) })].filter(Boolean).join(' · ');
+    }
+    // The same in full sentences, above the zone's own pages.
+    function renderCoverage(instance, doc, win) {
+        const { share, unzoned, parcel } = instance?.coverage || {};
+        if (!Number.isFinite(share)) return null;
+        const line = doc.createElement('p');
+        line.className = 'click-stack__facts';
+        line.setAttribute('data-stack-persistent', '');
+        line.textContent = [win.i18n.t('clickStack.zoneCoverage', { zone: instance.label, share: percent(share, win), parcel }),
+            unzoned > 0 && win.i18n.t('clickStack.unzonedCoverage', { share: percent(unzoned, win) })].filter(Boolean).join(' ');
+        return line;
+    }
     function recordTime(instance, kind, win) {
         if (!instance || instance.membershipPlaceholder || !namedKinds.has(kind)) return null;
         const proposal = instance.proposal;
@@ -279,7 +298,7 @@
             const instance = section.instances[index];
             const kindKey = ['permittedArea', 'permitted'].includes(section.kind) && permittedOptionKind(instance.item);
             option.textContent = section.kind === 'designs' ? designOptionLabel(instance, win, plans, peers)
-                : [kindKey && win?.i18n?.t?.(kindKey), instanceLabel(instance, section.kind, win, peers),
+                : [kindKey && win?.i18n?.t?.(kindKey), instance.coverage ? zoneLabel(instance, win, { rest: false }) : instanceLabel(instance, section.kind, win, peers),
                     recordTime(instance, section.kind, win)?.label].filter(Boolean).join(' · ');
             option.title = recordId(instance, section.kind, win);
         });
@@ -420,5 +439,5 @@
     }
 
     return Object.freeze({ designType, designOptionLabel, renderDesignType, renderGroup, relatedInstance, bindPreview,
-        renderSelector, updateSelector, renderDesignActions });
+        renderSelector, updateSelector, renderDesignActions, zoneLabel, renderCoverage });
 });

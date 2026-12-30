@@ -21,7 +21,7 @@
             'js/three-floor-plans.js?v=20261229-steps', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js?v=20261229-steps', 'js/model-section.js?v=20261229-section', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-scene-readiness.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js', 'js/three-lake-basin.js',
             'js/camera-input.js?v=20261221-keys', 'js/three-snapshot-navigation.js?v=20261220-navigation', 'js/three-regional-water.js', 'js/three-keyboard-context.js?v=20261126-building-overview', 'js/three-scene-isolation.js',
-            'js/three-tram-paving.js', 'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261121-stack-body-classes',
+            'js/three-tram-paving.js', 'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261230-parcel-zones',
             'js/life/life-graph.js', 'js/life/life-surface.js', 'js/life/life-agents.js', 'js/three-life.js',
             'js/life/ground-geometry.js', 'js/three-ground.js', 'js/tree-species.js', 'js/three-grass.js', 'js/three-ground-cover.js',
             'js/three-site-ground.js?v=20261028-trees-grass',

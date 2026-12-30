@@ -25,6 +25,8 @@
     let pins = {}, sourcesKey = '';
     let overviewSourceId = '', overviewOnly = false, overviewActive = false, overview = null, overviewRead = null, overviewLayer = null, overviewRenderer = null, overviewDisplay = '';
     const overviewSource = source => root.ZoningOverview?.supports(source);
+    // The overview read for a parcel's zones where the map does not draw it (the 3D views).
+    let parcelZoning = null;
     const showingOverview = () => overviewActive && overview?.sourceId === sourceId && store.get().zoningAreas !== 'off'
         && (root.__mapModeState?.desired ?? '2d') === '2d';
     // A source that is a zoning map shows its zones when chosen, unless the address or the person
@@ -251,6 +253,38 @@
     }
     function selected() { return (focusedRecord?.id === store?.get().selectedId ? focusedRecord : null)
         || sceneItems().find(item => item.id === store?.get().selectedId) || null; }
+    // The whole-plan zoning of a source that publishes one; null until its first read lands, which
+    // `planningzoneschange` announces.
+    function parcelOverview(descriptor) {
+        if (overview?.sourceId === descriptor.id) return overview;
+        if (parcelZoning?.sourceId === descriptor.id) return parcelZoning.data;
+        const read = parcelZoning = { sourceId: descriptor.id, data: null };
+        root.ZoningOverview.load(descriptor).then(data => {
+            read.data = data;
+            if (parcelZoning === read) root.dispatchEvent(new CustomEvent('planningzoneschange'));
+        }).catch(error => {
+            if (parcelZoning === read) parcelZoning = null;
+            console.error('[planning] Could not read the zoning of a parcel', error);
+        });
+        return null;
+    }
+    // The zoning areas over a parcel with their shares (parcel-zones.js), or null while zoning is
+    // off, unread, or not published by the source.
+    function zonesOn(feature) {
+        if (!ready || !['Polygon', 'MultiPolygon'].includes(feature?.geometry?.type) || store.get().zoningAreas === 'off') return null;
+        const descriptor = sourceOptions.find(source => source.id === sourceId);
+        if (!descriptor) return null;
+        const box = root.turf.bbox(feature);
+        const holds = bbox => !!bbox && bbox[0] <= box[0] && bbox[1] <= box[1] && bbox[2] >= box[2] && bbox[3] >= box[3];
+        const drawnZones = items.filter(item => item.assessment?.meaning === 'zoning-area');
+        if (drawnZones.length || !overviewSource(descriptor)) {
+            if (!drawnZones.length) return null;
+            return root.ParcelZones.zonesOn(drawnZones, feature, root.turf,
+                { complete: status === 'ready' && !failedCells && holds(root.LoadView.current()?.bbox) });
+        }
+        const whole = parcelOverview(descriptor);
+        return whole && root.ParcelZones.zonesOn(whole.items, feature, root.turf, { complete: holds(whole.bbox) });
+    }
     function notifyGeometry() { root.dispatchEvent(new CustomEvent('planninggeometrychange')); }
     function select(id) {
         if (!ready) return;
@@ -2363,7 +2397,7 @@
             }).map(({ item }) => item);
             return showingOverview() ? [...detailed, ...root.ZoningOverview.hitsAt(overview.entries, point, root.turf)] : detailed;
         },
-        selectAt: select,
+        zonesOn, selectAt: select,
         configure: (key, value) => store?.configure(key, value), reroll: role => store?.reroll(role) };
     root.whenMapCoreReady().then(init);
 })(window);

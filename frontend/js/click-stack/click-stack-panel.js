@@ -244,6 +244,7 @@
         }
         if (section.kind === 'ground') return '';
         if (section.kind === 'parcels' || section.kind === 'formed') return parcelReference(instance);
+        if (section.kind === 'permittedArea' && state.stack.expanded !== section.kind) return global.ClickStackRelations.zoneLabel(instance, global);
         return instance.label || '';
     }
 
@@ -509,8 +510,11 @@
                 host(body, 'planning-inspector');
                 global.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true });
             } else if (kind === 'permittedArea' || kind === 'permitted') {
-                if (instance.fromModeSwitch && instance.item) global.PlanningViews.selectRecord(instance.item);
+                // A zone of the parcel away from the click can lie outside what the view draws.
+                if ((instance.fromModeSwitch || instance.onParcel) && instance.item) global.PlanningViews.selectRecord(instance.item);
                 else global.PlanningViews.selectAt(instance.id, state.latlng);
+                const coverage = kind === 'permittedArea' && global.ClickStackRelations.renderCoverage(instance, doc, global);
+                if (coverage) body.appendChild(coverage);
             } else if (kind === 'selection') {
                 renderCommands(body, 'parcel-selection', global.UiCommands.createBrowserContext(global)).setAttribute('data-stack-persistent', '');
                 if (section.count) global.multiParcelSelection.showSelectionInPanel();
@@ -743,6 +747,15 @@
         const before = state.stack;
         absorbNeighbours(state.stack.selectedKind, { force: true });
         if (state.stack !== before) render({ keepBody: bodyOf(state.stack.expanded) });
+    }
+
+    // The zoning under the parcel was read, or changed, after the stack opened.
+    function zonesArrived() {
+        if (!isOpen() || state.expanding || !['parcels', 'formed', 'built'].includes(state.stack.selectedKind)) return;
+        const signature = () => JSON.stringify((state.hits.permittedArea || []).map(item => [item.id, item.coverage]));
+        const before = signature();
+        absorbNeighbours(state.stack.selectedKind, { force: true });
+        if (signature() !== before) render({ keepBody: bodyOf(state.stack.expanded) });
     }
 
     // The expanded section's header clicked again: everything collapses to rows.
@@ -1150,6 +1163,7 @@
     });
     doc.addEventListener('multi-parcel-selection-change', syncSelection);
     global.addEventListener('cityChanged', () => close());
+    for (const name of ['planningzoneschange', 'planninggeometrychange']) global.addEventListener(name, zonesArrived);
     const relabel = () => { if (isOpen()) { const expanded = state.stack.expanded; render(); if (expanded) activate(expanded); } };
     global.addEventListener('i18n:translationsLoaded', relabel);
 

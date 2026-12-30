@@ -201,7 +201,7 @@
             const selectorSection = model.sectionForSelector(stack, section);
             const detail = doc.createElement('span');
             detail.className = 'click-stack__row-detail';
-            detail.textContent = instance.label || '';
+            detail.textContent = section.kind === 'permittedArea' && !expanded ? global.ClickStackRelations.zoneLabel(instance, global) : instance.label || '';
             if (selectorSection.multi && (section.kind !== 'designs' || expanded)) name.textContent += ` (${section.count})`;
             const chevron = doc.createElement('i');
             chevron.className = 'click-stack__chevron fas fa-chevron-down';
@@ -418,6 +418,16 @@
         absorbNeighbours(state.stack.selectedKind, { force: true });
         if (state.stack !== before) render({ keepBody: state.el.querySelector(`.click-stack__section[data-kind="${state.stack.expanded}"] .click-stack__body`) });
     }
+
+    // The zoning under the parcel was read, or changed, after the stack opened.
+    function zonesArrived() {
+        if (!isOpen() || !['parcels', 'formed', 'built'].includes(state.stack.selectedKind)) return;
+        const signature = () => JSON.stringify((state.input.permittedArea || []).map(item => [item.id, item.coverage]));
+        const before = signature();
+        absorbNeighbours(state.stack.selectedKind, { force: true });
+        if (signature() !== before) render({ keepBody: state.el.querySelector(`.click-stack__section[data-kind="${state.stack.expanded}"] .click-stack__body`) });
+    }
+    for (const name of ['planningzoneschange', 'planninggeometrychange']) global.addEventListener?.(name, zonesArrived);
 
     // A repeat click on the same object keeps the stack and opens that object's section again
     // when another one had been expanded; it never closes or steps through sections.

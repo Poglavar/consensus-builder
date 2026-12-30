@@ -10042,6 +10042,9 @@
         "areaSiteHint": "Бұл аумақтың шекарасын жоспар береді. Мұнда жасалатын жобаны таңдаңыз."
     },
     "clickStack": {
+        "unzonedShare": "аймақсыз {{share}}",
+        "zoneCoverage": "{{zone}} {{parcel}} учаскесінің {{share}} бөлігін қамтиды.",
+        "unzonedCoverage": "Учаскенің {{share}} бөлігінде бұл жоспарда аймақ жоқ.",
         "formedMany": "Қалыптасқан учаскелер ({{count}})",
         "permittedMany": "Рұқсат етілген ({{count}})",
         "building": "Ғимарат",

@@ -10166,6 +10166,9 @@
         "areaSiteHint": "План задаёт границу этой площадки. Выберите, какой проект здесь создать."
     },
     "clickStack": {
+        "unzonedShare": "без зоны {{share}}",
+        "zoneCoverage": "{{zone}} занимает {{share}} участка {{parcel}}.",
+        "unzonedCoverage": "{{share}} участка не имеет зоны в этом плане.",
         "formedMany": "Сформированные участки ({{count}})",
         "permittedMany": "Разрешено ({{count}})",
         "building": "Здание",
