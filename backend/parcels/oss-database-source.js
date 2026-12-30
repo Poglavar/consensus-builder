@@ -44,7 +44,7 @@ const require = createRequire(import.meta.url);
 // The owner classifier and its keyword lists live in the frontend module, and the backend loads
 // THAT copy so the two cannot drift — they had (GRAD TROGIR read 'government' via the API and
 // 'private individual' in the browser). Same createRequire-a-classic-frontend-script pattern as
-// backend/buildings/carve.js.
+// backend/buildings/design-demolitions.js.
 const {
     classifyOwnershipLabel,
     isCityOwnedLabel

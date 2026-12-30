@@ -411,7 +411,7 @@ export function buildOpenApi(base, env) {
                     operationId: 'getDesign',
                     parameters: [
                         { name: 'cid', in: 'path', required: true, schema: { type: 'string' }, description: 'Design CID (bafkrei…).' },
-                        { name: 'format', in: 'query', required: false, schema: { type: 'string', enum: ['jsonld'] } }
+                        { name: 'format', in: 'query', required: false, schema: { type: 'string', enum: ['jsonld', 'drawing'] }, description: 'drawing: the content alone, a road with its centre lines and cross-sections, for another 3D program.' }
                     ],
                     responses: { 200: { description: 'The design row.' }, 400: { description: 'invalid-cid.' }, 404: { description: 'design-not-found.' } }
                 }

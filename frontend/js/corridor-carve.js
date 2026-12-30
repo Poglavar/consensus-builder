@@ -1,7 +1,7 @@
-// What an applied proposal does to the EXISTING buildings under it, by stored demolition records:
-// the server carve (backend/buildings/carve.js) of the frozen legacy `proposal` table, which the walk
-// sim reads. The app derives its demolitions from design geometry instead (demolition-derive.js,
-// docs/source-loading-plan.md F4); the browser loads this file only for buildingFootprintFromFaces.
+// What an applied proposal does to the EXISTING buildings under it, by stored demolition records, as the
+// legacy `proposal` table kept them. The app and the server derive demolitions from design geometry
+// instead (demolition-derive.js, docs/source-loading-plan.md F4); the browser loads this file only for
+// buildingFootprintFromFaces.
 //
 // A corridor crossing a building can end in one of three ways, and they must not collapse into
 // each other: the building is DEMOLISHED (razed), it is CUT (the corridor slices a piece out and
@@ -9,9 +9,7 @@
 // passes under). This module is the one place that decides which.
 //
 // It is deliberately dependency-light — records + an object_id in, verdict out. No DOM, no THREE,
-// no proposalStorage, and (now) no turf: the CALLER passes the proposals. That is what lets the
-// same code run in the browser 3D view (three-mode.js) and on the server (backend/buildings/
-// carve.js), so the app and the walk sim cannot disagree about which buildings survive.
+// no proposalStorage, and (now) no turf: the CALLER passes the proposals.
 //
 // ONE DATASET, ONE KEY. Detection scans `gdi_building_footprint` (object_id) — the photogrammetric
 // survey — and the meshes we render are `gdi_building_3d` (object_id), 1:1 on the same key: they

@@ -12,6 +12,7 @@ import {
 import { HR_SITE_CANDIDATES_SQL } from '../parcels/oss-binding-source.js';
 import { MAX_PINNED_OBJECT_BYTES } from '../storage/pinning.js';
 import { MAX_DESIGN_LIST_LIMIT, MAX_PARCEL_FILTER } from '../routes/designs.js';
+import corridorOsmForm from '../../frontend/js/corridor-osm-form.js';
 
 const SELECT_ONE = /FROM consensus\.design WHERE cid = \$1/;
 const SELECT_MANY = /FROM consensus\.design WHERE cid = ANY/;
@@ -272,6 +273,20 @@ describe('GET /designs/:cid', () => {
         expect([missing.status, missing.body.code]).toEqual([404, 'design-not-found']);
         const invalid = await request(app).get('/designs/42');
         expect([invalid.status, invalid.body.code]).toEqual([400, 'invalid-cid']);
+    });
+
+    it('serves a drawing: the content under its CID, a corridor in its running shape', async () => {
+        const definition = { points: [{ lat: 45.8, lng: 15.97 }, { lat: 45.801, lng: 15.971 }], width: 6,
+            profile: { version: 1, strips: [{ type: 'sidewalk', width: 6 }] } };
+        const content = designContent({ goal: 'road-track', structureProposal: null, roadProposal: { definition: corridorOsmForm.toRecord(definition) } });
+        expect(content.roadProposal.definition.points).toBeUndefined();
+        const pool = createMockPool();
+        pool.answer(SELECT_ONE, { rows: [designRow(content)] });
+        const res = await request(appFor(pool).app).get(`/designs/${cidOf(content)}?format=drawing`);
+        expect(res.status).toBe(200);
+        expect(res.body).toMatchObject({ proposalId: cidOf(content), goal: 'road-track', title: content.title });
+        expect(res.body.roadProposal.definition.points.flat().map(({ lat, lng }) => [lat, lng])).toEqual([[45.8, 15.97], [45.801, 15.971]]);
+        expect(res.body.roadProposal.definition.profile.strips.map(strip => strip.width)).toEqual([6]);
     });
 
     it('serves JSON-LD only under a canonical PUBLIC_API_BASE_URL', async () => {

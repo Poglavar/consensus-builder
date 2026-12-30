@@ -282,8 +282,9 @@ show the same list instead of the three fixed checkboxes.
   stays, split out of the existing-building path.
 - **Roads raze again.** Applied roads raze and cut existing buildings in 2D and 3D again, consistent
   with plan stats. This is a visible change.
-- **Out of scope.** The legacy server carve (`/buildings/carve`, `/buildings/near` with
-  `proposals`, read by the walk sim from the frozen `proposal` table) is unchanged.
+- **The walk.** `/buildings/carve` answers the same rule for design CIDs
+  (`backend/buildings/design-demolitions.js`): the walk (Station3D) has its own meshes and asks what
+  the designs of its link take.
 
 #### F5. Switching, and buildings only one source has
 

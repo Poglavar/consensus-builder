@@ -14,7 +14,7 @@
 // Extrusion turns a 2D footprint (GeoJSON Polygon/MultiPolygon in lng/lat) into the flat-face mesh
 // shape the 3D renderer consumes — the same { faces: [<GeoJSON Polygon with [lng,lat,z] coords in
 // metres>] } format that Zagreb's pre-built `gdi_building_3d` meshes produce, so the renderer stays
-// source-agnostic. It is also how a CUT building is rebuilt (backend carve.js re-extrudes the
+// source-agnostic. It is also how a CUT building is rebuilt (design-demolitions.js re-extrudes the
 // remainder polygon the demolition record carries).
 (function () {
     const STOREY_M = 3;

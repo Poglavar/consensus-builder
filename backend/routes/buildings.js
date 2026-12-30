@@ -5,13 +5,9 @@ import { createBuildingProviders } from '../buildings/index.js';
 import { osmReferenceSourceRegistry } from '../buildings/map-source.js';
 import { attachNearbyFloorModelMarkers, nativeFloorModelSource } from '../buildings/floor-models.js';
 import { splitRead, boxPolygon, boxSideMeters } from '../buildings/split-read.js';
-import {
-    fetchProposalsForCarve,
-    carveRecordsFor,
-    carveBuildings,
-    carveVerdicts,
-    carveRecordsBounds
-} from '../buildings/carve.js';
+import { demolitionsOfDesigns } from '../buildings/design-demolitions.js';
+import { isCid } from '../agents/agreement-objects.js';
+import { loadDesigns } from './designs.js';
 
 // A 3D read may ask for outside height estimates (`heightEstimates: "global-building-atlas"`) for the
 // buildings its source gives neither a height nor storeys. An unknown name is a 400.
@@ -22,11 +18,7 @@ function heightOptionsFor(buildingProviders) {
     };
 }
 
-// `proposals` may arrive as an array, a single id, or a comma-separated string.
-function parseProposalIds(value) {
-    const raw = Array.isArray(value) ? value : String(value ?? '').split(',');
-    return raw.map(id => String(id).trim()).filter(Boolean).slice(0, 100);
-}
+const MAX_CARVE_DESIGNS = 200;
 
 // `publishedFloorModels` (floor-models.js createPublishedFloorModels) is injected in tests.
 export function setupBuildingsRoute(app, pool, { publishedFloorModels, env = process.env } = {}) {
@@ -63,22 +55,11 @@ export function setupBuildingsRoute(app, pool, { publishedFloorModels, env = pro
     });
 
     // POST /buildings/near - Full 3D building meshes within `buffer_meters` of a GeoJSON point/geometry.
-    // Body: { geometry: <GeoJSON Geometry in EPSG:4326>, buffer_meters?: number,
-    //         proposals?: string[] | string }
+    // Body: { geometry: <GeoJSON Geometry in EPSG:4326>, buffer_meters?: number }
     //
     // `source` explicitly names gdi-3d, dgu, nyc-arcgis, nyc-socrata, osm, wien-lod2, nl-3dbag, nrw-lod2, nyc-3d, berlin-lod2, hamburg-lod2, bw-lod2, sachsen-lod2 or a portable building descriptor.
     // `floorModelNamespace` optionally selects stored floor evidence. No city or location selects
     // a provider or evidence namespace on the server.
-    //
-    // `proposals` (OPTIONAL) is an explicit list of proposal definitions whose demolitions to apply
-    // to the meshes that come back — see backend/buildings/carve.js. With it:
-    //   demolished building → ABSENT from the response entirely (there is nothing left to draw, and
-    //                         a flag would just make every consumer re-implement the filter)
-    //   cut building        → present under the SAME object_id, its faces re-extruded from the
-    //                         surviving remainder (a mesh cannot be sliced face by face)
-    //   tunnelled building  → present, UNCHANGED — the road passes under it
-    // Omitting `proposals` leaves the endpoint behaving exactly as it always has: raw meshes, no
-    // proposal awareness, no extra query.
     //
     // Response shape:
     //   {
@@ -96,7 +77,6 @@ export function setupBuildingsRoute(app, pool, { publishedFloorModels, env = pro
             const body = req.body || {};
             const geometry = body.geometry;
             const bufferMeters = Number.isFinite(Number(body.buffer_meters)) ? Number(body.buffer_meters) : 150;
-            const proposalIds = body.proposals === undefined ? [] : parseProposalIds(body.proposals);
 
             if (!geometry || typeof geometry !== 'object' || !geometry.type) {
                 return res.status(400).json({ error: 'Missing or invalid `geometry` (expected GeoJSON Geometry in EPSG:4326).' });
@@ -126,22 +106,8 @@ export function setupBuildingsRoute(app, pool, { publishedFloorModels, env = pro
             if (result.heightEstimatesUnavailable) extra.heightEstimatesUnavailable = true;
             // The upstream failed outright: the browser tells the person instead of drawing nothing.
             if (result.unavailable) Object.assign(extra, { unavailable: true, retryAfter: result.retryAfter ?? null });
-            if (!proposalIds.length) {
-                const buildings = await attachNearbyFloorModelMarkers(floorModelCity, floorModelSource, result.buildings, floorModelOptions());
-                return res.json({ buildings, count: result.count, source: result.source, ...extra });
-            }
-
-            const proposals = await fetchProposalsForCarve(pool, proposalIds);
-            const carveContext = carveRecordsFor(proposals);
-            const buildings = carveBuildings(result.buildings, carveContext);
-            // A cut proxy no longer has the authored floor shape. Enrich only untouched
-            // objects (carveBuildings deliberately preserves those object references).
-            const originals = new Set(result.buildings);
-            const modeled = await attachNearbyFloorModelMarkers(floorModelCity, floorModelSource,
-                buildings.filter(building => originals.has(building)), floorModelOptions());
-            const byId = new Map(modeled.map(building => [building.object_id, building]));
-            const enriched = buildings.map(building => originals.has(building) ? byId.get(building.object_id) : building);
-            res.json({ buildings: enriched, count: enriched.length, source: result.source, ...extra });
+            const buildings = await attachNearbyFloorModelMarkers(floorModelCity, floorModelSource, result.buildings, floorModelOptions());
+            return res.json({ buildings, count: result.count, source: result.source, ...extra });
         } catch (err) {
             // A malformed user building source id is the caller's error.
             if (err && err.status === 400) return res.status(400).json({ error: err.message, code: err.code });
@@ -150,77 +116,30 @@ export function setupBuildingsRoute(app, pool, { publishedFloorModels, env = pro
         }
     });
 
-    // POST /buildings/carve - What the explicitly selected proposals do to EXISTING buildings under
-    // them, as a verdict per AFFECTED building. Nothing else is returned: a building absent from
-    // `carves` is untouched and should render exactly as its source gives it.
-    // Body: { proposals: string[] | string, geometry?: <GeoJSON>, buffer_meters?: number }
-    //
-    // This exists for consumers that already have their own mesh source and only need to know what
-    // changed — the walk sim streams `gdi_building_3d` from the cadastre API (with facade colours
-    // and building types this API does not carry), so handing it carved meshes would mean handing
-    // it worse meshes. It asks what changed instead, and applies that to the buildings it already
-    // has. Both sides key on object_id, so a verdict lands on exactly the mesh it names.
-    //
-    // `geometry` is optional: with no area given, the proposals' own footprints define it, which is
-    // what a caller that just wants "everything these proposals touched" wants.
-    //
-    // A `cut` verdict ships BOTH the remainder footprint and the mesh already re-extruded from it,
-    // so a consumer never needs an extruder of its own — the sim swaps `faces` straight into the
-    // feature it fetched from its own mesh source, keeping that source's colours and building type.
-    //
-    // Response shape:
-    //   {
-    //     carves: [
-    //       { object_id, verdict: 'razed', remainder: null, faces: [] },
-    //       { object_id, verdict: 'cut', remainder: <GeoJSON Polygon|MultiPolygon>,
-    //         faces: [<GeoJSON Polygon with 3D coords>, ...], z_min, z_max },
-    //       ...
-    //     ],
-    //     count: N,
-    //     source: '<provider id>'
-    //   }
+    // POST /buildings/carve - What published designs do to EXISTING buildings under them, as a verdict
+    // per AFFECTED building; a building absent from `carves` is untouched. For consumers with building
+    // meshes of their own (the walk, Station3D), which only need to know what changed.
+    // Body: { designs: [1 to 200 CIDs], source: '<building source id>' }
+    // → { carves: [{ object_id, verdict: 'razed', demolished }
+    //            | { object_id, verdict: 'cut', demolished, remainder, faces, z_min, z_max }], count, source }
+    // `demolished` and `remainder` are GeoJSON in EPSG:4326; `faces` is the remainder's own mesh.
     app.post('/buildings/carve', async (req, res) => {
+        const body = req.body || {};
+        const cids = Array.isArray(body.designs) ? [...new Set(body.designs)] : [];
+        if (!cids.length || cids.length > MAX_CARVE_DESIGNS || !cids.every(isCid)) {
+            return res.status(400).json({ error: `Body must be { designs: [1 to ${MAX_CARVE_DESIGNS} CIDs], source }.`, code: 'bad-request' });
+        }
         try {
-            const body = req.body || {};
-            const proposalIds = parseProposalIds(body.proposals);
-            const bufferMeters = Number.isFinite(Number(body.buffer_meters)) ? Number(body.buffer_meters) : 50;
-
-            if (!proposalIds.length) {
-                return res.status(400).json({ error: 'Missing `proposals` (expected one or more proposal ids).' });
-            }
-            if (!isFinite(bufferMeters) || bufferMeters < 0 || bufferMeters > 1000) {
-                return res.status(400).json({ error: 'Invalid `buffer_meters` (0..1000).' });
-            }
-
-            // A malformed user source is the caller's error before anything is read.
-            if (typeof body.source === 'string' && body.source) buildingProviders.resolveSource(body.source);
-
-            const proposals = await fetchProposalsForCarve(pool, proposalIds);
-            const carveContext = carveRecordsFor(proposals);
-
-            // No records at all (the ids matched nothing or carry no demolitions) means nothing was
-            // carved. Say so — do not fall through into an unbounded building query.
-            const area = (body.geometry && body.geometry.type) ? body.geometry : carveRecordsBounds(carveContext);
-            if (!area) {
-                return res.json({ carves: [], count: 0, source: null });
-            }
-
-            // The caller selects the building dataset explicitly.
-            const provider = buildingProviders.forRequest({ source: body.source, geometry: area });
-            if (!provider) {
+            const provider = buildingProviders.forRequest({ source: body.source });
+            if (!provider || typeof provider.footprintsUnder !== 'function') {
                 return res.status(400).json({ error: 'No 3D building source here.' });
             }
-
-            const result = await provider.near(area, bufferMeters);
-            const carves = carveVerdicts(result.buildings, carveContext);
-            console.log(`[buildings/carve] ${proposalIds.length} proposal(s): ${carveContext.records.size} demolition `
-                + `record(s) → ${carves.length} building(s) affected (matched by object_id)`);
-            res.json({ carves, count: carves.length, source: result.source });
+            const { carves, source } = await demolitionsOfDesigns([...(await loadDesigns(pool, cids)).values()], provider);
+            return res.json({ carves, count: carves.length, source });
         } catch (err) {
-            // A malformed user building source id is the caller's error.
-            if (err && err.status === 400) return res.status(400).json({ error: err.message, code: err.code });
-            console.error('Error in POST /buildings/carve:', err);
-            res.status(500).json({ error: 'Internal server error' });
+            if (err?.status === 400 || err?.status === 503) return res.status(err.status).json({ error: err.message, code: err.code });
+            console.error(`[${new Date().toISOString()}] Error in POST /buildings/carve:`, err);
+            return res.status(500).json({ error: 'Internal server error' });
         }
     });
 

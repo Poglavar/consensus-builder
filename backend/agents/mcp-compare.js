@@ -9,11 +9,11 @@ import { previewArtifact } from './mcp-preview.js';
 import { parcelSourceIdOf, cityEconomics } from './mcp-read-tools.js';
 import { cityMoney, cityPlanningSourceIds } from '../scripts/lib/frontend-city-money.mjs';
 import { existingWithFacts } from '../planning/restrictions.js';
+import { takersOfDesigns } from '../buildings/design-demolitions.js';
 const require = createRequire(import.meta.url);
 const records = require('../../frontend/js/agreement-record.js');
 const planYield = require('../../frontend/js/proposals/plan-yield.js');
 const demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
-const route = require('../../frontend/js/proposals/apply/route.js');
 const DemolitionDerive = require('../../frontend/js/demolition-derive.js');
 const { locationOf } = require('../../frontend/js/economic-sources.js');
 // The decision-sheet rules Compare plans reads by (road/green area, demolition totals, Permitted
@@ -266,17 +266,7 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
             let buildingsRemoved = null, buildingsCut = null, removedFootprintM2 = null, removedFloorAreaM2 = null, removedParts = null, removedHeights = null;
             if (ground) {
                 try {
-                    // The land each design takes, its road tunnels taking nothing (demolition-derive.js, the
-                    // rule the map derives its demolitions by).
-                    const takers = scoped.map(row => {
-                        const design = row.content;
-                        const region = design.roadProposal ? read.siteOfDesign(design)
-                            : demolition.demolitionRegionOf(design, { normalizeGoalKey: route.normalizeGoalKey });
-                        const tunnels = design.roadProposal?.definition ? DemolitionDerive.tunnelRegionsOf(design.roadProposal.definition) : [];
-                        // A design that redraws existing buildings extends them and replaces none.
-                        const extending = !design.roadProposal && demolition.extendsExisting(design);
-                        return region ? { proposalId: row.cid, region, tunnels, ...(extending ? { extending: true } : {}) } : null;
-                    }).filter(Boolean);
+                    const takers = takersOfDesigns(scoped, design => read.siteOfDesign(design));
                     if (!takers.length) { buildingsRemoved = 0; buildingsCut = 0; removedFootprintM2 = 0; removedFloorAreaM2 = 0; removedParts = []; removedHeights = { unanswered: 0, standIn: 0, sources: [] }; }
                     else {
                         // The sources in order: the first that answers the whole land completely is the stock.

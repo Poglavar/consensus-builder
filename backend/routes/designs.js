@@ -136,6 +136,14 @@ function bindingShape(content) {
     };
 }
 
+// The design as another 3D program draws it (the walk, Station3D): its content under its CID, with a
+// corridor in its running shape (centre lines and cross-sections) instead of its OSM record.
+function drawingOf({ cid, content }) {
+    const road = content.roadProposal;
+    return { ...content, proposalId: cid,
+        ...(road?.definition ? { roadProposal: { ...road, definition: corridorOsmForm.toView(road.definition) } } : {}) };
+}
+
 // { west, south, east, north } of a MultiPolygon, for clients that frame a design without its geometry.
 function boundsOf(site) {
     let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
@@ -407,6 +415,7 @@ export function setupDesignsRoute(app, deps) {
         try {
             const row = await loadDesign(pool, cid);
             if (!row) return res.status(404).json({ error: 'Design not found', code: 'design-not-found' });
+            if (req.query.format === 'drawing') return res.json(drawingOf(row));
             if (req.query.format === 'jsonld') return res.type('application/ld+json').json(designDocument(row));
             return res.json(row);
         } catch (error) {
