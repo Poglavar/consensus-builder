@@ -6,19 +6,19 @@ A restatement of a **published historical plan**: *Detaljni urbanistički plan s
 
 ## Sources
 
-The City of Zagreb geoportal (`geoportal.zagreb.hr`, map theme `Karta?tk=6`, catalog *Prostorni planovi → PUP/DUP*) publishes 76 pre-1990s implementation plans (PUP/DUP, the predecessors of today's UPU) in three forms:
+The City of Zagreb Geoportal (viewer `https://geoportal.zagreb.hr/Karta/`, catalogue *Prostorni planovi – arhiva → PUP/DUP*) publishes 76 pre-1990s implementation plans (PUP/DUP, the predecessors of today's UPU), through the API that [`../lib/geoportal.py`](../lib/geoportal.py) reads:
 
-| Form | What it is | Endpoint (through the geoportal's own proxy, `handlers/WMS/WMSHandler.ashx?tip=…&h=…`) |
+| Form | What it is | Where |
 |---|---|---|
-| Sheet raster | One georeferenced greyscale scan per plan, mosaicked from several sheets, served by GeoServer as WMS in EPSG:3765; legible text at 0.2 m/px | layer `DUP_Travno` (catalog type 143); the proxy hash is issued by `handlers/Catalog/Catalog.ashx?tk=6` |
-| Boundaries + register | Vector polygon per plan with name, sheet type, year, SGGZ acts, validity dates and the PDF name | WFS `GetFeature` on layer `PUP_DUP_status` (catalog id 1806); the same through `handlers/WFS/WFS.ashx` (Identify) |
-| PDF | The whole uncropped sheet as one embedded JPEG (4252 × 2264 px, ~0.29 m/px), including the title block, stamps and both tables | `https://geoportal.zagreb.hr/Temp/<naziv_pdf>`, e.g. `Temp/DUP_Travno.pdf` |
+| Sheet raster | One georeferenced greyscale scan per plan, mosaicked from several sheets, as WMS in EPSG:3765; legible text at 0.2 m/px | catalogue layer *DUP Travno* |
+| Boundary + register | Vector polygon with name, sheet type, year, SGGZ acts and validity dates | catalogue layer *PUP/DUP - obuhvati*. Its WFS gives the polygons without attributes; `data/obuhvat.geojson` is the full entry |
+| PDF | The whole uncropped sheet as one embedded JPEG (4252 × 2264 px, ~0.29 m/px), including the title block, stamps and both tables | `DUP_Travno.pdf`, no longer at a public address |
 
 The sheets are raster only. There are no vector buildings, zones or roads. The PDF holds the same scan at a lower resolution than the WMS, plus the legend tables the WMS mosaic crops away.
 
 ## Reading the sheet
 
-`extract-plan.py` reads the plan's boundary and register entry (`data/obuhvat.geojson`) and the sheet's WMS tiles at 0.2 m/px. It then extracts the buildings into `data/buildings.geojson` (EPSG:3765).
+`extract-plan.py` fetches the sheet at 0.2 m/px and extracts the buildings into `data/buildings.geojson` (EPSG:3765).
 
 - **Tone is height.** This sheet is a *plan of heights*. A double median filter removes the drawing's lines, hatching and text and leaves the tinted building masses. Dark and mid tones carry the labelled height of a tower or slab. The light tone is ground-floor mass, the same tone as the buildings labelled `P, 4 m`. Built heights in the GDI 3D model agree: the light-tone areas next to slabs measure 3–9 m and the slabs 26–29 m. Mamutica is the exception. Its mid tones are low podium (8–12 m built), so only its dark core takes 66 m (`toneHigh` in its claim).
 - **Claims.** `data/claims.json` holds one box per building, read by hand off the sheet, with the building's label and, for housing, its flats from the sheet's table *Pregled broja i površina stanova po stambenim blokovima*. The extractor takes the masses inside each box; boxes are processed in order and never share a pixel.
@@ -47,7 +47,7 @@ The sheet's georeference matches today's DGU footprints to 2–6 m. The offset i
 The sheet's dashed lines are the plan's own building plots (*crtkana linija … predstavlja limes građevinskih odnosno katastarskih čestica*). Tracing them as a parcel layout would let each block be its own design on its own plot; that is not done yet. Streets, parking and green space are not restated: the sheet shows them only as linework and the streets were built.
 
 ```sh
-python3 -I restatements/dup-travno/extract-plan.py --all          # boundary, sheet tiles (cached, gitignored), buildings
+python3 -I restatements/dup-travno/extract-plan.py --all          # the sheet (cached, gitignored), buildings
 node restatements/dup-travno/record-bindings.mjs --compute         # local cadastre → data/bindings.json
 node restatements/dup-travno/build-and-upload.mjs --dry-run
 node restatements/dup-travno/build-and-upload.mjs --designs --api <api> [--origin <app>] --apply

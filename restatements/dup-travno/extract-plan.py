@@ -1,10 +1,9 @@
 # Extracts the buildings of the 1971 DUP Travno sheet ("Plan visina izgradnje, broja i strukture
-# stanova", 1:1000) from the City of Zagreb geoportal into data/buildings.geojson (EPSG:3765), plus the
-# plan's official boundary and register entry into data/obuhvat.geojson. The sheet is a georeferenced
-# greyscale scan served only as a WMS raster; see README.md for how it is read.
+# stanova", 1:1000) from the City of Zagreb geoportal into data/buildings.geojson (EPSG:3765). The sheet is a
+# georeferenced greyscale scan served only as a WMS raster; see README.md for how it is read.
 #
 # Usage:
-#   python3 -I extract-plan.py --fetch      # boundary + register entry, sheet tiles (cached in data/tiles/)
+#   python3 -I extract-plan.py --fetch      # the sheet (cached in data/tiles/)
 #   python3 -I extract-plan.py --extract    # buildings.geojson from the cached sheet and data/claims.json
 #   python3 -I extract-plan.py --all
 # Diagnostics (gitignored): data/tiles/, data/sheet-20cm.png, data/overlay.png
@@ -15,8 +14,6 @@ import math
 import os
 import sys
 import time
-import urllib.parse
-import urllib.request
 
 import cv2
 import numpy as np
@@ -24,18 +21,15 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "lib"))
+import geoportal  # noqa: E402
+
 DATA = os.path.join(HERE, "data")
-TILES = os.path.join(DATA, "tiles")
-GEOPORTAL = "https://geoportal.zagreb.hr/"
-CATALOG = GEOPORTAL + "handlers/Catalog/Catalog.ashx?tk=6&node=root"
-SHEET_LAYER = "DUP_Travno"            # raster layer of the plan sheet (catalog type 143)
-BOUNDARY_LAYER = "PUP_DUP_status"     # vector boundaries of all PUP/DUP plans (catalog id 1806)
-PLAN_SHORT_NAME = "DUP Travno"
+SHEET_LAYER = "DUP Travno"            # the plan sheet, in the catalogue under PUP/DUP
 # The sheet's extent in EPSG:3765, a little wider than its WMS bounding box (460402 5069918 461621 5070509).
 EXTENT = (460400.0, 5069915.0, 461625.0, 5070510.0)
 MPP = 0.2                              # sampling, m/px; the scan itself is coarser, text stays legible
-TILE_PX = 2000
-UA = {"User-Agent": "Mozilla/5.0 (restatement extractor)"}
+SHEET = os.path.join(DATA, "tiles", f"DUP_Travno_{MPP}.png")
 
 # Segmentation, in pixels at MPP. A double median removes the drawing's lines, dots and text and leaves
 # the tinted building masses. Tone is height (plan visina): the dark and mid tones carry the labelled
@@ -51,82 +45,16 @@ def log(message):
     print(f"[{time.strftime('%Y-%m-%dT%H:%M:%S')}] {message}", flush=True)
 
 
-def get(url, binary=False):
-    request = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(request, timeout=120) as response:
-        body = response.read()
-    return body if binary else body.decode("utf-8")
-
-
-def catalog_url(predicate):
-    """The geoportal's own proxy URL of a catalog layer (its hashes are issued by the catalog)."""
-    found = []
-
-    def walk(node):
-        for item in node.get("Katalog") or []:
-            if predicate(item):
-                found.append(item)
-            walk(item)
-
-    walk(json.loads(get(CATALOG)))
-    if len(found) != 1:
-        raise SystemExit(f"expected one catalog layer, found {len(found)}")
-    return GEOPORTAL + found[0]["Url"]
-
-
 def fetch():
-    os.makedirs(TILES, exist_ok=True)
-    boundary_url = catalog_url(lambda item: str(item.get("Id")) == "1806")
-    query = urllib.parse.urlencode({"SERVICE": "WFS", "VERSION": "1.0.0", "REQUEST": "GetFeature",
-                                    "TYPENAME": BOUNDARY_LAYER, "OUTPUTFORMAT": "application/json"})
-    boundaries = json.loads(get(f"{boundary_url}&{query}"))
-    plan = [f for f in boundaries["features"] if f["properties"].get("naziv_kratki") == PLAN_SHORT_NAME]
-    if len(plan) != 1:
-        raise SystemExit(f"expected one {PLAN_SHORT_NAME} boundary, found {len(plan)}")
-    feature = plan[0]
-    feature["properties"]["source"] = f"{GEOPORTAL} WFS {BOUNDARY_LAYER}"
-    feature["properties"]["pdf"] = GEOPORTAL + "Temp/" + feature["properties"]["naziv_pdf"]
-    with open(os.path.join(DATA, "obuhvat.geojson"), "w", encoding="utf-8") as out:
-        json.dump({"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "EPSG:3765"}},
-                   "features": [feature]}, out, ensure_ascii=False, indent=1)
-    log(f"boundary: {feature['properties']['naziv']} ({feature['properties']['akti_sggz']})")
-
-    sheet_url = catalog_url(lambda item: item.get("WmsSlojevi") == SHEET_LAYER)
-    x0, y0, x1, y1 = EXTENT
-    width, height = math.ceil((x1 - x0) / MPP), math.ceil((y1 - y0) / MPP)
-    tiles = [(tx, ty) for ty in range(0, height, TILE_PX) for tx in range(0, width, TILE_PX)]
-    for index, (tx, ty) in enumerate(tiles, 1):
-        path = os.path.join(TILES, f"{SHEET_LAYER}_{MPP}_{tx}_{ty}.png")
-        if os.path.exists(path) and os.path.getsize(path) > 0:
-            log(f"tile {index}/{len(tiles)} cached")
-            continue
-        w, h = min(TILE_PX, width - tx), min(TILE_PX, height - ty)
-        bx0, by1 = x0 + tx * MPP, y1 - ty * MPP
-        bbox = f"{bx0:.3f},{by1 - h * MPP:.3f},{bx0 + w * MPP:.3f},{by1:.3f}"
-        query = urllib.parse.urlencode({"SERVICE": "WMS", "VERSION": "1.1.1", "REQUEST": "GetMap", "LAYERS": SHEET_LAYER,
-                                        "STYLES": "", "SRS": "EPSG:3765", "BBOX": bbox, "WIDTH": w, "HEIGHT": h, "FORMAT": "image/png"})
-        body = get(f"{sheet_url}&{query}", binary=True)
-        if not body.startswith(b"\x89PNG"):
-            raise SystemExit(f"tile {tx},{ty}: not a PNG ({len(body)} bytes)")
-        with open(path + ".part", "wb") as out:
-            out.write(body)
-        os.replace(path + ".part", path)
-        log(f"tile {index}/{len(tiles)} fetched ({len(body)} bytes)")
+    geoportal.sheet(geoportal.layer(lambda item: item["path"][-1] == SHEET_LAYER), EXTENT, MPP, SHEET)
+    log(f"sheet: {SHEET}")
 
 
 def sheet():
-    """The stitched sheet on white, as a greyscale array; row 0 is EXTENT's top edge."""
-    x0, y0, x1, y1 = EXTENT
-    width, height = math.ceil((x1 - x0) / MPP), math.ceil((y1 - y0) / MPP)
-    canvas = Image.new("L", (width, height), 255)
-    for ty in range(0, height, TILE_PX):
-        for tx in range(0, width, TILE_PX):
-            path = os.path.join(TILES, f"{SHEET_LAYER}_{MPP}_{tx}_{ty}.png")
-            if not os.path.exists(path):
-                raise SystemExit(f"missing tile {path}: run --fetch")
-            tile = Image.open(path).convert("LA")
-            canvas.paste(tile.convert("L"), (tx, ty), mask=tile.getchannel("A"))
-    return np.array(canvas)
+    """The plan sheet on white, as a greyscale array; row 0 is EXTENT's top edge."""
+    if not os.path.exists(SHEET):
+        raise SystemExit(f"missing {SHEET}: run --fetch")
+    return np.array(Image.open(SHEET).convert("L"))
 
 
 def to_px(x, y):
@@ -238,7 +166,7 @@ def overlay(grey, features, claims):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true", help="fetch the boundary and the sheet tiles")
+    parser.add_argument("--fetch", action="store_true", help="fetch the sheet")
     parser.add_argument("--extract", action="store_true", help="extract the buildings from the cached sheet")
     parser.add_argument("--all", action="store_true", help="both steps")
     args = parser.parse_args()

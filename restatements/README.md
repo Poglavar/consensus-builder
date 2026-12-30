@@ -15,6 +15,10 @@ Each restatement should keep, where available:
 
 Standalone plans live directly below this directory, such as [`upu-borovje/`](upu-borovje/) and [`upu-podbrezje/`](upu-podbrezje/) (the whole plan and the part still to be built, two agreements over shared designs). Collections organized around one developer or research series may have an intermediate folder, such as [`pionir-paron/`](pionir-paron/). The [`nova-naselja/`](nova-naselja/) collection restates whole recently planned neighbourhoods, including their buildings and the public-space/circulation framework where the source data supports it. The Candlestick Point imports (San Francisco) keep their inputs in [`backend/scripts/data/candlestick/`](../backend/scripts/data/candlestick/README.md).
 
+## Reading a plan sheet
+
+Plans published only as a picture share [`lib/geoportal.py`](lib/geoportal.py) (the City of Zagreb Geoportal's catalogue and sheets) and [`lib/sheet_fit.py`](lib/sheet_fit.py), which moves hand-read walls onto the drawn lines of the plan's own grid. Use it instead of tracing a scan's outline.
+
 ## Designs and agreements
 
 A restated plan is published as its designs plus one agreement over them (plan-design-agreement.md): every design is a content-addressed `design/v1` object, and the agreement is a community vote with no lens, money, allocations or deadline, titled after the plan. Identifiers are design CIDs and agreement CIDs; there are no named plans or proposal ids. The same content always gives the same CIDs, so rerunning a publish publishes nothing new, and a corrected design is simply a new CID. Each design's `authoredAt` is a fixed source date (the plan's date, or the archive's own date), never the time of publishing.
@@ -42,5 +46,6 @@ To recreate all demo content on an API, run the four steps for each of:
 5. `restatements/upu-podbrezje/build-and-upload.mjs` (UPU Podbrežje, whole and remainder).
 6. `restatements/dup-travno/build-and-upload.mjs` (DUP Travno, 1971: a historical plan read off the City's scanned PUP/DUP sheets; [README](dup-travno/README.md)).
 7. `restatements/gredelj-3lhd/build-and-upload.mjs` (the Gredelj urban revitalization study by 3LHD and partners, 2018–2020: masses read off two renders of the study's 3D model; [README](gredelj-3lhd/README.md)).
+8. `restatements/geoportal-arhiva/build-and-upload.mjs` (DUP Zapruđe, 1964; PUP Središće, 1986; UPU Gradišćanska – Cankarova – Baruna Filipovića, 2006: superseded plans read off the archived sheets of the City Geoportal; [README](geoportal-arhiva/README.md)).
 
 The stored GeoJSON archive schemas keep their existing names. Source-derived geometry, dates and provenance stay attached to each restatement.

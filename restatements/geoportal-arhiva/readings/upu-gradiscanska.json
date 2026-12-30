@@ -1,0 +1,171 @@
+{
+ "key": "upu-gradiscanska",
+ "title": "UPU Gradišćanska – Cankarova – Baruna Filipovića (2006)",
+ "shortTitle": "UPU Gradišćanska",
+ "register": {
+  "naziv": "Urbanistički plan uređenja Gradišćanska – Cankarova – Ulica baruna Filipovića",
+  "sheet": "3a Način i uvjeti gradnje – nadzemna gradnja (1:1000)",
+  "year": "2006",
+  "sggz": "12/06"
+ },
+ "planDate": "2006-07-13T00:00:00.000Z",
+ "planDateIs": "dan donošenja",
+ "layer": {
+  "path": [
+   "UPU Gradišćanska - Cankarova - Baruna Filipovića",
+   "Nadzemna gradnja"
+  ],
+  "id": "2650"
+ },
+ "bbox": [456271.8, 5074572.2, 456661.0, 5074865.0],
+ "mpp": 0.15,
+ "mode": "line",
+ "angleGuess": 4.8,
+ "snapM": 0.4,
+ "storeyM": 3.0,
+ "lowM": 4.0,
+ "notes": [
+  "Katnosti i visine ispisane su na uglovima blokova. Svaka vrijedi do sredine susjednih strana; na južnoj strani bloka A1 do crte dječjeg vrtića.",
+  "Tlocrt je gradivi dio čestice s lista.",
+  "Postojeća zgrada C1 (P+1), koju plan zadržava, nije dio nacrta."
+ ],
+ "buildings": [
+  {
+   "key": "A1",
+   "name": "Blok A1",
+   "label": "M2-A1, P+4 do P+8",
+   "outline": [[410, 320], [1141, 380], [1095, 934], [364, 870]],
+   "court": [[509, 437], [1022, 480], [996, 815], [481, 772]],
+   "zones": [
+    {
+     "box": [0, 0, 0.5, 0.5],
+     "storeys": 9,
+     "heightM": 28.5
+    },
+    {
+     "box": [0.5, 0, 1, 0.5],
+     "storeys": 7,
+     "heightM": 22.5
+    },
+    {
+     "box": [0, 0.5, 0.264, 1],
+     "storeys": 7,
+     "heightM": 22.5
+    },
+    {
+     "box": [0.264, 0.5, 1, 1],
+     "storeys": 5,
+     "heightM": 16.5
+    }
+   ]
+  },
+  {
+   "key": "B1",
+   "name": "Blok B1",
+   "label": "M1-B1, P+4 do P+6",
+   "outline": [[350, 1062], [1112, 1128], [1078, 1508], [314, 1442]],
+   "court": [[445, 1182], [992, 1228], [979, 1390], [432, 1344]],
+   "zones": [
+    {
+     "box": [0, 0, 0.5, 0.5],
+     "storeys": 6,
+     "heightM": 19.5
+    },
+    {
+     "box": [0.5, 0, 1, 0.5],
+     "storeys": 5,
+     "heightM": 16.5
+    },
+    {
+     "box": [0, 0.5, 0.5, 1],
+     "storeys": 7,
+     "heightM": 22.5
+    },
+    {
+     "box": [0.5, 0.5, 1, 1],
+     "storeys": 6,
+     "heightM": 19.5
+    }
+   ]
+  },
+  {
+   "key": "B2",
+   "name": "Blok B2",
+   "label": "M1-B2, P+5 do P+6",
+   "outline": [[1288, 977], [1908, 1027], [1898, 1138], [1386, 1097], [1360, 1422], [1867, 1466], [1860, 1577], [1241, 1522]],
+   "zones": [
+    {
+     "box": [0, 0, 0.5, 0.5],
+     "storeys": 6,
+     "heightM": 19.5
+    },
+    {
+     "box": [0.5, 0, 1, 0.5],
+     "storeys": 7,
+     "heightM": 22.5
+    },
+    {
+     "box": [0, 0.5, 1, 1],
+     "storeys": 7,
+     "heightM": 22.5
+    }
+   ]
+  },
+  {
+   "key": "D",
+   "name": "Zgrada D",
+   "label": "M1-D, P+8",
+   "storeys": 9,
+   "heightM": 28.5,
+   "outline": [[1893, 1191], [1969, 1197], [1937, 1583], [1860, 1577]]
+  },
+  {
+   "key": "A2",
+   "name": "Toranj A2",
+   "label": "M2-K1-A2, P+25",
+   "storeys": 26,
+   "heightM": 90,
+   "outline": [[1263, 659], [1596, 687], [1587, 798], [1254, 770]]
+  },
+  {
+   "key": "C2",
+   "name": "Zgrada C2",
+   "label": "M2-C2, P+8",
+   "storeys": 9,
+   "heightM": 28.5,
+   "outline": [[1911, 715], [2009, 723], [1990, 957], [1889, 948]]
+  }
+ ],
+ "spaces": [
+  {
+   "key": "trg",
+   "kind": "square",
+   "name": "Trg",
+   "outline": [[1606, 654], [1902, 678], [1879, 1000], [1206, 943], [1218, 783], [1596, 812]]
+  },
+  {
+   "key": "dvoriste-a1",
+   "kind": "park",
+   "name": "Dvorište bloka A1 (Z2)",
+   "court": "A1"
+  },
+  {
+   "key": "dvoriste-b1",
+   "kind": "park",
+   "name": "Dvorište bloka B1 (Z2)",
+   "court": "B1"
+  },
+  {
+   "key": "dvoriste-b2",
+   "kind": "park",
+   "name": "Dvorište bloka B2 (Z1)",
+   "outline": [[1392, 1101], [1792, 1133], [1764, 1452], [1366, 1420]]
+  },
+  {
+   "key": "zelenilo",
+   "kind": "park",
+   "name": "Zelenilo između blokova A1 i B1 (Z1)",
+   "outline": [[368, 880], [1200, 947], [1186, 1128], [355, 1057]]
+  }
+ ]
+}

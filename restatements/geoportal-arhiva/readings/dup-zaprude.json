@@ -1,0 +1,384 @@
+{
+ "key": "dup-zaprude",
+ "title": "DUP Zapruđe (1964)",
+ "shortTitle": "DUP Zapruđe",
+ "register": {
+  "naziv": "Detaljni urbanistički plan Stambena zajednica Zapruđe",
+  "sheet": "Urbanističko rješenje",
+  "year": "1964",
+  "sggz": "1/63, 17/65, 20/71"
+ },
+ "planDate": "1964-01-01T00:00:00.000Z",
+ "planDateIs": "godina lista; dan nije čitljiv",
+ "layer": {
+  "path": [
+   "PUP/DUP",
+   "DUP Zapruđe"
+  ],
+  "id": "2272"
+ },
+ "bbox": [460357.81, 5071012.32, 461283.75, 5071574.64],
+ "mpp": 0.15,
+ "mode": "line",
+ "angleGuess": -1.9,
+ "storeyM": 3.0,
+ "notes": [
+  "Oznake katnosti (P+8, P+4, P+16) ispisane su na listu; visina je 3 m po etaži.",
+  "Javne zgrade na listu imaju samo brojčanu oznaku, bez katnosti: uzete su kao prizemne, 4 m.",
+  "Nazivi javnih zgrada (škola, dječje ustanove, centar) zaključeni su iz crteža; tumač brojeva nije na listu."
+ ],
+ "lowM": 4.0,
+ "buildings": [
+  {
+   "key": "S1",
+   "name": "Stambena lamela S1",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8s",
+   "outline": [[1497, 1274], [1570, 1271], [1588, 1765], [1515, 1768]]
+  },
+  {
+   "key": "S2",
+   "name": "Stambena lamela S2",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8s",
+   "outline": [[2179, 1250], [2251, 1247], [2270, 1744], [2197, 1747]]
+  },
+  {
+   "key": "S3",
+   "name": "Stambena lamela S3",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8s",
+   "outline": [[3736, 1202], [3809, 1198], [3830, 1695], [3758, 1699]]
+  },
+  {
+   "key": "S4",
+   "name": "Stambena lamela S4",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8s",
+   "outline": [[4409, 1177], [4482, 1174], [4503, 1674], [4430, 1677]]
+  },
+  {
+   "key": "L1",
+   "name": "Stambena lamela L1",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[1179, 1992], [1252, 1990], [1267, 2681], [1194, 2683]]
+  },
+  {
+   "key": "L2",
+   "name": "Stambena lamela L2",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[1864, 1970], [1936, 1969], [1952, 2660], [1879, 2661]]
+  },
+  {
+   "key": "L3",
+   "name": "Stambena lamela L3",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[2545, 1946], [2618, 1945], [2633, 2639], [2561, 2640]]
+  },
+  {
+   "key": "L4",
+   "name": "Stambena lamela L4",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[3421, 1919], [3494, 1917], [3515, 2614], [3442, 2616]]
+  },
+  {
+   "key": "L5",
+   "name": "Stambena lamela L5",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[4106, 1901], [4179, 1899], [4203, 2596], [4130, 2598]]
+  },
+  {
+   "key": "L6",
+   "name": "Stambena lamela L6",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[4785, 1880], [4858, 1877], [4885, 2571], [4812, 2574]]
+  },
+  {
+   "key": "L7",
+   "name": "Stambena lamela L7",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[1536, 2519], [1609, 2517], [1624, 3211], [1552, 3213]]
+  },
+  {
+   "key": "L8",
+   "name": "Stambena lamela L8",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[2215, 2498], [2288, 2496], [2306, 3190], [2233, 3192]]
+  },
+  {
+   "key": "L9",
+   "name": "Stambena lamela L9",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[3785, 2456], [3858, 2453], [3879, 3147], [3806, 3150]]
+  },
+  {
+   "key": "L10",
+   "name": "Stambena lamela L10",
+   "label": "P+8",
+   "storeys": 9,
+   "type": "slab8l",
+   "outline": [[4470, 2434], [4542, 2432], [4564, 3126], [4491, 3128]]
+  },
+  {
+   "key": "N1",
+   "name": "Niska stambena lamela N1",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[1378, 2049], [1747, 2036], [1750, 2109], [1380, 2121]]
+  },
+  {
+   "key": "N2",
+   "name": "Niska stambena lamela N2",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[2056, 2027], [2420, 2015], [2422, 2088], [2059, 2100]]
+  },
+  {
+   "key": "N3",
+   "name": "Niska stambena lamela N3",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[3620, 1985], [3987, 1973], [3989, 2045], [3622, 2058]]
+  },
+  {
+   "key": "N4",
+   "name": "Niska stambena lamela N4",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[4299, 1964], [4659, 1952], [4662, 2024], [4301, 2036]]
+  },
+  {
+   "key": "N5",
+   "name": "Niska stambena lamela N5",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[1735, 3076], [2101, 3058], [2105, 3130], [1738, 3148]]
+  },
+  {
+   "key": "N6",
+   "name": "Niska stambena lamela N6",
+   "label": "P+4",
+   "storeys": 5,
+   "type": "slab4",
+   "outline": [[3996, 3012], [4369, 3000], [4371, 3073], [3998, 3085]]
+  },
+  {
+   "key": "T1",
+   "name": "Stambeni toranj T1",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[1447, 521], [1533, 441], [1614, 527], [1527, 608]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T2",
+   "name": "Stambeni toranj T2",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[1971, 500], [2057, 420], [2138, 506], [2052, 587]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T3",
+   "name": "Stambeni toranj T3",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[1247, 943], [1333, 862], [1414, 948], [1327, 1029]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T4",
+   "name": "Stambeni toranj T4",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[1780, 918], [1867, 838], [1947, 924], [1861, 1005]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T5",
+   "name": "Stambeni toranj T5",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[2313, 903], [2400, 823], [2480, 909], [2394, 990]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T6",
+   "name": "Stambeni toranj T6",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[3492, 867], [3579, 786], [3659, 873], [3573, 953]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T7",
+   "name": "Stambeni toranj T7",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[4016, 852], [4103, 771], [4184, 857], [4097, 938]],
+   "turnDeg": 45
+  },
+  {
+   "key": "T8",
+   "name": "Stambeni toranj T8",
+   "label": "P+16",
+   "storeys": 17,
+   "type": "tower",
+   "outline": [[4550, 830], [4636, 750], [4717, 836], [4630, 917]],
+   "turnDeg": 45
+  },
+  {
+   "key": "SK-1",
+   "name": "Škola (3)",
+   "label": null,
+   "storeys": 1,
+   "outline": [[2566, 1338], [3424, 1310], [3438, 1669], [2576, 1696]]
+  },
+  {
+   "key": "SK-2",
+   "name": "Škola (3), sjeverozapadno krilo",
+   "label": null,
+   "storeys": 1,
+   "outline": [[2449, 1152], [2668, 1146], [2672, 1233], [2454, 1241]]
+  },
+  {
+   "key": "SK-3",
+   "name": "Škola (3), sjeveroistočno krilo",
+   "label": null,
+   "storeys": 1,
+   "outline": [[3298, 1127], [3512, 1120], [3516, 1208], [3303, 1215]]
+  },
+  {
+   "key": "DV-1",
+   "name": "Dječja ustanova (5), sjeverozapad",
+   "label": null,
+   "storeys": 1,
+   "outline": [[1724, 1308], [2003, 1298], [2009, 1473], [1731, 1484]]
+  },
+  {
+   "key": "DV-2",
+   "name": "Dječja ustanova (5), sjeveroistok",
+   "label": null,
+   "storeys": 1,
+   "outline": [[3978, 1234], [4257, 1224], [4264, 1402], [3985, 1413]]
+  },
+  {
+   "key": "DV-3",
+   "name": "Dječja ustanova (5), jugozapad",
+   "label": null,
+   "storeys": 1,
+   "outline": [[2428, 2749], [2604, 2742], [2614, 3015], [2439, 3021]]
+  },
+  {
+   "key": "DV-4",
+   "name": "Dječja ustanova (5), jugoistok",
+   "label": null,
+   "storeys": 1,
+   "outline": [[3474, 2722], [3655, 2715], [3666, 2987], [3484, 2994]]
+  },
+  {
+   "key": "M-1",
+   "name": "Manja građevina (6), zapad",
+   "label": null,
+   "storeys": 1,
+   "outline": [[1120, 1346], [1202, 1342], [1207, 1473], [1125, 1476]]
+  },
+  {
+   "key": "M-2",
+   "name": "Manja građevina (6), istok",
+   "label": null,
+   "storeys": 1,
+   "outline": [[4779, 1303], [4858, 1300], [4863, 1424], [4784, 1427]]
+  },
+  {
+   "key": "C-1",
+   "name": "Centar naselja (1), sjeverozapadna zgrada",
+   "label": null,
+   "storeys": 1,
+   "outline": [[2845, 2431], [2895, 2430], [2903, 2699], [3026, 2697], [3030, 2851], [2834, 2856], [2830, 2701], [2852, 2700]]
+  },
+  {
+   "key": "C-2",
+   "name": "Centar naselja (1), sjeveroistočna zgrada",
+   "label": null,
+   "storeys": 1,
+   "outline": [[3083, 2426], [3234, 2422], [3242, 2692], [3091, 2696]]
+  },
+  {
+   "key": "C-3",
+   "name": "Centar naselja (1), jugoistočna zgrada",
+   "label": null,
+   "storeys": 1,
+   "outline": [[3095, 2805], [3246, 2801], [3253, 3044], [3104, 3048]]
+  },
+  {
+   "key": "C-4",
+   "name": "Centar naselja (1), jugozapadna zgrada",
+   "label": null,
+   "storeys": 1,
+   "outline": [[2874, 2921], [3033, 2917], [3037, 3070], [2879, 3075]]
+  },
+  {
+   "key": "Z-8",
+   "name": "Zgrada (8)",
+   "label": null,
+   "storeys": 1,
+   "outline": [[5152, 2445], [5330, 2440], [5334, 2538], [5156, 2543]]
+  },
+  {
+   "key": "Z-7",
+   "name": "Sklop (7)",
+   "label": null,
+   "storeys": 1,
+   "outline": [[5210, 2647], [5341, 2642], [5344, 2750], [5226, 2755], [5232, 2864], [5330, 2860], [5335, 3036], [5121, 3045], [5116, 2937], [5152, 2936], [5149, 2867], [5114, 2870], [5109, 2758], [5213, 2755]]
+  }
+ ],
+ "spaces": [
+  {
+   "key": "park",
+   "kind": "park",
+   "name": "Središnji park (2)",
+   "outline": [[2730, 1917], [3305, 1899], [3322, 2400], [2742, 2418]]
+  },
+  {
+   "key": "sport",
+   "kind": "park",
+   "name": "Sportski tereni (4)",
+   "outline": [[2674, 822], [3264, 806], [3277, 1119], [2688, 1134]]
+  }
+ ]
+}

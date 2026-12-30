@@ -1,0 +1,167 @@
+{
+ "key": "pup-sredisce",
+ "title": "PUP Središće (1986)",
+ "shortTitle": "PUP Središće",
+ "register": {
+  "naziv": "Provedbeni urbanistički plan poslovno-stambene zone Središće, izmjena i dopuna",
+  "sheet": "Plan detaljne namjene površina",
+  "year": "1986",
+  "sggz": "1/76, 7/85, 17/85, 24/87, 19/89, 2/90"
+ },
+ "planDate": "1986-01-01T00:00:00.000Z",
+ "planDateIs": "godina lista",
+ "layer": {
+  "path": [
+   "PUP/DUP",
+   "PUP Središće"
+  ],
+  "id": "2251"
+ },
+ "bbox": [459958.62, 5071011.09, 460374.31, 5071602.89],
+ "mpp": 0.15,
+ "mode": "fill",
+ "angleGuess": -2.0,
+ "storeyM": 3.0,
+ "lowM": 4.0,
+ "notes": [
+  "Oznake katnosti ispisane su na listu; visina je 3 m po etaži stambenih i 4 m po etaži poslovnih i javnih zgrada.",
+  "Podrum (Po) nije modeliran.",
+  "P-C (zapadni dio) ima oznaku P+1–2: uzeta je veća katnost.",
+  "Tlocrt je obris zgrade na listu; istaci stubišta i uvučeni katovi nisu izvedeni."
+ ],
+ "buildings": [
+  {
+   "key": "ST-06",
+   "name": "Stambena zgrada ST-06",
+   "label": "Po+P+4",
+   "storeys": 5,
+   "outline": [[335, 765], [517, 765], [537, 1260], [352, 1260]]
+  },
+  {
+   "key": "ST-07",
+   "name": "Stambena zgrada ST-07",
+   "label": "Po+P+4",
+   "storeys": 5,
+   "outline": [[362, 1397], [540, 1397], [560, 2017], [380, 2018]]
+  },
+  {
+   "key": "ST-08",
+   "name": "Stambena zgrada ST-08",
+   "label": "Po+P+4",
+   "storeys": 5,
+   "outline": [[389, 2319], [564, 2315], [589, 3060], [411, 3065]]
+  },
+  {
+   "key": "ST-05",
+   "name": "Stambena zgrada ST-05",
+   "label": "Po+P+7",
+   "storeys": 8,
+   "outline": [[806, 814], [915, 814], [935, 1258], [823, 1258]]
+  },
+  {
+   "key": "ST-04K",
+   "name": "Stambena zgrada ST-04K",
+   "label": "Po+P+10",
+   "storeys": 11,
+   "outline": [[829, 1391], [930, 1387], [947, 1813], [845, 1815]]
+  },
+  {
+   "key": "ST-04D",
+   "name": "Stambena zgrada ST-04D",
+   "label": "Po+P+10",
+   "storeys": 11,
+   "outline": [[848, 1912], [1534, 1882], [1537, 1970], [850, 2008]]
+  },
+  {
+   "key": "ST-03",
+   "name": "Stambena zgrada ST-03",
+   "label": "Po+P+10",
+   "storeys": 11,
+   "outline": [[776, 2306], [882, 2304], [905, 3050], [796, 3056]]
+  },
+  {
+   "key": "ST-02",
+   "name": "Stambena zgrada ST-02",
+   "label": "Po+P+10",
+   "storeys": 11,
+   "outline": [[808, 3188], [1880, 3148], [1884, 3225], [810, 3269]]
+  },
+  {
+   "key": "ST-01",
+   "name": "Stambena zgrada ST-01",
+   "label": "Po+P+10",
+   "storeys": 11,
+   "outline": [[2190, 2379], [2289, 2376], [2318, 3225], [2211, 3228]]
+  },
+  {
+   "key": "P-A",
+   "name": "Poslovna zgrada P-A",
+   "label": "Po+P+1",
+   "storeys": 2,
+   "storeyM": 4.0,
+   "outline": [[2360, 2465], [2446, 2464], [2474, 3432], [2215, 3440], [2211, 3291], [2380, 3286]]
+  },
+  {
+   "key": "P-B",
+   "name": "Poslovna zgrada P-B",
+   "label": "Po+P+3",
+   "storeys": 4,
+   "storeyM": 4.0,
+   "outline": [[412, 3200], [592, 3196], [600, 3528], [421, 3532]]
+  },
+  {
+   "key": "P-C1",
+   "name": "Poslovna zgrada P-C, zapadni dio",
+   "label": "Po+P+1–2",
+   "storeys": 3,
+   "storeyM": 4.0,
+   "outline": [[818, 3371], [1880, 3332], [1884, 3488], [821, 3525]]
+  },
+  {
+   "key": "P-C2",
+   "name": "Poslovna zgrada P-C, istočni dio",
+   "label": "Po+P+2",
+   "storeys": 3,
+   "storeyM": 4.0,
+   "outline": [[1950, 3338], [2082, 3332], [2088, 3485], [1952, 3490]]
+  },
+  {
+   "key": "SK",
+   "name": "Škola (ŠK), gradivi dio čestice",
+   "label": "P+1",
+   "storeys": 2,
+   "storeyM": 4.0,
+   "asRead": true,
+   "outline": [[1306, 762], [1904, 725], [1918, 1107], [1411, 1139], [1315, 1030]]
+  },
+  {
+   "key": "DU",
+   "name": "Dječja ustanova (DU), gradivi dio čestice",
+   "label": "P+1",
+   "storeys": 2,
+   "storeyM": 4.0,
+   "asRead": true,
+   "outline": [[1522, 1363], [1924, 1338], [1932, 1607], [1665, 1620], [1525, 1548]]
+  }
+ ],
+ "spaces": [
+  {
+   "key": "park",
+   "kind": "park",
+   "name": "Središnji park",
+   "outline": [[1080, 2275], [1300, 2290], [1410, 2340], [1650, 2310], [2020, 2230], [2090, 2280], [2044, 2390], [2060, 2820], [2000, 2850], [1070, 2886], [1025, 2506], [1090, 2500]]
+  },
+  {
+   "key": "zelenilo",
+   "kind": "park",
+   "name": "Zelena površina uz ST-04",
+   "outline": [[1065, 1385], [1335, 1372], [1362, 1345], [1372, 1430], [1395, 1580], [1495, 1690], [1495, 1748], [1075, 1767]]
+  },
+  {
+   "key": "igraliste",
+   "kind": "park",
+   "name": "Rekreacijska površina uz Aveniju",
+   "outline": [[2330, 1270], [2484, 1260], [2514, 2120], [2070, 2196], [1916, 2140], [1900, 2022]]
+  }
+ ]
+}
