@@ -49,6 +49,12 @@ describe('3D click stack contextual selection', () => {
         const value = stack.buildThreeStack({ permittedArea: [{ id: 'zone', item: { landBasis: 'zone' } }], permitted: [{ id: 'body' }] });
         expect(value.sections.map(row => row.kind)).toEqual(['permitted', 'permittedArea']);
     });
+    it('keeps a parcel\'s "no zone" statement as a row that does not open', () => {
+        const value = stack.buildThreeStack({ permittedArea: [{ id: 'no-zone:p', noZone: true, onParcel: true }], parcels: [{ id: 'p' }] }, { focus: 'permittedArea' });
+        expect(value.sections.map(row => [row.kind, row.expandable])).toEqual([['permittedArea', false], ['parcels', true]]);
+        expect(value.expanded).toBe('parcels');
+        expect(stack.expand(value, 'permittedArea')).toBe(value);
+    });
     it('hides the design count and authored type while collapsed, retaining the selected design name', () => {
         const document = makeDocument();
         const context = {

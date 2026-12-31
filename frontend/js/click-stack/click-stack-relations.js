@@ -31,6 +31,7 @@
     // A zoning area's name with its share of the selected parcel, and the share without any zone.
     function zoneLabel(instance, win, { rest = true } = {}) {
         const { share, unzoned } = instance?.coverage || {};
+        if (instance?.noZone) return win.i18n.t('clickStack.noZone');
         if (!Number.isFinite(share)) return instance?.label || '';
         return [`${instance.label} ${percent(share, win)}`,
             rest && unzoned > 0 && win.i18n.t('clickStack.unzonedShare', { share: percent(unzoned, win) })].filter(Boolean).join(' · ');

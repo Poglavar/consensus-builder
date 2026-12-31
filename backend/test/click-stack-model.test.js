@@ -107,6 +107,14 @@ describe('click stack model', () => {
         const plot = model.buildClickStack({ permittedArea: [{ id: 'zone', item: { landBasis: 'zone' } }] });
         expect(model.permittedTitle(plot.sections[0], translate)).toBe('Government-plan plot');
     });
+    it('shows a parcel\'s "no zone" statement as a row that does not open', () => {
+        const stack = model.buildClickStack({ permittedArea: [{ id: 'no-zone:p', noZone: true, onParcel: true }], parcels: [{ id: 'p' }] });
+        expect(stack.sections.map(section => [section.kind, section.expandable])).toEqual([['permittedArea', false], ['parcels', true]]);
+        expect(stack.expanded).toBe('parcels');
+        expect(model.expand(stack, 'permittedArea')).toBe(stack);
+        expect(kinds({ sections: model.visibleSections(stack) })).toEqual(['permittedArea', 'parcels']);
+        expect(model.permittedTitle(stack.sections[0], (_key, fallback) => fallback)).toBe('Source zoning area');
+    });
     it('orders plans, designs, built, permitted, formed parcel, cadastral parcels, showing only what is there', () => {
         expect(kinds(model.buildClickStack({ built: [{ id: 'b1' }], parcels: [{ id: 'p1' }] }))).toEqual(['built', 'parcels']);
         expect(kinds(model.buildClickStack({ parcels: [{ id: 'p1' }], permitted: [{ id: 'm1' }], built: [{ id: 'b1' }], formed: [{ id: 'f1' }] })))

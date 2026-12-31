@@ -47,7 +47,9 @@ right-side panels that clicks used to open one at a time.
    covers areas that supply zoning over other parcels. Overlapping areas share an area picker.
    With a parcel or a building selected, every area over that parcel is listed with its share
    of it, and the share without a zone, whatever point of the parcel was clicked. A share under
-   2 % is left out. The section follows the Zoning areas switch in Layers. An area's card is one
+   2 % is left out. A parcel the plan's zoning leaves out entirely gets the row **No zone in this
+   plan**, which states the fact and does not open; it shows only once the zoning around the
+   parcel is fully read. The section follows the Zoning areas switch in Layers. An area's card is one
    page: its share of the parcel, the land use its colour stands for, **Use this area as a design
    site**, and the plan's name with its published reference.
 7. **Formed parcel**: the live ground a design formed here, with its parcel actions.
@@ -60,8 +62,9 @@ On phones, 2D and both 3D views show one horizontal **object tab bar** with the 
 object icons. Ground and selected sets come first, followed by cadastral parcels, formed
 parcels, built/permitted records, designs, plans and agreements. Small chevrons between
 adjacent authored levels indicate their order; buildings and permitted records are not
-presented as members of that chain. Selecting an icon opens its section. Desktop keeps
-the neighbouring section headers described below.
+presented as members of that chain. Selecting an icon opens its section. A row that only
+states a fact (a parcel with no zone) has no icon and stays in view above the selected header.
+Desktop keeps the neighbouring section headers described below.
 
 The selected header remains below the object tabs. Collapsing it leaves those two rows
 and the map; there is no drag handle. Expanded content fits its contents up to 55% of the

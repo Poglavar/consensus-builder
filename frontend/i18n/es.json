@@ -10072,6 +10072,7 @@
         "unzonedShare": "sin zona {{share}}",
         "zoneCoverage": "{{zone}} cubre el {{share}} de la parcela {{parcel}}.",
         "unzonedCoverage": "El {{share}} de la parcela no tiene zona en este plan.",
+        "noZone": "Sin zona en este plan",
         "formedMany": "Parcelas resultantes ({{count}})",
         "permittedMany": "Permitido ({{count}})",
         "building": "Edificio",

@@ -122,7 +122,7 @@
             const wanted = options.selected && options.selected[kind];
             const chosen = wanted ? instances.findIndex(item => item.id === String(wanted)) : -1;
             sections.push({ kind, instances, count: instances.length, multi: MULTI.has(kind) && instances.length > 1,
-                expandable: EXPANDABLE.has(kind), selectedIndex: chosen >= 0 ? chosen : 0,
+                expandable: EXPANDABLE.has(kind) && !instances.every(item => item.noZone), selectedIndex: chosen >= 0 ? chosen : 0,
                 atPoint: instances.some(item => !item.onParcel) });
         }
         const background = Array.isArray(options.background) ? options.background : [];

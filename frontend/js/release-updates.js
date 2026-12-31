@@ -62,7 +62,7 @@
             for (const section of stack.sections || []) {
                 if (!RESUMABLE.has(section.kind)) continue;
                 const instance = selectedInstance(stack, section.kind);
-                if (instance && instance.id != null) selected[section.kind] = String(instance.id);
+                if (instance && instance.id != null && !instance.noZone) selected[section.kind] = String(instance.id);
             }
         }
         const lat = Number(point?.lat), lng = Number(point?.lng);

@@ -59,9 +59,11 @@
         const zonesOver = parcel => {
             const feature = parcel && (parcel.feature || call('parcelFeature', String(parcel.id)));
             const found = feature ? call('zonesOnParcel', feature) : null;
-            return list(found?.zones).map(({ item, label, share }) => ({ id: String(item.id), item, label, onParcel: true,
-                coverage: { parcelId: String(parcel.id), parcel: parcel.label || call('parcelLabel', String(parcel.id), feature) || String(parcel.id),
-                    share, unzoned: found.unzoned ?? null } }));
+            const coverage = share => ({ parcelId: String(parcel.id), share, unzoned: found.unzoned ?? null,
+                parcel: parcel.label || call('parcelLabel', String(parcel.id), feature) || String(parcel.id) });
+            const zones = list(found?.zones).map(({ item, label, share }) => ({ id: String(item.id), item, label, onParcel: true, coverage: coverage(share) }));
+            // A parcel the plan's zoning is known to leave out says so (`noZone`): a fact, not a record to open.
+            return !zones.length && found?.unzoned > 0 ? [{ id: `no-zone:${parcel.id}`, noZone: true, onParcel: true, coverage: coverage(null) }] : zones;
         };
 
         if (kind === 'designs') {
@@ -127,6 +129,7 @@
             for (const item of additions) {
                 const key = String(item.id);
                 const present = byId.get(key);
+                if (item.noZone && !present && next.some(other => !other.noZone)) continue;
                 if (!present) { byId.set(key, item); next.push(item); (added[target] ||= []).push(key); changed = true; continue; }
                 const filled = { ...item, ...present };
                 for (const field of Object.keys(item)) {
@@ -139,7 +142,8 @@
                 }
                 next[next.indexOf(present)] = filled;
             }
-            merged[target] = next;
+            // "No zone" stands only while no zoning area is listed.
+            merged[target] = next.some(item => !item.noZone) ? next.filter(item => !item.noZone) : next;
         }
         return { hits: changed ? merged : hits, added };
     }

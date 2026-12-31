@@ -10168,6 +10168,7 @@
         "unzonedShare": "без зоны {{share}}",
         "zoneCoverage": "{{zone}} занимает {{share}} участка {{parcel}}.",
         "unzonedCoverage": "{{share}} участка не имеет зоны в этом плане.",
+        "noZone": "Нет зоны в этом плане",
         "formedMany": "Сформированные участки ({{count}})",
         "permittedMany": "Разрешено ({{count}})",
         "building": "Здание",

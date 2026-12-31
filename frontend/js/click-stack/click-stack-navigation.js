@@ -40,7 +40,7 @@
     function frame(el, stack, icons, labelOf, select, close) {
         const list = el.querySelector('.click-stack__sections');
         list.id = `${el.id}-sections`;
-        const sections = [...stack.sections].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+        const sections = stack.sections.filter(section => section.expandable !== false).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
         if (sections.length > 1) {
             const nav = document.createElement('div'); nav.className = 'click-stack__object-tabs';
             nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', t('objects'));

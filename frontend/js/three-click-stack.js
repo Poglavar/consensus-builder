@@ -62,14 +62,17 @@
             // layout, `ground`). The clicked design stays the selected one wherever it sorts.
             if (kind === 'designs') instances.sort((a, b) => (a.ground ? 1 : 0) - (b.ground ? 1 : 0));
             const wanted = selected[kind] !== undefined ? instances.findIndex(item => item.id === String(selected[kind])) : -1;
-            sections.push({ kind, instances, count: instances.length, multi: instances.length > 1, selectedIndex: Math.max(0, wanted) });
+            // A parcel's "no zone" row (click-stack-neighbours.js) states a fact and does not open.
+            sections.push({ kind, instances, count: instances.length, multi: instances.length > 1, selectedIndex: Math.max(0, wanted),
+                expandable: !instances.every(item => item.noZone) });
         }
-        const expanded = (sections.find(section => section.kind === focus) || sections[sections.length - 1] || null);
+        const opens = sections.filter(section => section.expandable);
+        const expanded = (opens.find(section => section.kind === focus) || opens[opens.length - 1] || null);
         return { sections, expanded: expanded ? expanded.kind : null, selectedKind: expanded ? expanded.kind : null };
     }
 
     function expand(stack, kind) {
-        return stack.sections.some(section => section.kind === kind) ? { ...stack, expanded: kind, selectedKind: kind } : stack;
+        return stack.sections.some(section => section.kind === kind && section.expandable) ? { ...stack, expanded: kind, selectedKind: kind } : stack;
     }
 
 
@@ -184,12 +187,16 @@
             wrap.dataset.kind = section.kind;
             wrap.classList.toggle('is-expanded', expanded);
             wrap.classList.toggle('is-selected', stack.selectedKind === section.kind);
+            wrap.classList.toggle('is-fact', !section.expandable);
             const card = doc.createElement('div');
             card.className = 'click-stack__card';
             card.id = `three-click-stack-${section.kind}-card`;
             const row = button('click-stack__row', undefined, { action: 'row', kind: section.kind });
-            row.setAttribute('aria-expanded', String(expanded));
-            row.setAttribute('aria-controls', `three-click-stack-${section.kind}-content`);
+            row.disabled = !section.expandable;
+            if (section.expandable) {
+                row.setAttribute('aria-expanded', String(expanded));
+                row.setAttribute('aria-controls', `three-click-stack-${section.kind}-content`);
+            }
             const icon = doc.createElement('i');
             icon.className = ICONS[section.kind];
             icon.setAttribute('aria-hidden', 'true');
@@ -211,7 +218,7 @@
                 const pill = global.ClickStackRelations?.renderDesignType(instance, doc, global);
                 if (pill) row.appendChild(pill);
             }
-            row.append(detail, chevron);
+            row.append(detail, ...(section.expandable ? [chevron] : []));
             const heading = doc.createElement('h2');
             heading.className = 'click-stack__heading';
             heading.appendChild(row);

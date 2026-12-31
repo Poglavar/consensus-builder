@@ -48,6 +48,23 @@ describe('click stack neighbours of each kind', () => {
         expect(neighboursOf('parcels', { id: 'HR-1-12', feature: PARCEL }, lookups({ zonesOnParcel: () => null })).permittedArea).toEqual([]);
     });
 
+    it('says a parcel has no zone only when the plan is known to leave it out and no area is listed', () => {
+        const parcel = { id: 'HR-1-12', label: '12', feature: PARCEL };
+        const none = lookups({ zonesOnParcel: () => ({ zones: [], unzoned: 1 }) });
+        const row = { id: 'no-zone:HR-1-12', noZone: true, onParcel: true, coverage: { parcelId: 'HR-1-12', parcel: '12', share: null, unzoned: 1 } };
+        expect(neighboursOf('parcels', parcel, none).permittedArea).toEqual([row]);
+        // The rest of the parcel is unknown (zoning only partly read): nothing is claimed.
+        expect(neighboursOf('parcels', parcel, lookups({ zonesOnParcel: () => ({ zones: [], unzoned: null }) })).permittedArea).toEqual([]);
+        // An area the click hit (a sliver under the listing threshold) is the answer.
+        const hit = { permittedArea: [{ id: 'z1', label: 'Z1' }] };
+        expect(withNeighbours(hit, 'parcels', parcel, none).hits.permittedArea).toEqual(hit.permittedArea);
+        // A piece of the parcel that does lie in an area replaces the statement.
+        const first = withNeighbours({}, 'parcels', parcel, none);
+        expect(first.hits.permittedArea).toEqual([row]);
+        const zoned = lookups({ zonesOnParcel: () => ({ zones: [{ item: { id: 'z1' }, label: 'Z1', share: 1 }], unzoned: 0 }) });
+        expect(ids(withNeighbours(first.hits, 'formed', { id: 'HR-1-12#a', feature: PIECE }, zoned).hits.permittedArea)).toEqual(['z1']);
+    });
+
     it('states the share of the parcel selected now on a zone the click already hit', () => {
         const zonesOnParcel = value => ({ zones: [{ item: { id: 'z1' }, label: 'Z1', share: value === PARCEL ? 0.5 : 0.9 }], unzoned: null });
         const hit = { permittedArea: [{ id: 'z1', label: 'Z1' }] };

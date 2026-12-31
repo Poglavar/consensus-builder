@@ -5710,6 +5710,7 @@
         "unzonedShare": "sans zone {{share}}",
         "zoneCoverage": "{{zone}} couvre {{share}} de la parcelle {{parcel}}.",
         "unzonedCoverage": "{{share}} de la parcelle n’a pas de zone dans ce plan.",
+        "noZone": "Aucune zone dans ce plan",
         "proposal": "Projet",
         "proposals": "Projets ({{count}})",
         "designs": "Projets ({{count}})",

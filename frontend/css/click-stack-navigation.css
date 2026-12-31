@@ -62,7 +62,8 @@
     .click-stack__object-tab > i { font-size: var(--cb-text-lg); }
     .click-stack__progression { position: absolute; right: -3px; top: 50%; transform: translateY(-50%); color: var(--cb-text-muted); z-index: var(--cb-z-local-1); pointer-events: none; }
     .click-stack__size, .click-stack__dismiss { display: inline-flex; flex: 0 0 44px; }
-    #click-stack .click-stack__section:not(.is-selected), #three-click-stack .click-stack__section:not(.is-selected) { display: none; }
+    /* A row that only states a fact (a parcel with no zone) has no tab, so it stays in view. */
+    #click-stack .click-stack__section:not(.is-selected, .is-fact), #three-click-stack .click-stack__section:not(.is-selected, .is-fact) { display: none; }
     #click-stack .click-stack__sections, #three-click-stack .click-stack__sections { min-height: 0; overflow: hidden; }
     #click-stack .click-stack__section.is-selected, #three-click-stack .click-stack__section.is-selected { flex: 0 1 auto; min-height: 0; padding: 0; margin: 0; }
     .click-stack__section::before, .click-stack__section::after { display: none; }

@@ -70,5 +70,9 @@ describe('inspector content routing', () => {
 
         const multi = runFrame([{ kind: 'parcels' }, { kind: 'designs' }]);
         expect(multi.querySelectorAll('.click-stack__object-tab')).toHaveLength(2);
+
+        // A row that states a fact and does not open is no object to switch to.
+        const fact = runFrame([{ kind: 'parcels' }, { kind: 'permittedArea', expandable: false }]);
+        expect(fact.querySelector('.click-stack__object-tabs')).toBeNull();
     });
 });

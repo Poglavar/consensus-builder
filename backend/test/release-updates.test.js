@@ -73,6 +73,12 @@ describe('resume after an update reload', () => {
         expect(readResume(JSON.stringify(record), at)).toEqual({ mode: '2d', point: [45.8, 15.98],
             selected: { designs: 'd-2', formed: 'p#1', parcels: 'HR-1' }, selectedKind: 'designs', expanded: 'designs' });
     });
+    it('leaves out a statement that is not a record (a parcel with no zone)', () => {
+        const noZone = { kind: 'permittedArea', instances: [{ id: 'no-zone:HR-1', noZone: true }], selectedIndex: 0 };
+        const record = resumeRecord({ mode: '2d', pathname: at.pathname, stack: { ...stack, sections: [...stack.sections, noZone] },
+            selectedInstance, point: { lat: 45.8, lng: 15.98 }, now: at.now });
+        expect(record.selected).toEqual({ designs: 'd-2', formed: 'p#1', parcels: 'HR-1' });
+    });
     it('records nothing open for a closed stack or one showing a plan, agreement or multi-selection', () => {
         expect(resumeRecord({ mode: 'model', pathname: '/', stack: null, selectedInstance, point: null, now: 1 }).selected).toEqual({});
         expect(resumeRecord({ mode: '2d', pathname: '/', stack: { ...stack, selectedKind: 'plans', expanded: 'plans' },

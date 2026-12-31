@@ -10101,6 +10101,7 @@
         "unzonedShare": "bez zone {{share}}",
         "zoneCoverage": "{{zone}} pokriva {{share}} čestice {{parcel}}.",
         "unzonedCoverage": "{{share}} čestice nema zonu u ovom planu.",
+        "noZone": "Bez zone u ovom planu",
         "formedMany": "Nastale čestice ({{count}})",
         "permittedMany": "Dopušteno ({{count}})",
         "building": "Zgrada",

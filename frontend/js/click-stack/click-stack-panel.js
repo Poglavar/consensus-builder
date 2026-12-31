@@ -271,6 +271,7 @@
             wrap.dataset.kind = section.kind;
             wrap.classList.toggle('is-expanded', expanded);
             wrap.classList.toggle('is-selected', stack.selectedKind === section.kind);
+            wrap.classList.toggle('is-fact', !section.expandable);
             const instance = section.instances[section.selectedIndex];
             const card = doc.createElement('div');
             card.className = 'click-stack__card';
