@@ -753,10 +753,10 @@
         if (state.stack !== before) render({ keepBody: bodyOf(state.stack.expanded) });
     }
 
-    // The zoning under the parcel was read, or changed, after the stack opened.
-    function zonesArrived() {
+    // The zoning under the parcel was read or changed, or its buildings loaded, after the stack opened.
+    function groundFactsArrived() {
         if (!isOpen() || state.expanding || !['parcels', 'formed', 'built'].includes(state.stack.selectedKind)) return;
-        const signature = () => JSON.stringify((state.hits.permittedArea || []).map(item => [item.id, item.coverage]));
+        const signature = () => JSON.stringify([(state.hits.permittedArea || []).map(item => [item.id, item.coverage]), (state.hits.built || []).map(item => item.id)]);
         const before = signature();
         absorbNeighbours(state.stack.selectedKind, { force: true });
         if (signature() !== before) render({ keepBody: bodyOf(state.stack.expanded) });
@@ -1167,7 +1167,7 @@
     });
     doc.addEventListener('multi-parcel-selection-change', syncSelection);
     global.addEventListener('cityChanged', () => close());
-    for (const name of ['planningzoneschange', 'planninggeometrychange']) global.addEventListener(name, zonesArrived);
+    for (const name of ['planningzoneschange', 'planninggeometrychange', 'buildingsLayerUpdated']) global.addEventListener(name, groundFactsArrived);
     const relabel = () => { if (isOpen()) { const expanded = state.stack.expanded; render(); if (expanded) activate(expanded); } };
     global.addEventListener('i18n:translationsLoaded', relabel);
 

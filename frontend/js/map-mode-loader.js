@@ -224,6 +224,11 @@
         return { kind, instance, plan: kind === 'agreements' ? instanceOf('plans') || instance.plan : null,
             expanded: !!stack.expanded, page, point };
     }
+    // Resolves once no view switch is under way. The arriving 3D view closes what 2D has open, and a
+    // switch carries over only what was selected when it was asked for: a selection a link makes on
+    // its own (parcels/route.js) waits for the view first.
+    let settled = Promise.resolve();
+    root.whenMapModeSettled = async () => { let seen; do { seen = settled; await seen; } while (seen !== settled); };
     root.requestMapMode = (mode, options) => {
         if (!canRequestMapMode(mode)) return Promise.resolve(false);
         const version = ++requestVersion;
@@ -234,7 +239,7 @@
             ? (crossing ? captureSelection(inScene) : null) || (controller.getState().pending ? pendingSelection : null)
             : null;
         pendingSelection = snapshot;
-        return controller.request(mode, options).then(result => {
+        const done = controller.request(mode, options).then(result => {
             if (version !== requestVersion) return false;
             pendingSelection = null;
             if (snapshot) {
@@ -246,6 +251,8 @@
             }
             return result;
         });
+        settled = done.then(() => {}, () => {});
+        return done;
     };
     root.enterThreeMode = options => root.requestMapMode('model', options);
     root.exitThreeMode = () => root.requestMapMode('2d');

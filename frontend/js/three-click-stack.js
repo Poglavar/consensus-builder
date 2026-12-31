@@ -371,11 +371,13 @@
         return true;
     }
 
-    // Re-run the expanded section (the scene rebuilt and its figures may have changed).
+    // The scene rebuilt: its figures may have changed and a parcel's buildings may be drawn only
+    // now, so the selected object's neighbours are read again and the expanded section re-run.
     function refresh() {
         if (!isOpen()) return;
         const previousCopy = state.el.querySelector('.parcel-info-id');
         const focusedId = doc.activeElement === previousCopy ? previousCopy?.value : null;
+        groundFactsArrived();
         activate();
         if (focusedId) {
             const copyButton = state.el.querySelector('.parcel-info-id');
@@ -426,15 +428,16 @@
         if (state.stack !== before) render({ keepBody: state.el.querySelector(`.click-stack__section[data-kind="${state.stack.expanded}"] .click-stack__body`) });
     }
 
-    // The zoning under the parcel was read, or changed, after the stack opened.
-    function zonesArrived() {
+    // The zoning under the parcel was read or changed, or the scene drew its buildings, after the
+    // stack opened.
+    function groundFactsArrived() {
         if (!isOpen() || !['parcels', 'formed', 'built'].includes(state.stack.selectedKind)) return;
-        const signature = () => JSON.stringify((state.input.permittedArea || []).map(item => [item.id, item.coverage]));
+        const signature = () => JSON.stringify([(state.input.permittedArea || []).map(item => [item.id, item.coverage]), (state.input.built || []).map(item => item.id)]);
         const before = signature();
         absorbNeighbours(state.stack.selectedKind, { force: true });
         if (signature() !== before) render({ keepBody: state.el.querySelector(`.click-stack__section[data-kind="${state.stack.expanded}"] .click-stack__body`) });
     }
-    for (const name of ['planningzoneschange', 'planninggeometrychange']) global.addEventListener?.(name, zonesArrived);
+    for (const name of ['planningzoneschange', 'planninggeometrychange']) global.addEventListener?.(name, groundFactsArrived);
 
     // A repeat click on the same object keeps the stack and opens that object's section again
     // when another one had been expanded; it never closes or steps through sections.

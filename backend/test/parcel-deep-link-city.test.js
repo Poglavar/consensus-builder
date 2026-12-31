@@ -435,6 +435,22 @@ describe('a link to a parcel a design made', () => {
         expect(seen.select).toHaveBeenCalledWith(address);
     });
 
+    it('asks for the view its link names, and selects only once that view has arrived', async () => {
+        let finish;
+        const order = [];
+        globalThis.enterRequested3DFromUrl = () => { order.push('enter'); };
+        globalThis.whenMapModeSettled = () => { order.push('wait'); return new Promise(resolve => { finish = resolve; }); };
+        try {
+            const opening = open({ live: true });
+            await vi.waitFor(() => expect(finish).toBeTypeOf('function'));
+            const seen = await Promise.race([opening, new Promise(resolve => setTimeout(resolve, 20))]);
+            expect(seen).toBeUndefined();
+            finish();
+            expect((await opening).select).toHaveBeenCalledWith(FORMED);
+            expect(order).toEqual(['enter', 'wait']);
+        } finally { delete globalThis.whenMapModeSettled; delete globalThis.enterRequested3DFromUrl; }
+    });
+
     it('says the design is not applied, and offers no other ground, when the parcel is not live', async () => {
         const seen = await open({ live: false });
         expect(seen.select).not.toHaveBeenCalled();

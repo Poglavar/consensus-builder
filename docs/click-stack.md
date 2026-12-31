@@ -165,7 +165,9 @@ object always shows the same sections around it. What each kind contributes:
 Neighbours join the instances already present without displacing them: what the click hit keeps
 its place and fields, and a neighbour only fills what is missing. `click-stack-neighbours.js`
 holds the rule; `ClickStackHits.neighbourLookups` supplies the app's lookups, and a view can
-replace one with its own (the model view reads buildings from its scene).
+replace one with its own (the model view reads buildings from its scene). Neighbours that arrive
+after the stack opened join it then: zoning once it is read, a parcel's buildings once they load
+(in the model view, once the scene has drawn them).
 
 ## Rows, relationships and expansion
 

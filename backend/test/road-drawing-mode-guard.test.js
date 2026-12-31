@@ -182,6 +182,22 @@ describe('road and track drawing mode guard', () => {
         expect(controller.request).toHaveBeenCalledWith('2d', undefined);
     });
 
+    it('says when a view switch under way has finished', async () => {
+        const { root, controller } = loadMapModeLoader({ roadDrawingMode: false });
+        let arrive;
+        controller.request.mockReturnValueOnce(new Promise(resolve => { arrive = resolve; }));
+        const switching = root.requestMapMode('model');
+        let settled = false;
+        const waiting = root.whenMapModeSettled().then(() => { settled = true; });
+        await new Promise(resolve => setTimeout(resolve, 10));
+        expect(settled).toBe(false);
+        arrive(true);
+        await switching;
+        await waiting;
+        expect(settled).toBe(true);
+        await expect(root.whenMapModeSettled()).resolves.toBeUndefined();
+    });
+
     it('continues to respect another editor’s own mode restrictions', () => {
         const guard = mapModeGuard({ roadDrawingMode: false, OnMapEditor: { allowsMode: mode => mode === '2d' } });
         expect(guard('2d')).toBe(true);

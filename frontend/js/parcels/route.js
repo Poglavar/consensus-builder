@@ -249,6 +249,10 @@
             if (global.ParcelSourceHealth?.withDeadline) {
                 await global.ParcelSourceHealth.withDeadline(load, { timeoutMs: cityLookupTimeoutMs() });
             } else await load();
+            // The view the link asks for (?3d, ?photo) comes first: it closes what 2D has open as it
+            // arrives, and with a camera in the link it carries no selection over (map-mode-loader.js).
+            global.enterRequested3DFromUrl?.();
+            await global.whenMapModeSettled?.();
             const layer = presenter.getLayer(parcelId)
                 || presenter.resolveLiveLayers([parcelId], { includeCorridors: true })[0]
                 || null;

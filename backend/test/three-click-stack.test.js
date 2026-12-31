@@ -127,6 +127,26 @@ describe('3D click stack contextual selection', () => {
         expect(api.retainClick(click)).toBe(false);
     });
 
+    it('reads a parcel\'s buildings again when the scene has rebuilt', () => {
+        const document = makeDocument();
+        let drawn = [];
+        const withNeighbours = vi.fn((input, kind) => kind === 'parcels' && drawn.length && !input.built?.length
+            ? { hits: { ...input, built: drawn }, added: { built: drawn.map(item => item.id) } } : { hits: input, added: {} });
+        const context = { document, console, __clickStackModel: model, ClickStackRelations: relations, ClickStackHits: { withNeighbours }, ClickStackNeighbours: neighbours };
+        context.i18n ||= testI18n();
+        context.window = context;
+        vm.createContext(context);
+        vm.runInContext(readFileSync(new URL('../../frontend/js/three-click-stack.js', import.meta.url), 'utf8'), context);
+        const api = context.ThreeClickStack;
+        api.show({ parcels: [{ id: 'p1', feature }] }, { focus: 'parcels' }, { activate: vi.fn() });
+        expect(api.current().sections.map(section => section.kind)).toEqual(['parcels']);
+        drawn = [{ id: 'house', feature, onParcel: true }];
+        api.refresh();
+        expect(api.current().sections.map(section => section.kind)).toEqual(['built', 'parcels']);
+        expect(api.current().expanded).toBe('parcels');
+        expect(document.querySelector('.click-stack__section[data-kind="built"] [data-action="row"]')).toBeTruthy();
+    });
+
     it('builds the stack from the selected object outward, on open and on a row expand', () => {
         const document = makeDocument();
         const withNeighbours = vi.fn((input, kind) => kind === 'designs' ? { hits: { ...input, parcels: [{ id: 'p1', feature }] }, added: { parcels: ['p1'] } } : { hits: input, added: {} });
