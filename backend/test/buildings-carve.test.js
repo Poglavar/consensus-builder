@@ -8,6 +8,9 @@ import { demolitionsOfDesigns } from '../buildings/design-demolitions.js';
 import { createRouteApp } from './helpers/create-route-app.js';
 import { createMockPool } from './helpers/mock-pool.js';
 import { box, cidOf, designContent } from './helpers/content-fixtures.js';
+import osmForm from '../../frontend/js/corridor-osm-form.js';
+
+const { toRecord } = osmForm;
 
 const PARK = box(15.9700, 45.8000, 15.9710, 45.8010);
 const INSIDE = box(15.9702, 45.8002, 15.9704, 45.8004);
@@ -51,7 +54,8 @@ describe('demolitionsOfDesigns', () => {
     it('takes nothing for a road inside its building tunnel', async () => {
         const polygon = box(15.9700, 45.8000, 15.9710, 45.8010);
         const road = tunnels => row({ goal: 'road-track', structureProposal: null, site: polygon,
-            roadProposal: { definition: { polygon, width: 80, tunnels, points: [{ lng: 15.9700, lat: 45.8003 }, { lng: 15.9710, lat: 45.8003 }] } } });
+            roadProposal: { definition: toRecord({ polygon, tunnels, points: [{ lng: 15.9700, lat: 45.8003 }, { lng: 15.9710, lat: 45.8003 }],
+                profile: { strips: [{ kind: 'lane', type: 'driving', width: 40, direction: 'forward' }, { kind: 'lane', type: 'driving', width: 40, direction: 'backward' }] } }) } });
         const under = await demolitionsOfDesigns([road([])], provider({ footprints: [FOOTPRINTS[0]] }));
         expect(under.carves).toHaveLength(1);
         const through = await demolitionsOfDesigns([road([{ id: 'building-tunnel:x', kind: 'building', buildingIds: ['1'],

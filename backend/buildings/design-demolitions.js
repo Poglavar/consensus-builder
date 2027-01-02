@@ -10,13 +10,20 @@ const require = createRequire(import.meta.url);
 const DemolitionDerive = require('../../frontend/js/demolition-derive.js');
 const demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
 const { normalizeGoalKey } = require('../../frontend/js/proposals/apply/route.js');
+const { decodeRoadView } = require('../../frontend/js/proposals/formation-depth.js');
+
+// The ground under a published design's building tunnels. Its content holds the road as stored.
+export function tunnelsOfDesign(content) {
+    const definition = decodeRoadView(content).roadProposal?.definition;
+    return definition ? DemolitionDerive.tunnelRegionsOf(definition) : [];
+}
 
 // [{ proposalId, region, tunnels, extending? }]: the land each design takes, its road tunnels taking
 // nothing. rows: [{ cid, content }]; siteOf(content) is a road's land.
 export function takersOfDesigns(rows, siteOf = design => design.site || design.roadProposal?.definition?.polygon || null) {
     return rows.map(({ cid, content: design }) => {
         const region = design.roadProposal ? siteOf(design) : demolition.demolitionRegionOf(design, { normalizeGoalKey });
-        const tunnels = design.roadProposal?.definition ? DemolitionDerive.tunnelRegionsOf(design.roadProposal.definition) : [];
+        const tunnels = tunnelsOfDesign(design);
         // A design that redraws existing buildings extends them and replaces none.
         const extending = !design.roadProposal && demolition.extendsExisting(design);
         return region ? { proposalId: cid, region, tunnels, ...(extending ? { extending: true } : {}) } : null;

@@ -1,6 +1,7 @@
 // A plan's effects: people and jobs per new building, clearing, and months that never move between reads.
 import { describe, it, expect, vi } from 'vitest';
 import { planEffects, stockUnder } from '../planning/plan-effects.js';
+import osmForm from '../../frontend/js/corridor-osm-form.js';
 
 // A square of `m` metres at an offset in metres from a point in Zagreb.
 const square = (x, y, m) => {
@@ -64,6 +65,17 @@ describe('plan effects', () => {
         expect(result.buildings.map(row => row.plotKey)).toEqual(['a#0', 'a#1', 'b#site']);
         expect(result.plots.map(({ key }) => key)).toEqual(['a#0', 'a#1', 'b#site']);
         expect(result.cleared.find(row => row.key === '2').plotKeys).toEqual(['b#site']);
+    });
+
+    it('leaves the building a published road passes under, and clears the one in its way', async () => {
+        const at = (x, y) => ({ lng: 16 + x / 77800, lat: 45.8 + y / 111200 });
+        const polygon = { type: 'Polygon', coordinates: [[[0, 0], [200, 0], [200, 10], [0, 10], [0, 0]].map(([x, y]) => [at(x, y).lng, at(x, y).lat])] };
+        const definition = osmForm.toRecord({ polygon, points: [at(0, 5), at(200, 5)],
+            profile: { strips: [{ type: 'driving', width: 5, direction: 'backward' }, { type: 'driving', width: 5, direction: 'forward' }] },
+            tunnels: [{ id: 't', kind: 'building', from: at(40, 5), to: at(80, 5) }] });
+        const road = { schema: 'design/v1', city: 'zagreb', goal: 'road-track', site: polygon, geometry: null, roadProposal: { definition } };
+        const stock = [{ id: 1, geometry: square(55, 1, 8), residents: 3, jobs: 0 }, { id: 2, geometry: square(120, 1, 8), residents: 5, jobs: 0 }];
+        expect((await effects([{ cid: 'r', content: road }], { stock })).cleared.map(({ key }) => key)).toEqual(['2']);
     });
 
     it('says nothing about money: prices are the consumer\'s own', async () => {

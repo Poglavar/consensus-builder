@@ -19,6 +19,7 @@
         if (typeof require === 'function') { try { return require('../corridor-profile.js'); } catch (_) { return null; } }
         return null;
     };
+    const requireRoadView = definition => ((root && root.__corridorOsmForm) || require('../corridor-osm-form.js')).requireView(definition);
     const corridorFootprintApi = () => {
         if (root && root.__corridorFootprint) return root.__corridorFootprint;
         if (typeof require === 'function') { try { return require('../corridor-footprint.js'); } catch (_) { return null; } }
@@ -54,6 +55,7 @@
     function roadSealedFeature(definition, turf, profileApi, footprintApi) {
         const polygon = definition?.polygon ? asFeature(definition.polygon) : null;
         if (!polygon) return null;
+        requireRoadView(definition);
         if (!profileApi?.corridorSegmentEntries || !profileApi?.buildCorridorStrips || !footprintApi?.frameForDefinition) return polygon;
         let entries;
         try { entries = profileApi.corridorSegmentEntries(definition).filter(e => Array.isArray(e.points) && e.points.length >= 2 && e.profile); }
@@ -164,6 +166,7 @@
                 }
             }
             const roadDef = design?.roadProposal?.definition;
+            if (roadDef) requireRoadView(roadDef);
             if (roadDef && profileApi?.corridorSegmentEntries && profileApi?.buildCorridorDecorations && footprintApi?.frameForDefinition) {
                 try {
                     const entries = profileApi.corridorSegmentEntries(roadDef).filter(e => Array.isArray(e.points) && e.points.length >= 2 && e.profile);

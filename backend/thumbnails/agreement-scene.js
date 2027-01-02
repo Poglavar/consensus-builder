@@ -8,6 +8,7 @@ import buildingGround from '../../frontend/js/building-ground.js';
 import buildingCells from '../../frontend/js/building-cells.js';
 import roofDetails from '../../frontend/js/rule-building-details.js';
 import { createBuildingProviders } from '../buildings/index.js';
+import { tunnelsOfDesign } from '../buildings/design-demolitions.js';
 import { parcelSourceCatalog, parcelSourceById } from '../parcels/sources.js';
 import { cityBuildingSources } from '../scripts/lib/frontend-city-money.mjs';
 import { fetchParcelPolygonsByIds, hasParcelContext } from './parcel-geometry.js';
@@ -172,7 +173,7 @@ export async function buildAgreementScene(pool, subject, options = {}) {
     const takers = designs.flatMap((design, index) => {
         const road = design.roadProposal?.definition;
         const region = road ? polygonOf(road.polygon) : demolition.demolitionRegionOf(design, applyRoute);
-        return region ? [{ proposalId: String(index), region, tunnels: road ? demolitionDerive.tunnelRegionsOf(road) : [] }] : [];
+        return region ? [{ proposalId: String(index), region, tunnels: tunnelsOfDesign(design) }] : [];
     });
     const { records, failures } = demolitionDerive.derive({ buildings: before, takers }, turf);
     if (failures.length) return scene;

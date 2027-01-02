@@ -134,6 +134,11 @@ describe('MCP comparison measurements', () => {
         expect(authoredAreas([design]).floorAreaM2).toBeGreaterThan(0);
         expect(authoredAreas([{ buildingProposal: { parameters: { floors: 6 } } }]).floorAreaM2).toBeNull();
         expect(authoredAreas([park, park]).greenAreaM2).toBeCloseTo(turf.area(parcel));
+        // A published road holds its lanes as stored; its street trees count all the same.
+        const street = { roadProposal: { definition: require('../../frontend/js/corridor-osm-form.js').toRecord({
+            points: [{ lat: 45.8, lng: 16 }, { lat: 45.8, lng: 16.002 }],
+            profile: { strips: [{ type: 'driving', width: 3.5, direction: 'forward' }, { type: 'verge', width: 2, landscape: 'trees' }] } }) } };
+        expect(authoredAreas([street]).trees.street).toBeGreaterThan(5);
     });
 
     it('keeps the floor area of buildings a design extends, and prices only what it adds', () => {

@@ -3,6 +3,7 @@
 // for long, and what could not be read is named in `unknown`, never taken as clear ground.
 import { createRequire } from 'node:module';
 import { appTurf as turf } from './mcp-geometry.js';
+import { tunnelsOfDesign } from '../buildings/design-demolitions.js';
 const require = createRequire(import.meta.url);
 const demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
 const DemolitionDerive = require('../../frontend/js/demolition-derive.js');
@@ -66,7 +67,7 @@ export function createCoverReader({ read, waitMs = WAIT_MS }) {
                 if (region) lands.push({ cid, region, extending: !corridor && demolition.extendsExisting(content),
                     // A corridor or its station is drawn to meet streets and tracks; only what stands on open ground reports them.
                     ways: !corridor && (!!content.buildingProposal || ['park', 'square', 'lake'].includes(content.structureProposal?.kind)),
-                    tunnels: content.roadProposal?.definition ? DemolitionDerive.tunnelRegionsOf(content.roadProposal.definition) : [] });
+                    tunnels: tunnelsOfDesign(content) });
             } catch { /* A design whose land cannot be read reports nothing. */ }
         }
         if (!lands.length) return new Map();

@@ -19,6 +19,7 @@ const { locationOf } = require('../../frontend/js/economic-sources.js');
 // The decision-sheet rules Compare plans reads by (road/green area, demolition totals, Permitted
 // verdict, backing agreements) and the chain reader of crowdfunding progress.
 const planDecision = require('../../frontend/js/proposals/plan-decision.js');
+const { decodeRoadView } = require('../../frontend/js/proposals/formation-depth.js');
 const PermittedCheck = require('../../frontend/js/planning/permitted-check.js');
 const FundingProgress = require('../../frontend/js/solana/funding-progress.js');
 const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -42,7 +43,7 @@ export function authoredAreas(designs) {
         else if (keptFloorAreaM2 !== null) keptFloorAreaM2 += measured.keptFloorAreaM2;
     }
     // Parks, road corridors and authored trees by Compare plans' rules (plan-decision.js).
-    return { floorAreaM2, keptFloorAreaM2, buildingsExtended, ...planDecision.roadAndGreen(designs, { turf }), trees: planDecision.countTrees(designs, { turf }) };
+    return { floorAreaM2, keptFloorAreaM2, buildingsExtended, ...planDecision.roadAndGreen(designs, { turf }), trees: planDecision.countTrees(designs.map(decodeRoadView), { turf }) };
 }
 
 // The designs' new buildings against the Permitted limits where they stand, as Compare plans checks

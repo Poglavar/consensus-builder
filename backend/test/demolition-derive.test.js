@@ -54,17 +54,14 @@ describe('demolition derive', () => {
         expect([...result.records.keys()]).toEqual(['gdi-3d:surface']);
     });
 
-    it('finds the tunnels of a published road, which is stored in its OSM form', () => {
+    it('reads a decoded road and refuses a stored one, which would read as a road without tunnels', () => {
         const lane = { kind: 'lane', type: 'driving', width: 3.5, direction: 'forward' };
-        const points = [{ lat: 46, lng: 16 }, { lat: 46, lng: 16.002 }];
-        const stored = toRecord({ points, profile: { strips: [lane, { ...lane, direction: 'backward' }] },
+        const stored = toRecord({ points: [{ lat: 46, lng: 16 }, { lat: 46, lng: 16.002 }],
+            profile: { strips: [lane, { ...lane, direction: 'backward' }] },
             tunnels: [{ id: 't', kind: 'building', from: { lat: 46, lng: 16.0005 }, to: { lat: 46, lng: 16.001 } }] });
-        expect(stored.osm).toBeTruthy();
-        expect(stored.points).toBeUndefined();
-        const regions = tunnelRegionsOf(stored);
-        expect(regions).toHaveLength(1);
-        expect(regions).toEqual(tunnelRegionsOf(toView(stored)));
-        expect(turf.area(turf.feature(regions[0]))).toBeGreaterThan(100);
+        expect(() => tunnelRegionsOf(stored)).toThrow(/undecoded/);
+        const [region] = tunnelRegionsOf(toView(stored));
+        expect(turf.area(turf.feature(region))).toBeGreaterThan(100);
     });
 
     it('keeps buildings of two sources apart even when their ids are equal', () => {

@@ -7,11 +7,10 @@
 import { createRequire } from 'node:module';
 import { appTurf as turf } from '../agents/mcp-geometry.js';
 import { footprintParts } from '../proposals/footprint.js';
+import { takersOfDesigns } from '../buildings/design-demolitions.js';
 const require = createRequire(import.meta.url);
 const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
-const Demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
 const DemolitionDerive = require('../../frontend/js/demolition-derive.js');
-const { normalizeGoalKey } = require('../../frontend/js/proposals/apply/route.js');
 const Simulation = require('../../frontend/js/buildout-simulation.js');
 const Schedule = require('../../frontend/js/buildout-schedule.js');
 
@@ -26,15 +25,7 @@ function siteOf(content) {
 }
 
 // The land each design takes from the existing buildings, as the map and ugt_compare read it.
-export function takersOf(designs) {
-    return designs.map(({ cid, content }) => {
-        const region = content.roadProposal ? siteOf(content) : Demolition.demolitionRegionOf(content, { normalizeGoalKey });
-        if (!region) return null;
-        const definition = content.roadProposal?.definition;
-        return { proposalId: cid, region, tunnels: definition ? DemolitionDerive.tunnelRegionsOf(definition) : [],
-            ...(!content.roadProposal && Demolition.extendsExisting(content) ? { extending: true } : {}) };
-    }).filter(Boolean);
-}
+const takersOf = designs => takersOfDesigns(designs, siteOf);
 
 // Months after the plan begins at which each site starts and finishes. The plan's own windows count
 // from its first dated month; a site without one draws from the plan's own seed, so a plan always

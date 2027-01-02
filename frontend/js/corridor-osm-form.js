@@ -361,5 +361,13 @@
 
     const isRecord = definition => !!(definition && typeof definition === 'object' && definition.osm && !segmentEntries(definition).length);
 
-    return { laneTagsOf, profileFromLaneTags, osmFormOf, definitionFromOsmForm, toRecord, toView, isRecord, disagreement, profileAtMillimetre: atMillimetre, encodeLane, decodeLane, VIEW_FIELDS, OSM_VERSION, GENERATOR };
+    // For a reader of the stretch fields: the definition it was given, refused when it is still the
+    // stored record. Without this a record reads as a road with no centre line, so its tunnels and
+    // trees count as none instead of failing.
+    function requireView(definition) {
+        if (isRecord(definition)) throw new Error('corridor-osm-form: a stored road reached a reader undecoded (decodeRoadView it at load)');
+        return definition;
+    }
+
+    return { requireView, laneTagsOf, profileFromLaneTags, osmFormOf, definitionFromOsmForm, toRecord, toView, isRecord, disagreement, profileAtMillimetre: atMillimetre, encodeLane, decodeLane, VIEW_FIELDS, OSM_VERSION, GENERATOR };
 });
