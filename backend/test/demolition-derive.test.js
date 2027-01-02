@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import * as turf from '@turf/turf';
 
 const require = createRequire(import.meta.url);
-const { derive } = require('../../frontend/js/demolition-derive.js');
+const { derive, tunnelRegionsOf } = require('../../frontend/js/demolition-derive.js');
+const { toRecord, toView } = require('../../frontend/js/corridor-osm-form.js');
 
 // A square in degrees near 16°E 46°N: 0.0001° is about 8 m east and 11 m north.
 const box = (x0, y0, x1, y1) => ({ type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] });
@@ -51,6 +52,19 @@ describe('demolition derive', () => {
         ] }, turf);
         expect([...result.tunnelled.keys()]).toEqual(['gdi-3d:above']);
         expect([...result.records.keys()]).toEqual(['gdi-3d:surface']);
+    });
+
+    it('finds the tunnels of a published road, which is stored in its OSM form', () => {
+        const lane = { kind: 'lane', type: 'driving', width: 3.5, direction: 'forward' };
+        const points = [{ lat: 46, lng: 16 }, { lat: 46, lng: 16.002 }];
+        const stored = toRecord({ points, profile: { strips: [lane, { ...lane, direction: 'backward' }] },
+            tunnels: [{ id: 't', kind: 'building', from: { lat: 46, lng: 16.0005 }, to: { lat: 46, lng: 16.001 } }] });
+        expect(stored.osm).toBeTruthy();
+        expect(stored.points).toBeUndefined();
+        const regions = tunnelRegionsOf(stored);
+        expect(regions).toHaveLength(1);
+        expect(regions).toEqual(tunnelRegionsOf(toView(stored)));
+        expect(turf.area(turf.feature(regions[0]))).toBeGreaterThan(100);
     });
 
     it('keeps buildings of two sources apart even when their ids are equal', () => {

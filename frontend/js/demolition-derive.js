@@ -57,9 +57,11 @@
     // Each building tunnel of a corridor as a span: its record, the corridor's width along the tunnel
     // (from → to) of its segment, its clear height, and the ground under it as a rectangle built in the
     // definition's own metric frame (corridor-footprint.js).
-    function tunnelSpansOf(definition) {
-        const tunnels = Array.isArray(definition?.tunnels) ? definition.tunnels.filter(record => record?.kind === 'building' && record.from && record.to) : [];
+    // A published road is stored in its OSM form, which holds no centre line to read: it is decoded first.
+    function tunnelSpansOf(stored) {
+        const tunnels = Array.isArray(stored?.tunnels) ? stored.tunnels.filter(record => record?.kind === 'building' && record.from && record.to) : [];
         if (!tunnels.length) return [];
+        const definition = stored.osm ? (global.__corridorOsmForm || require('./corridor-osm-form.js')).toView(stored) : stored;
         const footprint = typeof global.__corridorFootprint === 'object' ? global.__corridorFootprint : require('./corridor-footprint.js');
         const entries = fromGlobalOrRequire('corridorSegmentEntries', './corridor-profile.js')(definition);
         const isTrack = fromGlobalOrRequire('corridorIsTrack', './corridor-profile.js')(definition);
